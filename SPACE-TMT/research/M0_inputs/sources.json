@@ -1,6 +1,6 @@
 {
-  "schema": "M0 입력 명세 v1.0 — 이 파일만 있으면 scripts/m0_fetch.py 로 같은 파일을 다시 받을 수 있음",
-  "pinning_rule": "GitHub 원본은 브랜치가 아닌 커밋 해시로 고정한다. 커밋 해시는 2026-11-24 각 저장소 기본 브랜치의 최신 커밋이다.",
+  "schema": "M0 input specification v1.0. Repository paths, pinned commits and browser source URLs document how to retrieve the collection.",
+  "pinning_rule": "Each GitHub source uses the latest commit on its default branch as of 2026-11-24. The commit hash fixes the revision.",
   "sources": [
     {
       "id": "attack-enterprise",
@@ -11,7 +11,7 @@
       "commit_date": "2026-11-05",
       "path": "enterprise-attack/enterprise-attack-20.1.json",
       "local": "attack/enterprise-attack-20.1.json",
-      "purpose": "지상 세그먼트 위협 출처 + SPARTA·D3FEND를 잇는 매개 (registry A, 논문 그림 1)"
+      "purpose": "Ground segment threats and the link between SPARTA and D3FEND (registry A, Figure 1 of the paper)."
     },
     {
       "id": "attack-ics",
@@ -22,7 +22,7 @@
       "commit_date": "2026-11-05",
       "path": "ics-attack/ics-attack-20.1.json",
       "local": "attack/ics-attack-20.1.json",
-      "purpose": "제어 계층(차량·드론·지상 설비) 위협 출처, D3FEND for OT 연결 (registry A·B)"
+      "purpose": "Control-layer threats for vehicles, UAVs and ground equipment, with links to D3FEND for OT (registries A and B)."
     },
     {
       "id": "attack-mobile",
@@ -33,29 +33,29 @@
       "commit_date": "2026-11-05",
       "path": "mobile-attack/mobile-attack-20.1.json",
       "local": "attack/mobile-attack-20.1.json",
-      "purpose": "사용자 단말(위성 단말 앱, 차량 연동 앱) 위협 출처 (registry A)"
+      "purpose": "Threats to user devices, including satellite terminal and vehicle companion applications (registry A)."
     },
     {
       "id": "capec",
       "kb": "MITRE CAPEC (STIX 2.1)",
-      "version": "mitre/cti 수록본",
+      "version": "mitre/cti snapshot",
       "repo": "mitre/cti",
       "commit": "e79c7c53d13c08cc21ba3ad77d4f8f49bf64ff07",
       "commit_date": "2026-11-05",
       "path": "capec/2.1/stix-capec.json",
       "local": "capec/stix-capec.json",
-      "purpose": "SPARTA 외부 참조에 CAPEC 포함 → CAPEC-ATT&CK 연결로 crosswalk 근거 추가 (registry C)"
+      "purpose": "SPARTA cites CAPEC. Links between CAPEC and ATT&CK supply additional crosswalk evidence (registry C)."
     },
     {
       "id": "d3fend-src",
-      "kb": "D3FEND ontology (원본 TTL)",
-      "version": "저장소 원본",
+      "kb": "D3FEND ontology (source TTL)",
+      "version": "Repository snapshot",
       "repo": "d3fend/d3fend-ontology",
       "commit": "91629abb966e9289e3f9eb0273732ebacc046a8a",
       "commit_date": "2026-08-31",
       "path": "src/ontology/d3fend-protege.ttl",
       "local": "d3fend/d3fend-protege.ttl",
-      "purpose": "아티팩트 계층(스텐실 근거) + SPARTA 기법→아티팩트 직접 관계 (registry B·C)"
+      "purpose": "The artifact hierarchy supports stencil definitions. The ontology also links SPARTA techniques directly to artifacts (registries B and C)."
     },
     {
       "id": "emb3d",
@@ -66,18 +66,18 @@
       "commit_date": "2026-06-01",
       "path": "assets/emb3d-stix-2.0.1.json",
       "local": "emb3d/emb3d-stix-2.0.1.json",
-      "purpose": "기능 수준 속성(PID)→위협(TID) 근거 (registry B)"
+      "purpose": "Mappings from device property IDs (PIDs) to threat IDs (TIDs) support function-level modeling (registry B)."
     },
     {
       "id": "fight",
       "kb": "MITRE FiGHT",
-      "version": "웹사이트 수록본",
+      "version": "Website snapshot",
       "repo": "mitre/FiGHT",
       "commit": "33e833342d68a5f35d1a10245c0853dd9ebff6af",
       "commit_date": "2026-11-10",
       "path": "fight.yaml",
       "local": "fight/fight.yaml",
-      "purpose": "5G 위성 접속(NTN) 시스템 위협 출처, 기법별 이론/PoC/관측 구분 (registry A)"
+      "purpose": "Threats to 5G non-terrestrial networks (NTNs), including satellite access. Each technique distinguishes theoretical, proof-of-concept and observed activity (registry A)."
     },
     {
       "id": "ctid-nist80053",
@@ -88,7 +88,7 @@
       "commit_date": "2026-11-18",
       "path": "mappings/nist_800_53/attack-16.1/nist_800_53-rev5/enterprise/nist_800_53-rev5_attack-16.1-enterprise.json",
       "local": "ctid_mappings/nist_800_53-rev5_attack-16.1-enterprise.json",
-      "purpose": "SPARTA 대응책도 NIST 800-53에 매핑됨 → SPARTA↔ATT&CK 연결의 독립 근거 (registry C)"
+      "purpose": "SPARTA countermeasures also map to NIST SP 800-53. These control mappings provide independent evidence for SPARTA-to-ATT&CK relationships (registry C)."
     },
     {
       "id": "ctid-kev",
@@ -99,25 +99,25 @@
       "commit_date": "2026-11-18",
       "path": "mappings/kev/attack-16.1/kev-07.28.2025/enterprise/kev-07.28.2025_attack-16.1-enterprise.json",
       "local": "ctid_mappings/kev-07.28.2025_attack-16.1-enterprise.json",
-      "purpose": "CVE↔ATT&CK 연결의 공식 매핑 (공개 CVE를 위협에 연결할 때의 근거, registry C·F)"
+      "purpose": "Published CVE-to-ATT&CK mappings link publicly reported vulnerabilities to threats (registries C and F)."
     }
   ],
   "excluded": [
     {
       "what": "CTID mappings: AWS, Azure, GCP, M365, Intel vPro",
-      "reason": "특정 클라우드·제품 보안 기능 매핑. 위협·아티팩트 지식이 아님"
+      "reason": "These mappings describe product-specific and cloud-specific security capabilities outside the selected threat and artifact scope."
     },
     {
       "what": "CTID mappings: CIS, CRI Profile, CSA CCM, VERIS",
-      "reason": "통제 프레임워크 매핑. SPARTA가 이들과 연결되지 않아 crosswalk 경로가 생기지 않음"
+      "reason": "These control frameworks have no crosswalk path through SPARTA in this snapshot."
     },
     {
-      "what": "CTID NIST 800-53 구버전(ATT&CK 8.2~14.1), rev4",
-      "reason": "같은 매핑의 이전 판. 최신판(16.1, rev5)으로 대체"
+      "what": "Earlier CTID NIST SP 800-53 mappings for ATT&CK 8.2 to 14.1 and Revision 4",
+      "reason": "The collection uses the newer ATT&CK 16.1 and NIST SP 800-53 Revision 5 mapping."
     },
     {
       "what": "FiGHT raw-fight-data/enterprise-attack-10.1.json",
-      "reason": "ATT&CK 구버전 사본. attack-enterprise로 대체"
+      "reason": "The attack-enterprise dataset replaces this older ATT&CK copy."
     }
   ],
   "browser_sources": [
@@ -127,23 +127,23 @@
       "version": "v4.0.1",
       "url": "https://sparta.aerospace.org/download/STIX?f=latest",
       "local": "sparta/sparta_data_v4.0.1.json",
-      "note": "작업공간에서 접속 불가 → 브라우저로 수집. m0_fetch.py 대상 아님"
+      "note": "The collection process used a browser because direct access was unavailable."
     },
     {
       "id": "sparta-nrs",
       "kb": "SPARTA Notional Risk Scores",
-      "version": "v4.0.1 사이트 수록본",
+      "version": "v4.0.1 website snapshot",
       "url": "https://sparta.aerospace.org/resources/SPARTA_NRS_scores.xlsx",
       "local": "sparta/SPARTA_NRS_scores.xlsx",
-      "note": "작업공간에서 접속 불가 → 브라우저로 수집. m0_fetch.py 대상 아님"
+      "note": "The collection process used a browser because direct access was unavailable."
     },
     {
       "id": "sparta-related",
-      "kb": "SPARTA 기법 페이지 Related 절 수집본",
+      "kb": "SPARTA technique pages, related sections",
       "version": "v4.0.1",
       "url": "https://sparta.aerospace.org/technique/* (scripts/m3_sparta_related_scrape.js)",
       "local": "sparta/sparta_related_v4.0.1.json.gz",
-      "note": "작업공간에서 접속 불가 → 브라우저로 수집. m0_fetch.py 대상 아님"
+      "note": "The collection process used a browser because direct access was unavailable."
     },
     {
       "id": "cwe",
@@ -151,23 +151,23 @@
       "version": "cwec_latest",
       "url": "https://cwe.mitre.org/data/xml/cwec_latest.xml.zip",
       "local": "cwe/cwec_latest.xml.zip",
-      "note": "작업공간에서 접속 불가 → 브라우저로 수집. m0_fetch.py 대상 아님"
+      "note": "The collection process used a browser because direct access was unavailable."
     },
     {
       "id": "spaceshield-stix",
       "kb": "ESA SPACE-SHIELD STIX",
-      "version": "사이트 수록본 (2026-11-25 수집)",
+      "version": "Website snapshot collected on 2026-11-25",
       "url": "https://spaceshield.esa.int/stix/space-attack.json",
       "local": "spaceshield/space-attack.json",
-      "note": "작업공간에서 접속 불가 → 내장 브라우저 JS fetch로 수집, sha256 대조. m0_fetch.py 대상 아님"
+      "note": "The collection process used the browser Fetch API because direct access was unavailable. SHA-256 verification confirmed the transfer."
     },
     {
       "id": "sparta-related-raw",
-      "kb": "SPARTA 기법 페이지 Related 절 원문 추출본 (CWE Priority 포함)",
+      "kb": "SPARTA technique pages, related sections extracted from source HTML with CWE priorities",
       "version": "v4.0.1",
       "url": "https://sparta.aerospace.org/technique/* (scripts/m3_sparta_related_raw.js)",
       "local": "sparta/sparta_related_raw_v4.0.1.json.gz",
-      "note": "작업공간에서 접속 불가 → 내장 브라우저 JS fetch로 수집, sha256 대조. m0_fetch.py 대상 아님"
+      "note": "The collection process used the browser Fetch API because direct access was unavailable. SHA-256 verification confirmed the transfer."
     },
     {
       "id": "sparta-countermeasure-sections",
@@ -285,9 +285,9 @@
       "id": "faa-assure-a38",
       "kb": "FAA ASSURE (UAS Center of Excellence) project A38, \"UAS Cyber Security and Safety Literature Review\" (114 pages; sponsored by the U.S. Department of Transportation)",
       "version": "v1.1, 2022-03-23",
-      "url": "https://assure.msstate.edu/wp-content/uploads/2021/06/A38_Literature-Review_FINAL.pdf (host does not answer from this PC; retrieved from http://web.archive.org/web/20240615174251id_/ + that URL)",
+      "url": "https://assure.msstate.edu/wp-content/uploads/2021/06/A38_Literature-Review_FINAL.pdf (host unavailable at collection time; retrieved from http://web.archive.org/web/20240615174251id_/ + that URL)",
       "local": "uas_reports/faa_assure_a38_literature_review.pdf",
-      "note": "The publisher's host times out from this PC, so the file is the Internet Archive snapshot of the publisher's own URL (2024-06-15; the 2024-09-13 snapshot is cut off at 1 MiB), retrieved 2026-12-02. Its first page reads \"This document is disseminated under the sponsorship of the U.S. Department of Transportation\"."
+      "note": "The publisher's host timed out at collection time. This file is the Internet Archive snapshot of the original URL (2024-06-15; the 2024-09-13 snapshot is cut off at 1 MiB), retrieved 2026-12-02. Its first page reads \"This document is disseminated under the sponsorship of the U.S. Department of Transportation\"."
     }
   ]
 }

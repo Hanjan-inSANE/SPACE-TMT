@@ -1,6 +1,6 @@
 {
   "retrieved_utc": "2026-11-24T09:32:42Z",
-  "note": "sha256 refers to the original payload. stored_sha256 refers to the stored bytes. packed identifies the local compression format, if any.",
+  "note": "sha256 and bytes refer to the packaged payload after any decompression. stored_sha256 refers to the stored file. packed identifies the local compression format, if any. Localized inputs also retain the upstream payload length and both digests under upstream_* fields.",
   "files": [
     {
       "id": "attack-enterprise",
@@ -8,10 +8,14 @@
       "version": "20.1",
       "url": "https://raw.githubusercontent.com/mitre-attack/attack-stix-data/a8db2f52eb933c9c99060c123e088b3326d3a607/enterprise-attack/enterprise-attack-20.1.json",
       "stored_as": "attack/enterprise-attack-20.1.json.zip",
-      "bytes": 55277605,
-      "sha256": "539a843a7b53ed9749740b2123dddae3726b1a4831841c32aca740b011b910b5",
-      "stored_sha256": "78009217c121d8e9a42a746d7991f56d24dfecf1b6360f65e2941e952d3178d3",
-      "packed": "zip"
+      "bytes": 55277589,
+      "sha256": "ebbe42f19113fe92c1c9a4610f99e303347e9ed670883c192c12ccf71dad1771",
+      "stored_sha256": "85698281880f2e4f6af20ed7f38a4436ec4524c1f4ea84814c9870a1480294a2",
+      "packed": "zip",
+      "upstream_sha256": "539a843a7b53ed9749740b2123dddae3726b1a4831841c32aca740b011b910b5",
+      "upstream_stored_sha256": "78009217c121d8e9a42a746d7991f56d24dfecf1b6360f65e2941e952d3178d3",
+      "upstream_bytes": 55277605,
+      "localization": "English attribution for the ESTsecurity ALYac Blog citation."
     },
     {
       "id": "attack-ics",
@@ -30,10 +34,14 @@
       "version": "20.1",
       "url": "https://raw.githubusercontent.com/mitre-attack/attack-stix-data/a8db2f52eb933c9c99060c123e088b3326d3a607/mobile-attack/mobile-attack-20.1.json",
       "stored_as": "attack/mobile-attack-20.1.json",
-      "bytes": 6144331,
-      "sha256": "632e2ec40848394f9873a7a3485fc32f92b861a4e7271f7e88e0cb02f11bb6af",
-      "stored_sha256": "632e2ec40848394f9873a7a3485fc32f92b861a4e7271f7e88e0cb02f11bb6af",
-      "packed": null
+      "bytes": 6144305,
+      "sha256": "0aa5db9cbc2086b791f74c1ee88e418c5150c290bd5126e20fee7a1aa9e0ea3e",
+      "stored_sha256": "0aa5db9cbc2086b791f74c1ee88e418c5150c290bd5126e20fee7a1aa9e0ea3e",
+      "packed": null,
+      "upstream_sha256": "632e2ec40848394f9873a7a3485fc32f92b861a4e7271f7e88e0cb02f11bb6af",
+      "upstream_stored_sha256": "632e2ec40848394f9873a7a3485fc32f92b861a4e7271f7e88e0cb02f11bb6af",
+      "upstream_bytes": 6144331,
+      "localization": "English attribution for the ESTsecurity ALYac Blog citation and the existing English translation of the DocSwap app name."
     },
     {
       "id": "capec",
@@ -119,11 +127,15 @@
       "version": "v4.0.1 site snapshot",
       "url": "https://sparta.aerospace.org/resources/SPARTA_NRS_scores.xlsx",
       "stored_as": "sparta/SPARTA_NRS_scores.xlsx",
-      "bytes": 58215,
-      "sha256": "e70156baee3df6514cc94e23c7f970f122434369b5243ee8ce9df9cc636bece7",
-      "stored_sha256": "e70156baee3df6514cc94e23c7f970f122434369b5243ee8ce9df9cc636bece7",
+      "bytes": 49170,
+      "sha256": "202d6d2615bc804872a8322ceca4a36fd2040adb0b1e8afc9ef07a8be00c2ef0",
+      "stored_sha256": "202d6d2615bc804872a8322ceca4a36fd2040adb0b1e8afc9ef07a8be00c2ef0",
       "retrieved_via": "Browser retrieval with hash verification",
-      "packed": null
+      "packed": null,
+      "upstream_sha256": "e70156baee3df6514cc94e23c7f970f122434369b5243ee8ce9df9cc636bece7",
+      "upstream_stored_sha256": "e70156baee3df6514cc94e23c7f970f122434369b5243ee8ce9df9cc636bece7",
+      "upstream_bytes": 58215,
+      "localization": "English font name in the theme metadata. Worksheet contents are unchanged."
     },
     {
       "id": "sparta-related",
@@ -254,9 +266,13 @@
       "version": "v4.0.1",
       "url": "https://sparta.aerospace.org/countermeasures/requirements/download",
       "stored_as": "sparta/SPARTA-Requirements_v4.0.1.xlsx",
-      "bytes": 101275,
-      "sha256": "3a7c094415d12e322bb6f5f0a45b262c261d22ec6ee6adf7ef0f2410386084f7",
-      "stored_sha256": "3a7c094415d12e322bb6f5f0a45b262c261d22ec6ee6adf7ef0f2410386084f7"
+      "bytes": 100957,
+      "sha256": "696bd3521a83b80108a1f6122b59398d482dfd26edc4ae627eddfb4a8f355fae",
+      "stored_sha256": "696bd3521a83b80108a1f6122b59398d482dfd26edc4ae627eddfb4a8f355fae",
+      "upstream_sha256": "3a7c094415d12e322bb6f5f0a45b262c261d22ec6ee6adf7ef0f2410386084f7",
+      "upstream_stored_sha256": "3a7c094415d12e322bb6f5f0a45b262c261d22ec6ee6adf7ef0f2410386084f7",
+      "upstream_bytes": 101275,
+      "localization": "English font name in the theme metadata. Worksheet contents are unchanged."
     },
     {
       "id": "aero_vtr_2026_00702",
@@ -264,9 +280,13 @@
       "version": "Rev A",
       "url": "https://sparta.aerospace.org/resources/VTR-2026-00702%20Rev%20A%20-%20Attachment%201%20Combined.xlsx",
       "stored_as": "sparta/VTR-2026-00702_RevA_Attachment1_Combined.xlsx",
-      "bytes": 188514,
-      "sha256": "3368b628ec9f6946b51c5b1cccc3dd4873034bebd6891f28e99c5d73a86341ac",
-      "stored_sha256": "3368b628ec9f6946b51c5b1cccc3dd4873034bebd6891f28e99c5d73a86341ac"
+      "bytes": 159131,
+      "sha256": "1032fc23c3af1de415492ee7f407d8d36b18b2f702fc032e246c06ad52b9b489",
+      "stored_sha256": "1032fc23c3af1de415492ee7f407d8d36b18b2f702fc032e246c06ad52b9b489",
+      "upstream_sha256": "3368b628ec9f6946b51c5b1cccc3dd4873034bebd6891f28e99c5d73a86341ac",
+      "upstream_stored_sha256": "3368b628ec9f6946b51c5b1cccc3dd4873034bebd6891f28e99c5d73a86341ac",
+      "upstream_bytes": 188514,
+      "localization": "English font name in the theme metadata. Worksheet contents are unchanged."
     },
     {
       "id": "sparta_nist_iso_all",

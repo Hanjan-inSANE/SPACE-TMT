@@ -14,7 +14,7 @@ with tempfile.TemporaryDirectory() as scratch:
     base=Path(scratch);src=base/'scripts/kb_rebuild/generate.py';src.parent.mkdir(parents=True)
     shutil.copyfile(engine,src)
     shutil.copyfile(engine.with_name('taxonomy.py'),src.with_name('taxonomy.py'))
-    for item in ('semantics.py','roles.ko.txt','attributes.ko.txt'):
+    for item in ('semantics.py','roles.en.txt','attributes.en.txt'):
         shutil.copyfile(engine.with_name(item),src.with_name(item))
     work=base/'outputs/kb_rebuild';work.mkdir(parents=True)
     def execute(data,label):

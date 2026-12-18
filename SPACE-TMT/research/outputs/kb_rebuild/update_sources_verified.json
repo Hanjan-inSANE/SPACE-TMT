@@ -28,7 +28,7 @@
   },
   "one_more_row": {
     "previous": "base",
-    "revision": "121e87e198ae5bb3be20cf266173cfdba261421663abe79ac5ca70a3af83b1be",
+    "revision": "b18dbbe166f4509cb1c2f8c6160a6e6f0a6157142bf1b377b0e7261ee463452f",
     "installed": true,
     "difference": {
       "stencils": {
@@ -71,7 +71,7 @@
     }
   },
   "restore": {
-    "previous": "121e87e198ae5bb3be20cf266173cfdba261421663abe79ac5ca70a3af83b1be",
+    "previous": "b18dbbe166f4509cb1c2f8c6160a6e6f0a6157142bf1b377b0e7261ee463452f",
     "revision": "base",
     "installed": true,
     "difference": {

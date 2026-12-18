@@ -1,0 +1,252 @@
+# Operating context
+platform Vehicle family to which this element applies
+deployment Where this component operates
+sector Operational sector of the component
+application_domain Operational area served by the application
+development_context Context in which software is developed
+service_domain Operational area served by the provider
+network_domain Administrative or operational network domain
+owner_scope Entity responsible for this resource
+usage_scope Context in which the resource is used
+intended_user Person or service expected to use the interface
+lifecycle Stage in the operating life of the component
+# Role and target
+participant_type Kind of participant involved
+participant_role Responsibility of a participant in this exchange
+provider_type Kind of external service operator
+compute_role Work performed by this computing component
+server_role Function provided by the server
+cluster_role Responsibility within a group of hosts
+client_type Kind of client initiating the exchange
+controller_type Kind of controller executing the logic
+node_type Role of a node in the network
+workload Work requested from the system
+application_kind Type of application running here
+execution_role Responsibility of this runtime component
+execution_identity Identity under which code executes
+process_relation Relationship between the participating processes
+os_component Part of the operating system involved
+os_family Operating system family in use
+service Service carried by the exchange
+managed_resource Resource affected by the management operation
+operation Action requested by the sender
+industrial_operation Industrial process operation being requested
+message_purpose Purpose of the transmitted message
+data_class Category of information being handled
+telemetry_kind Information reported by the vehicle
+stream_content Information carried by a continuous stream
+broadcast_type Information announced to nearby receivers
+dns_operation Name service operation being performed
+session_kind Purpose of the session
+monitoring_target Activity or asset being monitored
+monitoring_method How observations are collected
+test_scope Functions covered by the test
+analysis_mode How observations are analyzed
+# Path and signal
+path Direction or segment of the communication path
+delivery How traffic reaches the recipient
+medium Signal medium carrying the information
+link_medium Whether a physical link uses a wire or a wireless path
+link_abstraction Whether the model represents a logical connection
+signal_family Kind of signal being processed
+carrier Physical carrier used by the transceiver
+radio_network Wireless network technology in use
+channel_allocation How communication channels are assigned
+radio_type Kind of radio on the link
+transceiver_role Whether this endpoint sends, receives or does both
+emitter Origin of a transmitted signal
+access_method How the resource is accessed
+access_point Whether a wireless access point is present
+access_scope Resources reachable through this access
+network_extent Geographic or logical reach of the network
+network_scope Which network carries the exchange
+distribution How information or resources are distributed
+perimeter_direction Direction relative to the network perimeter
+protocol Communication rules used by the endpoints
+protocol_layer Layer at which the protocol operates
+protocol_unit Unit of data handled by the protocol
+bus_protocol Protocol used on the local bus
+ipc_mechanism How processes exchange data on the same system
+interface Connection exposed to another component
+interface_kind Purpose of the connection
+interface_type Technology used by the interface
+application_interface How callers interact with the application
+proxy_type Kind of intermediary forwarding the request
+forwarding How traffic is passed to another interface
+filter_scope Traffic covered by the filter
+network_service Network capability provided
+network_stack Communications software available on the host
+packet_forwarding Whether packets are passed to other nodes
+# Vehicle and physical actions
+actuator_type Device that converts the command into motion or force
+actuation_kind Device that changes the physical environment
+algorithm Algorithm used to perform the operation
+capture_stage Phase of the mechanical capture sequence
+control_mode How control decisions are made
+energy_storage How power is retained for later use
+power_source Source of electrical energy
+gnss_receiver Whether satellite navigation signals are received
+navigation_source Reference used for navigation
+maneuver_kind Intended change in vehicle motion
+measurand Physical quantity observed by the sensor
+mechanism_kind Type of mechanical device being deployed
+sensor_device Device taking the measurement
+sensing_principle Physical effect used to obtain the measurement
+stimulus External input that produces a sensor response
+propulsion_kind Method used to produce thrust
+vehicle_part Physical part of the vehicle involved
+clock_location Where the time reference is maintained
+clock_type Clock technology or timing role
+# Storage and format
+backend Service that handles the request behind the interface
+storage_model How the storage service organizes access
+storage_medium Physical medium holding the information
+storage_tier Storage layer used for this data
+stored_content Type of record or object retained
+representation Form in which the information is represented
+configuration_kind Settings controlled by this configuration
+database_hosting Whether the component hosts a database
+data_model How data is organized
+filesystem File system used to organize stored data
+firmware_target Device or component that receives the firmware
+image_encoding How the software image is represented
+link_resolution How a symbolic link stores and resolves its target
+log_kind Events recorded in the log
+retention How long the information is kept
+snapshot_scope Resources included in a point-in-time copy
+snapshot_mode How a point-in-time copy is taken
+script_context Environment in which a script runs
+# Identity and access
+account_count Number of distinct accounts targeted by authentication attempts
+account_privilege Privileges granted to the account
+account_type Class of identity represented by the account
+identity_scope Domain in which the identity is recognized
+provisioning How the resource is made available
+credential_kind Form of credential retained in storage
+credential_type Proof of identity supplied in the request
+credential_reuse Whether the same credential is accepted in other trust zones
+credential_scope Where the credential is valid
+certificate_role Purpose served by the certificate
+key_family Cryptographic key category
+key_role Operation for which the key is used
+attempt_limiting Whether repeated authentication attempts are restricted
+authorization Whether permission for this operation is checked
+command_authorization Whether permission to execute the command is verified
+release_authorization Whether disclosure to a recipient requires approval
+tenant_authorization Whether the caller may access this tenant’s resources
+reauthentication Whether identity is verified again during the session
+service_authentication Whether the service identity is verified
+cryptographic_login Whether login uses cryptographic proof
+password_login Whether passwords can be used for login
+os_account_enforcement Whether operating system account controls are applied
+privilege_enforcement Whether assigned privileges are enforced
+audience Intended recipients of the information
+exposure Who can reach the interface
+# Protection and validation
+source_authentication Whether the recipient verifies the sender
+message_authentication How message authenticity is checked
+message_protection Safeguards applied to each message
+message_encryption Whether message contents are encrypted
+message_freshness How stale or repeated messages are detected
+confidentiality How message contents are protected against disclosure
+data_protection Protection applied to the stored information
+management_frame_protection Whether wireless management frames are protected
+signal_protection Whether shielding protects the signal
+plausibility_check Whether a measurement is checked against credible limits
+input_validation Whether received data is checked before use
+bounds_checking Whether memory or input bounds are checked
+route_validation Whether route announcements are checked before use
+neighbor_validation Whether the identity of an adjacent node is verified
+identity_binding Whether a claimed identity is bound to its sender
+query_binding Whether query data is bound separately from query structure
+rate_limiting Whether the request rate is limited
+workload_limit Whether the amount of work per request is limited
+contingency_checks Checks applied during emergency or recovery operations
+tamper_resistance Protection against physical changes to the device
+security_hardenings Additional protections applied to the system
+sensitive_data_cryptography How cryptography protects sensitive data
+radiation_hardening Protection against radiation effects
+# Boot and maintenance
+boot_stage Point in startup at which this component runs
+bootloader Whether a loader starts the operating image
+firmware_integrity How firmware integrity is established
+image_verification Whether the image is checked before use
+signed_firmware Whether the firmware bears a digital signature
+shared_key_firmware_verification Whether firmware is checked with a shared key
+plaintext_firmware_update Whether firmware may be transferred without encryption
+update_support Update mechanisms supported by the component
+remote_update Whether software can be updated remotely
+remote_configuration Whether settings can be changed remotely
+remote_services Services reachable from another system
+sensitive_remote_services Remote services exposing sensitive operations
+command_parameter_update Whether a command can change operating parameters
+file_parameter_update Whether a file can change operating parameters
+maintenance_parameter_update Whether servicing can change operating parameters
+version_selection How the version to be used is chosen
+root_of_trust Trusted component on which verification depends
+immutable_root_of_trust Whether the trust anchor is protected against modification
+accessible_or_mutable_root_of_trust Whether the trust anchor can be reached or changed
+hardware_write_protect Whether hardware blocks writes
+# Runtime and resources
+implementation Technology used to implement the role
+form_factor Physical packaging of the device
+peripheral Attached hardware used by the system
+input_device Device through which input is supplied
+processor_type Architecture or type of processing unit
+microprocessor Processor used to execute instructions
+cpu_allocation How processor time is assigned
+memory_allocation How memory is assigned
+memory_access_control How reads and writes to memory are restricted
+external_memory Whether the processor uses off-chip memory
+shared_physical_memory Whether execution contexts share physical memory
+external_memory_bus Connection between the processor and external memory
+external_peripheral_bus Bus used to connect external devices
+integrated_peripheral_bus Internal bus connecting integrated peripherals
+ram Working memory used by the device
+ddr_dram Whether the device uses DDR memory
+rom_vram_or_removable_storage Read-only, video or removable memory available
+hardware_port Physical connection available on the device
+debug_port Whether a debugging interface is available
+device_drivers Whether hardware is accessed through device drivers
+driver_type Kind of driver handling the device
+loadable_drivers Whether device drivers can be loaded at runtime
+os_kernel Kernel used by the operating system
+os_user_isolation Whether different users are separated by the operating system
+process_isolation How running processes are separated
+input_output_operations Operations available on device inputs and outputs
+real_time_constraints Timing requirements for completing the operation
+scheduling_class How the scheduler treats the task
+task_prioritization How competing tasks are ordered
+task_reassignment Whether work can move to another execution unit
+fault_tolerance How operation continues after a fault
+redundancy Availability of independent backup resources
+recovery_path Alternative used when the primary control path fails
+application_execution Whether the system runs applications
+application_logging Whether application activity is recorded
+system_logging Whether operating system events are recorded
+interactive_services Whether the component supports interactive use
+web_application Whether users can reach a web application
+custom_runtime Whether a specialized execution environment is used
+custom_program_deployment Whether custom programs can be installed
+engineering_program_deployment Whether engineering tools can install control logic
+program_retrieval How a controller program can be retrieved
+unconfined_native_execution Whether native code can run without containment
+sandboxed_execution Whether code executes in a restricted environment
+execution_format Form in which instructions run
+executable_formats Executable file formats supported by the platform
+programming_libraries Libraries available to running programs
+language Programming language used by the component
+manual_memory_management Whether code must manage memory explicitly
+object_oriented_runtime Whether the runtime supports object-oriented programs
+isolation Separation provided between execution environments
+hypervisor Layer that manages virtual machines
+virtualization_support Whether the platform supports virtualized workloads
+containers Whether applications use container isolation
+# Role details
+deployment_target Object being extended, released or positioned
+protection_scope Part of the exchange covered by the protection
+modem Whether signal modulation and demodulation are available
+forwarding_service Network forwarding function provided
+observation_mode How measurements are taken over time
+actuation_purpose Purpose of the movement, such as attitude control
+drive_technology Technology used to drive the actuator

@@ -32,19 +32,14 @@ def title(name):
 
 def translate(catalog, threats):
     lang=read(HERE/'english.json')
-    groups=dict(zip('역할과 대상,역할 세부 구분,실행 환경과 자원,운용 범위,신원과 접근,경로와 신호,보호와 검증,저장과 표현,부팅과 유지보수,기체와 물리 동작'.split(','),
-                    'Role and target|Role details|Runtime and resources|Operating context|Identity and access|Path and signal|Protection and validation|Storage and format|Boot and maintenance|Vehicle and physical actions'.split('|'),strict=True))
-    families={'정보 노출':'Information disclosure','가용성 저하':'Loss of availability','기만과 사칭':'Deception and impersonation','무결성 훼손':'Loss of integrity','인증·인가 실패':'Authentication and authorization failures'}
     rows={s['stencil_id']:s for s in catalog['stencils']}
-    names={s['name']:s for s in rows.values()}
     catalog.pop('tmt_ids',None)
     catalog['common_attributes']={'product':{'type':'string','label':'Product','maxLength':160}}
     for sid,s in rows.items():
         s['input'],s['output'],_ = lang['interfaces'][sid]
         s['description']=s['input']+' → '+s['output']
-        s['basis']['kind']='Direct source' if s['basis']['kind']=='직접 연결' else 'Derived from related objects'
         for k,v in s['property_info'].items():
-            v.update(group=groups[v['group']],meaning=lang['meanings'][k])
+            v.update(meaning=lang['meanings'][k])
         if sid in lang['examples']:
             s['product_examples']=lang['examples'][sid]
     def lower(s):return s[:1].lower()+s[1:]
@@ -54,17 +49,17 @@ def translate(catalog, threats):
             s['placement']=('Used within '+', '.join(parents)+'.'+(' The same function can be part of any of these systems.' if len(parents)>1 else '')) if parents else 'System process. Expand its internal functions when the diagram needs to show how it handles '+lower(s['input'])+'.'
         else:
             s['placement']={'DATA STORE':'A data store retains state between operations. Select it by the purpose of the stored records.','DATA FLOW':'A directed exchange. Choose the flow by its content and set the path and medium separately.','EXTERNAL ENTITY':'An independent participant outside the modeled system. Show only the information that crosses its interface.','TRUST BOUNDARY':'A change in trust between endpoints. The name of the boundary has no effect on detection.'}[s['dfd_type']]
-        peer=next((n for n in sorted(names,key=len,reverse=True) if s['distinction'].startswith(n+'의')),None)
-        s['distinction']=lang['interfaces'][sid][2] or (f"{s['name']} → {s['output']}. {peer} → {names[peer]['output']}." if peer else s['basis']['text'])
+        peer=rows.get(s.pop('comparison_stencil',None))
+        s['distinction']=lang['interfaces'][sid][2] or (f"{s['name']} → {s['output']}. {peer['name']} → {peer['output']}." if peer else s['basis']['text'])
     keyed={t['threat_id']:t for t in threats}
     for t in threats:
         # Tag the source taxonomy before translating any display labels.
-        if t['mechanism']=='신호 수신 방해':
+        if t['mechanism']=='Reception interference':
             t['specific_for']='radio'
         t['name']=title(t['name'])
         t['threat_id']=slug(t['name'])
-        t['family']=t['action_family']=families[t['family']]
-        t['mechanism'],t['description']=lang['mechanisms'][t['mechanism']]
+        t['action_family']=t['family']
+        t['description']=lang['mechanisms'][t['mechanism']]
         if t['threat_id']=='unauthorized-file-read':
             t['description']='A process may read a file from a repository that does not check permission on the read operation.'
         if t['mechanism']=='Managed resource tampering':

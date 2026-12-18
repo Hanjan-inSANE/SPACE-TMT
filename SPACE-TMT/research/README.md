@@ -19,7 +19,7 @@ The research snapshot contains 18,634 objects across 24 KB identifiers. The numb
 
 ### Evidence and language
 
-The user guide, worked model, methodology, release library and [complete reference](../docs/reference/) are in English. The original research records retain source identifiers, quoted text, Korean annotations and the Korean intermediate classification vocabulary where those are part of the recorded evidence or compiler inputs. The [English dictionary](scripts/kb_rebuild/english.json) and [release compiler](scripts/kb_rebuild/compile_release.py) produce the user-facing vocabulary. The earlier intermediate tables carry internal keys. Use the descriptive identifiers in the published catalogs for current models.
+The intermediate classifications and the [complete reference](../docs/reference/) use English throughout. The compiler reads [role interfaces](scripts/kb_rebuild/roles.en.txt) and [property definitions](scripts/kb_rebuild/attributes.en.txt) before applying the [release dictionary](scripts/kb_rebuild/english.json). Use the descriptive identifiers in the published catalogs for current models. The [source inventory](M0_inputs/README.md#english-localization) identifies the localized source copies and explains how to verify their upstream and packaged hashes.
 
 ### Trace an example
 

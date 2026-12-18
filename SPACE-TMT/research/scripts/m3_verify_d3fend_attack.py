@@ -1,19 +1,22 @@
-"""M3 검증: d3fend_artifact_attack_mapping_v1.0.xlsx 를 빌드 스크립트와 독립된 방법으로 다시 계산해 대조한다.
+"""Independently verify the D3FEND workbook against the source ontology.
 
-독립성: rdflib(RDF 파서)를 쓰지 않고 TTL 원문을 문자열·정규식으로 직접 읽는다.
-확인 항목
-  H1 아티팩트 집합: TTL에서 d3f:Artifact 하위로 계산한 집합 = 시트 'Artifact Hierarchy'의 ID 집합 (누락·추가 0)
-  H2 각 아티팩트가 시트에 정확히 한 번
-  H3 각 아티팩트의 상위 목록 = TTL의 rdfs:subClassOf 중 아티팩트인 것
-  H4 Path의 마지막 바로 앞 = 첫 번째 상위 (계층 표시가 실제 상위와 일치)
-  H5 아티팩트 인스턴스(클래스가 아닌 개체) 집합 = 시트의 Individual 행
-  M1 연결 집합 (ATT&CK ID, 관계, 아티팩트, 근거) = 시트 'ATT&CK-Artifact'의 Mapped 행 (누락·추가 0)
-     근거 = 직접 제약 / 상위 클래스 상속 / 아티팩트 쪽 seeAlso / ATT&CK revoked-by 대체 ID 이전
-  M2 TTL에서 :attack-id 를 가진 ATT&CK 기법 전부가 시트에 있음
-  M3 ATT&CK STIX 20.1의 유효 기법 전부가 시트에 있음
-  M4 링크 형식 (ATT&CK / D3FEND)
-  M5 아티팩트가 아닌 대상(전술 등)으로 가는 제약 수 — 제외된 것이 무엇인지 보고
-사용법: python scripts/m3_verify_d3fend_attack.py   → 모든 항목 PASS면 종료 코드 0
+Run python scripts/m3_verify_d3fend_attack.py from the research directory.
+The verifier uses regular expressions on the original Turtle text so that
+it can check the rdflib-based builder independently. Exit code 0 means all
+checks passed.
+
+H1 Compare the descendants of d3f:Artifact with the Artifact Hierarchy IDs.
+H2 Check that each artifact appears exactly once.
+H3 Compare the listed parents with the artifact's rdfs:subClassOf targets.
+H4 Check that the penultimate path element is the first parent.
+H5 Compare the set of instances with the Individual rows.
+M1 Reconstruct every mapped tuple of ATT&CK ID, relation, artifact and basis.
+   Sources include direct restrictions, inherited restrictions, references
+   from artifacts, and transfers to ATT&CK revoked-by replacement IDs.
+M2 Check coverage of all technique classes with :attack-id in the ontology.
+M3 Check coverage of all active ATT&CK 20.1 techniques.
+M4 Check ATT&CK and D3FEND link formats.
+M5 Count excluded restrictions with non-artifact targets such as tactics.
 """
 import re, sys, json, zipfile, pathlib, collections
 from openpyxl import load_workbook
@@ -23,17 +26,17 @@ TTL = (ROOT / "M0_inputs/d3fend/d3fend-protege.ttl").read_text(encoding="utf-8")
 XLSX = ROOT / "M3_crosswalk/d3fend_artifact_attack_mapping_v1.0.xlsx"
 NAME = r":([A-Za-z0-9_][A-Za-z0-9_.\-]*[A-Za-z0-9_\-])"
 
-# ---- TTL 원문 파싱 (블록 = 빈 줄로 구분된 주어 단위) ----
+# Parse subject blocks separated by blank lines in the Turtle source.
 sub = collections.defaultdict(set)       # child -> named parents
 restr = collections.defaultdict(list)    # class -> [(prop, target)]
 attack_id = {}
 indiv_types = {}
 seealso = collections.defaultdict(list)
 for block in re.split(r"\n\s*\n", TTL):
-    m = re.match(r"\s*" + NAME + r"\s+a\s+([^;]*?)\s;", block, re.S)  # 타입 목록에 owl:Class 가 있으면 클래스
+    m = re.match(r"\s*" + NAME + r"\s+a\s+([^;]*?)\s;", block, re.S)  # A type list containing owl:Class identifies a class.
     if not m:
         continue
-    if "owl:Class" not in m.group(2):   # 클래스가 아닌 개체: 타입 목록 기록 (아티팩트 인스턴스 판정용)
+    if "owl:Class" not in m.group(2):   # Keep instance types for artifact membership checks.
         indiv_types[m.group(1)] = set(re.findall(NAME, m.group(2)))
         continue
     c = m.group(1)
@@ -85,17 +88,17 @@ for t in techs:
         for p, v in restr[a]:
             if v in arts and (p, v) not in done:
                 done.add((p, v)); exp.add((attack_id[t], p, "d3f:" + v, "Inherited from " + (attack_id[a] if a in techs else "d3f:" + a)))
-# 아티팩트 쪽 seeAlso → ATT&CK 기법
+# Follow artifact seeAlso references to ATT&CK techniques.
 for a in arts:
     for p, ref in seealso[a]:
         tid = attack_id.get(ref) or (re.search(r"/techniques/(T\d{4}(?:/\d{3})?)/?$", ref) or [None, None])[1]
         if tid:
             exp.add((tid.replace("/", "."), "rdfs:" + p, "d3f:" + a, "Asserted on artifact"))
-# 아티팩트 인스턴스
+# Identify artifact instances.
 exp_inds = {"d3f:" + s for s, ty in indiv_types.items() if ty & arts and s not in arts}
 nonart = collections.Counter(v for t in techs for p, v in restr[t] if v not in arts)
 
-# ---- 엑셀 읽기 ----
+# Read the crosswalk workbook.
 wb = load_workbook(XLSX)
 h = [r for r in wb["Artifact Hierarchy"].iter_rows(min_row=5, values_only=True) if r[2]]
 m = [r for r in wb["ATT&CK-Artifact"].iter_rows(min_row=9, values_only=True) if r[0]]

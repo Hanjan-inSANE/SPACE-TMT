@@ -1,6 +1,7 @@
-// M3 검증: m3_sparta_related_scrape.js(DOM 파서)와 독립된 방법(원문 HTML 문자열 + 정규식)으로
-// 각 SPARTA 기법 페이지의 'Related MITRE ATT&CK TTPs' 절을 다시 추출한다. 결과 window.__check = {SPARTA ID: [ATT&CK ID] | null(절 없음)}
-// 함께 확인: href 경로와 data-subtechnique_id 일치, 절 밖의 ATT&CK 링크(References 절 중복 표기) 여부, 중복 ID.
+// Independently verify the DOM extractor by scanning the raw HTML with regular expressions.
+// window.__check maps SPARTA IDs to the ATT&CK IDs in "Related MITRE ATT&CK TTPs",
+// or null when the section is absent. Check href paths against data-subtechnique_id,
+// identify links outside the section, and report repeated IDs.
 async function verifySpartaAttack(concurrency = 6) {
   const stix = await (await fetch('/download/STIX?f=latest')).json();
   const list = stix.objects.filter(o => o.type === 'attack-pattern' && /^(REC|RD|IA|EX|PER|DE|LM|EXF|IMP)-\d{4}/.test(o.x_mitre_id))

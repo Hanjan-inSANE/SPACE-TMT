@@ -1,0 +1,210 @@
+B.trust_domain Elements subject to shared trust assumptions|Perimeter used to detect a change in trust
+E.measurement_source External physical environment or observed object|Stimulus observed by a sensor
+E.navigation_source External positioning or timing provider|Navigation references
+E.participant User or organization outside the model|External requests and responses
+E.partner_service Independent partner system|Cross-organization service interactions
+E.peer_vehicle Other vehicle outside the model|Inter-vehicle exchanges
+E.service_provider External service operator|Services and responses supplied to the model
+F.exchange Data sent by a source|Data delivered to its destination
+F.exchange.actuator_command Controller set point|Instruction delivered to a physical actuator
+F.exchange.authentication_request Identity claim and credentials|Request for identity verification
+F.exchange.command Requested operation and parameters|Control instruction for the recipient
+F.exchange.data_release Information approved or requested for release|Data sent to a recipient
+F.exchange.database_query Query terms and parameters|Request to a database service
+F.exchange.identification_broadcast Transmitter identity and reported state|Identification message for nearby receivers
+F.exchange.industrial_message Industrial protocol data|Control instruction or process report
+F.exchange.maintenance_request Maintenance operation and parameters|Request to service or modify a component
+F.exchange.management_request Resource identifier and administrative operation|Request to manage a resource
+F.exchange.mission_data Mission observations or products|Mission information delivered to a consumer
+F.exchange.navigation_reference Positioning or timing information|Reference signal used for navigation
+F.exchange.parameter_file Saved operating parameters|Parameter values available to a component
+F.exchange.routing_advertisement Network reachability and path attributes|Route information announced to neighbors
+F.exchange.scheduling_request Activity and requested time window|Request for a schedule or contact slot
+F.exchange.sensor_observation Measured quantity and sample metadata|Observation sent to a consumer
+F.exchange.session Session setup and exchanged messages|Traffic associated with a session
+F.exchange.software_update Software image and update metadata|Update delivered to the installer
+F.exchange.store_access Read or write operation|Data transferred to or from storage
+F.exchange.telemetry Onboard measurements and status|Telemetry sent by a vehicle
+F.exchange.time_synchronization Clock reference and timing messages|Timing data sent to a clock
+P.access_management Identity claims, credentials and policy|Verified identity and access decision
+P.access_management.authorization Verified principal, operation and policy|Permission decision
+P.access_management.privilege_management Account roles and privilege policy|Assigned or revoked privileges
+P.attitude_determination_and_control Vehicle observations and target orientation|Attitude estimate and control demands
+P.attitude_determination_and_control.attitude_control Target attitude, estimated attitude and angular rate|Requested torque or other control demand
+P.attitude_determination_and_control.attitude_determination Attitude sensor observations and reference frame|Estimated orientation and angular rate
+P.attitude_determination_and_control.position_determination Position observations and time reference|Estimated spatial coordinates
+P.attitude_determination_and_control.sensor_fusion Time-aligned observations from multiple sensors|Combined state estimate
+P.command_and_data_handling Commands, observations and onboard data|Execution results and processed data
+P.command_and_data_handling.autonomous_recovery Failure indication and recovery plan|Recovery action and resulting state
+P.command_and_data_handling.command_execution Accepted command and execution context|Requested state change and result
+P.command_and_data_handling.data_processing Raw onboard inputs and processing instructions|Processed onboard data
+P.command_and_data_handling.diagnostic_algorithms Symptoms and system observations|Diagnosis and probable cause
+P.command_and_data_handling.error_handling Runtime error and exception policy|Handled error or escalation
+P.command_and_data_handling.event_logging Runtime event and context|Structured event record
+P.command_and_data_handling.health_monitoring_health_and_safety Subsystem readings and health criteria|Vehicle health assessment
+P.command_and_data_handling.protocol_handling Received protocol units and session state|Parsed messages and protocol responses
+P.command_and_data_handling.receiving_commands Incoming command and validation policy|Accepted command or rejection
+P.command_and_data_handling.redundancy_analysis Component status and redundancy design|Availability and failover assessment
+P.command_and_data_handling.safe_mode Critical fault and contingency policy|Reduced operating state and recovery status
+P.command_and_data_handling.secure_over_the_air_update Received update and verification policy|Authorized installation and update status
+P.command_and_data_handling.sensor_data_analytics Samples and analysis criteria|Derived sensor features or findings
+P.command_and_data_handling.software_monitoring Software execution and health indicators|Software status and anomaly reports
+P.communications Outbound messages and received signals|Transmitted signals and decoded messages
+P.communications.antenna_coupling Radio signal at the antenna interface|Signal coupled to or from the radio chain
+P.communications.demodulation Modulated carrier|Recovered symbols or baseband data
+P.communications.identification_broadcast Received identification messages|Decoded identity and reported position
+P.communications.modulation Symbols and carrier settings|Modulated transmission signal
+P.communications.transmission_and_reception Outbound data and incoming signals|Transmitted signals and received data
+P.computing Program instructions and input data|Computed results and runtime state
+P.computing.application_execution Application input and runtime state|Application response and updated state
+P.computing.asset_inventory Observed assets and identifiers|Inventory of known assets
+P.computing.boot_loading Boot configuration and image|Loaded executable and startup state
+P.computing.database_service Database operation and stored state|Query result or updated records
+P.computing.dhcp_service Address request and network configuration|IP lease and network options
+P.computing.directory_service Directory request and identity records|Matching entries or directory update
+P.computing.file_share_service Remote file operations and share policy|Shared file data or operation status
+P.computing.flight_software_execution Flight state, commands and onboard inputs|Flight decisions and execution status
+P.computing.mail_service Messages and mailbox operations|Mail delivery and retrieval results
+P.computing.operating_system_services System calls and resource requests|Operating system responses and allocations
+P.computing.operator_interface User actions and system state|User requests and displayed responses
+P.computing.security_monitoring Security observations from hosts or networks|Collected security events
+P.computing.task_scheduling Runnable tasks and scheduling policy|Execution order and CPU assignments
+P.cryptographic_processing Keys and input data|Protected data or verification result
+P.cryptographic_processing.encryption Plaintext or ciphertext and key material|Encrypted or decrypted data
+P.cryptographic_processing.integrity_check Content and expected integrity reference|Integrity verdict
+P.cryptographic_processing.secure_boot_and_firmware_verification Boot image and trusted verification material|Boot authorization or rejection
+P.cryptographic_processing.secure_key_exchange_key_management Key requests, identities and policy|Established, renewed or retired keys
+P.docking Relative motion, contact state and docking request|Approach instructions and coupling status
+P.docking.approach_guidance Relative motion and docking target|Approach trajectory and corrections
+P.docking.capture_and_latching Contact state and capture request|Latch commands and coupling status
+P.docking.proximity_sensing Relative distance and contact observations|Proximity and contact indications
+P.electrical_power Power demand and circuit measurements|Power control commands and electrical status
+P.electrical_power.power_distribution Power allocation and circuit state|Branch switching commands and status
+P.electrical_power.power_management Power demand and available energy|Power priorities and allocation decisions
+P.electrical_power.power_monitoring Electrical measurements|Power status and limit warnings
+P.electrical_power.power_regulation Measured voltage or current and reference|Regulator settings and feedback
+P.ground_control Operator input and vehicle reports|Vehicle commands and operator feedback
+P.ground_security_operations_center Security telemetry from ground assets|Investigation and response decisions
+P.ground_security_operations_center.active_defense_execution Threat observations and response policy|Defensive actions and containment status
+P.ground_security_operations_center.adversary_deception_techniques Decoy configuration and interactions|Simulated responses and deception alerts
+P.ground_security_operations_center.asset_and_threat_telemetry_aggregation Asset observations and security events|Combined monitoring feed
+P.ground_security_operations_center.cyber_incident_coordination Incident reports and response assignments|Coordinated response decisions
+P.ground_security_operations_center.malware_and_artifact_analysis Suspicious files and runtime artifacts|Behavioral findings and indicators
+P.ground_security_operations_center.red_team_integration_adversary_emulation Exercise objectives and simulated actions|Recorded control responses
+P.ground_security_operations_center.soc_automation_orchestration Security alerts and response playbooks|Coordinated automated response tasks
+P.ground_security_operations_center.threat_intelligence_correlation Threat indicators and observed events|Correlated security findings
+P.ground_security_operations_center.vulnerability_risk_management Asset inventory and vulnerability reports|Prioritized risk and remediation decisions
+P.ground_station Vehicle downlink and ground commands|Received data and uplink transmissions
+P.ground_station.air_to_cable Signal received over the air|Signal on a guided medium
+P.ground_station.amplification Low-level input signal|Higher-power copy of the signal
+P.ground_station.antenna_position_feedback Measured antenna orientation|Pointing feedback to the tracking loop
+P.ground_station.anti_jamming_systems Signal affected by interference|Signal with reduced interference
+P.ground_station.auto_tracking Pointing error and target direction|Antenna tracking corrections
+P.ground_station.beam_pattern_calibration Measured antenna pattern and reference|Beam correction parameters
+P.ground_station.data_mux_demux Input streams or a multiplexed stream|Combined stream or individual channels
+P.ground_station.frequency_conversion Signal in one frequency band|Signal shifted to another band
+P.ground_station.polarization_handling Received polarization and desired orientation|Polarization-adjusted signal
+P.ground_station.ranging_doppler_measure Signal delay and frequency shift|Range and range-rate measurements
+P.ground_station.servo_driving Pointing demand and position feedback|Servo motor drive signal
+P.ground_station.signal_processing_analog_to_digital_conversion Analog waveform and sampling parameters|Digitized signal samples
+P.ground_station_as_a_service Customer requests and station capacity|Provisioned ground contact and data delivery
+P.ground_station_as_a_service.api_credential_and_token_management API client identity and credential policy|Issued, rotated or revoked credentials
+P.ground_station_as_a_service.command_uplink_gateway Ground commands and link configuration|Commands prepared for uplink
+P.ground_station_as_a_service.scheduling_api_access API request and scheduling permissions|Authorized scheduling operation or denial
+P.ground_station_as_a_service.telemetry_downlink_gateway Downlink frames and link state|Telemetry delivered to ground processing
+P.industrial_control Field measurements, process goals and commands|Control outputs and process reports
+P.industrial_control.control_logic Process measurements and reference values|Calculated control output
+P.industrial_control.field_input_and_output Field device signals and output values|Controller inputs and device commands
+P.industrial_control.human_machine_interface Process state and operator input|Displayed readings and operator commands
+P.industrial_control.process_control Controller state and requested operating mode|Mode changes and field operation status
+P.launch_integration_operations Launch plan and integrated system state|Coordinated launch actions and status
+P.launch_integration_operations.cybersecurity_operations Security observations and operational policy|Security assessments and response actions
+P.launch_integration_operations.data_analysis Collected data and analysis criteria|Derived results and interpretations
+P.launch_integration_operations.flight_system_safety Flight state and safety limits|Safety assessment and protective action
+P.launch_integration_operations.launch_control Launch sequence and readiness state|Launch decisions and sequence commands
+P.launch_integration_operations.launch_equipment_control Equipment status and ground commands|Launch equipment drive instructions
+P.launch_integration_operations.launch_visualization Launch data and event timeline|Operator view of launch progress
+P.launch_integration_operations.telemetry_and_commanding_relay Telemetry and command messages|Messages relayed between ground and vehicle
+P.launch_integration_operations.test_management Test plans and execution records|Test results and coverage status
+P.mission_operations_center Mission objectives and vehicle reports|Mission plans, commands and operational assessments
+P.mission_operations_center.anomaly_detection_and_trend_analysis Telemetry history and expected behavior|Trends and anomalous observations
+P.mission_operations_center.asset_resource_modeling Asset capabilities and constraints|Model of available resources
+P.mission_operations_center.audit_logging_centralized_log_management Audit events from multiple systems|Central audit records
+P.mission_operations_center.command_history_logging_and_playback Executed commands and timestamps|Searchable history and playback
+P.mission_operations_center.command_sequencing Requested operations and constraints|Ordered command sequence
+P.mission_operations_center.command_telemetry_dictionary_management Command definitions and telemetry fields|Versioned encoding and decoding dictionary
+P.mission_operations_center.data_distribution_services Information products and recipient list|Copies routed to subscribers
+P.mission_operations_center.ephemeris_management Orbital data and validity intervals|Maintained ephemeris records
+P.mission_operations_center.infrastructure_as_code_platform_as_code Declarative infrastructure definitions|Provisioned platform state
+P.mission_operations_center.mission_data_processing Raw mission observations|Processed mission products
+P.mission_operations_center.operator_console_management Operator profiles and console configuration|Configured workstations and sessions
+P.mission_operations_center.orbit_determination Tracking observations and time tags|Estimated orbital state
+P.mission_operations_center.orbit_propagation_pass_predictions Current orbital state and time window|Predicted trajectory and contact windows
+P.mission_operations_center.payload_command_and_control Payload task request and operational constraints|Payload commands prepared on the ground
+P.mission_operations_center.planning Mission goals and constraints|Proposed activities and dependencies
+P.mission_operations_center.rate_checkers Event count, time interval and limit|Rate check result
+P.mission_operations_center.real_time_commanding_interface Live operator action|Command ready for immediate transmission
+P.mission_operations_center.remote_access_security_session_management Connection request and session policy|Controlled remote session and audit events
+P.mission_operations_center.resource_estimation_modeling_and_allocation Resource demand and supply model|Estimated needs and resource assignments
+P.mission_operations_center.scheduling Activity requests and available time slots|Conflict-resolved timetable
+P.mission_operations_center.secure_configuration_management Configuration changes and approved baseline|Applied settings and compliance status
+P.mission_operations_center.spacecraft_performance_monitoring Spacecraft performance measurements|Operational performance indicators
+P.mission_operations_center.telemetry_ingestion_and_decoding Encoded telemetry and dictionary|Decoded telemetry fields
+P.mission_operations_center.telemetry_trending_and_visualization Time-series telemetry|Trends and visual summaries
+P.mission_operations_center.time_synchronization_services Local time and external time reference|Clock offset and synchronization corrections
+P.networking Packets and network policy|Traffic delivered across network interfaces
+P.networking.bootstrapping_protocols Initial connection parameters|Negotiated startup session
+P.networking.enterprise_it_integration Enterprise service request|Exchange with enterprise IT services
+P.networking.gateway Traffic at a network or protocol boundary|Translated or relayed traffic
+P.networking.ips_and_dns Address assignments and name records|Managed address and DNS mappings
+P.networking.mail_relay Accepted email and routing information|Message forwarded to the next mail server
+P.networking.mission_partner_integration Partner requests and exchange agreements|Mission information shared across organizations
+P.networking.network_reporting Network measurements and events|Network status report
+P.networking.one_way_forwarding Traffic from the permitted side|Traffic delivered in one direction only
+P.networking.out_of_band_access_control Management connection and dedicated access policy|Accepted or blocked out-of-band session
+P.networking.perimeter_enforcement Traffic crossing the perimeter and access policy|Allowed or blocked boundary traffic
+P.networking.protocol_stack_management Protocol configurations and layer state|Configured protocol stack
+P.networking.proxy_forwarding Client request and proxy policy|Request forwarded on behalf of a client
+P.networking.routing Destination and available routes|Selected next hop and forwarded packet
+P.networking.routing_and_traffic_integrity Route updates and expected paths|Route and traffic integrity decisions
+P.networking.switching Link-layer frame and forwarding table|Frame delivered to the selected port
+P.networking.time_distribution_management Time source configuration and distribution policy|Managed clock distribution settings
+P.networking.traffic_filtering Packets and filter rules|Permitted packets and drop decisions
+P.networking.vpn_termination Tunnel traffic and security association|Decapsulated traffic or protected tunnel packets
+P.networking.wireless_access Wireless connection request and access policy|Network association and connectivity
+P.payload Mission tasking and physical observations|Payload observations and status
+P.payload.payload_command_processing Received payload command and payload state|Local payload instructions and response
+P.payload.payload_data_handling Payload samples and processing settings|Formatted payload products
+P.payload.payload_telemetry_tracking_and_command Ground payload commands and return telemetry|Payload link traffic and delivery status
+P.propulsion Maneuver demands and propulsion state|Thrust commands and firing status
+P.propulsion.maneuver_execution Maneuver plan and current vehicle state|Timed maneuver commands and completion status
+P.propulsion.thrust_actuation Thrust demand and firing duration|Thruster valve commands and firing status
+P.sensors_and_actuators Physical observations and drive requests|Measurement data and actuator commands
+P.sensors_and_actuators.actuation Set point and device feedback|Drive signal and actuator status
+P.sensors_and_actuators.data_acquisition Raw sensor signals and sampling schedule|Timestamped samples
+P.sensors_and_actuators.position_reception Satellite navigation signals|Timing and ranging observations
+P.sensors_and_actuators.sensing Physical quantity at a sensor|Measurement signal
+P.shared.access_control Access decision and attempted operation|Allowed request or denial
+P.shared.authentication Claimed identity and proof|Verified identity or authentication failure
+P.shared.autonomous_command_processing Onboard state and autonomy rules|Locally generated commands
+P.shared.fault_detection_and_recovery Health indicators and fault criteria|Detected fault and recovery decision
+P.shared.intrusion_detection Observed events and detection criteria|Intrusion alerts
+P.shared.patch_management Installed versions and approved patches|Patch deployment and status
+P.shared.telemetry_collection Subsystem status and measurements|Assembled telemetry stream
+P.shared.timekeeping Clock ticks and correction data|Maintained time reference
+P.thermal_control Thermal measurements and operating limits|Thermal state and regulation commands
+P.thermal_control.temperature_regulation Temperature readings and target range|Heating or cooling commands
+P.vehicle Mission instructions and environmental inputs|Vehicle actions, status and mission data
+P.vehicle.flight_termination Termination request and safety interlocks|Termination command and confirmation
+P.vehicle.mechanism_deployment Deployment request and mechanism state|Release commands and deployment status
+S.data_storage Data written for later use|Data retained for retrieval or update
+S.data_storage.configuration Saved settings|Configuration available for later retrieval
+S.data_storage.control_program Controller logic written to storage|Program available for loading
+S.data_storage.credential_storage Saved credentials or key material|Credentials available for authorized use
+S.data_storage.event_logs Recorded events|Event history available for review
+S.data_storage.firmware Firmware image written to storage|Image available for boot or update
+S.data_storage.identity_records Stored account and identity data|Identity attributes available to services
+S.data_storage.job_schedule Job definitions and timing requirements|Scheduled jobs and triggers
+S.data_storage.mission_archive Stored mission products|Historical products available for retrieval
+S.data_storage.process_history Persisted industrial measurements|Historical process records
+S.data_storage.repository Persisted files or volumes|Retrievable file and volume contents

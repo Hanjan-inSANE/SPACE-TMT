@@ -67,7 +67,7 @@ PROVIDER = {'SPARTA': ('origin', 'sparta-stix'), 'NIST': ('origin', 'sparta-nist
             'ATT&CK': ('repo', 'attack-enterprise'), 'D3FEND': ('repo', 'd3fend-src'), 'SPACE-SHIELD': ('url', 'spaceshield-stix'),
             'EMB3D': ('repo', 'emb3d'), 'CAPEC': ('repo', 'capec'), 'CWE': ('url', 'cwe'), 'CTID': ('repo', 'ctid-nist80053')}
 CTID_FILES = {'E170': 'nist_800_53-rev5_attack-16.1-enterprise.json', 'E171': 'kev-07.28.2025_attack-16.1-enterprise.json'}
-# links inside one KB (rule 10). Joon, 2026-12-01: "기존에 있는 링크는 기본적으로 다 사용한다고 생각하면 됨".
+# Rule 10 includes published links within a KB, subject to the exclusions below.
 # Edges of the v1.0 graph inside one KB whose relation is a class hierarchy, a generality order, containment, part-of or
 # parent-child (rule 17): their links are not taken.
 RULE17_EDGES = {
@@ -124,7 +124,7 @@ UAS_PROVIDER = {'A38': 'https://assure.msstate.edu/wp-content/uploads/2021/06/A3
                 'MITRE-OG0067': 'http://info.mitre-engenuity.org/hubfs/Open_Generation/Open%20Gen%20Reports/Open_Generation_Overview_of_Security_of_Uncrewed_UAS_Jan2023.pdf',
                 'NASA-UAM': 'https://ntrs.nasa.gov/citations/20205011059'}
 TYPE_ROWS = list(csv.DictReader((ROOT / 'scripts' / 'm3_item_types.tsv').open(encoding='utf-8', newline=''), delimiter='\t'))
-TYPES_ALLOWED = ('threat actor', 'TTP', 'asset', 'mitigation', 'vulnerability')   # Joon's ontology, 2026-12-01
+TYPES_ALLOWED = ('threat actor', 'TTP', 'asset', 'mitigation', 'vulnerability')   # Permitted object types in this snapshot.
 # relations defined as a class hierarchy (RDFS: subClassOf; RDF: type), a generality order (D3FEND: broader "x represents a more
 # general or inclusive concept than y", narrower) or containment (D3FEND: contains = has-part, may-contain "to potentially have
 # as contents or constituent parts", contained-by "x exists within or is physically or logically enclosed by entity y",
@@ -132,11 +132,11 @@ TYPES_ALLOWED = ('threat actor', 'TTP', 'asset', 'mitigation', 'vulnerability') 
 # group membership as contains, "Agent Group contains Agent"); not a stage-1 step
 HIERARCHY = ('rdfs:subClassOf', 'rdf:type', 'd3f:broader', 'd3f:narrower', 'd3f:contains', 'd3f:may-contain',
              'd3f:contained-by', 'd3f:may-be-contained-by', 'd3f:has-member', 'd3f:member-of')
-# KBs not taken (Joon, 2026-11-30: "WASC는 Web Application Security Consortium web 중심인거면, 그냥 얘는 제외"):
-# their entries and every published link with an end in them are left out
-# ATLAS too (Joon, 2026-12-01: "atlas는 하나이면 그냥 없애라 이거는"): after rule 20 one ATLAS entry was left, its catalog not received
+# Exclude WASC because its scope is web application security. Rule 20 left
+# one ATLAS entry and the source catalog was unavailable. Exclude all
+# published links incident to either excluded KB as well.
 EXCLUDED_KB = ('WASC', 'ATLAS')
-# entries not taken, with every published link that has an end in them (Joon, 2026-12-01, on D3FEND's procedure-1: "이거 빼 D3FEND에서")
+# Exclude the following entries along with all links incident to them.
 EXCLUDED_ENTRY = ('D3FEND:procedure-1',)
 EL, ORIGIN, VALUES = {}, {}, []
 CHECK = collections.OrderedDict()
@@ -958,11 +958,11 @@ def main():
             inside.append((lid, edge, s_id, label, o_id, pid, detail))
 
     # ---------------------------------------------------------- rule 20: entries that only file another KB's entries
-    # Joon, 2026-12-01, on D3FEND's "Execution Technique - SPARTA": "저거 그냥 SPARTA에 있는 technique 묶어놓은거잖아. 의미적으로 동일한
-    # 거잖아". Not taken, together with every link that has an end in them: (a) D3FEND's classes under ExternalThing, which D3FEND's
-    # own tree files as other KBs' things (its classes of ATT&CK, ATLAS, SPARTA and CAPEC entries: item kind d3f_group); (b) any
-    # entry whose every published link files an entry of another KB under it (rdfs:subClassOf or rdf:type, the entry as the class).
-    # An entry known only as an end of such links goes with them.
+    # A grouping such as "Execution Technique - SPARTA" only organizes records
+    # that another catalog already defines. Exclude D3FEND ExternalThing groups
+    # (d3f_group) and entries whose sole relationships classify another KB's
+    # records via rdfs:subClassOf or rdf:type. Remove their incident links
+    # and any entries known only from those links.
     FILING = ('rdfs:subClassOf', 'rdf:type')
     deg, filing = collections.Counter(), collections.Counter()
     for a, other, p in [(r[1], r[5], None) for r in rows] + [(r[5], r[1], r[3]) for r in rows] + \

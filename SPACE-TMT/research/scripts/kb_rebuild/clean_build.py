@@ -10,7 +10,7 @@ run=sys.argv[1]
 assert re.fullmatch('(?:current|r[0-9]+)',run)
 dest=root/'outputs/kb_rebuild'/run
 files=['scripts/m3_asset_candidates.py']+['scripts/kb_rebuild/'+n+'.py' for n in ('prepare','enrich','generate','taxonomy','semantics')]
-files+=['scripts/kb_rebuild/'+n+'.ko.txt' for n in ('roles','attributes')]
+files+=['scripts/kb_rebuild/'+n+'.en.txt' for n in ('roles','attributes')]
 files+=['M3_elements/'+n+'.tsv' for n in ('element','link','link_stage2','link_stage3','uas_item')]
 files+=['M0_inputs/'+f for f in (
  'd3fend/d3fend-protege.ttl','attack/enterprise-attack-20.1.json.zip','attack/ics-attack-20.1.json',

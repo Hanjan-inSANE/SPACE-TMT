@@ -1,9 +1,10 @@
-// M3-1: SPARTA 기법 페이지의 "Related ..." 절(ATT&CK, CWE, SPACE-SHIELD, EMB3D 등)을 자동 수집한다.
-// 실행 위치: sparta.aerospace.org 페이지를 연 브라우저 콘솔 (작업공간에서는 사이트 접속이 막혀 있음).
-// 입력: 같은 사이트의 STIX(/download/STIX?f=latest)에 있는 attack-pattern 전체(기법+하위기법).
-// 구조 근거(2026-11-24 확인): 각 기법 페이지에 <h2>Related MITRE ATT&CK TTPs</h2>가 있고,
-//   같은 div.col 안의 <a data-subtechnique_id="T1195.001" href="https://attack.mitre.org/...">가 연결 항목이다.
-// 출력: window.__sparta_related = {sparta_version, retrieved_utc, techniques:[{id,name,url,is_sub,tactic,sections:{heading:[{id,href}]},status}]}
+// Collect related ATT&CK, CWE, SPACE-SHIELD and EMB3D entries from SPARTA technique pages.
+// Run in the browser console on sparta.aerospace.org. Read all attack-pattern objects
+// (techniques and sub-techniques) from /download/STIX?f=latest.
+// In the 2026-11-24 snapshot the heading "Related MITRE ATT&CK TTPs" shares
+// a div.col container with anchors bearing data-subtechnique_id and href.
+// window.__sparta_related stores the SPARTA version, collection time and technique
+// records with IDs, names, URLs, sub-technique flags, tactics, section links and status.
 async function scrapeSpartaRelated(concurrency = 6) {
   const r = await fetch('/download/STIX?f=latest');
   const disp = r.headers.get('content-disposition') || '';

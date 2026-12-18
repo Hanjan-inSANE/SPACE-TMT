@@ -7,7 +7,7 @@ from update_input import APP, BASE, ROOT, HERE, apply, classify, digest, encode,
 from update_native import project
 
 STORE=BASE.parent/'updates'
-RAW=('generate.py','taxonomy.py','semantics.py','roles.ko.txt','attributes.ko.txt')
+RAW=('generate.py','taxonomy.py','semantics.py','roles.en.txt','attributes.en.txt')
 DISPLAY=('publish.py','audit_fixtures.json','compile_release.py','interactions.py','english.json')
 FILES=('web/tmt_map.json','web/object_name_index.json','resources/model_skeleton.xml',
        'web/SPACE_CURRENT.tb7','web/kb/threat_catalog.json','web/kb/catalog.json','build.json')

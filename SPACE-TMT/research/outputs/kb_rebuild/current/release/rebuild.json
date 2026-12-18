@@ -1,9 +1,9 @@
 {
-  "verified_utc": "2026-12-18T08:31:34.771766+00:00",
+  "verified_utc": "2026-12-18T08:59:37.557866+00:00",
   "mode": "isolated rebuild and replay",
   "build": {
-    "inputs": "75a149e4a24155501750224f8744cc5a8c79843e650710585e84250391c7573c",
-    "method": "f5126b67c202168205c543736e5f044d1a57d9ae3ed50d90292222ca05830cb5",
+    "inputs": "27a2e044ad487e3d09ec28632f3e5bb99237b3112c40a70b7955377830eb08af",
+    "method": "e47373be5746f6fd11077a21fc7b8169cbb1402930e2060b469b09bff5e4dbf5",
     "catalogs": {
       "catalog.json": "cb00a56afcafc5cb6ad4c2e9cba54d906c8d8304b2946a064420d236d2191644",
       "threat_catalog.json": "b77d38007825e997eadca0511f17f09a16a1365d786e7a1ac16e0396df6bfa81"
@@ -13,13 +13,13 @@
     {
       "program": "clean_build.py",
       "output": [
-        "18634 69197 941898 aa9e86368a2dab947c7bddc5346b459dc0b0ac0f91b86563c95f5e02f7eb493d",
+        "18634 69197 941898 59692644d5174f30cf397bc5fb81d8bac2aca48ba9ef577714921127777fdf27",
         "Counter({'ATTACK_replaced': 2457, 'CWE_joined': 1046, 'CAPEC_added': 613, 'SPARTA_joined': 316, 'SPACESHIELD_added': 232, 'ESTM_joined': 227, 'typed_individuals': 53, 'AERO_joined': 44, 'ATTACK_added': 18, 'physical_class': 1}) 3460",
-        "{'references': 415, 'objects': 18634, 'kbs': 24, 'links': 941898, 'assets': Counter({'context': 894, 'attribute': 728, 'stencil': 233}), 'stencils': 210, 'levels': Counter({'function': 180, 'system': 27, 'generic': 3}), 'properties': 863, 'ttp': 3700, 'threats': 183, 'active': 183, 'branches': 795, 'input_sha256': '02fc59f86eaea3986e59d5fa114fc657f92f374e02823fbe677b81d4e79d88df'}",
+        "{'references': 415, 'objects': 18634, 'kbs': 24, 'links': 941898, 'assets': Counter({'context': 894, 'attribute': 728, 'stencil': 233}), 'stencils': 210, 'levels': Counter({'function': 180, 'system': 27, 'generic': 3}), 'properties': 863, 'ttp': 3700, 'threats': 183, 'active': 183, 'branches': 795, 'input_sha256': '5aceceb50051170170a9db70cd9320bb1e7d489273545169b7f97de41883b93f'}",
         "Release: 210 stencils, 185 threats, 850 branches",
-        "18634 69197 941898 aa9e86368a2dab947c7bddc5346b459dc0b0ac0f91b86563c95f5e02f7eb493d",
+        "18634 69197 941898 59692644d5174f30cf397bc5fb81d8bac2aca48ba9ef577714921127777fdf27",
         "Counter({'ATTACK_replaced': 2457, 'CWE_joined': 1046, 'CAPEC_added': 613, 'SPARTA_joined': 316, 'SPACESHIELD_added': 232, 'ESTM_joined': 227, 'typed_individuals': 53, 'AERO_joined': 44, 'ATTACK_added': 18, 'physical_class': 1}) 3460",
-        "{'references': 415, 'objects': 18634, 'kbs': 24, 'links': 941898, 'assets': Counter({'context': 894, 'attribute': 728, 'stencil': 233}), 'stencils': 210, 'levels': Counter({'function': 180, 'system': 27, 'generic': 3}), 'properties': 863, 'ttp': 3700, 'threats': 183, 'active': 183, 'branches': 795, 'input_sha256': '02fc59f86eaea3986e59d5fa114fc657f92f374e02823fbe677b81d4e79d88df'}",
+        "{'references': 415, 'objects': 18634, 'kbs': 24, 'links': 941898, 'assets': Counter({'context': 894, 'attribute': 728, 'stencil': 233}), 'stencils': 210, 'levels': Counter({'function': 180, 'system': 27, 'generic': 3}), 'properties': 863, 'ttp': 3700, 'threats': 183, 'active': 183, 'branches': 795, 'input_sha256': '5aceceb50051170170a9db70cd9320bb1e7d489273545169b7f97de41883b93f'}",
         "Release: 210 stencils, 185 threats, 850 branches",
         "Verified two isolated rebuilds against the frozen manifest: ['assets.json', 'catalog.json', 'conversions.json', 'counts.json', 'input.json', 'references.json', 'source_join.json', 'threat_catalog.json', 'ttp_audit.json']"
       ]
@@ -34,6 +34,32 @@
       "program": "release_checks.py",
       "output": [
         "Release lineage, order independence, source withdrawal, reinstatement and corruption tests passed."
+      ]
+    },
+    {
+      "program": "check.py",
+      "output": [
+        "{\"independent_checks\":66}",
+        "All 185 threat detail views rendered with resolved references.",
+        "OK: one model canvas, file imports, flat flow/store menus, migrations, drop, attribute updates, selection and deletion",
+        "Independent path, missing-control, direction and trust-domain fixtures passed.",
+        "Specialization, provenance, independent operations and parallel flows passed.",
+        "{\"migrated_roles\":240,\"migrated_values\":1974,\"semantic_cases\":\"passed\"}",
+        "{\"hierarchy_edges\":202,\"branches\":850,\"positive\":1114,\"negative\":14053,\"alternatives\":8887,\"balance_cases\":8,\"diagram_checks\":2}",
+        "model relationship validation passed",
+        "Library OK: 210 stencils, 863 properties, 2151 values, 185 threats, 2522 source references",
+        "Local HTTP and MS-TMT XML export OK",
+        "All checks passed."
+      ]
+    },
+    {
+      "program": "verify.mjs",
+      "output": [
+        "2/502 IR - ICE with BN Ops Log - System 2 types, 12 matches. All 17 authorization transitions verified.",
+        "Without Ops Log [types, matches] [ 2, 12 ] also without assumed Wi-Fi [ 1, 4 ]",
+        "2/502 IR - ICE with BN Ops Log - Function 2 types, 12 matches. All 17 authorization transitions verified.",
+        "Without Ops Log [types, matches] [ 2, 12 ] also without assumed Wi-Fi [ 1, 4 ]",
+        "PASS: 11 processes, 28 functions, 14 external roles, 6 stores, 11 trust domains, 61 preserved flows, 20 internal flows, 11 invalid variants rejected"
       ]
     },
     {

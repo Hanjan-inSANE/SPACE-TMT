@@ -1,8 +1,16 @@
 # Source inventory
 
-The 30 files below are the archived inputs behind the research tables. The [manifest](manifest.json) carries the source locations, stored and original SHA-256 digests and compression details. [Acquisition records](sources.json) preserve upstream version pins and collection notes. Dates and versions describe the archived material. Some source URLs point to changing catalogs.
+The 30 files below are the inputs behind the research tables. The [manifest](manifest.json) records the source locations, SHA-256 digests and compression details. [Acquisition records](sources.json) preserve upstream version pins and collection notes. Dates and versions describe the archived material. Some source URLs point to changing catalogs.
 
-Run `python -B scripts/m0_verify.py` from the parent research directory to verify all stored files and original payloads. Third-party data, standards and reports retain the terms of their publishers. The project license does not relicense those sources.
+Run `python -B scripts/m0_verify.py` from the parent research directory to verify all packaged files and their decompressed payloads. Third-party data, standards and reports retain the terms of their publishers. The project license does not relicense those sources.
+
+## English localization
+
+Five files have localized copies in this release. The Enterprise and Mobile ATT&CK snapshots use English attribution for the ESTsecurity ALYac Blog citation. The Mobile description of DocSwap (S9005) uses the English translation that MITRE supplied for the application name. These changes preserve the source URLs and all ATT&CK object IDs. The three Excel workbooks in the SPARTA directory use the English name of the Malgun Gothic font in their theme metadata. Every worksheet is byte-identical to its source.
+
+For these five entries, `upstream_sha256`, `upstream_stored_sha256` and `upstream_bytes` preserve the original payload digest, original stored-file digest and original payload length. Use these fields to compare an independently retrieved original with the acquisition record. The verification script checks the distributed copies using `sha256` and `stored_sha256`. The `localization` field describes each change.
+
+## File inventory
 
 | Source or collection | Version in the archive | Local file |
 |---|---|

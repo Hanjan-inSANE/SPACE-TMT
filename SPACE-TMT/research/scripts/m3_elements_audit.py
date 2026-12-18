@@ -505,8 +505,8 @@ for where, s, pid, o in d3_stmts:
 # ---------------------------------------------------------------- published links: v1.0 rows
 wb = openpyxl.load_workbook(M3 / 'crosswalk_pairs_v1.0.xlsx', read_only=True, data_only=True)
 v1, v1_not_taken = [], collections.Counter()
-NOT_TAKEN_ENTRY = {'D3FEND:procedure-1'}   # Joon, 2026-12-01: "이거 빼 D3FEND에서"
-NOT_TAKEN_KB = {'WASC', 'ATLAS'}   # Joon, 2026-11-30: WASC is web-focused, left out; 2026-12-01: ATLAS left out ("atlas는 하나이면 그냥 없애라")
+NOT_TAKEN_ENTRY = {'D3FEND:procedure-1'}   # Exclude the out-of-scope D3FEND procedure entry and its links.
+NOT_TAKEN_KB = {'WASC', 'ATLAS'}   # WASC is web-specific. The snapshot lacks the ATLAS catalog.
 for sheet in wb.sheetnames[1:]:
     e = sheet.split(' ')[0]
     for r_i, r in enumerate(wb[sheet].iter_rows(values_only=True), 1):

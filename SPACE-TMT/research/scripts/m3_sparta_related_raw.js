@@ -1,8 +1,9 @@
-// M3: SPARTA 기법 페이지의 모든 'Related …' 절을 원문 HTML 문자열에서 추출한다 (DOM 미사용).
-// 절 경계 = 해당 <h2> 부터 다음 <h2 직전까지. sparta.aerospace.org 를 연 브라우저 콘솔에서 실행.
-// 결과: window.__rel = {version, retrieved_utc, techniques: {SPARTA ID: {section: [...]}}}
-//   - ATT&CK / SPACE-SHIELD / EMB3D / Aerospace Threat ID / BSI: data-subtechnique_id 값 목록
-//   - CWE: [{cwe: 'CWE-311', priority: 2}]  (표의 열 번호 = Priority)
+// Extract Related sections directly from SPARTA technique page HTML.
+// Run in the browser console on sparta.aerospace.org. Each section runs
+// from its h2 heading to the start of the next h2 heading.
+// window.__rel stores version, retrieved_utc and techniques keyed by SPARTA ID.
+// ATT&CK, SPACE-SHIELD, EMB3D, Aerospace Threat ID and BSI use data-subtechnique_id.
+// CWE entries include the table column number as priority, e.g. {cwe: 'CWE-311', priority: 2}.
 async function extractSpartaRelatedRaw(concurrency = 6) {
   const stix = await (await fetch('/download/STIX?f=latest')).json();
   const list = stix.objects.filter(o => o.type === 'attack-pattern' && /^(REC|RD|IA|EX|PER|DE|LM|EXF|IMP)-\d{4}/.test(o.x_mitre_id))
@@ -27,7 +28,7 @@ async function extractSpartaRelatedRaw(concurrency = 6) {
       const c = sec(h, 'Related CWE Classes');
       if (c === null) r['Related CWE Classes'] = null;
       else {
-        const rows = [...c.matchAll(/<tr>([\s\S]*?)<\/tr>/g)].slice(1);  // 첫 행 = 머리글
+        const rows = [...c.matchAll(/<tr>([\s\S]*?)<\/tr>/g)].slice(1);  // Skip the header row.
         const cw = [];
         rows.forEach(row => [...row[1].matchAll(/<td>([\s\S]*?)<\/td>/g)].forEach((td, col) => {
           const m = td[1].match(/definitions\/(\d+)\.html/); if (m) cw.push({ cwe: 'CWE-' + m[1], priority: col + 1 });

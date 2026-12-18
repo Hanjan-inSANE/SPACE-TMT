@@ -3,7 +3,7 @@ from pathlib import Path
 from collections import defaultdict
 import re
 def read(name):
-    return Path(__file__).with_name(name+'.ko.txt').read_text(encoding='utf8').splitlines()
+    return Path(__file__).with_name(name+'.en.txt').read_text(encoding='utf8').splitlines()
 roles={line.split(' ',1)[0]:line.split(' ',1)[1].split('|') for line in read('roles') if line}
 facets={}
 for line in read('attributes'):
@@ -49,36 +49,37 @@ names={'attitude_determination':'Attitude determination','attitude_control':'Att
 'participant':'External requester','repository':'File and volume repository',
 'ground_station_as_a_service':'Ground station service','data_processing':'Onboard data processing'}
 contrast={
-'attitude_control':'자세 추정은 현재 방향을 구하고, 제어는 목표와의 차이로 필요한 회전량을 계산한다. 장치별 전류·회전수는 구동 단계에서 정한다.',
-'attitude_determination':'위치 결정의 결과는 좌표다. 이 기능의 결과는 기준 좌표계에 대한 기체 방향이다.',
-'actuation':'자세 제어가 요구한 토크를 받아 휠 속도나 자기토커 구동값으로 옮긴다. 추진기 분사 명령은 추력 구동으로 모델링한다.',
-'thrust_actuation':'추진기 밸브·분사 명령과 피드백이 인터페이스다. 같은 자세 변경 목적이라도 휠 회전수 지시는 구동 장치 쪽에 둔다.',
-'position_determination':'GNSS 수신은 측정값을 공급한다. 위치 결정은 관측을 모아 현재 좌표를 추정한다.',
-'sensor_fusion':'목적은 복수 관측의 결합이다. 특정 방향이나 좌표 계산이 외부 출력으로 따로 보일 때만 그 계산을 분리한다.',
-'sensing':'센서가 물리량을 신호로 바꾼다. 시간 정렬과 표본 수집은 데이터 수집 기능의 책임이다.',
-'proximity_sensing':'도킹 상대까지의 거리·접촉을 관측한다. 접근 유도는 이 관측을 사용해 다음 움직임을 계산한다.',
-'approach_guidance':'접촉 전의 상대 운동을 계산한다. 접촉 후 래치 체결 여부는 포획·결합에서 결정한다.',
-'capture_and_latching':'기계적 결합을 확인하는 단계다. 접근 속도와 방향 계산은 접근 유도의 책임이다.',
-'authorization':'허용 여부를 결정한다. 요청을 실제 통과·차단하는 단계가 접근 집행이다.',
-'authentication':'신원을 증명한다. 검증된 주체의 작업 권한은 인가 단계에서 판정한다.',
-'access_control':'인가 결과에 따라 실제 자원 접근을 차단하거나 통과시킨다.',
-'process_control':'현장 I/O를 포함한 제어기의 운전·모드 관리다. 공정 제어량 계산만 별도 프로세스로 보일 때는 제어 로직을 쓴다.',
-'control_logic':'제어 법칙을 실행해 값을 계산한다. 제어기 운전 모드 변경과 단자 입출력은 별개다.',
-'ground_control':'조종자와 기체 사이의 제어 루프를 담당한다. 임무 계획과 자원 배정은 임무운영센터에 둔다.',
-'ground_station':'전파와 프레임의 실제 송수신을 담당한다. 고객 예약·임대 관리는 지상국 서비스에 둔다.',
-'ground_station_as_a_service':'고객에게 제공하는 교신 예약과 중계가 경계다. 안테나 추적·신호 처리는 지상국에 둔다.',
-'command':'수신 프로세스가 수행할 작업을 지시한다. 구동기에 직접 주는 설정점과 상태를 보고하는 원격측정을 구별한다.',
-'telemetry':'기체가 보고하는 상태다. 센서에 들어오는 물리적 관측이나 외부 배포용 임무 산출물과 구별한다.',
-'management_request':'특정 자원과 관리 연산이 식별되는 요청이다. 정비용 채널이라는 사실만으로 일반 제어 명령을 관리 요청으로 바꾸지 않는다.',
-'session':'접속의 유지와 재인증이 분석 대상일 때 쓴다. 개별 로그인 증명은 인증 요청에서 다룬다.',
-'store_access':'저장소가 한쪽 끝점이며 읽기는 저장소에서, 쓰기는 프로세스에서 출발한다. 질의는 데이터베이스 서비스가 해석한다.',
-'database_query':'질의를 해석하는 서비스로 보낸다. 지속 저장소의 읽기·쓰기 동작과 구분한다.',
-'identity_records':'누구의 계정인가를 저장한다. 그 주체의 신원을 증명할 비밀은 자격증명 저장소에 둔다.',
-'credential_storage':'신원 증명에 쓰는 비밀이나 인증 자료를 보관한다. 파일이라는 표현 형식보다 내용의 목적이 우선한다.',
-'repository':'파일·볼륨 자체가 분석 대상인 경우다. 설정·인증·로그처럼 보존 목적을 알면 전용 역할을 쓴다.',
-'trust_domain':'포함 여부가 달라지는 흐름만 경계를 통과한다. 시스템을 분해한 영역 자체는 신뢰경계가 아니다.',
-'exchange':'세부 목적을 모를 때 쓰는 기본 화살표다. 전송 매체나 방향으로 정보의 종류를 추정하지 않는다.',
-'data_storage':'저장 목적을 모를 때 쓰는 기본 저장소다. 목적이 확인되면 그 목적에 맞는 역할을 선택한다.'}
+    'trust_domain': 'A boundary groups elements with shared trust assumptions. It cannot send, receive or retain data.',
+    'exchange': 'Choose a specific flow when you know the message purpose. A path or signal medium alone does not establish what the message contains.',
+    'command': 'This message directs an operation. Use Vehicle telemetry for a report of the resulting state.',
+    'database_query': 'This flow expresses a query to a database. Store access describes the movement of data into or out of a store.',
+    'management_request': 'A management request operates on a resource. Use Control command for an instruction to the vehicle.',
+    'session': 'Choose this for a continuing interaction. Authentication request represents a specific identity check.',
+    'store_access': 'Show the direction in which stored data moves. A read returns data from the store and a write sends data into it.',
+    'telemetry': 'This message reports vehicle status. A control command requests an action.',
+    'authorization': 'Authorization decides permission. Access enforcement applies that decision to an actual request.',
+    'attitude_control': 'Attitude determination estimates the current orientation. Control uses the error relative to a target to calculate the required torque. Actuator drive converts this demand into device commands.',
+    'attitude_determination': 'Choose this for orientation in a reference frame. Position determination estimates spatial coordinates.',
+    'position_determination': 'GNSS reception produces measurements. Position determination converts observations into coordinates.',
+    'sensor_fusion': 'Fusion combines multiple observations. Use attitude or position determination if a separate step estimates orientation or coordinates.',
+    'approach_guidance': 'Guidance determines motion before contact. Capture and latching confirms mechanical engagement.',
+    'capture_and_latching': 'Capture starts at contact. The approach trajectory is calculated before contact.',
+    'proximity_sensing': 'This function measures proximity. Approach guidance uses those observations to calculate motion.',
+    'ground_control': 'This system closes the loop between the pilot and vehicle. Interactive commanding covers only the conversion of live input to commands.',
+    'ground_station': 'The station terminates the physical link. Ground station service represents the service that allocates contact time to customers.',
+    'ground_station_as_a_service': 'This role manages customer access to station resources. Ground Station handles the physical link.',
+    'control_logic': 'This is the calculation of a control output. Industrial controller operation also manages operating modes and field devices.',
+    'process_control': 'This function handles controller modes and field operations. Control law execution calculates the control output.',
+    'thrust_actuation': 'Thrusters may change attitude or trajectory. Use this role for valve commands and firing feedback, even when attitude control requests the maneuver.',
+    'actuation': 'Use this when the interface carries wheel speeds, motor drive signals or magnetic torquer settings. Use Thrust actuation for valve commands and firing times.',
+    'sensing': 'Sensing converts a physical quantity into a signal. Data acquisition collects and timestamps samples.',
+    'access_control': 'This step allows or blocks the operation after a permission decision has been made.',
+    'authentication': 'Authentication establishes identity. Authorization decides what that identity may do.',
+    'data_storage': 'Choose a specific store when you know what it retains. A file format alone does not establish the purpose of the store.',
+    'credential_storage': 'Use this for secrets, keys and certificates. Account profiles and group memberships belong in Identity records.',
+    'identity_records': 'This store holds identity and membership records. Use Credential storage for the material that proves identity.',
+    'repository': 'Use this for object-level access when no dedicated storage purpose is known. Use Credential storage for a store dedicated to credentials.',
+}
 pairs="""api_credential_and_token_management scheduling_api_access
 antenna_position_feedback auto_tracking
 servo_driving auto_tracking
@@ -134,6 +135,7 @@ wireless_access transmission_and_reception
 privilege_management authorization
 error_handling diagnostic_algorithms
 sensor_data_analytics software_monitoring
+health_monitoring_health_and_safety software_monitoring
 redundancy_analysis autonomous_recovery
 safe_mode autonomous_recovery
 integrity_check encryption
@@ -265,11 +267,11 @@ def apply(S,A,H,E):
         what=names.get(short,s['name'])
         facts=sorted(set(d['attributes'])-{'deployment','platform'})
         d['decision']='attribute' if facts else 'stencil'
-        d['reason']=what+' · '+(' / '.join(facets[k][1] for k in facts) if facts else roles.get(short,['',s['name']])[1])
+        d['reason']=what+' · '+(' / '.join(facets[k][1] for k in facts) if facts else roles.get(s['stencil_id'],['',s['name']])[1])
     shorts={i.split('.')[-1]:i for i in S}
     for i,s in S.items():
         short=i.split('.')[-1];s['name']=names.get(short,s['name'])
-        if short in roles:a,z=roles[short]
+        if i in roles:a,z=roles[i]
         else:
             # Newly supplied KB functions keep their own definition on replay.
             record=E[s['role_sources'][0]];a=record['name'];z=excerpt(record)
@@ -277,14 +279,13 @@ def apply(S,A,H,E):
     for i,s in S.items():
         short=i.split('.')[-1];a,z=s['input'],s['output']
         kind=s['dfd_type'];p=s['parents']
-        meaning={'PROCESS':f'{a} → {z}','DATA STORE':f'{a} 보존 · {z}','DATA FLOW':f'{a} 전달 · {z}',
-                 'EXTERNAL ENTITY':f'{a} · {z}','TRUST BOUNDARY':f'{a} · {z}'}[kind]
-        if s['level']=='generic':why='DFD 기본 기호로 직접 사용한다. 별도의 분류 단계를 추가하지 않는다.'
-        elif kind=='PROCESS' and p:why=' / '.join(S[j]['name'] for j in p)+f'의 내부 처리다. 이 단계를 분리해 그릴 때 경계 밖으로 나가는 결과는 「{z}」이다.'
-        elif kind=='PROCESS':why=f'시스템의 입력 범위는 「{a}」이고, 외부에 제공하는 결과는 「{z}」이다.'
-        elif kind=='EXTERNAL ENTITY':why='분석 범위 밖에 있는 참여자다. 외부 인터페이스의 역할은 「'+z+'」이다.'
-        elif kind=='DATA STORE':why='기록 후 다시 참조하는 목적이 「'+z+'」인 저장 대상이다.'
-        else:why='흐름에서 주고받는 내용이 「'+a+'」이다. 매체와 경로는 별도로 선택한다.'
+        meaning=f'{a} → {z}'
+        if s['level']=='generic':why='Use the basic DFD symbol directly.'
+        elif kind=='PROCESS' and p:why='Part of '+', '.join(S[j]['name'] for j in p)+f'. The function produces {z}.'
+        elif kind=='PROCESS':why=f'This system processes {a} and produces {z}.'
+        elif kind=='EXTERNAL ENTITY':why=f'The participant is outside the modeled scope. Its interface provides {z}.'
+        elif kind=='DATA STORE':why=f'Records are retained for later use. The store provides {z}.'
+        else:why=f'This flow carries {a}. Choose the path and medium separately.'
         peer=shorts.get(near.get(short))
         if not peer:
             peers=[j for j,t in S.items() if j!=i and t['dfd_type']==kind and t['level']==s['level'] and set(p)&set(t['parents'])]
@@ -292,7 +293,8 @@ def apply(S,A,H,E):
                 def overlap(j):
                     return len(words(i)&words(j))+len(set(z.split())&set(S[j]['output'].split()))
                 peer=max(sorted(peers),key=overlap)
-        diff=contrast.get(short) or (f"{S[peer]['name']}의 결과는 「{S[peer]['output']}」이다. 이 역할의 판별 기준은 「{z}」이다." if peer else f'선택 기준은 「{z}」이다.')
+        s['comparison_stencil']=peer if short not in contrast else None
+        diff=contrast.get(short) or (f"{S[peer]['name']} produces {S[peer]['output']}. This role produces {z}." if peer else f'Select this role for {z}.')
         ids=s['role_sources'] or s['source_objects']
         if not any(E[k]['definition'] for k in ids):
             more=[x for c in S.values() if i in c['parents'] for x in c['role_sources'] if E[x]['definition']]
@@ -312,7 +314,7 @@ def apply(S,A,H,E):
         if preferred.get(short) in E and E[preferred[short]]['definition']:oid=preferred[short]
         s['source_objects']=sorted(set(s['source_objects']+[oid]))
         s.update(description=meaning,placement=why,distinction=diff,basis=dict(id=oid,text=excerpt(E[oid]),
-            kind='직접 연결' if oid in s['role_sources'] else '관련 객체로부터 도출'))
+            kind='Direct source' if oid in s['role_sources'] else 'Derived from related objects'))
         s['property_info']={k:dict(group=facets[k][0],meaning=facets[k][1]) for k in s['attributes']}
     threats(H,S,E)
     return upgrade
@@ -320,64 +322,66 @@ def apply(S,A,H,E):
 # Taxonomy of observable risk scenarios. Dimensions of a single mechanism stay in the branch.
 # Only group variants that share the same effect, interaction and evidentiary scope.
 causes={
-'jams':('가용성 저하','신호 수신 방해','필요한 신호의 수신이 방해되어 정상 정보를 얻지 못할 수 있다.'),
-'impairs':('가용성 저하','기능 중단','정상 입력에 응답하거나 처리를 계속하지 못할 수 있다.'),
-'spoofs':('기만과 사칭','거짓 신호 수용','수신자가 위조한 관측값이나 메시지를 진짜로 사용할 수 있다.'),
-'modifies':('무결성 훼손','기존 상태 변경','기존 내용을 권한 없이 바꿔 이후 동작이나 판단을 왜곡할 수 있다.'),
-'creates':('무결성 훼손','새 객체 생성','허가되지 않은 새 객체가 추가되어 이후 작업에 사용될 수 있다.'),
-'deletes':('가용성 저하','저장 객체 삭제','저장된 객체가 제거되어 이후 조회나 처리가 불가능해질 수 있다.'),
-'reads':('정보 노출','내용 열람','보관된 자료의 내용이 허가받지 않은 주체에게 전달될 수 있다.'),
-'accesses':('정보 노출','내용 열람','접근 권한을 확인하지 않은 자료가 외부 프로세스에 전달될 수 있다.'),
-'enumerates':('정보 노출','목록 조회','항목의 본문을 읽지 않고도 존재와 식별자를 알아낼 수 있다.'),
-'abuses':('가용성 저하','기록 공간 소진','로그를 계속 추가하면 오래된 증거가 밀려나 사라질 수 있다.')}
-scenarios="""기만과 사칭|명령 삽입|송신자를 확인하지 못한 명령이 정상 제어 지시로 전달될 수 있다.|Command Injection
-기만과 사칭|통신 중간자 개입|두 끝점이 서로 직접 통신한다고 믿는 동안 중간자가 양쪽 통신을 가로챌 수 있다.|Person-In-The-Middle
-기만과 사칭|실시간 중계|수신 신호를 다른 위치로 즉시 중계해 통신 거리나 근접성에 관한 가정을 무너뜨릴 수 있다.|Relay Attack
-기만과 사칭|기록 메시지 재사용|과거의 유효한 메시지를 다시 보내 중복 작업이 수행될 수 있다.|Replay
-인증·인가 실패|단일 계정 추측|같은 계정에 서로 다른 암호를 반복해 볼 수 있다.|Password Guessing
-인증·인가 실패|다중 계정 추측|같은 소수의 암호를 여러 계정에 분산해 시도할 수 있다.|Password Spraying
-가용성 저하|신호 수신 방해|원격측정 신호를 수신하지 못해 지상에서 기체 상태를 확인할 수 없게 된다.|Telemetry interference
-무결성 훼손|설정값 변경|설정 변경 경로를 통해 운용 파라미터가 바뀌어 해당 계통의 동작이 달라질 수 있다.|Parameter modification
-정보 노출|통신 내용 가로채기|협력기관과 교환하는 임무 자료가 조직 간 전송 중 노출될 수 있다.|Interception across
-인증·인가 실패|명령 권한 누락|발신자가 확인되어도 해당 명령의 실행 권한을 따로 확인하지 않으면 부당한 명령을 수락할 수 있다.|Unauthorized command acceptance
-기만과 사칭|송신자 사칭|지상 송신자의 신원을 확인하지 못해 가짜 지상국의 명령을 수신할 수 있다.|Unverified ground transmitter
-인증·인가 실패|비상 절차의 검증 축소|복구 중 완화된 검사를 통해 정상 운용에서 거부할 명령이 수락될 수 있다.|Reduced checks
-무결성 훼손|배포 이미지 위변조|이미지의 출처와 무결성을 확인하지 않으면 변조된 패키지가 설치될 수 있다.|Unverified onboard software update;Unverified UAV firmware delivery
-무결성 훼손|부팅 이미지 위변조|실행 전 이미지 검증이 없으면 변조된 코드에 제어권이 넘어갈 수 있다.|Unverified pre-OS
-인증·인가 실패|고객 간 권한 침범|고객별 권한을 분리하지 않은 예약 API가 다른 고객의 교신 일정을 변경할 수 있다.|Excessive partner
-인증·인가 실패|구역 간 자격증명 재사용|한 신뢰 구역에서 확보한 인증 자료를 다른 구역의 세션에서 다시 사용할 수 있다.|Credential reuse
-인증·인가 실패|외부 세션 악용|외부에서 접근할 수 있는 원격 서비스에서 재인증 없이 세션을 이어갈 수 있다.|External remote
-인증·인가 실패|협력기관 접근 악용|공유 인증 자료가 협력기관 경계를 넘어 원격 접근에 쓰일 수 있다.|Third-party remote
-인증·인가 실패|원격 로그인 악용|재인증이 없는 원격 로그인에서 공유 자격증명이 다른 주체에게 이용될 수 있다.|Unrestricted remote
-무결성 훼손|입력 검증 누락|공개 서비스가 외부 입력을 검사하지 않은 채 처리에 사용할 수 있다.|Unvalidated public
-가용성 저하|처리 자원 소진|요청 횟수나 작업량이 제한되지 않아 정상 처리에 필요한 자원이 부족해질 수 있다.|Unrestricted public;Unrestricted repeated;Unrestricted UAV command;Unbounded battery
-정보 노출|통신 내용 가로채기|보호되지 않은 통신 내용을 전송 구간에서 읽을 수 있다.|Interception of unencrypted;Capture of unencrypted
-기만과 사칭|송신자 사칭|상대의 신원을 확인하지 못해 다른 장치가 정상 통신 상대처럼 행동할 수 있다.|Unauthenticated UAV peer
-가용성 저하|신호 수신 방해|무선 채널의 간섭이 정상 수신을 방해할 수 있다.|Radio interference;Interference at a subscriber;ADS-B reception
-기만과 사칭|명령 삽입|다른 기체의 발신 여부가 검증되지 않은 명령이 기체 사이에서 수락될 수 있다.|Unverified inter-vehicle
-무결성 훼손|관리 자원 변경|관리 요청의 권한을 검사하지 않아 해당 자원의 값이 임의로 변경될 수 있다.|Unauthorized change to
-무결성 훼손|클라우드 수명주기 변경|인가되지 않은 관리 작업이 클라우드 인스턴스의 생성·제거·복원 상태를 바꿀 수 있다.|Unauthorized cloud
-기만과 사칭|거짓 시각 수용|검증되지 않은 기준 시각으로 로컬 시계가 보정될 수 있다.|False time
-무결성 훼손|공정 제어값 변경|공정 제어기가 권한을 확인하지 않은 쓰기나 모드 변경 지시를 처리할 수 있다.|Unauthorized firmware;Unauthorized operating;Unauthorized logic;Unverified industrial command
-기만과 사칭|식별 방송 위조|방송 출처가 확인되지 않아 타 기체의 식별·위치로 잘못 인식할 수 있다.|Unverified identification
-가용성 저하|구동 신호 방해|차폐가 없는 제어선에 간섭이 들어와 구동기가 정상 설정점을 받지 못할 수 있다.|Actuator signal
-기만과 사칭|구동 지시 위조|송신 제어기를 검증하지 않아 가짜 설정점이 실제 구동으로 이어질 수 있다.|Unverified actuator
-무결성 훼손|물리 측정 왜곡|센서가 외부 자극을 실제 환경 변화로 해석해 잘못된 값을 보낼 수 있다.|Interference with sensor
-무결성 훼손|측정값 검증 누락|물리적으로 타당한지 확인하지 않은 관측이 후속 계산에 반영될 수 있다.|Unvalidated sensor
-정보 노출|외부 공개 통제 누락|자료를 내보내는 쪽에서 권한을 확인하지 않아 정보가 신뢰 영역 밖으로 전달될 수 있다.|Unauthorized release;Ground station data
-기만과 사칭|경로 광고 위조|경로의 정당성이 확인되지 않아 허위 경로가 선택될 수 있다.|Unverified route
-기만과 사칭|라우팅 신원 사칭|라우팅 식별자를 실제 송신자와 결속하지 않아 다른 노드로 가장할 수 있다.|Unbound routing
-기만과 사칭|이웃 노드 사칭|인접 관계를 검증하지 않아 정상 이웃으로 가장한 노드의 광고를 받을 수 있다.|Unverified routing
-가용성 저하|경로 단절|유일한 전달 경로가 잘못 선택되면 우회하지 못하고 패킷이 손실될 수 있다.|Packet loss
-가용성 저하|무선 연결 해제|보호되지 않는 무선 관리 프레임으로 연결이 끊길 수 있다.|Forced disconnection
-무결성 훼손|질의 구조 변경|외부 입력이 질의문에 직접 이어져 데이터 대신 질의 명령으로 해석될 수 있다.|Untrusted input
-무결성 훼손|입력 크기 검사 누락|입력 크기 검사가 없어 예상 범위를 넘는 내용을 처리할 수 있다.|Unchecked length
-인증·인가 실패|운영체제 권한 통제 누락|접속한 사용자가 허가 범위를 넘는 운영체제 서비스를 이용할 수 있다.|Unrestricted onboard
-가용성 저하|서비스 중단|권한 없는 정지·재시작 지시로 정상적인 처리가 끊길 수 있다.|Unrestricted controller;Unrestricted service
-기만과 사칭|공정 보고 위조|위조된 현장 경보나 상태가 운전원에게 전달될 수 있다.|Unverified industrial reporting
-무결성 훼손|입력 검증 누락|비행 소프트웨어가 형식과 내용을 확인하지 않은 명령을 처리할 수 있다.|Unvalidated UAV
-가용성 저하|복구 경로 상실|지상 제어 애플리케이션이 중단되면 단일 경로에 의존하던 조종 명령이 끊길 수 있다.|Loss of control
-정보 노출|인증 자료 열람|보호되지 않은 암호가 지상 제어 프로세스로 읽혀 노출될 수 있다.|Readable ground"""
+    'jams': ('Loss of availability', 'Reception interference', 'Interference can prevent the receiver from recovering a usable signal.'),
+    'impairs': ('Loss of availability', 'Function disruption', 'Disruption of the input or processing path can prevent the component from performing its function.'),
+    'spoofs': ('Deception and impersonation', 'False signal acceptance', 'A receiver may treat a fabricated observation or message as genuine.'),
+    'modifies': ('Loss of integrity', 'Unauthorized modification', 'A write operation may change existing data or behavior without authorization.'),
+    'creates': ('Loss of integrity', 'Unauthorized creation', 'A new record or resource may be created without permission.'),
+    'deletes': ('Loss of availability', 'Unauthorized deletion', 'A request may remove stored information without authorization.'),
+    'reads': ('Information disclosure', 'Content disclosure', 'Data can reach a reader without an authorization check.'),
+    'accesses': ('Information disclosure', 'Content disclosure', 'Data can reach a reader without an authorization check.'),
+    'enumerates': ('Information disclosure', 'Resource enumeration', 'A requester may discover which objects exist without permission to list them.'),
+    'abuses': ('Loss of availability', 'Log capacity exhaustion', 'New entries may exhaust log capacity or overwrite records needed for investigation.'),
+}
+scenarios="""Deception and impersonation|Command injection|The recipient may act on a command from an unverified sender.|Command Injection
+Deception and impersonation|On-path interception|An intermediary may intercept messages while both endpoints believe they are communicating directly.|Person-In-The-Middle
+Deception and impersonation|Live relay|Forwarding a live signal to a different location can defeat assumptions about distance or proximity.|Relay Attack
+Deception and impersonation|Message replay|A previously valid message may trigger a repeated operation.|Replay
+Authentication and authorization failures|Single-account password guessing|Repeated password attempts against one account may succeed when attempts are unlimited.|Password Guessing
+Authentication and authorization failures|Password spraying|A small set of passwords may be tried across many accounts without effective limits.|Password Spraying
+Loss of availability|Reception interference|Interference can prevent the receiver from recovering a usable signal.|Telemetry interference
+Loss of integrity|Parameter tampering|An unapproved parameter change may alter subsystem behavior.|Parameter modification
+Information disclosure|Traffic interception|An observer on this path may obtain the contents of the exchange.|Interception across
+Authentication and authorization failures|Missing command authorization|An identified sender may issue a command beyond its assigned privileges.|Unauthorized command acceptance
+Deception and impersonation|Sender impersonation|The receiver may accept traffic from a transmitter posing as a trusted sender.|Unverified ground transmitter
+Authentication and authorization failures|Reduced recovery checks|A command rejected in normal operation may be accepted during recovery.|Reduced checks
+Loss of integrity|Update image tampering|A modified software or firmware image may be installed without adequate verification.|Unverified onboard software update;Unverified UAV firmware delivery
+Loss of integrity|Boot image tampering|Unverified code may run before the operating system starts.|Unverified pre-OS
+Authentication and authorization failures|Cross-tenant access|A customer may act on resources assigned to another tenant.|Excessive partner
+Authentication and authorization failures|Cross-zone credential reuse|Credentials accepted across a trust boundary can extend access into another zone.|Credential reuse
+Authentication and authorization failures|External session abuse|An external session may retain access after entering a more restricted zone.|External remote
+Authentication and authorization failures|Partner access abuse|Shared credentials may extend remote access beyond a partner’s intended scope.|Third-party remote
+Authentication and authorization failures|Remote login abuse|A remote login may retain access without renewed verification.|Unrestricted remote
+Loss of integrity|Missing input validation|A handler may accept data outside the expected format or range.|Unvalidated public
+Loss of availability|Resource exhaustion|Unbounded requests or workloads may consume resources needed for normal operation.|Unrestricted public;Unrestricted repeated;Unrestricted UAV command;Unbounded battery
+Information disclosure|Traffic interception|An observer on this path may obtain the contents of the exchange.|Interception of unencrypted;Capture of unencrypted
+Deception and impersonation|Sender impersonation|The receiver may accept traffic from a transmitter posing as a trusted sender.|Unauthenticated UAV peer
+Loss of availability|Reception interference|Interference can prevent the receiver from recovering a usable signal.|Radio interference;Interference at a subscriber;ADS-B reception
+Deception and impersonation|Command injection|The recipient may act on a command from an unverified sender.|Unverified inter-vehicle
+Loss of integrity|Managed resource tampering|An unchecked management request may change a protected resource.|Unauthorized change to
+Loss of integrity|Cloud instance lifecycle abuse|A management operation may change the state of a cloud instance without permission.|Unauthorized cloud
+Deception and impersonation|False time reference|The local clock may follow a false reference and lose synchronization.|False time
+Loss of integrity|Industrial control tampering|The controller may accept unauthorized parameter writes or mode changes.|Unauthorized firmware;Unauthorized operating;Unauthorized logic;Unverified industrial command
+Deception and impersonation|Forged identification broadcast|A false broadcast may be accepted as the identity or position of a real vehicle.|Unverified identification
+Loss of availability|Actuator signal interference|Interference can alter or interrupt a drive signal before it reaches the actuator.|Actuator signal
+Deception and impersonation|Forged actuator instruction|An actuator may follow a set point that the controller did not issue.|Unverified actuator
+Loss of integrity|Measurement distortion|A disturbed physical input may produce misleading measurements.|Interference with sensor
+Loss of integrity|Unchecked measurements|A control decision may use an implausible sensor value.|Unvalidated sensor
+Information disclosure|Uncontrolled disclosure|Information may leave its intended audience without a release decision.|Unauthorized release;Ground station data
+Deception and impersonation|Forged route advertisement|A router may select a path based on false routing information.|Unverified route
+Deception and impersonation|Routing identity impersonation|A routing identity may be presented by a different sender.|Unbound routing
+Deception and impersonation|Neighbor impersonation|A node posing as a legitimate neighbor may be allowed to advertise routes.|Unverified routing
+Loss of availability|Loss of connectivity|Traffic can lose its only usable route.|Packet loss
+Loss of availability|Wireless disconnection|Unprotected management traffic can interrupt the wireless association.|Forced disconnection
+Loss of integrity|Query manipulation|Untrusted data may alter the structure of a database query.|Untrusted input
+Loss of integrity|Missing length checks|An application may process input beyond its expected size.|Unchecked length
+Authentication and authorization failures|Excessive OS privileges|A connected user may invoke operating system services beyond their assigned permissions.|Unrestricted onboard
+Loss of availability|Service interruption|An unauthorized stop or restart may interrupt normal processing.|Unrestricted controller;Unrestricted service
+Deception and impersonation|False process reporting|An operator may see a fabricated account of industrial process state.|Unverified industrial reporting
+Loss of integrity|Missing input validation|A handler may accept data outside the expected format or range.|Unvalidated UAV
+Loss of availability|Loss of recovery path|A failed control component may leave the operator without a working alternative.|Loss of control
+Information disclosure|Credential exposure|A receiving process can obtain an unprotected password.|Readable ground"""
+
 def threats(pool,S,E):
     for line in scenarios.splitlines():
         family,mode,meaning,terms=line.split('|')
@@ -412,8 +416,8 @@ def threats(pool,S,E):
         h['name']=name
         roles=sorted(set(b['anchor_role'] for b in h['conditions']))
         endpoints=sorted({b['stencil_id'] for b in h['conditions']})
-        focus=', '.join(S[i]['name'] for i in endpoints) if len(endpoints)<4 else '여러 전송 내용에 공통인 통신 구간'
-        which=' / '.join({'target':'수신자','source':'송신자','flow':'흐름 자체'}[r] for r in roles)
+        focus=', '.join(S[i]['name'] for i in endpoints) if len(endpoints)<4 else 'shared communication path'
+        which=' / '.join({'target':'recipient','source':'sender','flow':'flow'}[r] for r in roles)
         anchors=sorted(set(r['asset'] for r in h['evidence']))
         oid=ref(E,h['source_ttp_ids'],subject)
         asset=ref(E,anchors,subject)
@@ -436,20 +440,21 @@ def threats(pool,S,E):
             h['compare_with']=dict(id=adjacent['threat_id'],name=adjacent['name'],mechanism=adjacent['mechanism'],object=adjacent['basis']['asset'])
             other=adjacent['name']
             if h['mechanism']!=adjacent['mechanism']:
-                h['distinction']=f"이 위협은 {h['mechanism']}에 해당한다. {other}에서는 {adjacent['mechanism']}이 발생한다."
+                h['distinction']=f"This scenario involves {h['mechanism']}. {other} involves {adjacent['mechanism']}."
             else:
-                h['distinction']=f"{h['name']} ↔ {other} · {h['mechanism']}이 발생하는 대상이나 통신 구간이 다르다."
+                h['distinction']=f"Compare {h['name']} with {other}. The same mechanism affects different assets or paths."
             a=h['basis']['id'];z=adjacent['basis']['id']
             if a!=z:
                 h['distinction']+=' '+E[a]['name'].split(':')[0]+' ↔ '+E[z]['name'].split(':')[0]
-            special={'Password Guessing':'한 계정에 여러 암호를 시도한다. 여러 계정에 같은 암호를 시도하는 Password Spraying과 대상 분포가 다르다.',
-            'Password Spraying':'여러 계정에 소수의 공통 암호를 시도한다. 한 계정에 집중하는 추측과 구별한다.',
-            'Unauthorized command acceptance':'검증된 발신자라도 해당 명령을 실행할 권한이 없을 수 있다. 발신자 사칭과 실행 권한 누락은 별개다.',
-            'Unverified ground transmitter':'발신 지상국의 신원 자체가 문제다. 인증된 지상국이 권한을 넘긴 경우는 명령 인가 문제다.',
-            'Relay Attack':'수신한 신호를 실시간으로 전달해 거리를 연장한다. 과거 메시지를 나중에 다시 쓰는 재전송과 구별한다.',
-            'Replay Attack':'기록해 둔 과거 메시지를 재사용한다. 실시간 신호 중계와 시간 관계가 다르다.',
-            'Command Injection':'제어 명령을 끼워 넣는 것이 핵심이다. 통신 주체의 신원만 가장한 경우와 구분한다.',
-            'Reduced checks during recovery':'복구 상태에서만 달라지는 검사 수준에 근거한다.'}
+            special={
+                'Password Guessing':'Many passwords are tried on one account. Spraying distributes attempts across accounts.',
+                'Password Spraying':'A small set of passwords is tried across multiple accounts.',
+                'Unauthorized command acceptance':'An authenticated sender may lack permission for this command.',
+                'Unverified ground transmitter':'The identity of the transmitting station has not been established.',
+                'Relay Attack':'A live signal is forwarded to extend its reach or bypass a proximity check.',
+                'Replay Attack':'A previously recorded message is reused at a later time.',
+                'Command Injection':'The operation introduces a control instruction into an existing exchange.',
+                'Reduced checks during recovery':'The check changes specifically when the system enters recovery.'}
             if h['name'] in special:h['distinction']=special[h['name']]
             elif h['mechanism']==adjacent['mechanism']:
                 def differentiator(v):
@@ -467,14 +472,14 @@ def threats(pool,S,E):
                     role=S[next(iter(targets))]['name'] if len(targets)==1 else x['name'].split(' · ')[0]
                     diff=[c for c in a if c not in b]
                     if diff:return role+' / '+', '.join(diff[:2])
-                    if set(a)<set(b):return role+' / 세부 변형에 공통인 상위 행위'
+                    if set(a)<set(b):return role+' / behavior common to the specific variants'
                     return role+' / '+E[x['basis']['asset']]['name'].split(':')[0]
                 left=distinct(h,adjacent);right=distinct(adjacent,h)
-                if left!=right:h['distinction']='판별 대상은 '+left+'이다. '+other+'의 판별 대상은 '+right+'이다.'
+                if left!=right:h['distinction']=f'This scenario concerns {left}. {other} concerns {right}.'
             if h['name'].startswith('Parameter modification'):
                 target=S[h['conditions'][0]['stencil_id']]
-                h['description']='변경된 설정값이 「'+target['output']+'」에 영향을 미칠 수 있다.'
+                h['description']='A change to the settings may affect '+target['output']+'.'
             if h['action'].startswith('Unauthorized change to '):
                 res=h['conditions'][0]['graph']['flow_attrs']['managed_resource']
-                h['description']='권한 없는 변경의 대상은 '+res.replace('_',' ')+'이다. '+h['description']
+                h['description']='Resource affected by this unauthorized change: '+res.replace('_',' ')+'. '+h['description']
 

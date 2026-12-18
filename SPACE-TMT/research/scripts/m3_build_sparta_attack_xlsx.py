@@ -1,14 +1,16 @@
-"""M3-2: SPARTA 기법·하위기법 → MITRE ATT&CK 연결표(엑셀, 시트 1개)를 만든다.
+"""Build the SPARTA technique and sub-technique crosswalk to MITRE ATT&CK (M3-2).
 
-입력 (모두 M0_inputs/, 인터넷 불필요)
-  sparta/sparta_related_v4.0.1.json.gz  ← scripts/m3_sparta_related_scrape.js 로 SPARTA 기법 페이지에서 수집
-  attack/enterprise-attack-20.1.json.zip, ics-attack-20.1.json, mobile-attack-20.1.json  ← ATT&CK 이름·유효성 확인용
-출력
-  M3_crosswalk/sparta_attack_mapping_v1.0.xlsx  (열 10개: 사용자가 '구분'·'상위 기법' 열을 삭제한 배치에 맞춤, 2026-11-24)
+Run python scripts/m3_build_sparta_attack_xlsx.py from the research directory.
+The ten-column workbook M3_crosswalk/sparta_attack_mapping_v1.0.xlsx contains
+one sheet. The layout adopted on 2026-11-24 omits the classification and parent
+technique columns.
 
-연결의 근거: SPARTA 각 기법 페이지의 "Related MITRE ATT&CK TTPs" 절에 적힌 링크 그대로.
-           (SPARTA STIX에는 ATT&CK 참조가 없어서 페이지에서 수집함 — 2026-11-24 확인)
-사용법: python scripts/m3_build_sparta_attack_xlsx.py
+This offline build reads M0_inputs/sparta/sparta_related_v4.0.1.json.gz,
+collected by scripts/m3_sparta_related_scrape.js. Each mapping follows a link
+in the "Related MITRE ATT&CK TTPs" section of a SPARTA technique page. The
+SPARTA STIX snapshot checked on 2026-11-24 did not contain these references.
+Enterprise, ICS and Mobile ATT&CK 20.1 files under M0_inputs/attack supply
+the technique names, domains and status.
 """
 import gzip, json, zipfile, pathlib, re
 from openpyxl import Workbook
@@ -23,7 +25,7 @@ TACTIC_ORDER = ["REC", "RD", "IA", "EX", "PER", "DE", "LM", "EXF", "IMP"]
 
 
 def load_attack():
-    """ATT&CK 20.1 (Enterprise/ICS/Mobile)에서 ID → (이름, 도메인, 상태) 사전을 만든다."""
+    """Map ATT&CK 20.1 Enterprise, ICS and Mobile IDs to their names, domains and status."""
     def stix(p):
         if p.suffix == ".zip":
             z = zipfile.ZipFile(p); return json.loads(z.read(z.namelist()[0]))
@@ -51,7 +53,7 @@ def load_attack():
                 status = "Deprecated"
             else:
                 status = "Valid"
-            # 같은 ID가 여러 도메인에 있으면 유효한 쪽을 우선
+            # Prefer an active entry when more than one domain lists the ID.
             if ext not in idx or (idx[ext][2] != "Valid" and status == "Valid"):
                 idx[ext] = (o["name"], dom, status)
     return idx
@@ -100,8 +102,8 @@ def main():
                 "ATT&CK name, domain and status per ATT&CK STIX v20.1. One row per mapped ATT&CK technique.")
     ws["A2"].font = small
 
-    # 요약 (수식): 기법 ID 고유 개수 기준
-    H = 8  # 헤더 행
+    # Count distinct technique IDs in the summary formulas.
+    H = 8  # Header row
     first, last = H + 1, H + len(rows)
     rid = f"$B${first}:$B${last}"; rst = f"$J${first}:$J${last}"
     summary = [

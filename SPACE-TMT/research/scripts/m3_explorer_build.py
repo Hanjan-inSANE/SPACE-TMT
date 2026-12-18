@@ -7,8 +7,8 @@ matched from their definitions with both quotes, what both state and what differ
 shown with the relation as its publisher wrote it).
 Reads only M3_elements/ (element.tsv, element_value.tsv, link.tsv, link_stage2.tsv, link_stage3.tsv, field.tsv), scripts/m3_item_types.tsv,
 M3_crosswalk/sparta_mapping_graph.json, and D3FEND's class tree (M0_inputs/d3fend) to find, for each entry, the one row of
-m3_item_types.tsv that gives its type (the build stops if that row's type differs from element.tsv). The page shows the type,
-not its ground (Joon, 2026-12-01: "why 부분은 없애라. 이건 너무 당연한 이야기다. Kind -> Source 로 변경").
+m3_item_types.tsv that gives its type. The build stops if the type differs from element.tsv.
+The page displays the classification under Source and keeps its rationale in the research tables.
 The data is stored gzip + base64 inside the page; the page needs no server.
 Run twice and compare sha256:  python -I -X utf8 scripts/m3_explorer_build.py ; check: scripts/m3_explorer_check.py
 """

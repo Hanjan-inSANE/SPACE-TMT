@@ -1,26 +1,26 @@
-"""M3-3: D3FEND 아티팩트 계층과 ATT&CK 기법 ↔ D3FEND 아티팩트 연결표(엑셀, 시트 2개)를 만든다.
+"""Build the D3FEND artifact hierarchy and ATT&CK crosswalk (M3-3).
 
-입력 (모두 M0_inputs/, 인터넷 불필요)
-  d3fend/d3fend-protege.ttl  ← D3FEND 온톨로지 원본 (커밋 91629ab). 아티팩트 계층과 연결의 유일한 출처
-  attack/*-20.1.json(.zip)   ← ATT&CK 이름·도메인·유효성 (SPARTA 연결표와 같은 기준)
-출력
-  M3_crosswalk/d3fend_artifact_attack_mapping_v1.0.xlsx
-    Sheet "Artifact Hierarchy" : d3f:Artifact 아래 모든 아티팩트, 한 아티팩트 = 한 행 (다중 상위는 열로 표시)
-    Sheet "ATT&CK-Artifact"    : ATT&CK 기법 × D3FEND 아티팩트 연결, 한 연결 = 한 행
+Run python scripts/m3_build_d3fend_attack_xlsx.py from the research directory.
+The offline inputs under M0_inputs are the D3FEND ontology at commit 91629ab
+(d3fend/d3fend-protege.ttl) and ATT&CK 20.1 datasets in attack/. The ontology
+supplies the hierarchy and links. ATT&CK supplies names, domains and status
+using the same rules as the SPARTA crosswalk.
 
-연결의 근거 (결정론적 규칙, 판단 없음)
-  D3FEND 온톨로지에서 ATT&CK 기법 클래스(:attack-id 보유)의 rdfs:subClassOf 에 달린
-  owl:Restriction [owl:onProperty P ; owl:someValuesFrom A] 중 A가 d3f:Artifact 하위 클래스인 것.
-  Basis = "Asserted"  : 그 기법 클래스에 직접 적힌 제약
-  Basis = "Inherited" : 상위 클래스에 적힌 제약. 상위 ATT&CK 기법(예: T1195.001 ⊑ T1195) 또는
-                        상위 전술 클래스(현재는 d3f:CredentialAccessTechnique 하나만 아티팩트 제약을 가짐).
-                        OWL 의미론상 하위 클래스는 상위의 제약을 그대로 만족하므로 논리적으로 성립.
-  ATT&CK STIX에는 D3FEND 참조가 없고 D3FEND는 STIX를 배포하지 않으므로 온톨로지를 출처로 쓴다.
+In M3_crosswalk/d3fend_artifact_attack_mapping_v1.0.xlsx, "Artifact Hierarchy"
+lists each artifact under d3f:Artifact once, with separate parent columns.
+"ATT&CK-Artifact" lists one link per row.
 
-ID 규칙 (다른 연결표와 조인하기 위한 공통 규칙)
-  ATT&CK ID         : T1234 / T1234.001  (점 표기, SPARTA 연결표와 같은 열 이름 "ATT&CK ID")
-  D3FEND Artifact ID: d3f:<ClassName>   (D3FEND 공식 식별자 표기, 예: d3f:ConfigurationFile)
-사용법: python scripts/m3_build_d3fend_attack_xlsx.py
+Inspect rdfs:subClassOf restrictions of each ATT&CK class with :attack-id.
+Keep owl:Restriction nodes with owl:onProperty P and owl:someValuesFrom A
+where A is a subclass of d3f:Artifact. Mark direct restrictions as "Asserted".
+Mark restrictions from ancestors as "Inherited" under OWL subclass semantics.
+An ancestor can be a parent technique (T1195.001 under T1195) or a tactic
+class. Only d3f:CredentialAccessTechnique supplies artifact restrictions among
+the tactic classes in this snapshot. The collected ATT&CK STIX has no D3FEND
+references, and the available D3FEND source is an ontology.
+
+Use the shared "ATT&CK ID" column with dotted sub-technique IDs such as
+T1234.001. The D3FEND artifact ID uses the form d3f:ConfigurationFile.
 """
 import json, zipfile, pathlib
 import rdflib
@@ -34,7 +34,7 @@ IN = ROOT / "M0_inputs"
 OUT = ROOT / "M3_crosswalk" / "d3fend_artifact_attack_mapping_v1.0.xlsx"
 TTL = IN / "d3fend/d3fend-protege.ttl"
 D = rdflib.Namespace("http://d3fend.mitre.org/ontologies/d3fend.owl#")
-REVOKED_BY = {}  # ATT&CK 20.1 STIX의 revoked-by 관계: 옛 ID → 대체 ID
+REVOKED_BY = {}  # ATT&CK 20.1 STIX maps revoked IDs to replacements via revoked-by.
 ATTACK_ROOTS = {"ATTACKEnterpriseTechnique": "Enterprise", "ATTACKICSTechnique": "ICS", "ATTACKMobileTechnique": "Mobile"}
 
 
@@ -55,7 +55,7 @@ def attack_url(tid):
 
 
 def load_attack():
-    """ATT&CK 20.1 ID → (이름, 도메인, 상태). m3_build_sparta_attack_xlsx.py 와 같은 규칙."""
+    """Return ATT&CK names, domains and status by ID using the SPARTA crosswalk rules."""
     def stix(p):
         if p.suffix == ".zip":
             z = zipfile.ZipFile(p); return json.loads(z.read(z.namelist()[0]))
@@ -100,7 +100,7 @@ def descendants(g, root):
 
 
 def extract(g):
-    """결정론적 추출. 반환: arts(set), parents(dict), techs(dict uri→(id,label,dom)), links(list)"""
+    """Return artifacts, parents, technique metadata by URI, and mapped links."""
     arts = descendants(g, D.Artifact) | {D.Artifact}
     parents = {a: sorted((p for p in g.objects(a, RDFS.subClassOf) if p in arts), key=local) for a in arts}
     techs = {}
@@ -119,7 +119,7 @@ def extract(g):
                     out.append((local(p), v))
         return out
 
-    def tech_ancestors(t):  # 모든 상위 클래스 (전이적, 이름 있는 클래스만). 예: T1195, d3f:CredentialAccessTechnique
+    def tech_ancestors(t):  # Follow all named ancestors, including parent techniques and tactic classes.
         res, st = [], [t]
         while st:
             x = st.pop()
@@ -131,13 +131,13 @@ def extract(g):
     def anc_name(a):
         return techs[a][0] if a in techs else "d3f:" + local(a)
 
-    # 아티팩트 클래스의 인스턴스(owl:NamedIndividual 등, 클래스가 아닌 것)
+    # Identify artifact instances such as owl:NamedIndividual records.
     inds = {}
     for s, o in g.subject_objects(RDF.type):
         if o in arts and s not in arts and isinstance(s, rdflib.URIRef):
             inds.setdefault(s, []).append(o)
     inds = {s: sorted(v, key=local) for s, v in inds.items()}
-    # 아티팩트 쪽에서 ATT&CK을 가리키는 참조 (rdfs:seeAlso, rdfs:isDefinedBy)
+    # Collect rdfs:seeAlso and rdfs:isDefinedBy references from artifacts to ATT&CK.
     art_refs = {}
     for a in arts:
         for p in (RDFS.seeAlso, RDFS.isDefinedBy):
@@ -155,7 +155,7 @@ def extract(g):
             for prop, a in asserted(anc):
                 if (prop, a) not in seen:
                     seen.add((prop, a)); links.append((tid, prop, a, f"Inherited from {anc_name(anc)}"))
-    # 아티팩트 쪽 참조가 ATT&CK 기법을 가리키면 연결로 추가 (관계 = rdfs:seeAlso)
+    # Record references to ATT&CK techniques as rdfs:seeAlso links.
     import re as _re
     for a, refs in art_refs.items():
         for p, ref in refs:
@@ -168,8 +168,8 @@ def extract(g):
 
 
 def revoked_transfer(links, atk):
-    """옛 ATT&CK ID(20.1에서 revoked)에 달린 연결을 ATT&CK 공식 revoked-by 대체 ID로 옮긴 행.
-    대체 ID가 20.1에서 유효할 때만, 같은 (관계, 아티팩트)가 이미 있으면 추가하지 않음. 연쇄 대체는 끝까지 따라감."""
+    """Follow revoked-by chains to a valid ATT&CK 20.1 replacement.
+    Transfer only relation and artifact pairs missing from the replacement."""
     have = {(l[0], l[1], l[2]) for l in links}
     out = []
     for tid, prop, a, basis in links:
@@ -232,7 +232,7 @@ def main():
     n_map = {}
     for tid, prop, a, basis in links:
         n_map.setdefault(a, set()).add(tid)
-    # 인스턴스는 첫 번째 타입 클래스 바로 아래에 둔다
+    # Place each individual directly below its first declared type.
     ind_under = {}
     for s, types in inds.items():
         ind_under.setdefault(types[0], []).append(s)

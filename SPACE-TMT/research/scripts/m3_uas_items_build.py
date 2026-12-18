@@ -1,5 +1,5 @@
-"""Itemize the UAS reports in M0_inputs/uas_reports/ under one set of criteria (Joon, 2026-12-02: "연구자 답게 철저한 기준에
-따라서, 독립적이고 개별적으로 의미를 가지는 단위로 구성하라고").
+"""Apply the same criteria to each report in M0_inputs/uas_reports/.
+Each item must identify a distinct concept that has meaning on its own.
 
 Unit: a concept, ISO 1087:2019 3.2.7 "unit of knowledge created by a unique combination of characteristics". A place where a
 report enumerates things is read only if scripts/m3_uas_places.tsv says so, with its ground quoted from the report. There a

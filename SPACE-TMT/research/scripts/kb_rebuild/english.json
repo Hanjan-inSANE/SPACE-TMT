@@ -1404,209 +1404,56 @@
     "workload_limit": "Whether the amount of work per request is limited"
   },
   "mechanisms": {
-    "거짓 시각 수용": [
-      "False time reference",
-      "The local clock may follow a false reference and lose synchronization."
-    ],
-    "거짓 신호 수용": [
-      "False signal acceptance",
-      "A receiver may treat a fabricated observation or message as genuine."
-    ],
-    "경로 광고 위조": [
-      "Forged route advertisement",
-      "A router may select a path based on false routing information."
-    ],
-    "경로 단절": [
-      "Loss of connectivity",
-      "Traffic can lose its only usable route."
-    ],
-    "고객 간 권한 침범": [
-      "Cross-tenant access",
-      "A customer may act on resources assigned to another tenant."
-    ],
-    "공정 보고 위조": [
-      "False process reporting",
-      "An operator may see a fabricated account of industrial process state."
-    ],
-    "공정 제어값 변경": [
-      "Industrial control tampering",
-      "The controller may accept unauthorized parameter writes or mode changes."
-    ],
-    "관리 자원 변경": [
-      "Managed resource tampering",
-      "An unchecked management request may change a protected resource."
-    ],
-    "구동 신호 방해": [
-      "Actuator signal interference",
-      "Interference can alter or interrupt a drive signal before it reaches the actuator."
-    ],
-    "구동 지시 위조": [
-      "Forged actuator instruction",
-      "An actuator may follow a set point that the controller did not issue."
-    ],
-    "구역 간 자격증명 재사용": [
-      "Cross-zone credential reuse",
-      "Credentials accepted across a trust boundary can extend access into another zone."
-    ],
-    "기능 중단": [
-      "Function disruption",
-      "Disruption of the input or processing path can prevent the component from performing its function."
-    ],
-    "기록 공간 소진": [
-      "Log capacity exhaustion",
-      "New entries may exhaust log capacity or overwrite records needed for investigation."
-    ],
-    "기록 메시지 재사용": [
-      "Message replay",
-      "A previously valid message may trigger a repeated operation."
-    ],
-    "기존 상태 변경": [
-      "Unauthorized modification",
-      "A write operation may change existing data or behavior without authorization."
-    ],
-    "내용 열람": [
-      "Content disclosure",
-      "Data can reach a reader without an authorization check."
-    ],
-    "다중 계정 추측": [
-      "Password spraying",
-      "A small set of passwords may be tried across many accounts without effective limits."
-    ],
-    "단일 계정 추측": [
-      "Single-account password guessing",
-      "Repeated password attempts against one account may succeed when attempts are unlimited."
-    ],
-    "라우팅 신원 사칭": [
-      "Routing identity impersonation",
-      "A routing identity may be presented by a different sender."
-    ],
-    "명령 권한 누락": [
-      "Missing command authorization",
-      "An identified sender may issue a command beyond its assigned privileges."
-    ],
-    "명령 삽입": [
-      "Command injection",
-      "The recipient may act on a command from an unverified sender."
-    ],
-    "목록 조회": [
-      "Resource enumeration",
-      "A requester may discover which objects exist without permission to list them."
-    ],
-    "무선 연결 해제": [
-      "Wireless disconnection",
-      "Unprotected management traffic can interrupt the wireless association."
-    ],
-    "물리 측정 왜곡": [
-      "Measurement distortion",
-      "A disturbed physical input may produce misleading measurements."
-    ],
-    "배포 이미지 위변조": [
-      "Update image tampering",
-      "A modified software or firmware image may be installed without adequate verification."
-    ],
-    "복구 경로 상실": [
-      "Loss of recovery path",
-      "A failed control component may leave the operator without a working alternative."
-    ],
-    "부팅 이미지 위변조": [
-      "Boot image tampering",
-      "Unverified code may run before the operating system starts."
-    ],
-    "비상 절차의 검증 축소": [
-      "Reduced recovery checks",
-      "A command rejected in normal operation may be accepted during recovery."
-    ],
-    "새 객체 생성": [
-      "Unauthorized creation",
-      "A new record or resource may be created without permission."
-    ],
-    "서비스 중단": [
-      "Service interruption",
-      "An unauthorized stop or restart may interrupt normal processing."
-    ],
-    "설정값 변경": [
-      "Parameter tampering",
-      "An unapproved parameter change may alter subsystem behavior."
-    ],
-    "송신자 사칭": [
-      "Sender impersonation",
-      "The receiver may accept traffic from a transmitter posing as a trusted sender."
-    ],
-    "식별 방송 위조": [
-      "Forged identification broadcast",
-      "A false broadcast may be accepted as the identity or position of a real vehicle."
-    ],
-    "신호 수신 방해": [
-      "Reception interference",
-      "Interference can prevent the receiver from recovering a usable signal."
-    ],
-    "실시간 중계": [
-      "Live relay",
-      "Forwarding a live signal to a different location can defeat assumptions about distance or proximity."
-    ],
-    "외부 공개 통제 누락": [
-      "Uncontrolled disclosure",
-      "Information may leave its intended audience without a release decision."
-    ],
-    "외부 세션 악용": [
-      "External session abuse",
-      "An external session may retain access after entering a more restricted zone."
-    ],
-    "운영체제 권한 통제 누락": [
-      "Excessive OS privileges",
-      "A connected user may invoke operating system services beyond their assigned permissions."
-    ],
-    "원격 로그인 악용": [
-      "Remote login abuse",
-      "A remote login may retain access without renewed verification."
-    ],
-    "이웃 노드 사칭": [
-      "Neighbor impersonation",
-      "A node posing as a legitimate neighbor may be allowed to advertise routes."
-    ],
-    "인증 자료 열람": [
-      "Credential exposure",
-      "A receiving process can obtain an unprotected password."
-    ],
-    "입력 검증 누락": [
-      "Missing input validation",
-      "A handler may accept data outside the expected format or range."
-    ],
-    "입력 크기 검사 누락": [
-      "Missing length checks",
-      "An application may process input beyond its expected size."
-    ],
-    "저장 객체 삭제": [
-      "Unauthorized deletion",
-      "A request may remove stored information without authorization."
-    ],
-    "질의 구조 변경": [
-      "Query manipulation",
-      "Untrusted data may alter the structure of a database query."
-    ],
-    "처리 자원 소진": [
-      "Resource exhaustion",
-      "Unbounded requests or workloads may consume resources needed for normal operation."
-    ],
-    "측정값 검증 누락": [
-      "Unchecked measurements",
-      "A control decision may use an implausible sensor value."
-    ],
-    "클라우드 수명주기 변경": [
-      "Cloud instance lifecycle abuse",
-      "A management operation may change the state of a cloud instance without permission."
-    ],
-    "통신 내용 가로채기": [
-      "Traffic interception",
-      "An observer on this path may obtain the contents of the exchange."
-    ],
-    "통신 중간자 개입": [
-      "On-path interception",
-      "An intermediary may intercept messages while both endpoints believe they are communicating directly."
-    ],
-    "협력기관 접근 악용": [
-      "Partner access abuse",
-      "Shared credentials may extend remote access beyond a partner’s intended scope."
-    ]
+    "Actuator signal interference": "Interference can alter or interrupt a drive signal before it reaches the actuator.",
+    "Boot image tampering": "Unverified code may run before the operating system starts.",
+    "Cloud instance lifecycle abuse": "A management operation may change the state of a cloud instance without permission.",
+    "Command injection": "The recipient may act on a command from an unverified sender.",
+    "Content disclosure": "Data can reach a reader without an authorization check.",
+    "Credential exposure": "A receiving process can obtain an unprotected password.",
+    "Cross-tenant access": "A customer may act on resources assigned to another tenant.",
+    "Cross-zone credential reuse": "Credentials accepted across a trust boundary can extend access into another zone.",
+    "Excessive OS privileges": "A connected user may invoke operating system services beyond their assigned permissions.",
+    "External session abuse": "An external session may retain access after entering a more restricted zone.",
+    "False process reporting": "An operator may see a fabricated account of industrial process state.",
+    "False signal acceptance": "A receiver may treat a fabricated observation or message as genuine.",
+    "False time reference": "The local clock may follow a false reference and lose synchronization.",
+    "Forged actuator instruction": "An actuator may follow a set point that the controller did not issue.",
+    "Forged identification broadcast": "A false broadcast may be accepted as the identity or position of a real vehicle.",
+    "Forged route advertisement": "A router may select a path based on false routing information.",
+    "Function disruption": "Disruption of the input or processing path can prevent the component from performing its function.",
+    "Industrial control tampering": "The controller may accept unauthorized parameter writes or mode changes.",
+    "Live relay": "Forwarding a live signal to a different location can defeat assumptions about distance or proximity.",
+    "Log capacity exhaustion": "New entries may exhaust log capacity or overwrite records needed for investigation.",
+    "Loss of connectivity": "Traffic can lose its only usable route.",
+    "Loss of recovery path": "A failed control component may leave the operator without a working alternative.",
+    "Managed resource tampering": "An unchecked management request may change a protected resource.",
+    "Measurement distortion": "A disturbed physical input may produce misleading measurements.",
+    "Message replay": "A previously valid message may trigger a repeated operation.",
+    "Missing command authorization": "An identified sender may issue a command beyond its assigned privileges.",
+    "Missing input validation": "A handler may accept data outside the expected format or range.",
+    "Missing length checks": "An application may process input beyond its expected size.",
+    "Neighbor impersonation": "A node posing as a legitimate neighbor may be allowed to advertise routes.",
+    "On-path interception": "An intermediary may intercept messages while both endpoints believe they are communicating directly.",
+    "Parameter tampering": "An unapproved parameter change may alter subsystem behavior.",
+    "Partner access abuse": "Shared credentials may extend remote access beyond a partner’s intended scope.",
+    "Password spraying": "A small set of passwords may be tried across many accounts without effective limits.",
+    "Query manipulation": "Untrusted data may alter the structure of a database query.",
+    "Reception interference": "Interference can prevent the receiver from recovering a usable signal.",
+    "Reduced recovery checks": "A command rejected in normal operation may be accepted during recovery.",
+    "Remote login abuse": "A remote login may retain access without renewed verification.",
+    "Resource enumeration": "A requester may discover which objects exist without permission to list them.",
+    "Resource exhaustion": "Unbounded requests or workloads may consume resources needed for normal operation.",
+    "Routing identity impersonation": "A routing identity may be presented by a different sender.",
+    "Sender impersonation": "The receiver may accept traffic from a transmitter posing as a trusted sender.",
+    "Service interruption": "An unauthorized stop or restart may interrupt normal processing.",
+    "Single-account password guessing": "Repeated password attempts against one account may succeed when attempts are unlimited.",
+    "Traffic interception": "An observer on this path may obtain the contents of the exchange.",
+    "Unauthorized creation": "A new record or resource may be created without permission.",
+    "Unauthorized deletion": "A request may remove stored information without authorization.",
+    "Unauthorized modification": "A write operation may change existing data or behavior without authorization.",
+    "Unchecked measurements": "A control decision may use an implausible sensor value.",
+    "Uncontrolled disclosure": "Information may leave its intended audience without a release decision.",
+    "Update image tampering": "A modified software or firmware image may be installed without adequate verification.",
+    "Wireless disconnection": "Unprotected management traffic can interrupt the wireless association."
   }
 }
