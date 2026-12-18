@@ -2,7 +2,7 @@
 
 Model a satellite, an unmanned aircraft, or a supporting ground system as a data flow diagram. Inspect the threats that match the diagram and follow each finding back to its source records.
 
-**SPACE-TMT is an independent research tool that imitates the [Microsoft Threat Modeling Tool (MS-TMT)](https://learn.microsoft.com/en-us/azure/security/develop/threat-modeling-tool).** It runs locally and uses its own stencil library and threat identification rules. It is not a Microsoft product.
+**SPACE-TMT is an independent research tool that imitates the [Microsoft Threat Modeling Tool (MS-TMT)](https://learn.microsoft.com/en-us/azure/security/develop/threat-modeling-tool).** It runs locally and uses its own stencil library and threat identification rules.
 
 [Get started](SPACE-TMT/README.md) · [User guide](SPACE-TMT/docs/USER_GUIDE.md) · [Worked example](SPACE-TMT/examples/2-502-ice/) · [Library reference](SPACE-TMT/docs/reference/) · [Research data](SPACE-TMT/research/)
 
