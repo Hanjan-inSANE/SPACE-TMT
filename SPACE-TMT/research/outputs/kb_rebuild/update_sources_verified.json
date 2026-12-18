@@ -1,0 +1,116 @@
+{
+  "base": {
+    "previous": "base",
+    "revision": "base",
+    "installed": false,
+    "difference": {
+      "stencils": {
+        "added": [],
+        "removed": [],
+        "changed": []
+      },
+      "domains": {},
+      "threats": {
+        "added": [],
+        "removed": [],
+        "changed": []
+      }
+    },
+    "changed_files": [],
+    "changes": [],
+    "removed": [],
+    "aliases": {},
+    "counts": {
+      "stencils": 210,
+      "threats": 185,
+      "branches": 850
+    }
+  },
+  "one_more_row": {
+    "previous": "base",
+    "revision": "121e87e198ae5bb3be20cf266173cfdba261421663abe79ac5ca70a3af83b1be",
+    "installed": true,
+    "difference": {
+      "stencils": {
+        "added": [],
+        "removed": [],
+        "changed": [
+          "S.data_storage",
+          "S.data_storage.firmware"
+        ]
+      },
+      "domains": {
+        "S.data_storage.firmware": {
+          "firmware_target": {
+            "before": "graphics_card|hard_disk|human_input_device|network_card|peripheral|peripheral_hub|system",
+            "after": "graphics_card|hard_disk|human_input_device|network_card|peripheral|peripheral_hub|portable|system"
+          }
+        }
+      },
+      "threats": {
+        "added": [],
+        "removed": [],
+        "changed": []
+      }
+    },
+    "changed_files": [
+      "resources/model_skeleton.xml",
+      "web/SPACE_CURRENT.tb7",
+      "web/kb/catalog.json",
+      "build.json"
+    ],
+    "changes": [
+      "AUDIT:asset"
+    ],
+    "removed": [],
+    "aliases": {},
+    "counts": {
+      "branches": 850,
+      "stencils": 210,
+      "threats": 185
+    }
+  },
+  "restore": {
+    "previous": "121e87e198ae5bb3be20cf266173cfdba261421663abe79ac5ca70a3af83b1be",
+    "revision": "base",
+    "installed": true,
+    "difference": {
+      "stencils": {
+        "added": [],
+        "removed": [],
+        "changed": [
+          "S.data_storage",
+          "S.data_storage.firmware"
+        ]
+      },
+      "domains": {
+        "S.data_storage.firmware": {
+          "firmware_target": {
+            "before": "graphics_card|hard_disk|human_input_device|network_card|peripheral|peripheral_hub|portable|system",
+            "after": "graphics_card|hard_disk|human_input_device|network_card|peripheral|peripheral_hub|system"
+          }
+        }
+      },
+      "threats": {
+        "added": [],
+        "removed": [],
+        "changed": []
+      }
+    },
+    "changed_files": [
+      "resources/model_skeleton.xml",
+      "web/SPACE_CURRENT.tb7",
+      "web/kb/catalog.json",
+      "build.json"
+    ],
+    "changes": [],
+    "removed": [],
+    "aliases": {},
+    "counts": {
+      "stencils": 210,
+      "threats": 185,
+      "branches": 850
+    }
+  },
+  "byte_identical_restore": true
+}

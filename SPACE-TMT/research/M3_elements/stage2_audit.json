@@ -1,0 +1,40 @@
+{
+ "checks": {
+  "field.tsv rebuilt from the sources": {
+   "rebuilt": 2682,
+   "equal": 2682,
+   "in_file": 2682
+  },
+  "link_stage2.tsv rebuilt from the published links, the fields, the names and CWE mapping fits": {
+   "rebuilt": 29644,
+   "equal": 29644,
+   "in_file": 29644
+  },
+  "same-name links (S2C) rebuilt from element.tsv": {
+   "rebuilt": 335,
+   "equal": 335,
+   "in_file": 335
+  },
+  "definition links (S2E) rebuilt from scripts/m3_asset_match.tsv and the definitions read again": {
+   "rebuilt": 79,
+   "equal": 79,
+   "in_file": 79
+  },
+  "quoted fragments of scripts/m3_asset_match.tsv found in the definitions read again or in the names": {
+   "rebuilt": 191,
+   "equal": 191,
+   "in_file": 191
+  },
+  "carried links (S2D) rebuilt from the published links, the same-name links, the exactMatch definition links and CWE mapping fits": {
+   "rebuilt": 22230,
+   "equal": 22230,
+   "in_file": 22230
+  },
+  "link_stage2.tsv: IDs S2#1..n in order, names as in element.tsv, empty columns empty": {
+   "rebuilt": 29644,
+   "equal": 29644,
+   "in_file": 29644
+  }
+ },
+ "all_equal": true
+}

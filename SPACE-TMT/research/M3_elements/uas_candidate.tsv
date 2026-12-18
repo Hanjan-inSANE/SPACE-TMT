@@ -1,0 +1,184 @@
+report	place	designation	decision	item_id
+A38	§4.2.1	UAV Hardware	item	A38:4.2.1
+A38	§4.2.2	UAV Software	item	A38:4.2.2
+A38	§4.2.3	Ground Control Station (GCS)	item	A38:4.2.3
+A38	§4.2.4	Network/Communication Link	item	A38:4.2.4
+A38	§4.2.5	Server/Cloud	item	A38:4.2.5
+A38	Table 10	Spoofing - GPS	item	A38:HW-S/GPS
+A38	Table 10	Spoofing - Other Sensors	item	A38:HW-S/OS
+A38	Table 10	Spoofing - ADS-B, Remote ID	item	A38:HW-S/ADSB-ID
+A38	Table 10	Spoofing - Actuator	item	A38:HW-S/ADSB-ID#2
+A38	Table 10	Jamming - GPS	item	A38:HW-J/GPS
+A38	Table 10	Jamming - Other Sensors	item	A38:HW-J/OS
+A38	Table 10	Jamming - ADS-B, Remote ID	item	A38:HW-J/ADSB-ID
+A38	Table 10	Jamming - Actuator	item	A38:HW-J/A
+A38	Table 10	Firmware Flashing	item	A38:HW-FF
+A38	Table 10	Supply Chain Attack	item	A38:HW-SCA
+A38	Table 11	Code Injection	item	A38:SW-CI
+A38	Table 11	Database Injection	item	A38:SW-DI
+A38	Table 11	Firmware Modification	item	A38:SW-FM
+A38	Table 11	Battery Draining	item	A38:SW-BD
+A38	Table 11	Buffer Overflow	item	A38:SW-BO
+A38	Table 11	Malware Infection	item	A38:SW-MI
+A38	Table 11	Supply Chain Attack	item	A38:SW-SCA
+A38	Table 12	Remote access	item	A38:GCS-RA
+A38	Table 12	Forced quitting application	item	A38:GCS-FQA
+A38	Table 12	Data exfiltration	item	A38:GCS-DE
+A38	Table 12	Password Breaking	item	A38:GCS-PB
+A38	Table 12	Reverse Engineering GCS Application/Software	item	A38:GCS-RE
+A38	Table 12	Social Engineering	item	A38:GCS-SE
+A38	Table 13	Black Hole/Gray Hole	item	A38:NL-BH/GH
+A38	Table 13	Wormhole	item	A38:NL-W
+A38	Table 13	Sybil	item	A38:NL-Syb
+A38	Table 13	Sinkhole	item	A38:NL-Sink
+A38	Table 13	Radio Frequency (RF)-based Jamming	item	A38:NL-RFJam
+A38	Table 13	Protocol-based Jamming (Message Flooding)	item	A38:NL-PBJam
+A38	Table 13	De-authentication	item	A38:NL-D
+A38	Table 13	Packet Sniffing/Analysis	item	A38:NL-PS/A
+A38	Table 13	Password Breaking	item	A38:NL-PB
+A38	Table 13	Person-In-The-Middle	item	A38:NL-PitM
+A38	Table 13	Command Injection	item	A38:NL-CJ
+A38	Table 13	Masquerading	item	A38:NL-M
+A38	Table 13	Replay Attack	item	A38:NL-ReplayA
+A38	Table 13	Relay Attack	item	A38:NL-RelayA
+A38	Table 13	Fuzzing	item	A38:NL-F
+A38	Table 14	Data leakage	item	A38:SRV-DL
+A38	Table 14	Pilot identity leakage	item	A38:SRV-PIL
+A38	Table 14	Location leakage	item	A38:SRV-LL
+A38	Table 10 labels	GPS	item	A38:HW/GPS
+A38	Table 10 labels	Other Sensors	item	A38:HW/Other Sensors
+A38	Table 10 labels	ADS-B, Remote ID	item	A38:HW/ADS-B, Remote ID
+A38	Table 10 labels	Actuator	item	A38:HW/Actuator
+A38	§4.3.1 run-in paragraph; Table 22 unit HW-S/*	Spoofing	item	A38:HW-S
+A38	§4.3.1 run-in paragraph; Table 22 unit HW-J/*	Jamming	item	A38:HW-J
+A38	§4.3.1 run-in	Fill ADS-B frequency band with noisy - CWE-400	not a unit (C4, places table)	
+A38	§4.3.1 run-in	Supply - CWE-506	not a unit (C4, places table)	
+A38	§4.3.1 run-in	Attack - CWE-507	not a unit (C4, places table)	
+A38	§4.3.1 run-in	GPS	characteristics of the row with the same name	A38:HW-J/GPS
+A38	§4.3.1 run-in	ADS-B/Remote ID	characteristics of the row with the same name	A38:HW-J/ADSB-ID
+A38	§4.3.1 run-in	Other sensors	characteristics of the row with the same name	A38:HW-J/OS
+A38	§4.3.1 run-in	Actuators	characteristics of the row with the same name	A38:HW-J/A
+A38	§4.3.1 run-in	GPS	characteristics of the row with the same name	A38:HW-S/GPS
+A38	§4.3.1 run-in	ADS-B/Remote ID	characteristics of the row with the same name	A38:HW-S/ADSB-ID
+A38	§4.3.1 run-in	Other sensors	characteristics of the row with the same name	A38:HW-S/OS
+A38	§4.3.1 run-in	Firmware Flashing	characteristics of the row with the same name	A38:HW-FF
+A38	§4.3.1 run-in	Supply chain attack	characteristics of the row with the same name	A38:HW-SCA
+A38	§4.3.2 run-in	Injection	not a unit (C4, places table)	
+A38	§4.3.2 run-in	Buffer overflow	characteristics of the row with the same name	A38:SW-BO
+A38	§4.3.2 run-in	Malware	not a unit (C4, places table)	
+A38	§4.3.2 run-in	Firmware modification	characteristics of the row with the same name	A38:SW-FM
+A38	§4.3.2 run-in	Battery draining	characteristics of the row with the same name	A38:SW-BD
+A38	§4.3.2 run-in	Supply chain attack	characteristics of the row with the same name	A38:SW-SCA
+A38	§4.3.2 run-in	Caused by overwriting the memory of - CWE-119	not a unit (C4, places table)	
+A38	§4.3.3 run-in	GCS-FQA - CWE-507	not a unit (C4, places table)	
+A38	§4.3.3 run-in	GCS-DE Data exfiltration - CWE-507	not a unit (C4, places table)	
+A38	§4.3.3 run-in	Recovering password from - CWE-261	not a unit (C4, places table)	
+A38	§4.3.3 run-in	Reverse engineering can be - CWE-318	not a unit (C4, places table)	
+A38	§4.3.4 run-in	Black hole attacks involve a - CWE-284	not a unit (C4, places table)	
+A38	§4.3.4 run-in	A wormhole attack involves two or - CWE-284	not a unit (C4, places table)	
+A38	§4.3.4 run-in	NL-Syb Sybil - CWE-300	not a unit (C4, places table)	
+A38	§4.3.4 run-in	Sending network protocol messages to - CWE-290	not a unit (C4, places table)	
+A38	§4.3.4 run-in	NL-PS/A - CWE-497	not a unit (C4, places table)	
+A38	§4.3.4 run-in	Password - CWE-327	not a unit (C4, places table)	
+A38	§4.3.4 run-in	NL-PitM - CWE-300	not a unit (C4, places table)	
+A38	§4.3.4 run-in	Injection - CWE-78	not a unit (C4, places table)	
+A38	§4.3.4 run-in	ReplayA - CWE-290	not a unit (C4, places table)	
+A38	§4.3.4 run-in	RelayA - CWE-290	not a unit (C4, places table)	
+A38	§4.3.4 run-in	Routing	not a unit (C4, places table)	
+A38	§4.3.4 run-in	Jamming	not a unit (C4, places table)	
+A38	§4.3.4 run-in	De-authentication	characteristics of the row with the same name	A38:NL-D
+A38	§4.3.4 run-in	Eavesdropping	not a unit (C4, places table)	
+A38	§4.3.4 run-in	Modification and fabrication	not a unit (C4, places table)	
+A38	§4.3.4 run-in	Masquerading	characteristics of the row with the same name	A38:NL-M
+A38	§4.3.4 run-in	Fuzzing	characteristics of the row with the same name	A38:NL-F
+A38	§4.3.5 run-in	SRV-DL - CWE-922	not a unit (C4, places table)	
+A38	§4.3.5 run-in	SRV-LL - CWE-922	not a unit (C4, places table)	
+A38	Table 22	UAV Hardware Attack	not a unit (C1: a group heading of the table)	
+A38	Table 22	UAV Software attack	not a unit (C1: a group heading of the table)	
+A38	Table 22	Ground Control System (GCS) Attack	not a unit (C1: a group heading of the table)	
+A38	Table 22	QA	not a unit (the end of a reference cell repeated after a page break)	
+A38	Table 22	Network Link Attack	not a unit (C1: a group heading of the table)	
+A38	Table 22	BH/GH	not a unit (the end of a reference cell repeated after a page break)	
+A38	Table 22	Server Attack	not a unit (C1: a group heading of the table)	
+A38	Table 22	RelayA	not a unit (the end of a reference cell repeated after a page break)	
+A38	Table 22	Identity verification, data verification, and validation of Positioning, Navigation, and Timing (PNT) components.	item	A38:T22/HW-S/*
+A38	Table 22	Software and hardware can be integrated into the system and critical infrastructure components to detect and mitigate GNSS jamming and spoofing events and preserve data availability, continuity, and integrity.	item	A38:T22/HW-J/*
+A38	Table 22	Firmware update images should be signed using an approved digital signature algorithm.	item	A38:T22/HW-FF
+A38	Table 22	Establish an organization governance structure that ICT SCRM requirements and incorporates these requirements into the organizational policies.	item	A38:T22/HW-SCA
+A38	Table 22	Use secure programming practices and maintain secure configuration through application.	item	A38:T22/SW-CI
+A38	Table 22	Check the values in every field of a web form, looking for any characters that should not be in that type of data, and looking for patterns that look like database commands.	item	A38:T22/SW-DI
+A38	Table 22	Use digital signatures for secure BIOS authentication.	item	A38:T22/SW-FM
+A38	Table 22	Use an uninterruptible power supply (UPS) that provides emergency power when there is a failure of the main power source.	item	A38:T22/SW-BD
+A38	Table 22	Collect, protect, and regularly check provenance data for all software deployed in each environment, and determine if any of the software or their dependencies have new known vulnerabilities.	item	A38:T22/SW-BO
+A38	Table 22	Scanning of media from outside of the organization for malware before they can be used.	item	A38:T22/SW-MI
+A38	Table 22	SW-SCA: Similar to HW-SCA	not a unit (C3: no characteristics of its own; kept as a link)	
+A38	Table 22	Employ automated mechanisms to facilitate the monitoring and control of remote access methods.	item	A38:T22/GCS-RA
+A38	Table 22	Use antivirus software, intrusion prevention software, firewall, content filtering/inspection and application whitelisting.	item	A38:T22/GCS-FQA
+A38	Table 22	Minimize network exposure for all control system devices and/or systems and ensure that they are not accessible from the Internet.	item	A38:T22/GCS-DE
+A38	Table 22	Use secure passwords and passphrase.	item	A38:T22/GCS-PB
+A38	Table 22	Perform peer review of code, to check code for backdoors and other malicious content.	item	A38:T22/GCS-RE
+A38	Table 22	Avoid use of authenticators that present a risk of social engineering of third parties such as customer service agents.	item	A38:T22/GCS-SE
+A38	Table 22	Monitor the rate of queries/requests per source address and detect if an abnormally high volume of responses is headed to the same destination (i.e., same IP address).	item	A38:T22/NL-BH/GH
+A38	Table 22	NL-W: Similar to NL-BL/GH	not a unit (C3: no characteristics of its own; kept as a link)	
+A38	Table 22	Sybil attack resistance is achieved, respectively, through built-in crypto economic incentives that enable nodes to work together in zero-trust environments and through access control, wherein nodes must be authorized by system owners or consortium members.	item	A38:T22/NL-Syb
+A38	Table 22	Different situations necessitate various combinations of eradication techniques.	item	A38:T22/NL-Sink
+A38	Table 22	NL-RFJam: Similar to HW-J/*	not a unit (C3: no characteristics of its own; kept as a link)	
+A38	Table 22	NL-PBJam: Similar to HW-J/*	not a unit (C3: no characteristics of its own; kept as a link)	
+A38	Table 22	Use an access control list and access control matrix.	item	A38:T22/NL-D
+A38	Table 22	Use antivirus, firewalls, application whitelisting sandboxing techniques.	item	A38:T22/NL-PS/A
+A38	Table 22	Use an authenticator with high entropy authenticator secret.	item	A38:T22/NL-PB
+A38	Table 22	Communication between the claimant and verifier should be via an authenticated protected channel to provide confidentiality of the authenticator output.	item	A38:T22/NL-PitM
+A38	Table 22	NL-CJ: Similar to SW-CI	not a unit (C3: no characteristics of its own; kept as a link)	
+A38	Table 22	Remove or disable unneeded default accounts, disable non interactive accounts.	item	A38:T22/NL-M
+A38	Table 22	Use nonce that is used as challenge in challenge-response authentication protocol that are not repeated.	item	A38:T22/NL-ReplayA
+A38	Table 22	Locate control system networks and remote devices behind firewalls and isolate them from the business network.	item	A38:T22/NL-RelayA
+A38	Table 22	A type of dynamic analysis, known as fuzz testing, induces program failures by deliberately introducing malformed or random data into software programs.	item	A38:T22/NL-F
+A38	Table 22	SRV-DL: Similar to GCS-DE	not a unit (C3: no characteristics of its own; kept as a link)	
+A38	Table 22	Use a Credential Service Provider (CSP) that validates personal details in the evidence with the issuer or other authoritative source.	item	A38:T22/SRV-PIL
+A38	Table 22	SRV-LL: Similar to GCS-DE	not a unit (C3: no characteristics of its own; kept as a link)	
+A38	§6.1.1 run-in	Intrusion Detection Systems (IDS) (UAV Hardware)	item	A38:6.1.1/1
+A38	§6.1.1 run-in	Securing Controllers (UAV Hardware)	item	A38:6.1.1/2
+A38	§6.1.1 run-in	Sensor Fusion (UAV Hardware)	item	A38:6.1.1/3
+A38	§6.1.1 run-in	Hardware Verification (UAV Hardware)	item	A38:6.1.1/4
+A38	§6.1.1 run-in	Hardware Design Best Practices (UAV Hardware)	item	A38:6.1.1/5
+A38	§6.1.2 run-in	Intrusion Detection Systems (IDS) (UAV Software)	item	A38:6.1.2/1
+A38	§6.1.2 run-in	Remote Attestation (UAV Software)	item	A38:6.1.2/2
+A38	§6.1.2 run-in	Software Isolation (UAV Software)	item	A38:6.1.2/3
+A38	§6.1.2 run-in	Software Security Best Practices (UAV Software)	item	A38:6.1.2/4
+A38	§6.1.3 run-in	Packing/Obfuscating GCS Applications (Ground Control Station (GCS))	item	A38:6.1.3/1
+A38	§6.1.3 run-in	Software Protections (Ground Control Station (GCS))	item	A38:6.1.3/2
+A38	§6.1.3 run-in	Authentication & Authorization (Ground Control Station (GCS))	item	A38:6.1.3/3
+A38	§6.1.4 run-in	Intrusion Detection Systems (Network/Communication Link)	item	A38:6.1.4/1
+A38	§6.1.4 run-in	Encrypted & Authenticated Communications (Network/Communication Link)	item	A38:6.1.4/2
+A38	§6.1.4 run-in	Secure Routing Protocols (Network/Communication Link)	item	A38:6.1.4/3
+A38	§6.1.4 run-in	Blockchain Technology (Network/Communication Link)	item	A38:6.1.4/4
+A38	§6.1.4 run-in	Trust Models (Network/Communication Link)	item	A38:6.1.4/5
+A38	§6.1.4 run-in	Network Service Best Practices (Network/Communication Link)	item	A38:6.1.4/6
+A38	§6.1.5 run-in	Encrypting Outsourced Data (Server/Cloud)	item	A38:6.1.5/1
+A38	§6.1.5 run-in	Authentication & Authorization (Server/Cloud)	item	A38:6.1.5/2
+MITRE-OG0067	page 18 list of mitigations	Confidentiality and integrity protection of all communication links	item	MITRE-OG0067:M1
+MITRE-OG0067	page 18 list of mitigations	Securing data at rest (including stored data on the drone or in the cloud), data in transit	item	MITRE-OG0067:M2
+MITRE-OG0067	page 18 list of mitigations	Intrusion Detection Systems (IDS)	item	MITRE-OG0067:M3
+MITRE-OG0067	page 18 list of mitigations	Software supply chain security	item	MITRE-OG0067:M4
+MITRE-OG0067	page 18 list of mitigations	Software testing and patching security	item	MITRE-OG0067:M5
+MITRE-OG0067	page 18 list of mitigations	Software and hardware assurance (being able to testify to the integrity of running software and the hardware it is running on)	item	MITRE-OG0067:M6
+MITRE-OG0067	page 18 list of mitigations	Logging of all received C2, payload metadata, and access attempts	item	MITRE-OG0067:M7
+MITRE-OG0067	page 18 list of mitigations	Authorizing all parties with access to any part of the system, per local policy	item	MITRE-OG0067:M8
+MITRE-OG0067	page 18 list of mitigations	Non-repudiation for commands issued by the drone operator	item	MITRE-OG0067:M9
+MITRE-OG0067	page 18 list of mitigations	Tracking of drones to detect unauthorized flying (in space/time)	item	MITRE-OG0067:M10
+NASA-UAM	§III.A	Eavesdropping	item	NASA-UAM:III.A
+NASA-UAM	§III.B	Man-in-the-Middle Attacks (MITM)	item	NASA-UAM:III.B
+NASA-UAM	§III.C	Phishing Attacks	item	NASA-UAM:III.C
+NASA-UAM	§III.D	Distributed Denial of Service (DDoS)	item	NASA-UAM:III.D
+NASA-UAM	§V.A	UAM data in transit will be part of day to day operations.	item	NASA-UAM:V.A
+NASA-UAM	§V.B	UAM service providers will leverage cloud environments to offer services to customers.	item	NASA-UAM:V.B
+NASA-UAM	§V.C	UAM operators will be targeted for phishing attacks.	item	NASA-UAM:V.C
+NASA-UAM	§V.D	UAM envrionments may be targeted for DDoS attacks.	item	NASA-UAM:V.D
+A38	§4.3.1-§4.3.5 other run-in paragraphs		"place not read: C4: §4.3 ""Potential threats against each category of UAS component are discussed below"" and lists them in Tables 10-14; a paragraph whose name equals a row's Me"	
+A38	Tables 23-26		"place not read: C4: §8 ""the attacks mentioned in this section are derived from Section 4.3, and the mitigation methods are derived from Section 6.1"""	
+A38	Tables 1-9, 15-21, 27-38		place not read: C2: the captions name use cases, platforms, keywords, paper counts, phases, likelihood, severity and agencies, not a risk-factor role	
+MITRE-OG0067	Table 1		"place not read: C2: header ""5G Security Aspect / UAS Component Benefiting""; the lead-in calls the rows ""security-related benefits for communication via 5G"", and the second colu"	
+MITRE-OG0067	Table 2		"place not read: C4: caption ""TABLE 2. SUMMARY OF UAS KEY FEATURES AND TRENDS [13]"" (another source's table)"	
+MITRE-OG0067	Figures 3-5		"place not read: C4: captions ""EXAMPLE IN [20]"", ""EXAMPLE IN [23]"", ""EXAMPLE IN [27]"""	
+NASA-sUAS	slides 5-9		"place not read: C4: titles ""DoD Comprehensive Threat Model for Smart-Device Controlled UAS (Mansfield 2015)"" and ""sUAS Cybersecurity Threat Model Analysis (Javaid, 2002)"" (othe"	
+NASA-sUAS	slides 2-4, 10-12		"place not read: C2: questions, challenges and process statements (""UAS Cybersecurity Challenges"", ""Updating Threat Model Analysis""), not a risk-factor role"	

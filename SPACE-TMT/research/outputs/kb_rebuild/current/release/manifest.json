@@ -1,0 +1,15 @@
+{
+  "repetitions": 2,
+  "base": "75a149e4a24155501750224f8744cc5a8c79843e650710585e84250391c7573c",
+  "inputs": {
+    "scripts/kb_rebuild/publish.py": "a0f7bc09d2302813af117e90c4661ae5af2bac70df60436131200a58b248f50d",
+    "scripts/kb_rebuild/audit_fixtures.json": "2ce50f39493f86d67ad3cba7ff3d0a68932814fe4132d3ab2588915045c16ab4",
+    "scripts/kb_rebuild/english.json": "81bb100f74a8030ba1854dc4ccdec59e68d3778d53303beea0b0c6eabf7a7282",
+    "scripts/kb_rebuild/compile_release.py": "d64331233ff8e6e63c8e585a6aaf849aa2a7fd49c308a9e21f2dc9190c57a58a",
+    "scripts/kb_rebuild/interactions.py": "ad0da3f955acca0a903da6ca125198b9e0a97924bd154778e1c0dc3dbefb0624"
+  },
+  "outputs": {
+    "catalog.json": "cb00a56afcafc5cb6ad4c2e9cba54d906c8d8304b2946a064420d236d2191644",
+    "threat_catalog.json": "b77d38007825e997eadca0511f17f09a16a1365d786e7a1ac16e0396df6bfa81"
+  }
+}

@@ -1,0 +1,1277 @@
+{
+ "fields": {
+  "rows": 2682,
+  "by_kb_and_field": {
+   "CAPEC action": 632,
+   "CAPEC object": 285,
+   "CWE action": 833,
+   "CWE object": 932
+  },
+  "entries_with_an_object": {
+   "CAPEC": 129,
+   "CWE": 344
+  },
+  "values": {
+   "action d3f:executes": 454,
+   "action d3f:modifies": 422,
+   "action d3f:reads": 589,
+   "object D3FEND:CentralProcessingUnit": 49,
+   "object D3FEND:Command": 454,
+   "object D3FEND:Directory": 208,
+   "object D3FEND:File": 208,
+   "object D3FEND:OperatingSystemProcess": 17,
+   "object D3FEND:Storage": 281
+  }
+ },
+ "terms": {
+  "object Application Data": " | no D3FEND name",
+  "object CPU": "D3FEND:CentralProcessingUnit | d3f:synonym",
+  "object Code": " | no D3FEND name",
+  "object Commands": "D3FEND:Command | rdfs:label (plural read as singular)",
+  "object Data": " | no D3FEND name",
+  "object Directories": "D3FEND:Directory | rdfs:label (plural read as singular)",
+  "object Directory": "D3FEND:Directory | rdfs:label",
+  "object File": "D3FEND:File | rdfs:label",
+  "object Files": "D3FEND:File | rdfs:label (plural read as singular)",
+  "object Memory": "D3FEND:Storage | d3f:synonym",
+  "object System Process": "D3FEND:OperatingSystemProcess | skos:altLabel",
+  "verb Execute": "d3f:executes",
+  "verb Modify": "d3f:modifies",
+  "verb Read": "d3f:reads"
+ },
+ "links_all_parts": {
+  "rows": 29644,
+  "by_part": {
+   "S2A": 1217,
+   "S2B": 5783,
+   "S2C": 335,
+   "S2D": 22230,
+   "S2E": 79
+  }
+ },
+ "links": {
+  "rows": 7000,
+  "by_justification": {
+   "semapv:CompositeMatching": 5783,
+   "semapv:LexicalMatching": 1217
+  },
+  "by_subject_kind": {
+   "a38_attack": 95,
+   "capec": 3278,
+   "cwe": 932,
+   "sparta_tech": 2695
+  },
+  "by_predicate": {
+   "d3f:may-execute": 1657,
+   "d3f:may-modify": 1204,
+   "rdfs:seeAlso": 4139
+  },
+  "by_object": {
+   "Central Processing Unit": 549,
+   "Command": 1826,
+   "Directory": 1327,
+   "File": 1327,
+   "Operating System Process": 82,
+   "Storage": 1889
+  },
+  "published_ttp_cwe_links_used": {
+   "E004": 999,
+   "E154": 503,
+   "E159": 502,
+   "U04": 46
+  },
+  "ttp_artifact_pairs": 1585,
+  "ttp_entries": 524
+ },
+ "compare": {
+  "with published TTP-artifact links": {
+   "ttp_entries_in_both": 55,
+   "stage2_pairs": 232,
+   "reference_pairs": 80,
+   "pairs_in_both": 2
+  },
+  "with stage-1 TTP-artifact links": {
+   "ttp_entries_in_both": 379,
+   "stage2_pairs": 1321,
+   "reference_pairs": 5800,
+   "pairs_in_both": 187
+  },
+  "CWE-artifact: with D3FEND weakness-of links (E075)": {
+   "cwe_entries_in_both": 25,
+   "stage2_pairs": 55,
+   "reference_pairs": 29,
+   "pairs_in_both": 0
+  }
+ },
+ "name_links": {
+  "rows": 335,
+  "by_type": {
+   "TTP": 284,
+   "mitigation": 51
+  },
+  "by_kind_pair": {
+   "atk_tech ~ estm_tech": 111,
+   "atk_tech ~ ss_tech": 45,
+   "atk_tactic ~ ss_tactic": 34,
+   "atk_mit ~ ss_mit": 20,
+   "atk_tactic ~ sparta_tactic": 20,
+   "atk_tech ~ sparta_tech": 15,
+   "atk_mit ~ sparta_cm": 10,
+   "atk_tech ~ capec": 9,
+   "sparta_tactic ~ ss_tactic": 9,
+   "sparta_tech ~ ss_tech": 8,
+   "estm_tech ~ ss_tech": 6,
+   "a38_attack ~ atk_tech": 4,
+   "a38_attack ~ capec": 4,
+   "atk_mit ~ emb_mit": 4,
+   "a38_attack ~ sparta_tech": 3,
+   "atk_tactic ~ capec": 3,
+   "capec ~ sparta_tech": 3,
+   "estm_tech ~ sparta_tech": 3,
+   "gnd_did ~ sparta_cm": 3,
+   "atk_mit ~ d3f_tech": 2,
+   "atk_mit ~ gnd_did": 2,
+   "capec ~ estm_tech": 2,
+   "d3f_core_other ~ ss_mit": 2,
+   "d3f_tech ~ emb_mit": 2,
+   "sparta_cm ~ ss_mit": 2,
+   "a38_attack ~ ss_tech": 1,
+   "capec ~ ss_tactic": 1,
+   "capec ~ ss_tech": 1,
+   "capec ~ uam_threat": 1,
+   "d3f_core_other ~ sparta_cm": 1,
+   "d3f_tech ~ sparta_cm": 1,
+   "d3f_tech ~ ss_mit": 1,
+   "emb_mit ~ ss_mit": 1,
+   "sparta_tech ~ uam_threat": 1
+  },
+  "same_name_pairs_not_taken": {
+   "same KB": 297,
+   "different type": 60,
+   "two asset entries (S2E judges them from their definitions)": 11
+  },
+  "different_type_by_type_pair": {
+   "TTP ~ asset": 25,
+   "TTP ~ mitigation": 13,
+   "TTP ~ vulnerability": 9,
+   "asset ~ mitigation": 9,
+   "asset ~ vulnerability": 1,
+   "mitigation ~ vulnerability": 3
+  },
+  "different_type_joined_by_a_published_link": {
+   "CAPEC:CAPEC-597 ~ CWE:CWE-36": [
+    "E154 related weakness",
+    "E159 related attack pattern"
+   ],
+   "D3FEND:FlightSoftware ~ SPARTA:EX-0009.01": [
+    "E103 modifies"
+   ],
+   "ATTACK:T0823 ~ D3FEND:GraphicalUserInterface": [
+    "E072 uses"
+   ],
+   "D3FEND:OperatingSystem ~ SPARTA:EX-0009.02": [
+    "E103 abuses"
+   ],
+   "CAPEC:CAPEC-139 ~ CWE:CWE-23": [
+    "E154 related weakness",
+    "E159 related attack pattern"
+   ],
+   "CAPEC:CAPEC-61 ~ CWE:CWE-384": [
+    "E154 related weakness",
+    "E159 related attack pattern"
+   ],
+   "ATTACK:T1542.001 ~ D3FEND:SystemFirmware": [
+    "E072 modifies"
+   ],
+   "CAPEC:CAPEC-250 ~ CWE:CWE-91": [
+    "E154 related weakness",
+    "E159 related attack pattern"
+   ]
+  },
+  "links_between_item_kinds_that_publish_links_to_each_other": 52,
+  "of_them_joined_by_a_published_link": 31,
+  "relations_of_those_published_links": {
+   "E001 related to": 8,
+   "E002 related to": 7,
+   "E019 maps to": 1,
+   "E022 maps to": 2,
+   "E048 related": 1,
+   "E155 taxonomy mapping": 8,
+   "E192 cites (reference list)": 4,
+   "E195 derived from": 1
+  },
+  "links_with_a_sub_technique_at_both_ends": 19,
+  "of_them_parents_with_different_names": [
+   "ATTACK:T1542.003 (Pre-OS Boot) ~ SPARTA:EX-0010.04 (Malicious Code): Bootkit",
+   "ATTACK:T1587.002 (Develop Capabilities) ~ SPACESHIELD:T2007.002 (Develop/Obtain Capabilities): Code Signing Certificates",
+   "ATTACK:T1587.003 (Develop Capabilities) ~ SPACESHIELD:T2007.003 (Develop/Obtain Capabilities): Digital Certificates",
+   "ATTACK:T1588.003 (Obtain Capabilities) ~ SPACESHIELD:T2007.002 (Develop/Obtain Capabilities): Code Signing Certificates",
+   "ATTACK:T1588.004 (Obtain Capabilities) ~ SPACESHIELD:T2007.003 (Develop/Obtain Capabilities): Digital Certificates",
+   "ATTACK:T1591.002 (Gather Victim Org Information) ~ SPARTA:REC-0008.04 (Gather Supply Chain Information): Business Relationships",
+   "ATTACK:T1592.003 (Gather Victim Host Information) ~ SPARTA:REC-0001.02 (Gather Spacecraft Design Information): Firmware",
+   "ATTACK:T1596.003 (Search Open Technical Databases) ~ SPACESHIELD:T2007.003 (Develop/Obtain Capabilities): Digital Certificates",
+   "SPACESHIELD:T2007.011 (Develop/Obtain Capabilities) ~ SPARTA:RD-0003.02 (Obtain Cyber Capabilities): Cryptographic Keys"
+  ],
+  "estm_techniques": 213,
+  "estm_techniques_with_a_link": 83,
+  "estm_links_by_kb_of_other_end": {
+   "ATTACK": 111,
+   "CAPEC": 2,
+   "SPACESHIELD": 6,
+   "SPARTA": 3
+  }
+ },
+ "carried_links": {
+  "rows": 22230,
+  "same_entry_links": {
+   "same name": 335,
+   "revoked-by": 212,
+   "exactly": 12,
+   "Mapping_Fit Exact": 4,
+   "same definition": 38
+  },
+  "same_entry_links_between_two_types_not_used": {
+   "Mapping_Fit Exact: vulnerability ~ mitigation": 34
+  },
+  "cwe_mapping_fits_in_the_xml": {
+   "CWE More Abstract": 79,
+   "CWE More Specific": 117,
+   "Exact": 38,
+   "Imprecise": 46
+  },
+  "cwe_taxonomy_mapping_links_by_mapping_fit": {
+   "CWE More Abstract": 76,
+   "CWE More Specific": 116,
+   "Exact": 38,
+   "Imprecise": 43,
+   "no fit stated": 1414
+  },
+  "rows_by_same_entry_link": {
+   "same name": 17322,
+   "revoked-by": 374,
+   "exactly": 0,
+   "Mapping_Fit Exact": 345,
+   "same definition": 4189
+  },
+  "rows_by_justification": {
+   "semapv:CompositeMatching": 21511,
+   "semapv:MappingChaining": 719
+  },
+  "not_carried": {
+   "a published link already joins the two": 138,
+   "a same-entry link": 288,
+   "the other end is in the receiving entry's KB": 245,
+   "the other end is the receiving entry": 64,
+   "the other end is withdrawn": 15,
+   "the receiving entry is withdrawn": 132
+  },
+  "carried_link_inside_the_partner_kb": 14961,
+  "carried_link_between_two_kbs": 7269,
+  "receiving_entries": 360,
+  "receiving_entries_by_kb_and_type": {
+   "A38 TTP": 7,
+   "AEROGND asset": 2,
+   "AEROGND mitigation": 3,
+   "ATTACK TTP": 77,
+   "ATTACK asset": 28,
+   "ATTACK mitigation": 27,
+   "CAPEC TTP": 14,
+   "CWETAX vulnerability": 4,
+   "D3FEND asset": 34,
+   "D3FEND mitigation": 4,
+   "EMB3D mitigation": 3,
+   "ESTM TTP": 83,
+   "NASA-UAM TTP": 1,
+   "SPACESHIELD TTP": 33,
+   "SPACESHIELD mitigation": 13,
+   "SPARTA TTP": 18,
+   "SPARTA asset": 1,
+   "SPARTA mitigation": 8
+  },
+  "entry_pairs": 20655,
+  "kb_pairs_joined_by_a_published_link": 34,
+  "kb_pairs_joined_by_a_published_or_carried_link": 118,
+  "by_kb_pair": {
+   "ATTACK ~ ESTM": {
+    "rows": 4952,
+    "entry_pairs": 4926,
+    "published_links_between_the_two_kbs": false,
+    "relations": {
+     "uses": 4307,
+     "mitigates": 270,
+     "targets": 257
+    }
+   },
+   "ATTACK ~ D3FEND": {
+    "rows": 3869,
+    "entry_pairs": 3853,
+    "published_links_between_the_two_kbs": true,
+    "relations": {
+     "uses log source": 3254,
+     "targets": 359,
+     "maps to": 89
+    }
+   },
+   "ATTACK ~ SPARTA": {
+    "rows": 2081,
+    "entry_pairs": 2005,
+    "published_links_between_the_two_kbs": true,
+    "relations": {
+     "related techniques": 1015,
+     "related-to": 262,
+     "mitigates": 191
+    }
+   },
+   "ATTACK ~ SPACESHIELD": {
+    "rows": 1628,
+    "entry_pairs": 1604,
+    "published_links_between_the_two_kbs": false,
+    "relations": {
+     "mitigates": 842,
+     "uses": 618,
+     "targets": 70
+    }
+   },
+   "ATTACK ~ NIST53": {
+    "rows": 813,
+    "entry_pairs": 660,
+    "published_links_between_the_two_kbs": true,
+    "relations": {
+     "SPARTA countermeasures": 514,
+     "mitigates": 175,
+     "informative reference": 124
+    }
+   },
+   "SPACESHIELD ~ SPARTA": {
+    "rows": 703,
+    "entry_pairs": 702,
+    "published_links_between_the_two_kbs": true,
+    "relations": {
+     "related techniques": 343,
+     "countermeasures for subsystem": 166,
+     "related-to": 63
+    }
+   },
+   "AEROGND ~ ESTM": {
+    "rows": 645,
+    "entry_pairs": 283,
+    "published_links_between_the_two_kbs": false,
+    "relations": {
+     "ATT&CK techniques in cell (function group × sub-layer)": 557,
+     "representative ATT&CK techniques": 88
+    }
+   },
+   "D3FEND ~ SPARTA": {
+    "rows": 643,
+    "entry_pairs": 641,
+    "published_links_between_the_two_kbs": true,
+    "relations": {
+     "countermeasures for subsystem": 307,
+     "related techniques": 282,
+     "related-to": 39
+    }
+   },
+   "AEROGND ~ SPARTA": {
+    "rows": 584,
+    "entry_pairs": 381,
+    "published_links_between_the_two_kbs": false,
+    "relations": {
+     "ATT&CK techniques in cell (function group × sub-layer)": 291,
+     "countermeasures for subsystem": 166,
+     "related-to": 75
+    }
+   },
+   "ESTM ~ NIST53": {
+    "rows": 520,
+    "entry_pairs": 515,
+    "published_links_between_the_two_kbs": false,
+    "relations": {
+     "mitigates": 520
+    }
+   },
+   "AEROGND ~ SPACESHIELD": {
+    "rows": 490,
+    "entry_pairs": 222,
+    "published_links_between_the_two_kbs": false,
+    "relations": {
+     "ATT&CK techniques in cell (function group × sub-layer)": 402,
+     "representative ATT&CK techniques": 83,
+     "maps to": 5
+    }
+   },
+   "NIST53 ~ SPACESHIELD": {
+    "rows": 485,
+    "entry_pairs": 440,
+    "published_links_between_the_two_kbs": false,
+    "relations": {
+     "mitigates": 275,
+     "SPARTA countermeasures": 157,
+     "informative reference": 42
+    }
+   },
+   "ESTM ~ SPARTA": {
+    "rows": 391,
+    "entry_pairs": 383,
+    "published_links_between_the_two_kbs": false,
+    "relations": {
+     "related techniques": 260,
+     "related to": 62,
+     "related-to": 22
+    }
+   },
+   "AEROGND ~ NIST53": {
+    "rows": 372,
+    "entry_pairs": 299,
+    "published_links_between_the_two_kbs": false,
+    "relations": {
+     "SPARTA countermeasures": 299,
+     "informative reference": 72,
+     "label (NIST 800-53)": 1
+    }
+   },
+   "A38 ~ SPARTA": {
+    "rows": 353,
+    "entry_pairs": 352,
+    "published_links_between_the_two_kbs": false,
+    "relations": {
+     "related techniques": 263,
+     "indicates": 39,
+     "related-to": 29
+    }
+   },
+   "ATTACK ~ CAPEC": {
+    "rows": 239,
+    "entry_pairs": 237,
+    "published_links_between_the_two_kbs": true,
+    "relations": {
+     "uses": 121,
+     "mitigates": 59,
+     "can precede": 33
+    }
+   },
+   "CAPEC ~ SPARTA": {
+    "rows": 211,
+    "entry_pairs": 211,
+    "published_links_between_the_two_kbs": false,
+    "relations": {
+     "related techniques": 141,
+     "related-to": 27,
+     "indicates": 21
+    }
+   },
+   "CWETAX ~ SPARTA": {
+    "rows": 201,
+    "entry_pairs": 201,
+    "published_links_between_the_two_kbs": false,
+    "relations": {
+     "related CWE classes (priority 1-4)": 183,
+     "related to (priority 1-4)": 18
+    }
+   },
+   "ATTACK ~ CWE": {
+    "rows": 194,
+    "entry_pairs": 154,
+    "published_links_between_the_two_kbs": false,
+    "relations": {
+     "related to (priority 1-4)": 106,
+     "related weakness": 37,
+     "related attack pattern": 37
+    }
+   },
+   "D3FEND ~ NIST53": {
+    "rows": 192,
+    "entry_pairs": 160,
+    "published_links_between_the_two_kbs": false,
+    "relations": {
+     "SPARTA countermeasures": 159,
+     "informative reference": 32,
+     "label (NIST 800-53)": 1
+    }
+   },
+   "CVE ~ ESTM": {
+    "rows": 153,
+    "entry_pairs": 152,
+    "published_links_between_the_two_kbs": false,
+    "relations": {
+     "exploitation / primary / secondary impact": 153
+    }
+   },
+   "ATTACK ~ ISO27001": {
+    "rows": 142,
+    "entry_pairs": 142,
+    "published_links_between_the_two_kbs": false,
+    "relations": {
+     "maps to": 142
+    }
+   },
+   "D3FEND ~ ESTM": {
+    "rows": 131,
+    "entry_pairs": 114,
+    "published_links_between_the_two_kbs": false,
+    "relations": {
+     "produces": 31,
+     "modifies": 17,
+     "may-invoke": 15
+    }
+   },
+   "AEROGND ~ ATTACK": {
+    "rows": 125,
+    "entry_pairs": 77,
+    "published_links_between_the_two_kbs": true,
+    "relations": {
+     "ATT&CK techniques in cell (function group × sub-layer)": 98,
+     "representative ATT&CK techniques": 19,
+     "mitigates": 6
+    }
+   },
+   "A38 ~ ATTACK": {
+    "rows": 107,
+    "entry_pairs": 107,
+    "published_links_between_the_two_kbs": false,
+    "relations": {
+     "uses": 72,
+     "mitigates": 15,
+     "targets": 7
+    }
+   },
+   "CAPEC ~ NIST53": {
+    "rows": 107,
+    "entry_pairs": 107,
+    "published_links_between_the_two_kbs": false,
+    "relations": {
+     "mitigates": 107
+    }
+   },
+   "AERO ~ ATTACK": {
+    "rows": 97,
+    "entry_pairs": 67,
+    "published_links_between_the_two_kbs": false,
+    "relations": {
+     "related to": 61,
+     "addresses": 36
+    }
+   },
+   "ATTACK ~ EMB3D": {
+    "rows": 87,
+    "entry_pairs": 86,
+    "published_links_between_the_two_kbs": true,
+    "relations": {
+     "mitigates": 59,
+     "related to": 16,
+     "related": 7
+    }
+   },
+   "CWE ~ SPACESHIELD": {
+    "rows": 85,
+    "entry_pairs": 78,
+    "published_links_between_the_two_kbs": false,
+    "relations": {
+     "related to (priority 1-4)": 69,
+     "related attack pattern": 6,
+     "related weakness": 6
+    }
+   },
+   "D3FEND ~ NIST160": {
+    "rows": 82,
+    "entry_pairs": 82,
+    "published_links_between_the_two_kbs": false,
+    "relations": {
+     "resiliency technique": 48,
+     "secure-by-design principle": 34
+    }
+   },
+   "NIST53 ~ SPARTA": {
+    "rows": 82,
+    "entry_pairs": 81,
+    "published_links_between_the_two_kbs": true,
+    "relations": {
+     "mitigates": 82
+    }
+   },
+   "CWE ~ D3FEND": {
+    "rows": 78,
+    "entry_pairs": 74,
+    "published_links_between_the_two_kbs": true,
+    "relations": {
+     "related CWE classes (priority 1-4)": 78
+    }
+   },
+   "AEROGND ~ D3FEND": {
+    "rows": 75,
+    "entry_pairs": 75,
+    "published_links_between_the_two_kbs": false,
+    "relations": {
+     "maps to": 73,
+     "has-participant": 2
+    }
+   },
+   "D3FEND ~ SPACESHIELD": {
+    "rows": 74,
+    "entry_pairs": 72,
+    "published_links_between_the_two_kbs": false,
+    "relations": {
+     "related": 24,
+     "maps to": 19,
+     "mitigates": 8
+    }
+   },
+   "CVE ~ CWETAX": {
+    "rows": 69,
+    "entry_pairs": 69,
+    "published_links_between_the_two_kbs": false,
+    "relations": {
+     "observed example": 69
+    }
+   },
+   "CAPEC ~ SPACESHIELD": {
+    "rows": 66,
+    "entry_pairs": 66,
+    "published_links_between_the_two_kbs": false,
+    "relations": {
+     "taxonomy mapping": 37,
+     "related to": 24,
+     "mitigates": 4
+    }
+   },
+   "ATTACK ~ BSI": {
+    "rows": 64,
+    "entry_pairs": 64,
+    "published_links_between_the_two_kbs": false,
+    "relations": {
+     "related": 64
+    }
+   },
+   "CAPEC ~ CWETAX": {
+    "rows": 56,
+    "entry_pairs": 28,
+    "published_links_between_the_two_kbs": false,
+    "relations": {
+     "related weakness": 28,
+     "related attack pattern": 28
+    }
+   },
+   "CAPEC ~ ESTM": {
+    "rows": 53,
+    "entry_pairs": 52,
+    "published_links_between_the_two_kbs": false,
+    "relations": {
+     "taxonomy mapping": 49,
+     "mitigates": 4
+    }
+   },
+   "AEROGND ~ CAPEC": {
+    "rows": 50,
+    "entry_pairs": 16,
+    "published_links_between_the_two_kbs": false,
+    "relations": {
+     "ATT&CK techniques in cell (function group × sub-layer)": 44,
+     "representative ATT&CK techniques": 6
+    }
+   },
+   "AEROGND ~ ISO27001": {
+    "rows": 49,
+    "entry_pairs": 49,
+    "published_links_between_the_two_kbs": false,
+    "relations": {
+     "maps to": 49
+    }
+   },
+   "NISTMTC ~ SPACESHIELD": {
+    "rows": 49,
+    "entry_pairs": 49,
+    "published_links_between_the_two_kbs": false,
+    "relations": {
+     "external reference": 49
+    }
+   },
+   "EMB3D ~ SPACESHIELD": {
+    "rows": 46,
+    "entry_pairs": 46,
+    "published_links_between_the_two_kbs": false,
+    "relations": {
+     "related to": 24,
+     "related": 14,
+     "evidence: observed technique": 6
+    }
+   },
+   "AERO ~ SPACESHIELD": {
+    "rows": 45,
+    "entry_pairs": 28,
+    "published_links_between_the_two_kbs": false,
+    "relations": {
+     "related to": 34,
+     "addresses": 11
+    }
+   },
+   "CVE ~ SPACESHIELD": {
+    "rows": 43,
+    "entry_pairs": 43,
+    "published_links_between_the_two_kbs": false,
+    "relations": {
+     "exploitation / primary / secondary impact": 43
+    }
+   },
+   "A38 ~ AEROGND": {
+    "rows": 37,
+    "entry_pairs": 28,
+    "published_links_between_the_two_kbs": false,
+    "relations": {
+     "ATT&CK techniques in cell (function group × sub-layer)": 25,
+     "representative ATT&CK techniques": 12
+    }
+   },
+   "ESTM ~ NISTMTC": {
+    "rows": 36,
+    "entry_pairs": 36,
+    "published_links_between_the_two_kbs": false,
+    "relations": {
+     "external reference": 36
+    }
+   },
+   "ATTACK ~ CSF": {
+    "rows": 34,
+    "entry_pairs": 34,
+    "published_links_between_the_two_kbs": false,
+    "relations": {
+     "related": 34
+    }
+   },
+   "A38 ~ CWE": {
+    "rows": 32,
+    "entry_pairs": 29,
+    "published_links_between_the_two_kbs": true,
+    "relations": {
+     "related to (priority 1-4)": 26,
+     "related weakness": 3,
+     "related attack pattern": 3
+    }
+   },
+   "CAPEC ~ CWE": {
+    "rows": 31,
+    "entry_pairs": 31,
+    "published_links_between_the_two_kbs": true,
+    "relations": {
+     "related to (priority 1-4)": 24,
+     "relevant CWE": 7
+    }
+   },
+   "CWE ~ ESTM": {
+    "rows": 30,
+    "entry_pairs": 25,
+    "published_links_between_the_two_kbs": false,
+    "relations": {
+     "related to (priority 1-4)": 20,
+     "related attack pattern": 5,
+     "related weakness": 5
+    }
+   },
+   "ISO27001 ~ SPACESHIELD": {
+    "rows": 29,
+    "entry_pairs": 29,
+    "published_links_between_the_two_kbs": false,
+    "relations": {
+     "maps to": 29
+    }
+   },
+   "D3FEND ~ EMB3D": {
+    "rows": 20,
+    "entry_pairs": 20,
+    "published_links_between_the_two_kbs": false,
+    "relations": {
+     "related": 17,
+     "authenticates": 1,
+     "uses": 1
+    }
+   },
+   "ESTM ~ SPACESHIELD": {
+    "rows": 18,
+    "entry_pairs": 18,
+    "published_links_between_the_two_kbs": false,
+    "relations": {
+     "mitigates": 12,
+     "related to": 6
+    }
+   },
+   "A38 ~ CAPEC": {
+    "rows": 17,
+    "entry_pairs": 17,
+    "published_links_between_the_two_kbs": false,
+    "relations": {
+     "mitigates": 9,
+     "mitigation strategy for": 3,
+     "threat to": 3
+    }
+   },
+   "BSI ~ SPACESHIELD": {
+    "rows": 17,
+    "entry_pairs": 17,
+    "published_links_between_the_two_kbs": false,
+    "relations": {
+     "related": 17
+    }
+   },
+   "AERO ~ AEROGND": {
+    "rows": 16,
+    "entry_pairs": 16,
+    "published_links_between_the_two_kbs": false,
+    "relations": {
+     "addresses": 16
+    }
+   },
+   "AERO ~ D3FEND": {
+    "rows": 16,
+    "entry_pairs": 16,
+    "published_links_between_the_two_kbs": false,
+    "relations": {
+     "addresses": 16
+    }
+   },
+   "AERO ~ ESTM": {
+    "rows": 16,
+    "entry_pairs": 8,
+    "published_links_between_the_two_kbs": false,
+    "relations": {
+     "related to": 16
+    }
+   },
+   "IEC62443 ~ SPACESHIELD": {
+    "rows": 16,
+    "entry_pairs": 16,
+    "published_links_between_the_two_kbs": false,
+    "relations": {
+     "label (IEC 62443)": 15,
+     "maps to": 1
+    }
+   },
+   "A38 ~ AERO": {
+    "rows": 15,
+    "entry_pairs": 10,
+    "published_links_between_the_two_kbs": false,
+    "relations": {
+     "related to": 11,
+     "related": 4
+    }
+   },
+   "NASA-UAM ~ SPACESHIELD": {
+    "rows": 15,
+    "entry_pairs": 15,
+    "published_links_between_the_two_kbs": false,
+    "relations": {
+     "related to": 15
+    }
+   },
+   "ATTACK ~ NASABPG": {
+    "rows": 14,
+    "entry_pairs": 14,
+    "published_links_between_the_two_kbs": false,
+    "relations": {
+     "maps to": 14
+    }
+   },
+   "A38 ~ NIST53": {
+    "rows": 13,
+    "entry_pairs": 12,
+    "published_links_between_the_two_kbs": false,
+    "relations": {
+     "mitigates": 13
+    }
+   },
+   "D3FEND ~ ISO27001": {
+    "rows": 13,
+    "entry_pairs": 13,
+    "published_links_between_the_two_kbs": false,
+    "relations": {
+     "maps to": 13
+    }
+   },
+   "CWETAX ~ D3FEND": {
+    "rows": 12,
+    "entry_pairs": 12,
+    "published_links_between_the_two_kbs": false,
+    "relations": {
+     "reference": 8,
+     "weakness-of": 4
+    }
+   },
+   "EMB3D ~ ESTM": {
+    "rows": 12,
+    "entry_pairs": 10,
+    "published_links_between_the_two_kbs": false,
+    "relations": {
+     "evidence: observed technique": 11,
+     "related to": 1
+    }
+   },
+   "AEROGND ~ CSF": {
+    "rows": 11,
+    "entry_pairs": 11,
+    "published_links_between_the_two_kbs": false,
+    "relations": {
+     "related": 11
+    }
+   },
+   "AEROGND ~ EMB3D": {
+    "rows": 11,
+    "entry_pairs": 11,
+    "published_links_between_the_two_kbs": false,
+    "relations": {
+     "related": 11
+    }
+   },
+   "CWE ~ NASA-UAM": {
+    "rows": 11,
+    "entry_pairs": 9,
+    "published_links_between_the_two_kbs": false,
+    "relations": {
+     "related to (priority 1-4)": 9,
+     "related attack pattern": 1,
+     "related weakness": 1
+    }
+   },
+   "CAPEC ~ D3FEND": {
+    "rows": 10,
+    "entry_pairs": 10,
+    "published_links_between_the_two_kbs": true,
+    "relations": {
+     "produces": 2,
+     "modifies": 2,
+     "may-create": 2
+    }
+   },
+   "AERO ~ CAPEC": {
+    "rows": 8,
+    "entry_pairs": 4,
+    "published_links_between_the_two_kbs": true,
+    "relations": {
+     "related to": 8
+    }
+   },
+   "AERO ~ NASA-UAM": {
+    "rows": 8,
+    "entry_pairs": 3,
+    "published_links_between_the_two_kbs": false,
+    "relations": {
+     "related to": 6,
+     "related": 2
+    }
+   },
+   "AEROGND ~ NASABPG": {
+    "rows": 8,
+    "entry_pairs": 8,
+    "published_links_between_the_two_kbs": false,
+    "relations": {
+     "maps to": 8
+    }
+   },
+   "CAPEC ~ CVE": {
+    "rows": 8,
+    "entry_pairs": 8,
+    "published_links_between_the_two_kbs": false,
+    "relations": {
+     "exploitation / primary / secondary impact": 8
+    }
+   },
+   "CVE ~ SPARTA": {
+    "rows": 8,
+    "entry_pairs": 7,
+    "published_links_between_the_two_kbs": false,
+    "relations": {
+     "exploitation / primary / secondary impact": 8
+    }
+   },
+   "NASA-UAM ~ SPARTA": {
+    "rows": 8,
+    "entry_pairs": 8,
+    "published_links_between_the_two_kbs": false,
+    "relations": {
+     "related-to": 6,
+     "associated with": 1,
+     "informative resource": 1
+    }
+   },
+   "A38 ~ SPACESHIELD": {
+    "rows": 7,
+    "entry_pairs": 7,
+    "published_links_between_the_two_kbs": false,
+    "relations": {
+     "related to": 4,
+     "mitigation strategy for": 1,
+     "mitigates": 1
+    }
+   },
+   "CWE ~ SPARTA": {
+    "rows": 7,
+    "entry_pairs": 5,
+    "published_links_between_the_two_kbs": true,
+    "relations": {
+     "relevant CWE": 3,
+     "related attack pattern": 2,
+     "related weakness": 2
+    }
+   },
+   "D3FEND ~ NASABPG": {
+    "rows": 7,
+    "entry_pairs": 7,
+    "published_links_between_the_two_kbs": false,
+    "relations": {
+     "maps to": 7
+    }
+   },
+   "AEROGND ~ BSI": {
+    "rows": 6,
+    "entry_pairs": 6,
+    "published_links_between_the_two_kbs": false,
+    "relations": {
+     "related": 6
+    }
+   },
+   "ATTACK ~ CVE": {
+    "rows": 6,
+    "entry_pairs": 6,
+    "published_links_between_the_two_kbs": true,
+    "relations": {
+     "exploitation / primary / secondary impact": 6
+    }
+   },
+   "EMB3D ~ SPARTA": {
+    "rows": 6,
+    "entry_pairs": 6,
+    "published_links_between_the_two_kbs": true,
+    "relations": {
+     "maps to": 5,
+     "evidence: observed technique": 1
+    }
+   },
+   "CSF ~ D3FEND": {
+    "rows": 5,
+    "entry_pairs": 5,
+    "published_links_between_the_two_kbs": false,
+    "relations": {
+     "related": 5
+    }
+   },
+   "CWETAX ~ EMB3D": {
+    "rows": 5,
+    "entry_pairs": 5,
+    "published_links_between_the_two_kbs": false,
+    "relations": {
+     "related weakness": 5
+    }
+   },
+   "BSI ~ D3FEND": {
+    "rows": 4,
+    "entry_pairs": 4,
+    "published_links_between_the_two_kbs": false,
+    "relations": {
+     "related": 4
+    }
+   },
+   "CSF ~ SPACESHIELD": {
+    "rows": 4,
+    "entry_pairs": 4,
+    "published_links_between_the_two_kbs": false,
+    "relations": {
+     "related": 4
+    }
+   },
+   "D3FEND ~ IEC62443": {
+    "rows": 4,
+    "entry_pairs": 4,
+    "published_links_between_the_two_kbs": false,
+    "relations": {
+     "maps to": 2,
+     "label (IEC 62443)": 2
+    }
+   },
+   "NASABPG ~ SPACESHIELD": {
+    "rows": 4,
+    "entry_pairs": 4,
+    "published_links_between_the_two_kbs": false,
+    "relations": {
+     "maps to": 4
+    }
+   },
+   "A38 ~ EMB3D": {
+    "rows": 3,
+    "entry_pairs": 3,
+    "published_links_between_the_two_kbs": false,
+    "relations": {
+     "related to": 3
+    }
+   },
+   "ATTACK ~ IEC62443": {
+    "rows": 3,
+    "entry_pairs": 3,
+    "published_links_between_the_two_kbs": true,
+    "relations": {
+     "maps to": 3
+    }
+   },
+   "ATTACK ~ NASA-UAM": {
+    "rows": 3,
+    "entry_pairs": 3,
+    "published_links_between_the_two_kbs": false,
+    "relations": {
+     "related to": 2,
+     "taxonomy mapping": 1
+    }
+   },
+   "CAPEC ~ EMB3D": {
+    "rows": 3,
+    "entry_pairs": 3,
+    "published_links_between_the_two_kbs": false,
+    "relations": {
+     "related to": 3
+    }
+   },
+   "CAPEC ~ NASA-UAM": {
+    "rows": 3,
+    "entry_pairs": 3,
+    "published_links_between_the_two_kbs": false,
+    "relations": {
+     "mitigates": 3
+    }
+   },
+   "EMB3D ~ IEC62443": {
+    "rows": 3,
+    "entry_pairs": 3,
+    "published_links_between_the_two_kbs": true,
+    "relations": {
+     "label (IEC 62443)": 3
+    }
+   },
+   "IEC62443 ~ SPARTA": {
+    "rows": 3,
+    "entry_pairs": 3,
+    "published_links_between_the_two_kbs": false,
+    "relations": {
+     "label (IEC 62443)": 3
+    }
+   },
+   "A38 ~ CVE": {
+    "rows": 2,
+    "entry_pairs": 2,
+    "published_links_between_the_two_kbs": false,
+    "relations": {
+     "exploitation / primary / secondary impact": 2
+    }
+   },
+   "A38 ~ CWETAX": {
+    "rows": 2,
+    "entry_pairs": 2,
+    "published_links_between_the_two_kbs": false,
+    "relations": {
+     "relevant CWE": 2
+    }
+   },
+   "A38 ~ NISTMTC": {
+    "rows": 2,
+    "entry_pairs": 2,
+    "published_links_between_the_two_kbs": false,
+    "relations": {
+     "external reference": 2
+    }
+   },
+   "EMB3D ~ NASA-UAM": {
+    "rows": 2,
+    "entry_pairs": 2,
+    "published_links_between_the_two_kbs": false,
+    "relations": {
+     "related to": 2
+    }
+   },
+   "EMB3D ~ NIST53": {
+    "rows": 2,
+    "entry_pairs": 2,
+    "published_links_between_the_two_kbs": false,
+    "relations": {
+     "label (NIST 800-53)": 2
+    }
+   },
+   "NISTMTC ~ SPARTA": {
+    "rows": 2,
+    "entry_pairs": 2,
+    "published_links_between_the_two_kbs": false,
+    "relations": {
+     "external reference": 2
+    }
+   },
+   "CAPEC ~ NISTMTC": {
+    "rows": 1,
+    "entry_pairs": 1,
+    "published_links_between_the_two_kbs": false,
+    "relations": {
+     "external reference": 1
+    }
+   }
+  },
+  "ttp_asset_pairs": 3457,
+  "ttp_asset_pairs_not_joined_by_a_published_link_or_a_stage1_row": 2356
+ },
+ "definition_links": {
+  "table_rows": 79,
+  "table_rows_with_a_reviewer": 0,
+  "rows": 79,
+  "by_predicate": {
+   "skos:closeMatch": 41,
+   "skos:exactMatch": 38
+  },
+  "by_kb_pair": {
+   "A38 ~ AEROGND skos:closeMatch": 1,
+   "A38 ~ D3FEND skos:closeMatch": 6,
+   "A38 ~ SPARTA skos:closeMatch": 1,
+   "AEROGND ~ D3FEND skos:closeMatch": 3,
+   "AEROGND ~ D3FEND skos:exactMatch": 2,
+   "AEROGND ~ SPARTA skos:closeMatch": 8,
+   "ATTACK ~ D3FEND skos:closeMatch": 1,
+   "ATTACK ~ D3FEND skos:exactMatch": 33,
+   "SPARTA ~ D3FEND skos:closeMatch": 21,
+   "SPARTA ~ D3FEND skos:exactMatch": 3
+  },
+  "by_item_kind_pair": {
+   "a38_component ~ d3f_art skos:closeMatch": 6,
+   "a38_component ~ gnd_func skos:closeMatch": 1,
+   "a38_component ~ sparta_subsys skos:closeMatch": 1,
+   "atk_asset ~ d3f_art skos:closeMatch": 1,
+   "atk_asset ~ d3f_art skos:exactMatch": 8,
+   "atk_dc ~ d3f_art skos:exactMatch": 5,
+   "atk_dc ~ d3f_event skos:exactMatch": 20,
+   "gnd_fg ~ d3f_art skos:closeMatch": 1,
+   "gnd_func ~ d3f_art skos:closeMatch": 2,
+   "gnd_func ~ d3f_art skos:exactMatch": 2,
+   "gnd_func ~ sparta_subsys skos:closeMatch": 8,
+   "sparta_subsys ~ d3f_art skos:closeMatch": 21,
+   "sparta_subsys ~ d3f_art skos:exactMatch": 3
+  },
+  "entries": 134,
+  "entries_by_kb_and_item_kind": {
+   "A38 a38_component": 4,
+   "AEROGND gnd_fg": 1,
+   "AEROGND gnd_func": 10,
+   "ATTACK atk_asset": 8,
+   "ATTACK atk_dc": 25,
+   "D3FEND d3f_art": 43,
+   "D3FEND d3f_event": 20,
+   "SPARTA sparta_subsys": 23
+  },
+  "candidate_pairs": 4380,
+  "candidate_pairs_with_a_row": 79,
+  "candidate_pairs_with_an_end_without_a_definition": 131,
+  "rows_whose_two_ends_a_published_link_also_joins": {},
+  "same_name_asset_pairs": 11,
+  "same_name_asset_pairs_by_row": {
+   "no row": 3,
+   "skos:closeMatch": 2,
+   "skos:exactMatch": 6
+  },
+  "same_name_asset_pairs_without_a_row": [
+   "A38:HW/Actuator ~ D3FEND:Actuator",
+   "AEROGND:GFG:Data Processing ~ SPARTA:SD-0.0_1.0_1.0_8.0",
+   "ATTACK:DC0111 ~ D3FEND:Software"
+  ]
+ },
+ "sha256": {
+  "field.tsv": "b8d6659295b9adc74a61bc3579310be36aece2b71ad183cc32b3b435b1e993b4",
+  "link_stage2.tsv": "93ec6ef7a549b4bf56690c2ac7c11ad175140a4e584cbd191c5e183f85101778"
+ }
+}

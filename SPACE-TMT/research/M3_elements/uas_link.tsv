@@ -1,0 +1,205 @@
+subject_id	relation_as_written	object_id	place
+A38:HW-S/GPS	threat to	A38:4.2.1	Table 10 caption
+A38:HW-S/GPS	relevant CWE	CWE:CWE-346	Table 10 Relevant CWEs
+A38:HW-S/GPS	relevant CWE	CWE:CWE-940	Table 10 Relevant CWEs
+A38:HW-S/OS	threat to	A38:4.2.1	Table 10 caption
+A38:HW-S/OS	relevant CWE	CWE:CWE-346	Table 10 Relevant CWEs
+A38:HW-S/ADSB-ID	threat to	A38:4.2.1	Table 10 caption
+A38:HW-S/ADSB-ID	relevant CWE	CWE:CWE-346	Table 10 Relevant CWEs
+A38:HW-S/ADSB-ID	relevant CWE	CWE:CWE-940	Table 10 Relevant CWEs
+A38:HW-S/ADSB-ID#2	threat to	A38:4.2.1	Table 10 caption
+A38:HW-S/ADSB-ID#2	relevant CWE	CWE:CWE-346	Table 10 Relevant CWEs
+A38:HW-S/ADSB-ID#2	relevant CWE	CWE:CWE-940	Table 10 Relevant CWEs
+A38:HW-J/GPS	threat to	A38:4.2.1	Table 10 caption
+A38:HW-J/GPS	relevant CWE	CWE:CWE-400	Table 10 Relevant CWEs
+A38:HW-J/GPS	relevant CWE	CWE:CWE-406	Table 10 Relevant CWEs
+A38:HW-J/OS	threat to	A38:4.2.1	Table 10 caption
+A38:HW-J/OS	relevant CWE	CWE:CWE-400	Table 10 Relevant CWEs
+A38:HW-J/ADSB-ID	threat to	A38:4.2.1	Table 10 caption
+A38:HW-J/ADSB-ID	relevant CWE	CWE:CWE-400	Table 10 Relevant CWEs
+A38:HW-J/ADSB-ID	relevant CWE	CWE:CWE-406	Table 10 Relevant CWEs
+A38:HW-J/A	threat to	A38:4.2.1	Table 10 caption
+A38:HW-J/A	relevant CWE	CWE:CWE-400	Table 10 Relevant CWEs
+A38:HW-J/A	relevant CWE	CWE:CWE-406	Table 10 Relevant CWEs
+A38:HW-FF	threat to	A38:4.2.1	Table 10 caption
+A38:HW-FF	relevant CWE	CWE:CWE-693	Table 10 Relevant CWEs
+A38:HW-FF	relevant CWE	CWE:CWE-1191	Table 10 Relevant CWEs
+A38:HW-SCA	threat to	A38:4.2.1	Table 10 caption
+A38:HW-SCA	relevant CWE	CWE:CWE-506	Table 10 Relevant CWEs
+A38:HW-SCA	relevant CWE	CWE:CWE-507	Table 10 Relevant CWEs
+A38:SW-CI	threat to	A38:4.2.2	Table 11 caption
+A38:SW-CI	relevant CWE	CWE:CWE-77	Table 11 Relevant CWEs
+A38:SW-DI	threat to	A38:4.2.2	Table 11 caption
+A38:SW-DI	relevant CWE	CWE:CWE-943	Table 11 Relevant CWEs
+A38:SW-FM	threat to	A38:4.2.2	Table 11 caption
+A38:SW-BD	threat to	A38:4.2.2	Table 11 caption
+A38:SW-BO	threat to	A38:4.2.2	Table 11 caption
+A38:SW-BO	relevant CWE	CWE:CWE-119	Table 11 Relevant CWEs
+A38:SW-MI	threat to	A38:4.2.2	Table 11 caption
+A38:SW-SCA	threat to	A38:4.2.2	Table 11 caption
+A38:SW-SCA	relevant CWE	CWE:CWE-506	Table 11 Relevant CWEs
+A38:SW-SCA	relevant CWE	CWE:CWE-507	Table 11 Relevant CWEs
+A38:GCS-RA	threat to	A38:4.2.3	Table 12 caption
+A38:GCS-RA	relevant CWE	CWE:CWE-506	Table 12 Relevant CWEs
+A38:GCS-RA	relevant CWE	CWE:CWE-507	Table 12 Relevant CWEs
+A38:GCS-FQA	threat to	A38:4.2.3	Table 12 caption
+A38:GCS-FQA	relevant CWE	CWE:CWE-506	Table 12 Relevant CWEs
+A38:GCS-FQA	relevant CWE	CWE:CWE-507	Table 12 Relevant CWEs
+A38:GCS-FQA	relevant CWE	CWE:CWE-511	Table 12 Relevant CWEs
+A38:GCS-DE	threat to	A38:4.2.3	Table 12 caption
+A38:GCS-DE	relevant CWE	CWE:CWE-506	Table 12 Relevant CWEs
+A38:GCS-DE	relevant CWE	CWE:CWE-507	Table 12 Relevant CWEs
+A38:GCS-DE	relevant CWE	CWE:CWE-512	Table 12 Relevant CWEs
+A38:GCS-PB	threat to	A38:4.2.3	Table 12 caption
+A38:GCS-PB	relevant CWE	CWE:CWE-328	Table 12 Relevant CWEs
+A38:GCS-PB	relevant CWE	CWE:CWE-261	Table 12 Relevant CWEs
+A38:GCS-PB	relevant CWE	CWE:CWE-693	Table 12 Relevant CWEs
+A38:GCS-RE	threat to	A38:4.2.3	Table 12 caption
+A38:GCS-RE	relevant CWE	CWE:CWE-318	Table 12 Relevant CWEs
+A38:GCS-RE	relevant CWE	CWE:CWE-656	Table 12 Relevant CWEs
+A38:GCS-RE	relevant CWE	CWE:CWE-615	Table 12 Relevant CWEs
+A38:GCS-SE	threat to	A38:4.2.3	Table 12 caption
+A38:GCS-SE	relevant CWE	CWE:CWE-359	Table 12 Relevant CWEs
+A38:GCS-SE	relevant CWE	CWE:CWE-640	Table 12 Relevant CWEs
+A38:NL-BH/GH	threat to	A38:4.2.4	Table 13 caption
+A38:NL-BH/GH	relevant CWE	CWE:CWE-284	Table 13 Relevant CWEs
+A38:NL-BH/GH	relevant CWE	CWE:CWE-290	Table 13 Relevant CWEs
+A38:NL-BH/GH	relevant CWE	CWE:CWE-400	Table 13 Relevant CWEs
+A38:NL-BH/GH	relevant CWE	CWE:CWE-406	Table 13 Relevant CWEs
+A38:NL-W	threat to	A38:4.2.4	Table 13 caption
+A38:NL-W	relevant CWE	CWE:CWE-284	Table 13 Relevant CWEs
+A38:NL-W	relevant CWE	CWE:CWE-290	Table 13 Relevant CWEs
+A38:NL-W	relevant CWE	CWE:CWE-300	Table 13 Relevant CWEs
+A38:NL-Syb	threat to	A38:4.2.4	Table 13 caption
+A38:NL-Syb	relevant CWE	CWE:CWE-284	Table 13 Relevant CWEs
+A38:NL-Syb	relevant CWE	CWE:CWE-290	Table 13 Relevant CWEs
+A38:NL-Syb	relevant CWE	CWE:CWE-300	Table 13 Relevant CWEs
+A38:NL-Syb	relevant CWE	CWE:CWE-694	Table 13 Relevant CWEs
+A38:NL-Sink	threat to	A38:4.2.4	Table 13 caption
+A38:NL-Sink	relevant CWE	CWE:CWE-284	Table 13 Relevant CWEs
+A38:NL-Sink	relevant CWE	CWE:CWE-290	Table 13 Relevant CWEs
+A38:NL-Sink	relevant CWE	CWE:CWE-300	Table 13 Relevant CWEs
+A38:NL-RFJam	threat to	A38:4.2.4	Table 13 caption
+A38:NL-RFJam	relevant CWE	CWE:CWE-400	Table 13 Relevant CWEs
+A38:NL-RFJam	relevant CWE	CWE:CWE-406	Table 13 Relevant CWEs
+A38:NL-PBJam	threat to	A38:4.2.4	Table 13 caption
+A38:NL-PBJam	relevant CWE	CWE:CWE-400	Table 13 Relevant CWEs
+A38:NL-PBJam	relevant CWE	CWE:CWE-406	Table 13 Relevant CWEs
+A38:NL-D	threat to	A38:4.2.4	Table 13 caption
+A38:NL-D	relevant CWE	CWE:CWE-284	Table 13 Relevant CWEs
+A38:NL-D	relevant CWE	CWE:CWE-290	Table 13 Relevant CWEs
+A38:NL-D	relevant CWE	CWE:CWE-276	Table 13 Relevant CWEs
+A38:NL-PS/A	threat to	A38:4.2.4	Table 13 caption
+A38:NL-PS/A	relevant CWE	CWE:CWE-300	Table 13 Relevant CWEs
+A38:NL-PS/A	relevant CWE	CWE:CWE-319	Table 13 Relevant CWEs
+A38:NL-PS/A	relevant CWE	CWE:CWE-497	Table 13 Relevant CWEs
+A38:NL-PS/A	relevant CWE	CWE:CWE-523	Table 13 Relevant CWEs
+A38:NL-PB	threat to	A38:4.2.4	Table 13 caption
+A38:NL-PB	relevant CWE	CWE:CWE-259	Table 13 Relevant CWEs
+A38:NL-PB	relevant CWE	CWE:CWE-327	Table 13 Relevant CWEs
+A38:NL-PB	relevant CWE	CWE:CWE-522	Table 13 Relevant CWEs
+A38:NL-PB	relevant CWE	CWE:CWE-759	Table 13 Relevant CWEs
+A38:NL-PB	relevant CWE	CWE:CWE-760	Table 13 Relevant CWEs
+A38:NL-PB	relevant CWE	CWE:CWE-261	Table 13 Relevant CWEs
+A38:NL-PB	relevant CWE	CWE:CWE-328	Table 13 Relevant CWEs
+A38:NL-PB	relevant CWE	CWE:CWE-521	Table 13 Relevant CWEs
+A38:NL-PitM	threat to	A38:4.2.4	Table 13 caption
+A38:NL-PitM	relevant CWE	CWE:CWE-284	Table 13 Relevant CWEs
+A38:NL-PitM	relevant CWE	CWE:CWE-290	Table 13 Relevant CWEs
+A38:NL-PitM	relevant CWE	CWE:CWE-300	Table 13 Relevant CWEs
+A38:NL-PitM	relevant CWE	CWE:CWE-940	Table 13 Relevant CWEs
+A38:NL-CJ	threat to	A38:4.2.4	Table 13 caption
+A38:NL-CJ	relevant CWE	CWE:CWE-77	Table 13 Relevant CWEs
+A38:NL-CJ	relevant CWE	CWE:CWE-78	Table 13 Relevant CWEs
+A38:NL-M	threat to	A38:4.2.4	Table 13 caption
+A38:NL-M	relevant CWE	CWE:CWE-290	Table 13 Relevant CWEs
+A38:NL-M	relevant CWE	CWE:CWE-923	Table 13 Relevant CWEs
+A38:NL-M	relevant CWE	CWE:CWE-266	Table 13 Relevant CWEs
+A38:NL-M	relevant CWE	CWE:CWE-287	Table 13 Relevant CWEs
+A38:NL-ReplayA	threat to	A38:4.2.4	Table 13 caption
+A38:NL-ReplayA	relevant CWE	CWE:CWE-294	Table 13 Relevant CWEs
+A38:NL-ReplayA	relevant CWE	CWE:CWE-290	Table 13 Relevant CWEs
+A38:NL-RelayA	threat to	A38:4.2.4	Table 13 caption
+A38:NL-RelayA	relevant CWE	CWE:CWE-294	Table 13 Relevant CWEs
+A38:NL-RelayA	relevant CWE	CWE:CWE-290	Table 13 Relevant CWEs
+A38:NL-F	threat to	A38:4.2.4	Table 13 caption
+A38:NL-F	relevant CWE	CWE:CWE-119	Table 13 Relevant CWEs
+A38:NL-F	relevant CWE	CWE:CWE-682	Table 13 Relevant CWEs
+A38:NL-F	relevant CWE	CWE:CWE-665	Table 13 Relevant CWEs
+A38:NL-F	relevant CWE	CWE:CWE-707	Table 13 Relevant CWEs
+A38:NL-F	relevant CWE	CWE:CWE-691	Table 13 Relevant CWEs
+A38:SRV-DL	threat to	A38:4.2.5	Table 14 caption
+A38:SRV-DL	relevant CWE	CWE:CWE-284	Table 14 Relevant CWEs
+A38:SRV-DL	relevant CWE	CWE:CWE-922	Table 14 Relevant CWEs
+A38:SRV-PIL	threat to	A38:4.2.5	Table 14 caption
+A38:SRV-PIL	relevant CWE	CWE:CWE-284	Table 14 Relevant CWEs
+A38:SRV-PIL	relevant CWE	CWE:CWE-922	Table 14 Relevant CWEs
+A38:SRV-LL	threat to	A38:4.2.5	Table 14 caption
+A38:SRV-LL	relevant CWE	CWE:CWE-284	Table 14 Relevant CWEs
+A38:SRV-LL	relevant CWE	CWE:CWE-922	Table 14 Relevant CWEs
+A38:HW-S/GPS	labeled with the hardware component	A38:HW/GPS	Table 10 Method of Attack
+A38:HW-S/OS	labeled with the hardware component	A38:HW/Other Sensors	Table 10 Method of Attack
+A38:HW-S/ADSB-ID	labeled with the hardware component	A38:HW/ADS-B, Remote ID	Table 10 Method of Attack
+A38:HW-S/ADSB-ID#2	labeled with the hardware component	A38:HW/Actuator	Table 10 Method of Attack
+A38:HW-J/GPS	labeled with the hardware component	A38:HW/GPS	Table 10 Method of Attack
+A38:HW-J/OS	labeled with the hardware component	A38:HW/Other Sensors	Table 10 Method of Attack
+A38:HW-J/ADSB-ID	labeled with the hardware component	A38:HW/ADS-B, Remote ID	Table 10 Method of Attack
+A38:HW-J/A	labeled with the hardware component	A38:HW/Actuator	Table 10 Method of Attack
+A38:T22/HW-S/*	mitigation strategy for	A38:HW-S	Table 22 Attack Reference
+A38:T22/HW-J/*	mitigation strategy for	A38:HW-J	Table 22 Attack Reference
+A38:T22/HW-FF	mitigation strategy for	A38:HW-FF	Table 22 Attack Reference
+A38:T22/HW-SCA	mitigation strategy for	A38:HW-SCA	Table 22 Attack Reference
+A38:T22/SW-CI	mitigation strategy for	A38:SW-CI	Table 22 Attack Reference
+A38:T22/SW-DI	mitigation strategy for	A38:SW-DI	Table 22 Attack Reference
+A38:T22/SW-FM	mitigation strategy for	A38:SW-FM	Table 22 Attack Reference
+A38:T22/SW-BD	mitigation strategy for	A38:SW-BD	Table 22 Attack Reference
+A38:T22/SW-BO	mitigation strategy for	A38:SW-BO	Table 22 Attack Reference
+A38:T22/SW-MI	mitigation strategy for	A38:SW-MI	Table 22 Attack Reference
+A38:T22/GCS-RA	mitigation strategy for	A38:GCS-RA	Table 22 Attack Reference
+A38:T22/GCS-FQA	mitigation strategy for	A38:GCS-FQA	Table 22 Attack Reference
+A38:T22/GCS-DE	mitigation strategy for	A38:GCS-DE	Table 22 Attack Reference
+A38:T22/GCS-PB	mitigation strategy for	A38:GCS-PB	Table 22 Attack Reference
+A38:T22/GCS-RE	mitigation strategy for	A38:GCS-RE	Table 22 Attack Reference
+A38:T22/GCS-SE	mitigation strategy for	A38:GCS-SE	Table 22 Attack Reference
+A38:T22/NL-BH/GH	mitigation strategy for	A38:NL-BH/GH	Table 22 Attack Reference
+A38:T22/NL-Syb	mitigation strategy for	A38:NL-Syb	Table 22 Attack Reference
+A38:T22/NL-Sink	mitigation strategy for	A38:NL-Sink	Table 22 Attack Reference
+A38:T22/NL-D	mitigation strategy for	A38:NL-D	Table 22 Attack Reference
+A38:T22/NL-PS/A	mitigation strategy for	A38:NL-PS/A	Table 22 Attack Reference
+A38:T22/NL-PB	mitigation strategy for	A38:NL-PB	Table 22 Attack Reference
+A38:T22/NL-PitM	mitigation strategy for	A38:NL-PitM	Table 22 Attack Reference
+A38:T22/NL-M	mitigation strategy for	A38:NL-M	Table 22 Attack Reference
+A38:T22/NL-ReplayA	mitigation strategy for	A38:NL-ReplayA	Table 22 Attack Reference
+A38:T22/NL-RelayA	mitigation strategy for	A38:NL-RelayA	Table 22 Attack Reference
+A38:T22/NL-F	mitigation strategy for	A38:NL-F	Table 22 Attack Reference
+A38:T22/SRV-PIL	mitigation strategy for	A38:SRV-PIL	Table 22 Attack Reference
+A38:T22/HW-SCA	similar mitigation strategy for	A38:SW-SCA	"Table 22 row SW-SCA: ""Similar to HW-SCA"""
+A38:T22/HW-J/*	similar mitigation strategy for	A38:NL-RFJam	"Table 22 row NL-RFJam: ""Similar to HW-J/*"""
+A38:T22/HW-J/*	similar mitigation strategy for	A38:NL-PBJam	"Table 22 row NL-PBJam: ""Similar to HW-J/*"""
+A38:T22/SW-CI	similar mitigation strategy for	A38:NL-CJ	"Table 22 row NL-CJ: ""Similar to SW-CI"""
+A38:T22/GCS-DE	similar mitigation strategy for	A38:SRV-DL	"Table 22 row SRV-DL: ""Similar to GCS-DE"""
+A38:T22/GCS-DE	similar mitigation strategy for	A38:SRV-LL	"Table 22 row SRV-LL: ""Similar to GCS-DE"""
+A38:6.1.1/1	protects	A38:4.2.1	§6.1.1 heading
+A38:6.1.1/2	protects	A38:4.2.1	§6.1.1 heading
+A38:6.1.1/3	protects	A38:4.2.1	§6.1.1 heading
+A38:6.1.1/4	protects	A38:4.2.1	§6.1.1 heading
+A38:6.1.1/5	protects	A38:4.2.1	§6.1.1 heading
+A38:6.1.2/1	protects	A38:4.2.2	§6.1.2 heading
+A38:6.1.2/2	protects	A38:4.2.2	§6.1.2 heading
+A38:6.1.2/3	protects	A38:4.2.2	§6.1.2 heading
+A38:6.1.2/4	protects	A38:4.2.2	§6.1.2 heading
+A38:6.1.3/1	protects	A38:4.2.3	§6.1.3 heading
+A38:6.1.3/2	protects	A38:4.2.3	§6.1.3 heading
+A38:6.1.3/3	protects	A38:4.2.3	§6.1.3 heading
+A38:6.1.4/1	protects	A38:4.2.4	§6.1.4 heading
+A38:6.1.4/2	protects	A38:4.2.4	§6.1.4 heading
+A38:6.1.4/3	protects	A38:4.2.4	§6.1.4 heading
+A38:6.1.4/4	protects	A38:4.2.4	§6.1.4 heading
+A38:6.1.4/5	protects	A38:4.2.4	§6.1.4 heading
+A38:6.1.4/6	protects	A38:4.2.4	§6.1.4 heading
+A38:6.1.5/1	protects	A38:4.2.5	§6.1.5 heading
+A38:6.1.5/2	protects	A38:4.2.5	§6.1.5 heading
+NASA-UAM:V.B	safeguard for	NASA-UAM:III.B	§V.B names the threat
+NASA-UAM:V.B	safeguard for	NASA-UAM:III.D	§V.B names the threat
+NASA-UAM:V.C	safeguard for	NASA-UAM:III.C	§V.C names the threat
+NASA-UAM:V.D	safeguard for	NASA-UAM:III.D	§V.D names the threat

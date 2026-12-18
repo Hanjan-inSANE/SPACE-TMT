@@ -1,0 +1,120 @@
+{
+ "A38 captions of Tables 10-14 against the §4.2 component names": {
+  "10": [
+   "UAV Hardware"
+  ],
+  "11": [
+   "UAV Software"
+  ],
+  "12": [
+   "Ground Control Station (GCS)"
+  ],
+  "13": [
+   "Network/Communication Link"
+  ],
+  "14": [
+   "Server/Cloud"
+  ]
+ },
+ "A38 rows of Tables 10-14": {
+  "10": 10,
+  "11": 7,
+  "12": 6,
+  "13": 15,
+  "14": 3
+ },
+ "A38 attack references written more than once": {
+  "HW-S/ADSB-ID": [
+   "A38:HW-S/ADSB-ID",
+   "A38:HW-S/ADSB-ID#2"
+  ]
+ },
+ "A38 Table 22 references cut short, read as the one attack reference they begin": {
+  "NL-RFJa": "NL-RFJam",
+  "NL-PBJa": "NL-PBJam"
+ },
+ "A38 Table 22 \"Similar to\" references that name no strategy row": [
+  "NL-W -> NL-BL/GH"
+ ],
+ "A38 line-break joins": [
+  "(ICSA-19-|015-01)",
+  "(RF)-|based",
+  "800-|123",
+  "800-|147",
+  "800-|161",
+  "800-|189",
+  "800-|193",
+  "800-|218",
+  "800-|44",
+  "800-|53",
+  "800-|63-3",
+  "800-|83",
+  "800-|95,",
+  "Application/|Software",
+  "Application/|hardcoded",
+  "CVE-|2017-12819",
+  "CYBERSECU|RITY",
+  "De-|authentication",
+  "Modificati|on",
+  "Person-In-The-|Middle",
+  "RF-|based",
+  "Vulnerabilitie|s",
+  "ad-|hoc",
+  "attack-|pattern",
+  "behavior-|specification-based",
+  "cloud/third-|party",
+  "cyber-|security",
+  "denial-of-|service",
+  "denial-of-|service.",
+  "software-|level",
+  "wide-|ranging"
+ ],
+ "MITRE-OG0067 list items": 10,
+ "items": {
+  "rows": 118,
+  "by_report_and_type": {
+   "A38 TTP": 43,
+   "A38 asset": 9,
+   "A38 mitigation": 48,
+   "MITRE-OG0067 mitigation": 10,
+   "NASA-UAM TTP": 4,
+   "NASA-UAM mitigation": 4
+  },
+  "by_level": {
+   "A38 attack": 35,
+   "A38 attack on a component": 8,
+   "A38 component category": 5,
+   "A38 defense strategy": 20,
+   "A38 hardware component": 4,
+   "A38 mitigation strategy": 28,
+   "MITRE-OG0067 mitigation": 10,
+   "NASA-UAM safeguard": 4,
+   "NASA-UAM threat": 4
+  },
+  "empty characteristics": []
+ },
+ "links": {
+  "rows": 204,
+  "by_relation": {
+   "labeled with the hardware component": 8,
+   "mitigation strategy for": 28,
+   "protects": 20,
+   "relevant CWE": 97,
+   "safeguard for": 4,
+   "similar mitigation strategy for": 6,
+   "threat to": 41
+  },
+  "CWE entries named that element.tsv does not have": []
+ },
+ "candidates": {
+  "characteristics of the row with the same name": 16,
+  "item": 118,
+  "not a unit": 41,
+  "place not read": 8
+ },
+ "sha256": {
+  "uas_item.tsv": "b6c34becb7fc027dd77db5ba04c071c50185ecb59615147ed5797d203907f0fe",
+  "uas_link.tsv": "e1e0d72601dc3e3bd64a0981afa66b4cfdc66d67ada7f1728589596364740004",
+  "uas_candidate.tsv": "bd0f9aac173a2b249161747c01c889d483492dae6b0d50a465a61063fb27fe6d"
+ }
+}

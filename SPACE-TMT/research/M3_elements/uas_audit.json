@@ -1,0 +1,25 @@
+{
+ "checks": {
+  "1 designations and own IDs written in the report": {
+   "rebuilt": 118,
+   "equal": 118,
+   "in_file": 118
+  },
+  "2 relevant-CWE links, rebuilt from the text after each reference": {
+   "rebuilt": 95,
+   "equal": 95,
+   "in_file": 95
+  },
+  "3 attack references of Tables 10-14 that are items": {
+   "rebuilt": 40,
+   "equal": 40,
+   "in_file": 40
+  },
+  "4 Table 22 strategies written after their reference": {
+   "rebuilt": 28,
+   "equal": 28,
+   "in_file": 28
+  }
+ },
+ "all_equal": true
+}

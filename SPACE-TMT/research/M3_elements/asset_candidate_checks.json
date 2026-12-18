@@ -1,0 +1,419 @@
+{
+ "model": "sentence-transformers/all-mpnet-base-v2",
+ "K": 4,
+ "reference_links": [
+  {
+   "link": "E046#9",
+   "attack": "ATTACK:A0001",
+   "attack_status": "current",
+   "predicate": "rdfs:isDefinedBy",
+   "d3fend": "D3FEND:OTEngineeringWorkstation",
+   "rank_of_d3fend_end": 2,
+   "same_last_word": true
+  },
+  {
+   "link": "E108#9",
+   "attack": "ATTACK:A0009",
+   "attack_status": "current",
+   "predicate": "rdfs:seeAlso",
+   "d3fend": "D3FEND:DataAcquisitionAgent",
+   "rank_of_d3fend_end": 94,
+   "same_last_word": false
+  },
+  {
+   "link": "E108#10",
+   "attack": "ATTACK:A0009",
+   "attack_status": "current",
+   "predicate": "rdfs:seeAlso",
+   "d3fend": "D3FEND:DataAcquisitionUnit",
+   "rank_of_d3fend_end": 5,
+   "same_last_word": false
+  },
+  {
+   "link": "E047#9",
+   "attack": "ATTACK:DS0002",
+   "attack_status": "deprecated",
+   "predicate": "d3f:exactly",
+   "d3fend": "D3FEND:UserAccount",
+   "rank_of_d3fend_end": 1,
+   "same_last_word": true
+  },
+  {
+   "link": "E047#10",
+   "attack": "ATTACK:DS0003",
+   "attack_status": "deprecated",
+   "predicate": "d3f:exactly",
+   "d3fend": "D3FEND:ScheduledJob",
+   "rank_of_d3fend_end": 2,
+   "same_last_word": true
+  },
+  {
+   "link": "E047#11",
+   "attack": "ATTACK:DS0004",
+   "attack_status": "deprecated",
+   "predicate": "d3f:narrower",
+   "d3fend": "D3FEND:FileHash",
+   "rank_of_d3fend_end": 280,
+   "same_last_word": false
+  },
+  {
+   "link": "E047#12",
+   "attack": "ATTACK:DS0004",
+   "attack_status": "deprecated",
+   "predicate": "d3f:narrower",
+   "d3fend": "D3FEND:ImageCodeSegment",
+   "rank_of_d3fend_end": 231,
+   "same_last_word": false
+  },
+  {
+   "link": "E047#13",
+   "attack": "ATTACK:DS0007",
+   "attack_status": "deprecated",
+   "predicate": "d3f:exactly",
+   "d3fend": "D3FEND:VMImage",
+   "rank_of_d3fend_end": 4,
+   "same_last_word": true
+  },
+  {
+   "link": "E047#14",
+   "attack": "ATTACK:DS0009",
+   "attack_status": "deprecated",
+   "predicate": "d3f:exactly",
+   "d3fend": "D3FEND:Process",
+   "rank_of_d3fend_end": 1,
+   "same_last_word": true
+  },
+  {
+   "link": "E047#15",
+   "attack": "ATTACK:DS0010",
+   "attack_status": "deprecated",
+   "predicate": "d3f:exactly",
+   "d3fend": "D3FEND:CloudStorage",
+   "rank_of_d3fend_end": 1,
+   "same_last_word": true
+  },
+  {
+   "link": "E047#16",
+   "attack": "ATTACK:DS0015",
+   "attack_status": "deprecated",
+   "predicate": "d3f:broader",
+   "d3fend": "D3FEND:Log",
+   "rank_of_d3fend_end": 8,
+   "same_last_word": true
+  },
+  {
+   "link": "E047#17",
+   "attack": "ATTACK:DS0018",
+   "attack_status": "deprecated",
+   "predicate": "d3f:exactly",
+   "d3fend": "D3FEND:Firewall",
+   "rank_of_d3fend_end": 1,
+   "same_last_word": true
+  },
+  {
+   "link": "E047#18",
+   "attack": "ATTACK:DS0019",
+   "attack_status": "deprecated",
+   "predicate": "d3f:exactly",
+   "d3fend": "D3FEND:ServiceApplicationProcess",
+   "rank_of_d3fend_end": 3,
+   "same_last_word": false
+  },
+  {
+   "link": "E047#19",
+   "attack": "ATTACK:DS0020",
+   "attack_status": "deprecated",
+   "predicate": "d3f:exactly",
+   "d3fend": "D3FEND:VolumeSnapshot",
+   "rank_of_d3fend_end": 1,
+   "same_last_word": true
+  },
+  {
+   "link": "E047#20",
+   "attack": "ATTACK:DS0022",
+   "attack_status": "deprecated",
+   "predicate": "d3f:narrower",
+   "d3fend": "D3FEND:FileSystemMetadata",
+   "rank_of_d3fend_end": 31,
+   "same_last_word": false
+  },
+  {
+   "link": "E047#21",
+   "attack": "ATTACK:DS0023",
+   "attack_status": "deprecated",
+   "predicate": "d3f:exactly",
+   "d3fend": "D3FEND:NamedPipe",
+   "rank_of_d3fend_end": 1,
+   "same_last_word": true
+  },
+  {
+   "link": "E047#22",
+   "attack": "ATTACK:DS0028",
+   "attack_status": "deprecated",
+   "predicate": "d3f:broader",
+   "d3fend": "D3FEND:LoginSession",
+   "rank_of_d3fend_end": 1,
+   "same_last_word": true
+  },
+  {
+   "link": "E047#23",
+   "attack": "ATTACK:DS0029",
+   "attack_status": "deprecated",
+   "predicate": "d3f:exactly",
+   "d3fend": "D3FEND:NetworkTraffic",
+   "rank_of_d3fend_end": 1,
+   "same_last_word": true
+  },
+  {
+   "link": "E047#24",
+   "attack": "ATTACK:DS0036",
+   "attack_status": "deprecated",
+   "predicate": "d3f:exactly",
+   "d3fend": "D3FEND:UserGroup",
+   "rank_of_d3fend_end": 1,
+   "same_last_word": true
+  },
+  {
+   "link": "E047#25",
+   "attack": "ATTACK:DS0039",
+   "attack_status": "deprecated",
+   "predicate": "d3f:exactly",
+   "d3fend": "D3FEND:AssetInventoryAgent",
+   "rank_of_d3fend_end": 3,
+   "same_last_word": false
+  },
+  {
+   "link": "E047#26",
+   "attack": "ATTACK:DS0041",
+   "attack_status": "deprecated",
+   "predicate": "d3f:broader",
+   "d3fend": "D3FEND:CodeAnalyzer",
+   "rank_of_d3fend_end": 98,
+   "same_last_word": false
+  }
+ ],
+ "ground_of_route_c": {
+  "d3fend_generic_relations": 1342,
+  "designations_end_in_the_same_word": 853,
+  "narrower_definition_writes_a_designation_of_the_broader": 298,
+  "either": 911
+ },
+ "entries": {
+  "A38": 9,
+  "AEROGND": 120,
+  "ATTACK": 138,
+  "D3FEND": 1288,
+  "SPARTA": 185
+ },
+ "entries_without_a_definition": {
+  "AEROGND gnd_area": 6,
+  "D3FEND d3f_art": 94,
+  "D3FEND d3f_event": 4
+ },
+ "candidate_rows": 4541,
+ "candidate_pairs": 4380,
+ "rows_by_kb_pair": {
+  "A38 -> AEROGND": 37,
+  "A38 -> ATTACK": 36,
+  "A38 -> D3FEND": 78,
+  "A38 -> SPARTA": 41,
+  "AEROGND -> A38": 3,
+  "AEROGND -> ATTACK": 491,
+  "AEROGND -> D3FEND": 706,
+  "AEROGND -> SPARTA": 565,
+  "ATTACK -> A38": 1,
+  "ATTACK -> AEROGND": 20,
+  "ATTACK -> D3FEND": 777,
+  "ATTACK -> SPARTA": 558,
+  "SPARTA -> A38": 8,
+  "SPARTA -> AEROGND": 113,
+  "SPARTA -> ATTACK": 16,
+  "SPARTA -> D3FEND": 1091
+ },
+ "rows_by_routes": {
+  "a b c": 24,
+  "a c": 4,
+  "b": 3199,
+  "b c": 205,
+  "c": 1109
+ },
+ "pairs_by_routes": {
+  "a b c": 24,
+  "b": 3199,
+  "b c": 205,
+  "c": 952
+ },
+ "ranks_of_pairs_with_an_equal_designation": [
+  {
+   "entry": "A38:HW/Actuator",
+   "candidate": "D3FEND:Actuator",
+   "designation": "actuator",
+   "rank": 1
+  },
+  {
+   "entry": "A38:HW/Actuator",
+   "candidate": "SPARTA:SD-0.0_1.0_9.0_2.0_2.0",
+   "designation": "actuator",
+   "rank": 1
+  },
+  {
+   "entry": "AEROGND:GF:Launch Security Services/Access Control",
+   "candidate": "SPARTA:SD-0.0_1.0_1.0_14.0_9.0",
+   "designation": "access control",
+   "rank": 1
+  },
+  {
+   "entry": "AEROGND:GF:Signal Conditioning/Software Defined Radios (SDRs)",
+   "candidate": "D3FEND:Software-definedRadio",
+   "designation": "software defined radio",
+   "rank": 1
+  },
+  {
+   "entry": "AEROGND:GFG:Data Processing",
+   "candidate": "SPARTA:SD-0.0_1.0_1.0_8.0",
+   "designation": "data processing",
+   "rank": 1
+  },
+  {
+   "entry": "ATTACK:A0007",
+   "candidate": "D3FEND:ControlServer",
+   "designation": "control server",
+   "rank": 1
+  },
+  {
+   "entry": "ATTACK:A0014",
+   "candidate": "D3FEND:Router",
+   "designation": "router",
+   "rank": 1
+  },
+  {
+   "entry": "ATTACK:A0015",
+   "candidate": "D3FEND:Switch",
+   "designation": "switch",
+   "rank": 1
+  },
+  {
+   "entry": "ATTACK:A0016",
+   "candidate": "D3FEND:Firewall",
+   "designation": "firewall",
+   "rank": 1
+  },
+  {
+   "entry": "ATTACK:DC0059",
+   "candidate": "D3FEND:FileMetadata",
+   "designation": "file metadata",
+   "rank": 1
+  },
+  {
+   "entry": "ATTACK:DC0064",
+   "candidate": "SPARTA:SD-0.0_1.0_1.0_4.0",
+   "designation": "command execution",
+   "rank": 1
+  },
+  {
+   "entry": "ATTACK:DC0101",
+   "candidate": "D3FEND:DomainRegistration",
+   "designation": "domain registration",
+   "rank": 1
+  },
+  {
+   "entry": "ATTACK:DC0111",
+   "candidate": "D3FEND:Software",
+   "designation": "software",
+   "rank": 1
+  },
+  {
+   "entry": "SPARTA:SD-0.0",
+   "candidate": "D3FEND:Spacecraft",
+   "designation": "spacecraft",
+   "rank": 1
+  },
+  {
+   "entry": "SPARTA:SD-0.0_1.0_1.0_14.0",
+   "candidate": "D3FEND:OperatingSystem",
+   "designation": "operating system",
+   "rank": 1
+  },
+  {
+   "entry": "SPARTA:SD-0.0_1.0_1.0_14.0_5.0",
+   "candidate": "D3FEND:HardwareDriver",
+   "designation": "device driver",
+   "rank": 1
+  },
+  {
+   "entry": "SPARTA:SD-0.0_1.0_1.0_14.0_9.0",
+   "candidate": "AEROGND:GF:Launch Security Services/Access Control",
+   "designation": "access control",
+   "rank": 5
+  },
+  {
+   "entry": "SPARTA:SD-0.0_1.0_1.0_15.0_4.0",
+   "candidate": "D3FEND:Transmitter",
+   "designation": "transmitter",
+   "rank": 1
+  },
+  {
+   "entry": "SPARTA:SD-0.0_1.0_1.0_15.0_5.0",
+   "candidate": "D3FEND:Receiver",
+   "designation": "receiver",
+   "rank": 1
+  },
+  {
+   "entry": "SPARTA:SD-0.0_1.0_1.0_2.0",
+   "candidate": "D3FEND:FlightSoftware",
+   "designation": "flight software",
+   "rank": 1
+  },
+  {
+   "entry": "SPARTA:SD-0.0_1.0_1.0_4.0",
+   "candidate": "ATTACK:DC0064",
+   "designation": "command execution",
+   "rank": 1
+  },
+  {
+   "entry": "SPARTA:SD-0.0_1.0_1.0_7.0_6.0",
+   "candidate": "D3FEND:SafeMode",
+   "designation": "safe mode",
+   "rank": 2
+  },
+  {
+   "entry": "SPARTA:SD-0.0_1.0_1.0_8.0",
+   "candidate": "AEROGND:GFG:Data Processing",
+   "designation": "data processing",
+   "rank": 1
+  },
+  {
+   "entry": "SPARTA:SD-0.0_1.0_5.0_1.0_3.0",
+   "candidate": "D3FEND:PowerSupply",
+   "designation": "power supply",
+   "rank": 1
+  },
+  {
+   "entry": "SPARTA:SD-0.0_1.0_9.0_2.0_2.0",
+   "candidate": "A38:HW/Actuator",
+   "designation": "actuator",
+   "rank": 1
+  },
+  {
+   "entry": "SPARTA:SD-0.0_1.0_9.0_2.0_2.0",
+   "candidate": "D3FEND:Actuator",
+   "designation": "actuator",
+   "rank": 1
+  },
+  {
+   "entry": "SPARTA:SD-0.0_1.0_9.0_3.0_1.0",
+   "candidate": "D3FEND:AtomicClock",
+   "designation": "atomic clock",
+   "rank": 1
+  },
+  {
+   "entry": "SPARTA:SD-0.0_3.0_4.0",
+   "candidate": "D3FEND:ProximitySensor",
+   "designation": "proximity sensor",
+   "rank": 2
+  }
+ ],
+ "sha256": {
+  "asset_candidate.tsv": "9d1ec578f86761bb7e6d0ffc10d55d326c8013b7bd84b53e8e7455b0c3e92971"
+ }
+}

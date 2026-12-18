@@ -1,0 +1,16 @@
+{
+  "counts": {
+    "CAPEC_added": 613,
+    "SPACESHIELD_added": 232,
+    "ATTACK_replaced": 2457,
+    "ATTACK_added": 18,
+    "ESTM_joined": 227,
+    "SPARTA_joined": 316,
+    "AERO_joined": 44,
+    "CWE_joined": 1046,
+    "typed_individuals": 53,
+    "physical_class": 1
+  },
+  "stix_records": 3460,
+  "sha256": "02fc59f86eaea3986e59d5fa114fc657f92f374e02823fbe677b81d4e79d88df"
+}

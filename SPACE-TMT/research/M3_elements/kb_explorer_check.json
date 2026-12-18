@@ -1,0 +1,45 @@
+{
+ "checks": {
+  "entries (id, name, type, kind, status, level)": {
+   "in_tables": 18634,
+   "in_page": 18634,
+   "equal": 18634
+  },
+  "published links (id, subject, object, relation as written, predicate)": {
+   "in_tables": 108853,
+   "in_page": 108853,
+   "equal": 108853
+  },
+  "stage-1 links (id, subject, object, via, both published links)": {
+   "in_tables": 803374,
+   "in_page": 803374,
+   "equal": 803374
+  },
+  "stage-2 links (all columns shown)": {
+   "in_tables": 29644,
+   "in_page": 29644,
+   "equal": 29644
+  },
+  "stage-2 fields": {
+   "in_tables": 2682,
+   "in_page": 2682,
+   "equal": 2682
+  },
+  "values written inside entries": {
+   "in_tables": 5084,
+   "in_page": 5084,
+   "equal": 5084
+  },
+  "links of every entry as the page finds them (entry, other entry, published, stage 1, stage 2)": {
+   "in_tables": 485598,
+   "in_page": 485598,
+   "equal": 485598
+  },
+  "page errors": {
+   "in_tables": 0,
+   "in_page": 0,
+   "equal": 0
+  }
+ },
+ "all_equal": true
+}

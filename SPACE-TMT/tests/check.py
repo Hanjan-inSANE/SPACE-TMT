@@ -1,0 +1,196 @@
+"""Check the release offline with Python and Node.js. No browser is launched."""
+import json
+import hashlib
+import re
+import subprocess
+import sys
+import threading
+from unittest.mock import patch
+from http.client import HTTPConnection
+from pathlib import Path
+from xml.etree import ElementTree as ET
+
+ROOT = Path(__file__).resolve().parents[1]
+WEB = ROOT / "web"
+sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "tests"))
+sys.dont_write_bytecode = True
+import server
+import relationships
+import nvd
+
+
+def read(name):
+    return json.loads((WEB / name).read_bytes())
+
+
+def check_library():
+    build=json.loads((ROOT/'build.json').read_bytes())
+    assert set(build['catalogs'])=={'catalog.json','threat_catalog.json'}
+    for name,digest in build['catalogs'].items():
+        assert hashlib.sha256((WEB/'kb'/name).read_bytes()).hexdigest()==digest, 'Unverified library change: '+name
+    catalog = read("kb/catalog.json")
+    stencils = {s["stencil_id"]: s for s in catalog["stencils"]}
+    records = read("kb/threat_catalog.json")["threats"]
+    threats = {t["threat_id"]: t for t in records}
+    sources = {s["source_object"]: s for s in catalog["sources"]}
+    sources.update(read("object_name_index.json"))
+    counts = build.get("counts", {"stencils": 210, "threats": 185, "branches": 850})
+    assert len(stencils) == len(catalog["stencils"]) == counts["stencils"] > 0
+    assert len(threats) == len(records) == len({t["name"] for t in records}) == counts["threats"] > 0
+    assert sum(len(t["conditions"]) for t in records) == counts["branches"] > 0
+    assert all(o["name"].strip() for o in sources.values())
+    references = set()
+    for key, threat in threats.items():
+        assert any(e['asset']==threat['basis']['asset'] and e['ttp']==threat['basis']['id'] for e in threat['evidence'])
+        assert re.fullmatch("[a-z0-9]+(-[a-z0-9]+)*", key), key
+        peer = threats[threat["compare_with"]["id"]]
+        assert peer != threat and peer["name"] == threat["compare_with"]["name"]
+        assert peer["mechanism"] == threat["compare_with"]["mechanism"]
+        assert threat["conditions"] and set(threat["target_stencil_ids"]) <= stencils.keys()
+        references.update(threat["source_ttp_ids"] + threat["target_asset_ids"])
+        references.update([threat["basis"]["id"], threat["basis"]["asset"]])
+        for group in threat["related_context"].values():
+            for item in group:
+                references.update([item["object_id"], item["ttp"]])
+    assert threats["unauthorized-file-read"]["name"] == "Unauthorized file read"
+    mappings = read("tmt_map.json")
+    assert set(mappings["tmt_ids"]) == stencils.keys()
+    assert len(set(mappings["tmt_ids"].values())) == len(stencils)
+    template = ET.parse(WEB / "SPACE_CURRENT.tb7").getroot()
+    standard = {x.findtext("ID"): x for x in template.find("StandardElements")}
+    assert len(standard) == len(stencils) - 1
+    fields = choices = 0
+    for sid, s in stencils.items():
+        references.update(s["role_sources"] + s["source_objects"] + [s["basis"]["id"]])
+        assert set(s["attributes"]) == s["property_info"].keys() == s["attribute_evidence"].keys()
+        for key, data in s["attribute_evidence"].items():
+            assert s["property_info"][key]["meaning"].strip()
+            references.update(data["refs"])
+            for refs in data["values"].values():
+                references.update(refs)
+        if s["dfd_type"] == "TRUST BOUNDARY":
+            assert mappings["tmt_ids"][sid] == mappings["generic_ids"]["TRUST BOUNDARY"]
+            continue
+        native = standard[mappings["tmt_ids"][sid]]
+        assert native.findtext("Name") == s["name"]
+        assert native.findtext("Description") == s["description"]
+        assert native.findtext("ParentElement") == mappings["generic_ids"][s["dfd_type"]]
+        props = {a.findtext("DisplayName"): [v.text for v in a.find("AttributeValues")]
+                 for a in native.find("Attributes")}
+        assert props.pop("Canonical stencil ID") == [sid]
+        props.pop("KB source object IDs")
+        assert props.keys() == s["attributes"].keys()
+        for key, domain in s["attributes"].items():
+            fields += 1
+            values = domain.split("|")
+            choices += len(values)
+            assert len(values) == len(set(values))
+            prefix = [] if key in s["fixed"] else ["Not Selected"]
+            assert props[key] == prefix + values, (sid, key)
+    assert not (references - sources.keys()), references - sources.keys()
+    print(f"Library OK: {len(stencils)} stencils, {fields} properties, {choices} values, "
+          f"{len(threats)} threats, {len(references)} source references")
+
+
+class QuietHandler(server.Handler):
+    def log_message(self, *args):
+        pass
+
+
+def check_server():
+    with server.ThreadingHTTPServer(("127.0.0.1", 0), QuietHandler) as http:
+        thread = threading.Thread(target=http.serve_forever, daemon=True)
+        thread.start()
+
+        def request(path, payload=None, status=200):
+            client = HTTPConnection(*http.server_address, timeout=15)
+            try:
+                client.request("POST" if payload is not None else "GET", path, payload,
+                               {"Content-Type": "application/json"} if payload is not None else {})
+                response = client.getresponse()
+                data = response.read()
+                assert response.status == status, (path, response.status, data[:120])
+                if path.endswith(".mjs"):
+                    assert "javascript" in response.getheader("Content-Type")
+                return data
+            finally:
+                client.close()
+
+        try:
+            assert request("/") == (WEB / "index.html").read_bytes()
+            for f in WEB.rglob("*"):
+                if f.is_file():
+                    assert request("/" + f.relative_to(WEB).as_posix()) == f.read_bytes()
+            for path in ("/server.py", "/resources/model_skeleton.xml", "/kb/"):
+                request(path, status=404)
+            model = {"name": "Export check", **relationships.valid}
+            for index, item in enumerate(model["nodes"] + model["edges"]):
+                item["attrs"]["product"] = f"Test product {index} & edition"
+            body = request("/api/export/tm7", json.dumps(model).encode())
+            doc = ET.fromstring(body)
+            assert doc.tag.endswith("ThreatModel")
+            assert len(doc.find(".//{*}StandardElements")) == len(server.CATALOG["stencils"]) - 1
+            # The template reserves an object ID beyond the first 64 diagram items.
+            large = {"nodes": [relationships.node("P.computing", x) for x in range(0, 2000, 20)],
+                     "edges": []}
+            exported = ET.fromstring(request("/api/export/tm7", json.dumps(large).encode()))
+            serials = [elem.get(server.q(server.SER, "Id")) for elem in exported.iter()]
+            serials = [value for value in serials if value is not None]
+            assert len(serials) >= len(large["nodes"]) + 2
+            assert len(serials) == len(set(serials)), "Duplicate MS-TMT serialization ID"
+            for element in model["nodes"] + model["edges"]:
+                assert element["id"].encode() in body
+                assert element["name"] in set(doc.itertext())
+                assert element["attrs"]["product"] in set(doc.itertext())
+            for query in [{"product": "", "count": 5}, {"product": "Windows 7", "count": 21},
+                          {"product": 123, "count": 1}, {"product": "test", "count": True}]:
+                request("/api/cves", json.dumps(query).encode(), 400)
+            def record(number, description, product=None):
+                cve = {"id": f"CVE-2024-{number}", "descriptions": [{"lang": "en", "value": description}]}
+                cve["published"] = "2024-01-01T08:00:00.000"
+                if product:
+                    cve["configurations"] = [{"nodes": [{"cpeMatch": [{
+                        "vulnerable": True, "criteria": f"cpe:2.3:o:vendor:{product}:*:*:*:*:*:*:*:*"
+                    }]}]}]
+                return {"cve": cve}
+            results = [record(1001, "A tool runs on Windows 7."), record(1002, "Windows 70 issue"),
+                       record(1003, "An affected operating system.", "windows_7")]
+            results[0]["cve"]["published"] = "2024-01-01T18:00:00.000"
+            results[2]["cve"]["lastModified"] = "2026-01-01T20:00:00.000"
+            with patch.object(nvd, "fetch", return_value={"vulnerabilities": results, "totalResults": 3}) as fetch:
+                for count in (1, 4):
+                    query = json.dumps({"product": "Windows 7", "count": count}).encode()
+                    result = json.loads(request("/api/cves", query))
+                    assert [item["id"] for item in result["items"]] == ["CVE-2024-1001", "CVE-2024-1003"][:count]
+                fetch.assert_called_once_with("Windows 7", True)
+            def paged(product, exact, start=0, size=100):
+                page = []
+                for offset in range(start, start + size):
+                    item = record(2000 + offset, "Example OS")
+                    item["cve"]["published"] = f"2025-02-01T{offset // 3600:02}:{offset // 60 % 60:02}:{offset % 60:02}.000"
+                    page.append(item)
+                return {"totalResults": 2450, "vulnerabilities": page}
+            with patch.object(nvd, "fetch", side_effect=paged):
+                ids = [item["id"] for item in nvd.search("Example OS")["items"]]
+                assert ids == [f"CVE-2024-{i}" for i in range(4449, 4444, -1)]
+            for bad in (b"[]", b"{}", b"{", b'{"nodes":[null],"edges":[]}'):
+                request("/api/export/tm7", bad, 400)
+        finally:
+            http.shutdown()
+            thread.join()
+    print("Local HTTP and MS-TMT XML export OK")
+
+
+if __name__ == "__main__":
+    if not __debug__:
+        sys.exit("Run checks without Python optimization.")
+    for f in WEB.rglob("*"):
+        if f.is_file():
+            text = f.read_text(encoding="utf8")
+            assert not re.search(r"[\uac00-\ud7a3]|\bK-[a-f0-9]{16}\b|[A-Za-z]:[\\/]Users[\\/]", text), f
+    check_library()
+    check_server()
+    for test in sorted((ROOT / "tests").glob("*.mjs")):
+        subprocess.run(["node", str(test)], check=True, cwd=ROOT)
+    print("All checks passed.")

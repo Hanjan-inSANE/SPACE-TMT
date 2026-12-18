@@ -1,0 +1,235 @@
+{
+ "checks": {
+  "SPARTA TTP sparta_tactic: the sparta_tech of each page share exactly one kill_chain_phases name": {
+   "rows_checked": 9,
+   "rows_equal": 9,
+   "first_mismatches": []
+  },
+  "element.alt_ids": {
+   "rows_checked": 13560,
+   "rows_equal": 13560,
+   "first_mismatches": []
+  },
+  "element.element_id": {
+   "rows_checked": 13560,
+   "rows_equal": 13560,
+   "first_mismatches": []
+  },
+  "element.item_kind": {
+   "rows_checked": 13560,
+   "rows_equal": 13560,
+   "first_mismatches": []
+  },
+  "element.kb_version": {
+   "rows_checked": 13560,
+   "rows_equal": 13560,
+   "first_mismatches": []
+  },
+  "element.level": {
+   "rows_checked": 13560,
+   "rows_equal": 13560,
+   "first_mismatches": []
+  },
+  "element.name": {
+   "rows_checked": 13560,
+   "rows_equal": 13560,
+   "first_mismatches": []
+  },
+  "element.replaced_by": {
+   "rows_checked": 13560,
+   "rows_equal": 13560,
+   "first_mismatches": []
+  },
+  "element.status": {
+   "rows_checked": 13560,
+   "rows_equal": 13560,
+   "first_mismatches": []
+  },
+  "element.type (one row of the type table applies)": {
+   "rows_checked": 18634,
+   "rows_equal": 18634,
+   "first_mismatches": []
+  },
+  "element: ATT&CK entries named by STIX id share their ID with another object and are withdrawn": {
+   "rows_checked": 225,
+   "rows_equal": 225,
+   "first_mismatches": []
+  },
+  "element: D3FEND grouping class or core concept used by a link: kind, name, status from D3FEND": {
+   "rows_checked": 2,
+   "rows_equal": 2,
+   "first_mismatches": []
+  },
+  "element: entries not taken (rule 18) are not in the table, and no link has an end in them": {
+   "rows_checked": 1,
+   "rows_equal": 1,
+   "first_mismatches": []
+  },
+  "element: every row is a source entry or a link end": {
+   "rows_checked": 1,
+   "rows_equal": 1,
+   "first_mismatches": []
+  },
+  "element: link-end entry has an end status and no name": {
+   "rows_checked": 5072,
+   "rows_equal": 5072,
+   "first_mismatches": []
+  },
+  "element: no source entry checked as present is in rule 20": {
+   "rows_checked": 1,
+   "rows_equal": 1,
+   "first_mismatches": []
+  },
+  "element: rule 20, a site-table entry taken out is not in the table": {
+   "rows_checked": 8,
+   "rows_equal": 8,
+   "first_mismatches": []
+  },
+  "element: rule 20, no such entry in the table": {
+   "rows_checked": 1,
+   "rows_equal": 1,
+   "first_mismatches": []
+  },
+  "element: source entry present": {
+   "rows_checked": 13560,
+   "rows_equal": 13560,
+   "first_mismatches": []
+  },
+  "element_value: rows rebuilt from the sources": {
+   "rows_checked": 5084,
+   "rows_equal": 5084,
+   "first_mismatches": []
+  },
+  "estm: no relationship and no reference to another KB in the file": {
+   "rows_checked": 1,
+   "rows_equal": 1,
+   "first_mismatches": []
+  },
+  "link.ext_where_written (v1.0 rows)": {
+   "rows_checked": 50613,
+   "rows_equal": 50613,
+   "first_mismatches": []
+  },
+  "link.justification, provider, versions, empty stage-1 columns (v1.0 rows)": {
+   "rows_checked": 50613,
+   "rows_equal": 50613,
+   "first_mismatches": []
+  },
+  "link.labels, predicate_label, ext_detail as written (v1.0 rows)": {
+   "rows_checked": 50613,
+   "rows_equal": 50613,
+   "first_mismatches": []
+  },
+  "link.object_id (v1.0 rows)": {
+   "rows_checked": 50613,
+   "rows_equal": 50613,
+   "first_mismatches": []
+  },
+  "link.predicate_id (v1.0 rows)": {
+   "rows_checked": 50613,
+   "rows_equal": 50613,
+   "first_mismatches": []
+  },
+  "link.subject_id (v1.0 rows)": {
+   "rows_checked": 50613,
+   "rows_equal": 50613,
+   "first_mismatches": []
+  },
+  "link: UAS row as in uas_link.tsv (subject, predicate, relation, object, place) with both ends entries": {
+   "rows_checked": 204,
+   "rows_equal": 204,
+   "first_mismatches": []
+  },
+  "link: every v1.0 link present": {
+   "rows_checked": 1,
+   "rows_equal": 1,
+   "first_mismatches": []
+  },
+  "link: inside-KB links of the sources not taken (withdrawn by the publisher, or rule 17), by edge": {
+   "rows_checked": 0,
+   "rows_equal": 0,
+   "first_mismatches": [
+    "{'E009': 133, 'E029': 554, 'E049': 1, 'E070 rule 20 d': 2, 'E076': 1, 'E079': 159, 'E082': 1, 'E091 rule 20': 3, 'E092': 6, 'E093 rule 20': 1, 'E099': 1, 'E104 rule 20 d': 184, 'E144': 122, 'E145': 108, 'E149': 40, 'E158': 533, 'E172': 184}"
+   ]
+  },
+  "link: inside-KB row as in the source (subject, predicate, relation as written, object, detail)": {
+   "rows_checked": 58036,
+   "rows_equal": 58036,
+   "first_mismatches": []
+  },
+  "link: inside-KB row labels, provider and place": {
+   "rows_checked": 58036,
+   "rows_equal": 58036,
+   "first_mismatches": []
+  },
+  "link: no inside-KB row with a hierarchy, generality or containment relation": {
+   "rows_checked": 1,
+   "rows_equal": 1,
+   "first_mismatches": []
+  },
+  "link: no row and no entry of a KB not taken": {
+   "rows_checked": 1,
+   "rows_equal": 1,
+   "first_mismatches": []
+  },
+  "link: rows inside one KB (rule 10)": {
+   "rows_checked": 58036,
+   "rows_equal": 58036,
+   "first_mismatches": []
+  },
+  "link: rows the UAS reports state": {
+   "rows_checked": 204,
+   "rows_equal": 204,
+   "first_mismatches": []
+  },
+  "link: rule 20, no row with an end in an entry that only files entries of another KB": {
+   "rows_checked": 1,
+   "rows_equal": 1,
+   "first_mismatches": []
+  },
+  "link: rule 20, v1.0 links not taken by edge; entries whose every link files another KB entry under them": {
+   "rows_checked": 0,
+   "rows_equal": 0,
+   "first_mismatches": [
+    "{'E057': 41, 'E058': 42, 'E059': 39, 'E061': 1, 'E069': 9, 'E089': 40, 'E094': 9, 'E115': 39, 'E116': 39, 'E118': 716, 'E123': 1, 'E125': 10, 'E140': 9, 'E141': 9, 'E142': 93, 'E186': 44}",
+    "['D3FEND:OffensiveTactic', 'D3FEND:Weakness', 'SPARTA:DiD-Comms Link', 'SPARTA:DiD-Crypto', 'SPARTA:DiD-Data', 'SPARTA:DiD-Ground', 'SPARTA:DiD-IDS/IPS', 'SPARTA:DiD-Prevention', 'SPARTA:DiD-S/C Software', 'SPARTA:DiD-SBC/Processor/Bus']"
+   ]
+  },
+  "link: total rows = v1.0 + inside one KB + UAS reports + stage 1": {
+   "rows_checked": 912227,
+   "rows_equal": 912227,
+   "first_mismatches": []
+  },
+  "rule 20 c: SPARTA mitigation sparta_did groups the AERO TTP aero_threat exactly as their own x_aerospace_did_layer": {
+   "rows_checked": 1,
+   "rows_equal": 1,
+   "first_mismatches": []
+  },
+  "rule 20 c: no item kind left whose links group another KB entries exactly as one of their fields": {
+   "rows_checked": 1,
+   "rows_equal": 1,
+   "first_mismatches": []
+  },
+  "stage 1: numbering follows the sorted order and fixed columns": {
+   "rows_checked": 803374,
+   "rows_equal": 803374,
+   "first_mismatches": []
+  },
+  "stage 1: rows rebuilt from the published links and the type table": {
+   "rows_checked": 803374,
+   "rows_equal": 803374,
+   "first_mismatches": []
+  },
+  "types: allowed type, known selector, a ground": {
+   "rows_checked": 84,
+   "rows_equal": 84,
+   "first_mismatches": []
+  },
+  "types: every item kind of the tables has rows": {
+   "rows_checked": 1,
+   "rows_equal": 1,
+   "first_mismatches": []
+  }
+ },
+ "all_equal": true
+}

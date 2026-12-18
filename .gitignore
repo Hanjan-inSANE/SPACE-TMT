@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+node_modules/
+.env
+.env.*
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.updating
+/SPACE-TMT/research/M3_elements/link.tsv
+/SPACE-TMT/research/outputs/kb_rebuild/updates/
+/SPACE-TMT/research/outputs/kb_rebuild/input.json
+/SPACE-TMT/research/outputs/kb_rebuild/current/preview/

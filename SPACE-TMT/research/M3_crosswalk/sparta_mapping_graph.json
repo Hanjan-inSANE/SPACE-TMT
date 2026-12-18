@@ -1,0 +1,6022 @@
+{
+  "meta": {
+    "title": "Official mappings starting from SPARTA",
+    "built_utc": "2026-11-28T13:29:36Z",
+    "scope_rule": "1. Start from SPARTA.\n  2. A knowledge base (KB) is in scope if a KB already in scope publishes a link to it.\n  3. Every link published between two in-scope KBs is included, whoever publishes it (e.g., CTID, D3FEND).\n  4. Each in-scope KB's own internal structure is included (hierarchy, \"mitigates\", \"uses\", ...).\n  5. A KB that is only a link target is a boundary node: its own links to further KBs are not followed.",
+    "granularity": "node = kind of entry in a knowledge base; edge = published link between two kinds; count = link instances in the source files",
+    "inputs": "M0_inputs/ (see M0_inputs/manifest.json)"
+  },
+  "knowledge_bases": [
+    {
+      "id": "SPARTA",
+      "name": "SPARTA (The Aerospace Corporation)",
+      "version": "v4.0.1",
+      "version_basis": "x_sparta_version in the SPARTA STIX collection object"
+    },
+    {
+      "id": "AERO",
+      "name": "Aerospace space threats (TOR-2021-01333)",
+      "version": "REV A",
+      "version_basis": "carried inside SPARTA v4.0.1; SPARTA FAQ names TOR 2021-01333 REV A"
+    },
+    {
+      "id": "ATTACK",
+      "name": "MITRE ATT&CK",
+      "version": "v20.1",
+      "version_basis": "STIX bundles enterprise/ics/mobile-attack-20.1"
+    },
+    {
+      "id": "D3FEND",
+      "name": "MITRE D3FEND ontology",
+      "version": "no version stated · commit 91629ab (2026-08-31)",
+      "version_basis": "the TTL has no version field; pinned by repository commit"
+    },
+    {
+      "id": "SPACESHIELD",
+      "name": "ESA SPACE-SHIELD",
+      "version": "v0.3 (2025-06-24)",
+      "version_basis": "x_mitre_version of the STIX collection object"
+    },
+    {
+      "id": "EMB3D",
+      "name": "MITRE EMB3D",
+      "version": "v2.0.1",
+      "version_basis": "STIX file emb3d-stix-2.0.1.json"
+    },
+    {
+      "id": "CAPEC",
+      "name": "MITRE CAPEC",
+      "version": "v3.9",
+      "version_basis": "x_capec_version of the attack patterns"
+    },
+    {
+      "id": "CWE",
+      "name": "MITRE CWE",
+      "version": "v5.0",
+      "version_basis": "Version attribute of the CWE XML"
+    },
+    {
+      "id": "ATLAS",
+      "name": "MITRE ATLAS",
+      "version": "no version stated · as carried in D3FEND",
+      "version_basis": "boundary: only the classes D3FEND carries"
+    },
+    {
+      "id": "NIST53",
+      "name": "NIST SP 800-53",
+      "version": "Rev. 5",
+      "version_basis": "as named by SPARTA (\"NIST Rev5\") and CTID"
+    },
+    {
+      "id": "CSF",
+      "name": "NIST Cybersecurity Framework",
+      "version": "2.0",
+      "version_basis": "as named by SPARTA (\"CSF 2.0\")"
+    },
+    {
+      "id": "ISO27001",
+      "name": "ISO/IEC 27001",
+      "version": "no version stated · as cited by SPARTA",
+      "version_basis": ""
+    },
+    {
+      "id": "NASABPG",
+      "name": "NASA Space Security Best Practices Guide",
+      "version": "no version stated · as cited by SPARTA",
+      "version_basis": ""
+    },
+    {
+      "id": "BSI",
+      "name": "BSI (German Federal Office for Information Security)",
+      "version": "no version stated · as cited by SPARTA",
+      "version_basis": ""
+    },
+    {
+      "id": "CVE",
+      "name": "CVE",
+      "version": "no version stated · as cited by CWE, EMB3D, CTID",
+      "version_basis": ""
+    },
+    {
+      "id": "IEC62443",
+      "name": "ISA/IEC 62443",
+      "version": "no version stated · as cited by EMB3D, CWE",
+      "version_basis": ""
+    },
+    {
+      "id": "NISTMTC",
+      "name": "NIST Mobile Threat Catalogue",
+      "version": "no version stated · as cited by ATT&CK",
+      "version_basis": ""
+    },
+    {
+      "id": "WASC",
+      "name": "WASC Threat Classification",
+      "version": "no version stated · as cited by CAPEC, CWE",
+      "version_basis": ""
+    },
+    {
+      "id": "CWETAX",
+      "name": "Other taxonomies named in CWE",
+      "version": "no version stated · as named in CWE",
+      "version_basis": ""
+    },
+    {
+      "id": "AEROGND",
+      "name": "Aerospace Ground System Cyber Defenses (VTR-2026-00702)",
+      "version": "Rev A",
+      "version_basis": "Attachment 1 combined workbook (release OTR-2026-00876), linked from the SPARTA Ground Segment Cyber Defenses page"
+    },
+    {
+      "id": "CAR",
+      "name": "MITRE Cyber Analytics Repository (CAR)",
+      "version": "no version stated · as cited by D3FEND",
+      "version_basis": "boundary: analytic IDs from D3FEND reference links"
+    },
+    {
+      "id": "NIST160",
+      "name": "NIST SP 800-160",
+      "version": "no revision stated · as cited by SPARTA (Vol 1 principles, Vol 2 resiliency techniques)",
+      "version_basis": "boundary: names as shown on SPARTA subsystem pages"
+    }
+  ],
+  "publishers": [
+    {
+      "name": "SPARTA",
+      "what_and_version": "SPARTA v4.0.1 (STIX + web pages, read 2026-11-24..28)"
+    },
+    {
+      "name": "ATT&CK",
+      "what_and_version": "ATT&CK v20.1"
+    },
+    {
+      "name": "D3FEND",
+      "what_and_version": "D3FEND ontology commit 91629ab"
+    },
+    {
+      "name": "SPACE-SHIELD",
+      "what_and_version": "SPACE-SHIELD v0.3"
+    },
+    {
+      "name": "EMB3D",
+      "what_and_version": "EMB3D v2.0.1"
+    },
+    {
+      "name": "CAPEC",
+      "what_and_version": "CAPEC v3.9"
+    },
+    {
+      "name": "CWE",
+      "what_and_version": "CWE v5.0"
+    },
+    {
+      "name": "CTID",
+      "what_and_version": "CTID Mappings Explorer: NIST 800-53 Rev.5 ↔ ATT&CK v16.1 (updated 2025-04-16); KEV 2025-07-28 ↔ ATT&CK v16.1"
+    },
+    {
+      "name": "NIST",
+      "what_and_version": "NIST (800-53 Rev.5 ↔ ISO/IEC 27001, as shown on SPARTA pages; CSF 2.0 informative references)"
+    },
+    {
+      "name": "Aerospace",
+      "what_and_version": "VTR-2026-00702 Rev A Attachment 1 (Ground System Cyber Defenses and Risk-Based Tiering), read 2026-11-28"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "sparta_tech",
+      "kb": "SPARTA",
+      "label": "Technique / Sub-technique",
+      "count": 226,
+      "note": "6 marked [DEPRECATED] in name"
+    },
+    {
+      "id": "sparta_tactic",
+      "kb": "SPARTA",
+      "label": "Tactic",
+      "count": 9,
+      "note": "kill-chain phase names"
+    },
+    {
+      "id": "sparta_cm",
+      "kb": "SPARTA",
+      "label": "Countermeasure",
+      "count": 90,
+      "note": ""
+    },
+    {
+      "id": "sparta_iob",
+      "kb": "SPARTA",
+      "label": "Indicator of Behavior",
+      "count": 191,
+      "note": ""
+    },
+    {
+      "id": "aero_threat",
+      "kb": "AERO",
+      "label": "Space Threat (SV-xx)",
+      "count": 44,
+      "note": "objects inside the SPARTA STIX file"
+    },
+    {
+      "id": "atk_tech",
+      "kb": "ATTACK",
+      "label": "Technique",
+      "count": 935,
+      "note": "Enterprise + ICS + Mobile, current only"
+    },
+    {
+      "id": "atk_tactic",
+      "kb": "ATTACK",
+      "label": "Tactic",
+      "count": 39,
+      "note": "counted per domain"
+    },
+    {
+      "id": "atk_mit",
+      "kb": "ATTACK",
+      "label": "Mitigation",
+      "count": 110,
+      "note": ""
+    },
+    {
+      "id": "atk_group",
+      "kb": "ATTACK",
+      "label": "Group",
+      "count": 212,
+      "note": ""
+    },
+    {
+      "id": "atk_soft",
+      "kb": "ATTACK",
+      "label": "Software (malware, tool)",
+      "count": 996,
+      "note": ""
+    },
+    {
+      "id": "atk_camp",
+      "kb": "ATTACK",
+      "label": "Campaign",
+      "count": 70,
+      "note": ""
+    },
+    {
+      "id": "atk_ds",
+      "kb": "ATTACK",
+      "label": "Detection Strategy",
+      "count": 935,
+      "note": ""
+    },
+    {
+      "id": "atk_an",
+      "kb": "ATTACK",
+      "label": "Analytic",
+      "count": 2286,
+      "note": ""
+    },
+    {
+      "id": "atk_dc",
+      "kb": "ATTACK",
+      "label": "Data Component",
+      "count": 175,
+      "note": ""
+    },
+    {
+      "id": "atk_asset",
+      "kb": "ATTACK",
+      "label": "Asset (ICS)",
+      "count": 18,
+      "note": ""
+    },
+    {
+      "id": "atk_datasrc",
+      "kb": "ATTACK",
+      "label": "Data Source (deprecated)",
+      "count": 61,
+      "note": "all deprecated in ATT&CK v20.1; D3FEND still links them"
+    },
+    {
+      "id": "d3f_art",
+      "kb": "D3FEND",
+      "label": "Artifact",
+      "count": 922,
+      "note": "classes under d3f:Artifact"
+    },
+    {
+      "id": "d3f_tech",
+      "kb": "D3FEND",
+      "label": "Defensive Technique",
+      "count": 273,
+      "note": ""
+    },
+    {
+      "id": "d3f_tactic",
+      "kb": "D3FEND",
+      "label": "Defensive Tactic",
+      "count": 8,
+      "note": ""
+    },
+    {
+      "id": "d3f_event",
+      "kb": "D3FEND",
+      "label": "Digital Event",
+      "count": 305,
+      "note": ""
+    },
+    {
+      "id": "d3f_agent",
+      "kb": "D3FEND",
+      "label": "Agent",
+      "count": 22,
+      "note": ""
+    },
+    {
+      "id": "d3f_group",
+      "kb": "D3FEND",
+      "label": "Grouping class for external catalogs",
+      "count": null,
+      "note": "e.g. \"Credential Access Technique\", \"SPARTA Execution Technique\""
+    },
+    {
+      "id": "d3f_core_other",
+      "kb": "D3FEND",
+      "label": "Other core concept",
+      "count": null,
+      "note": "D3FEND core classes outside the types above"
+    },
+    {
+      "id": "d3f_kb",
+      "kb": "D3FEND",
+      "label": "Knowledge-base reference",
+      "count": 12,
+      "note": "D3FEND classes that describe cited documents"
+    },
+    {
+      "id": "ss_tech",
+      "kb": "SPACESHIELD",
+      "label": "Technique",
+      "count": 168,
+      "note": ""
+    },
+    {
+      "id": "ss_mit",
+      "kb": "SPACESHIELD",
+      "label": "Mitigation",
+      "count": 86,
+      "note": ""
+    },
+    {
+      "id": "ss_tactic",
+      "kb": "SPACESHIELD",
+      "label": "Tactic",
+      "count": 14,
+      "note": ""
+    },
+    {
+      "id": "emb_thr",
+      "kb": "EMB3D",
+      "label": "Threat",
+      "count": 81,
+      "note": ""
+    },
+    {
+      "id": "emb_mit",
+      "kb": "EMB3D",
+      "label": "Mitigation",
+      "count": 89,
+      "note": ""
+    },
+    {
+      "id": "emb_prop",
+      "kb": "EMB3D",
+      "label": "Device Property",
+      "count": 59,
+      "note": ""
+    },
+    {
+      "id": "capec",
+      "kb": "CAPEC",
+      "label": "Attack Pattern",
+      "count": 559,
+      "note": "current only"
+    },
+    {
+      "id": "capec_mit",
+      "kb": "CAPEC",
+      "label": "Mitigation",
+      "count": 877,
+      "note": ""
+    },
+    {
+      "id": "cwe",
+      "kb": "CWE",
+      "label": "Weakness",
+      "count": 956,
+      "note": "current only"
+    },
+    {
+      "id": "cwe_view",
+      "kb": "CWE",
+      "label": "View",
+      "count": 58,
+      "note": "current only"
+    },
+    {
+      "id": "cwe_group",
+      "kb": "CWE",
+      "label": "Grouping (formerly Category)",
+      "count": 396,
+      "note": "current only"
+    },
+    {
+      "id": "atlas_tech",
+      "kb": "ATLAS",
+      "label": "Technique",
+      "count": null,
+      "note": "boundary node"
+    },
+    {
+      "id": "atlas_tactic",
+      "kb": "ATLAS",
+      "label": "Tactic",
+      "count": null,
+      "note": "boundary node"
+    },
+    {
+      "id": "nist53",
+      "kb": "NIST53",
+      "label": "Control",
+      "count": null,
+      "note": "boundary node"
+    },
+    {
+      "id": "csf2",
+      "kb": "CSF",
+      "label": "Subcategory",
+      "count": null,
+      "note": "boundary node"
+    },
+    {
+      "id": "iso27001",
+      "kb": "ISO27001",
+      "label": "Clause / Annex A control",
+      "count": null,
+      "note": "boundary node"
+    },
+    {
+      "id": "nasa_bpg",
+      "kb": "NASABPG",
+      "label": "Practice",
+      "count": null,
+      "note": "boundary node"
+    },
+    {
+      "id": "bsi_meas",
+      "kb": "BSI",
+      "label": "Security Measure",
+      "count": null,
+      "note": "boundary node"
+    },
+    {
+      "id": "bsi_thr",
+      "kb": "BSI",
+      "label": "Threat",
+      "count": null,
+      "note": "boundary node"
+    },
+    {
+      "id": "cve",
+      "kb": "CVE",
+      "label": "Vulnerability",
+      "count": null,
+      "note": "boundary node"
+    },
+    {
+      "id": "iec62443",
+      "kb": "IEC62443",
+      "label": "Requirement",
+      "count": null,
+      "note": "boundary node"
+    },
+    {
+      "id": "nist_mtc",
+      "kb": "NISTMTC",
+      "label": "Threat",
+      "count": null,
+      "note": "boundary node"
+    },
+    {
+      "id": "wasc",
+      "kb": "WASC",
+      "label": "Threat class",
+      "count": null,
+      "note": "boundary node"
+    },
+    {
+      "id": "sparta_subsys",
+      "kb": "SPARTA",
+      "label": "Spacecraft subsystem (functional decomposition)",
+      "count": 185,
+      "note": "web pages only (/sc-decomp)"
+    },
+    {
+      "id": "sparta_req",
+      "kb": "SPARTA",
+      "label": "Requirement (SPR)",
+      "count": 551,
+      "note": "web page only; 50 marked Deprecated"
+    },
+    {
+      "id": "sparta_baseline",
+      "kb": "SPARTA",
+      "label": "Space segment control baseline (MIN, CNSS)",
+      "count": 2,
+      "note": "web page only (Space Segment Control Tailoring)"
+    },
+    {
+      "id": "sparta_question",
+      "kb": "SPARTA",
+      "label": "Questionnaire question",
+      "count": 40,
+      "note": "web page only"
+    },
+    {
+      "id": "sparta_riskcat",
+      "kb": "SPARTA",
+      "label": "Risk assessment category",
+      "count": 8,
+      "note": "web page only"
+    },
+    {
+      "id": "sparta_did",
+      "kb": "SPARTA",
+      "label": "Defense-in-depth layer",
+      "count": 8,
+      "note": "web page only (Threats by DiD Layer)"
+    },
+    {
+      "id": "nist160_v1",
+      "kb": "NIST160",
+      "label": "Vol 1 secure-by-design principle",
+      "count": null,
+      "note": "boundary node; names as shown by SPARTA"
+    },
+    {
+      "id": "nist160_v2",
+      "kb": "NIST160",
+      "label": "Vol 2 resiliency technique",
+      "count": null,
+      "note": "boundary node; names as shown by SPARTA"
+    },
+    {
+      "id": "gnd_area",
+      "kb": "AEROGND",
+      "label": "Ground mission area",
+      "count": 6,
+      "note": ""
+    },
+    {
+      "id": "gnd_fg",
+      "kb": "AEROGND",
+      "label": "Ground function group",
+      "count": 30,
+      "note": ""
+    },
+    {
+      "id": "gnd_func",
+      "kb": "AEROGND",
+      "label": "Ground function",
+      "count": 84,
+      "note": ""
+    },
+    {
+      "id": "gnd_did",
+      "kb": "AEROGND",
+      "label": "Ground defense-in-depth sub-layer",
+      "count": 78,
+      "note": "DAT, CSW, END, NET, CND, PER, PHY, PRE layers"
+    },
+    {
+      "id": "car",
+      "kb": "CAR",
+      "label": "Analytic",
+      "count": null,
+      "note": "boundary node"
+    },
+    {
+      "id": "cwe_tax",
+      "kb": "CWETAX",
+      "label": "Entry",
+      "count": null,
+      "note": "boundary node; 7 Pernicious Kingdoms 85, CERT C Secure Coding 221, CLASP 104, Landwehr 9, OMG ASCMM 20, OMG ASCPEM 15, OMG ASCRM 29, OMG ASCSM 22, OWASP Golang Secure Coding Practices Guide 27, OWASP Top Ten 2004 67, OWASP Top Ten 2007 31, OpenSSF Secure Coding Guide for Python 50, PLC Top 20 20, PLOVER 290, SEI CERT Oracle Coding Standard for Java 8, SEI CERT Perl Coding Standard 28, Software Fault Patterns 303, The CERT Oracle Secure Coding Standard for Java (2011) 138"
+    }
+  ],
+  "edges": [
+    {
+      "id": "E001",
+      "source": "sparta_tech",
+      "target": "atk_tech",
+      "relation": "related to",
+      "publisher": "SPARTA",
+      "where_written": "technique page: Related MITRE ATT&CK TTPs",
+      "count": 246,
+      "note": "132 techniques have at least one",
+      "status": "acquired"
+    },
+    {
+      "id": "E002",
+      "source": "sparta_tech",
+      "target": "ss_tech",
+      "relation": "related to",
+      "publisher": "SPARTA",
+      "where_written": "technique page: Related ESA SPACE-SHIELD TTPs",
+      "count": 406,
+      "note": "",
+      "status": "acquired"
+    },
+    {
+      "id": "E003",
+      "source": "sparta_tech",
+      "target": "emb_thr",
+      "relation": "related to",
+      "publisher": "SPARTA",
+      "where_written": "technique page: Related MITRE EMB3D Threats; STIX external_references (mitre_emb3d)",
+      "count": 269,
+      "note": "STIX: 269, of which 2 malformed IDs (115108330, 101102103410)",
+      "status": "acquired"
+    },
+    {
+      "id": "E004",
+      "source": "sparta_tech",
+      "target": "cwe",
+      "relation": "related to (priority 1-4)",
+      "publisher": "SPARTA",
+      "where_written": "technique page: Related CWE Classes",
+      "count": 2856,
+      "note": "",
+      "status": "acquired"
+    },
+    {
+      "id": "E005",
+      "source": "sparta_tech",
+      "target": "aero_threat",
+      "relation": "related to",
+      "publisher": "SPARTA",
+      "where_written": "technique page: Related Aerospace Threat ID; STIX external_references (aerospace_threats)",
+      "count": 586,
+      "note": "STIX: 586; second page extraction: 585",
+      "status": "acquired"
+    },
+    {
+      "id": "E006",
+      "source": "aero_threat",
+      "target": "sparta_tech",
+      "relation": "related to",
+      "publisher": "SPARTA",
+      "where_written": "STIX relationship related-to; space threat page: Related SPARTA Techniques and Sub-Techniques",
+      "count": 578,
+      "note": "page: 578; the opposite direction (technique → threat) has 586",
+      "status": "acquired"
+    },
+    {
+      "id": "E007",
+      "source": "sparta_tech",
+      "target": "bsi_thr",
+      "relation": "related to",
+      "publisher": "SPARTA",
+      "where_written": "technique page: Related BSI Threats",
+      "count": 0,
+      "note": "section present on every page, no entries",
+      "status": "empty"
+    },
+    {
+      "id": "E008",
+      "source": "sparta_tech",
+      "target": "sparta_tactic",
+      "relation": "belongs to",
+      "publisher": "SPARTA",
+      "where_written": "STIX kill_chain_phases",
+      "count": 226,
+      "note": "",
+      "status": "acquired"
+    },
+    {
+      "id": "E009",
+      "source": "sparta_tech",
+      "target": "sparta_tech",
+      "relation": "sub-technique of",
+      "publisher": "SPARTA",
+      "where_written": "STIX relationship related-to",
+      "count": 133,
+      "note": "",
+      "status": "acquired"
+    },
+    {
+      "id": "E010",
+      "source": "sparta_tech",
+      "target": "sparta_tech",
+      "relation": "associated with",
+      "publisher": "SPARTA",
+      "where_written": "technique page: Associated SPARTA Techniques (8 pages, IMP-0007..0014)",
+      "count": 190,
+      "note": "web page only; not in STIX",
+      "status": "acquired"
+    },
+    {
+      "id": "E011",
+      "source": "sparta_iob",
+      "target": "sparta_tech",
+      "relation": "indicates",
+      "publisher": "SPARTA",
+      "where_written": "STIX relationship",
+      "count": 855,
+      "note": "",
+      "status": "acquired"
+    },
+    {
+      "id": "E012",
+      "source": "sparta_cm",
+      "target": "sparta_tech",
+      "relation": "counters",
+      "publisher": "SPARTA",
+      "where_written": "STIX relationship related-to; technique page: Countermeasures; countermeasure page: Techniques Addressed",
+      "count": 1446,
+      "note": "technique pages: 1446; countermeasure pages: 1358",
+      "status": "acquired"
+    },
+    {
+      "id": "E013",
+      "source": "sparta_cm",
+      "target": "aero_threat",
+      "relation": "addresses",
+      "publisher": "SPARTA",
+      "where_written": "countermeasure page: Space Threats Addressed; space threat page: Related SPARTA Countermeasures",
+      "count": 470,
+      "note": "space threat pages: 470; web pages only",
+      "status": "acquired"
+    },
+    {
+      "id": "E014",
+      "source": "sparta_cm",
+      "target": "nist53",
+      "relation": "informative reference",
+      "publisher": "SPARTA",
+      "where_written": "STIX external_references; countermeasure page: NIST Rev5 Controls; control page: Countermeasures Related to Control",
+      "count": 1292,
+      "note": "countermeasure pages: 1290; control pages: 1290",
+      "status": "acquired"
+    },
+    {
+      "id": "E015",
+      "source": "sparta_cm",
+      "target": "iso27001",
+      "relation": "maps to",
+      "publisher": "SPARTA",
+      "where_written": "STIX external_references; countermeasure page: ISO 27001; ISO page: SPARTA Countermeasures Mapping",
+      "count": 944,
+      "note": "countermeasure pages: 942; ISO pages: 942; SPARTA derived it from NIST's 800-53↔ISO mapping",
+      "status": "acquired"
+    },
+    {
+      "id": "E016",
+      "source": "sparta_cm",
+      "target": "csf2",
+      "relation": "related",
+      "publisher": "SPARTA",
+      "where_written": "STIX external_references (csf_2.0); countermeasure page: Related CSF 2.0",
+      "count": 377,
+      "note": "",
+      "status": "acquired"
+    },
+    {
+      "id": "E017",
+      "source": "sparta_cm",
+      "target": "emb_mit",
+      "relation": "related",
+      "publisher": "SPARTA",
+      "where_written": "STIX external_references (mitre_emb3d); countermeasure page: Related MITRE EMB3D Mitigations",
+      "count": 172,
+      "note": "",
+      "status": "acquired"
+    },
+    {
+      "id": "E018",
+      "source": "sparta_cm",
+      "target": "d3f_tech",
+      "relation": "maps to",
+      "publisher": "SPARTA",
+      "where_written": "STIX relationship related-to; countermeasure page: D3FEND Techniques; D3FEND technique page: SPARTA Countermeasures Mapping",
+      "count": 495,
+      "note": "countermeasure pages: 495; D3FEND technique pages: 495",
+      "status": "acquired"
+    },
+    {
+      "id": "E019",
+      "source": "sparta_cm",
+      "target": "d3f_art",
+      "relation": "maps to",
+      "publisher": "SPARTA",
+      "where_written": "countermeasure page: D3FEND Artifacts; artifact page: SPARTA Countermeasures",
+      "count": 338,
+      "note": "artifact pages list 1214 countermeasure links; artifact names, not D3FEND IDs; web pages only",
+      "status": "acquired"
+    },
+    {
+      "id": "E020",
+      "source": "d3f_tech",
+      "target": "d3f_art",
+      "relation": "artifact list (SPARTA copy of D3FEND)",
+      "publisher": "SPARTA",
+      "where_written": "STIX x_d3fend_artifacts on SPARTA's copies of D3FEND techniques; artifact page: D3FEND Techniques",
+      "count": 231,
+      "note": "artifact pages: 134",
+      "status": "acquired"
+    },
+    {
+      "id": "E021",
+      "source": "d3f_tech",
+      "target": "d3f_tactic",
+      "relation": "tactic (SPARTA copy of D3FEND)",
+      "publisher": "SPARTA",
+      "where_written": "STIX x_d3fend_tactics on SPARTA's copies of D3FEND techniques",
+      "count": 177,
+      "note": "",
+      "status": "acquired"
+    },
+    {
+      "id": "E022",
+      "source": "sparta_cm",
+      "target": "ss_mit",
+      "relation": "maps to",
+      "publisher": "SPARTA",
+      "where_written": "countermeasure page: ESA Space Shield Mitigation",
+      "count": 75,
+      "note": "web page only; 46 more entries are the placeholder text \"None\"",
+      "status": "acquired"
+    },
+    {
+      "id": "E023",
+      "source": "sparta_cm",
+      "target": "nasa_bpg",
+      "relation": "maps to",
+      "publisher": "SPARTA",
+      "where_written": "countermeasure page: NASA Best Practice Guide",
+      "count": 182,
+      "note": "web page only",
+      "status": "acquired"
+    },
+    {
+      "id": "E024",
+      "source": "sparta_cm",
+      "target": "bsi_meas",
+      "relation": "related",
+      "publisher": "SPARTA",
+      "where_written": "countermeasure page: Related BSI Security Measures",
+      "count": 210,
+      "note": "web page only",
+      "status": "acquired"
+    },
+    {
+      "id": "E025",
+      "source": "aero_threat",
+      "target": "capec",
+      "relation": "related",
+      "publisher": "SPARTA",
+      "where_written": "STIX external_references (capec-mitre)",
+      "count": 230,
+      "note": "",
+      "status": "acquired"
+    },
+    {
+      "id": "E026",
+      "source": "aero_threat",
+      "target": "nist53",
+      "relation": "informative reference",
+      "publisher": "SPARTA",
+      "where_written": "STIX external_references; control page: Space Threats Tagged by Control",
+      "count": 1617,
+      "note": "control pages: 1587 (2 control pages returned server errors)",
+      "status": "acquired"
+    },
+    {
+      "id": "E027",
+      "source": "nist53",
+      "target": "iso27001",
+      "relation": "maps to",
+      "publisher": "NIST",
+      "where_written": "SPARTA control page: ISO 27001; SPARTA ISO page: NIST SP 800-53 Revision 5 Mapping",
+      "count": 636,
+      "note": "217 of 1007 controls have entries; ISO pages (complete crawl, 138 pages) list 636 links the other way",
+      "status": "acquired"
+    },
+    {
+      "id": "E028",
+      "source": "csf2",
+      "target": "nist53",
+      "relation": "informative reference",
+      "publisher": "NIST",
+      "where_written": "NIST CSF 2.0 informative references",
+      "count": null,
+      "note": "published by NIST; not downloaded",
+      "status": "not acquired"
+    },
+    {
+      "id": "E029",
+      "source": "atk_tech",
+      "target": "atk_tech",
+      "relation": "sub-technique of",
+      "publisher": "ATT&CK",
+      "where_written": "STIX relationship",
+      "count": 552,
+      "note": "",
+      "status": "acquired"
+    },
+    {
+      "id": "E030",
+      "source": "atk_tech",
+      "target": "atk_tech",
+      "relation": "revoked by",
+      "publisher": "ATT&CK",
+      "where_written": "STIX relationship",
+      "count": 210,
+      "note": "",
+      "status": "acquired"
+    },
+    {
+      "id": "E031",
+      "source": "atk_tech",
+      "target": "atk_tactic",
+      "relation": "belongs to",
+      "publisher": "ATT&CK",
+      "where_written": "STIX kill_chain_phases",
+      "count": 1149,
+      "note": "",
+      "status": "acquired"
+    },
+    {
+      "id": "E032",
+      "source": "atk_mit",
+      "target": "atk_tech",
+      "relation": "mitigates",
+      "publisher": "ATT&CK",
+      "where_written": "STIX relationship",
+      "count": 2068,
+      "note": "",
+      "status": "acquired"
+    },
+    {
+      "id": "E033",
+      "source": "atk_group",
+      "target": "atk_tech",
+      "relation": "uses",
+      "publisher": "ATT&CK",
+      "where_written": "STIX relationship",
+      "count": 4889,
+      "note": "",
+      "status": "acquired"
+    },
+    {
+      "id": "E034",
+      "source": "atk_soft",
+      "target": "atk_tech",
+      "relation": "uses",
+      "publisher": "ATT&CK",
+      "where_written": "STIX relationship",
+      "count": 13242,
+      "note": "",
+      "status": "acquired"
+    },
+    {
+      "id": "E035",
+      "source": "atk_camp",
+      "target": "atk_tech",
+      "relation": "uses",
+      "publisher": "ATT&CK",
+      "where_written": "STIX relationship",
+      "count": 1351,
+      "note": "",
+      "status": "acquired"
+    },
+    {
+      "id": "E036",
+      "source": "atk_group",
+      "target": "atk_soft",
+      "relation": "uses",
+      "publisher": "ATT&CK",
+      "where_written": "STIX relationship",
+      "count": 1199,
+      "note": "",
+      "status": "acquired"
+    },
+    {
+      "id": "E037",
+      "source": "atk_camp",
+      "target": "atk_soft",
+      "relation": "uses",
+      "publisher": "ATT&CK",
+      "where_written": "STIX relationship",
+      "count": 182,
+      "note": "",
+      "status": "acquired"
+    },
+    {
+      "id": "E038",
+      "source": "atk_camp",
+      "target": "atk_group",
+      "relation": "attributed to",
+      "publisher": "ATT&CK",
+      "where_written": "STIX relationship",
+      "count": 32,
+      "note": "",
+      "status": "acquired"
+    },
+    {
+      "id": "E039",
+      "source": "atk_group",
+      "target": "atk_group",
+      "relation": "revoked by",
+      "publisher": "ATT&CK",
+      "where_written": "STIX relationship",
+      "count": 10,
+      "note": "",
+      "status": "acquired"
+    },
+    {
+      "id": "E040",
+      "source": "atk_soft",
+      "target": "atk_soft",
+      "relation": "revoked by",
+      "publisher": "ATT&CK",
+      "where_written": "STIX relationship",
+      "count": 2,
+      "note": "",
+      "status": "acquired"
+    },
+    {
+      "id": "E041",
+      "source": "atk_ds",
+      "target": "atk_tech",
+      "relation": "detects",
+      "publisher": "ATT&CK",
+      "where_written": "STIX relationship",
+      "count": 935,
+      "note": "",
+      "status": "acquired"
+    },
+    {
+      "id": "E042",
+      "source": "atk_ds",
+      "target": "atk_an",
+      "relation": "contains",
+      "publisher": "ATT&CK",
+      "where_written": "x_mitre_analytic_refs",
+      "count": 2271,
+      "note": "",
+      "status": "acquired"
+    },
+    {
+      "id": "E043",
+      "source": "atk_an",
+      "target": "atk_dc",
+      "relation": "uses log source",
+      "publisher": "ATT&CK",
+      "where_written": "x_mitre_log_source_references",
+      "count": 5268,
+      "note": "",
+      "status": "acquired"
+    },
+    {
+      "id": "E044",
+      "source": "atk_tech",
+      "target": "atk_asset",
+      "relation": "targets",
+      "publisher": "ATT&CK",
+      "where_written": "STIX relationship (ICS)",
+      "count": 933,
+      "note": "",
+      "status": "acquired"
+    },
+    {
+      "id": "E045",
+      "source": "atk_tech",
+      "target": "nist_mtc",
+      "relation": "external reference",
+      "publisher": "ATT&CK",
+      "where_written": "external_references (Mobile)",
+      "count": 126,
+      "note": "",
+      "status": "acquired"
+    },
+    {
+      "id": "E046",
+      "source": "d3f_art",
+      "target": "atk_asset",
+      "relation": "defined by",
+      "publisher": "D3FEND",
+      "where_written": "rdfs:isDefinedBy",
+      "count": 1,
+      "note": "",
+      "status": "acquired"
+    },
+    {
+      "id": "E047",
+      "source": "atk_datasrc",
+      "target": "d3f_art",
+      "relation": "D3FEND relation (direct)",
+      "publisher": "D3FEND",
+      "where_written": "statement between named entries",
+      "count": 18,
+      "note": "exactly 12, narrower 3, broader 3",
+      "status": "acquired"
+    },
+    {
+      "id": "E048",
+      "source": "atk_mit",
+      "target": "d3f_tech",
+      "relation": "related",
+      "publisher": "D3FEND",
+      "where_written": "statement between named entries",
+      "count": 89,
+      "note": "related 89",
+      "status": "acquired"
+    },
+    {
+      "id": "E049",
+      "source": "d3f_art",
+      "target": "d3f_art",
+      "relation": "may-contain",
+      "publisher": "D3FEND",
+      "where_written": "statement between named entries",
+      "count": 1,
+      "note": "may-contain 1",
+      "status": "acquired"
+    },
+    {
+      "id": "E050",
+      "source": "d3f_core_other",
+      "target": "atk_tech",
+      "relation": "implements",
+      "publisher": "D3FEND",
+      "where_written": "statement between named entries",
+      "count": 1,
+      "note": "implements 1",
+      "status": "acquired"
+    },
+    {
+      "id": "E051",
+      "source": "d3f_core_other",
+      "target": "d3f_art",
+      "relation": "invokes",
+      "publisher": "D3FEND",
+      "where_written": "statement between named entries",
+      "count": 2,
+      "note": "invokes 2",
+      "status": "acquired"
+    },
+    {
+      "id": "E052",
+      "source": "d3f_core_other",
+      "target": "d3f_core_other",
+      "relation": "D3FEND relation (direct)",
+      "publisher": "D3FEND",
+      "where_written": "statement between named entries",
+      "count": 2,
+      "note": "start 1, next 1",
+      "status": "acquired"
+    },
+    {
+      "id": "E053",
+      "source": "d3f_event",
+      "target": "d3f_tactic",
+      "relation": "related",
+      "publisher": "D3FEND",
+      "where_written": "statement between named entries",
+      "count": 5,
+      "note": "related 5",
+      "status": "acquired"
+    },
+    {
+      "id": "E054",
+      "source": "d3f_kb",
+      "target": "d3f_tech",
+      "relation": "kb-reference-of",
+      "publisher": "D3FEND",
+      "where_written": "statement between named entries",
+      "count": 472,
+      "note": "kb-reference-of 472",
+      "status": "acquired"
+    },
+    {
+      "id": "E055",
+      "source": "d3f_tech",
+      "target": "d3f_kb",
+      "relation": "kb-reference",
+      "publisher": "D3FEND",
+      "where_written": "statement between named entries",
+      "count": 517,
+      "note": "kb-reference 517",
+      "status": "acquired"
+    },
+    {
+      "id": "E056",
+      "source": "d3f_tech",
+      "target": "d3f_tactic",
+      "relation": "enables",
+      "publisher": "D3FEND",
+      "where_written": "statement between named entries",
+      "count": 17,
+      "note": "enables 17",
+      "status": "acquired"
+    },
+    {
+      "id": "E057",
+      "source": "atk_datasrc",
+      "target": "d3f_group",
+      "relation": "instance of",
+      "publisher": "D3FEND",
+      "where_written": "rdf:type of named individuals",
+      "count": 41,
+      "note": "",
+      "status": "acquired"
+    },
+    {
+      "id": "E058",
+      "source": "atk_mit",
+      "target": "d3f_group",
+      "relation": "instance of",
+      "publisher": "D3FEND",
+      "where_written": "rdf:type of named individuals",
+      "count": 42,
+      "note": "",
+      "status": "acquired"
+    },
+    {
+      "id": "E059",
+      "source": "atk_tactic",
+      "target": "d3f_core_other",
+      "relation": "instance of",
+      "publisher": "D3FEND",
+      "where_written": "rdf:type of named individuals",
+      "count": 39,
+      "note": "",
+      "status": "acquired"
+    },
+    {
+      "id": "E060",
+      "source": "atlas_tactic",
+      "target": "d3f_core_other",
+      "relation": "instance of",
+      "publisher": "D3FEND",
+      "where_written": "rdf:type of named individuals",
+      "count": 16,
+      "note": "",
+      "status": "acquired"
+    },
+    {
+      "id": "E061",
+      "source": "capec",
+      "target": "d3f_group",
+      "relation": "instance of",
+      "publisher": "D3FEND",
+      "where_written": "rdf:type of named individuals",
+      "count": 1,
+      "note": "",
+      "status": "acquired"
+    },
+    {
+      "id": "E062",
+      "source": "d3f_agent",
+      "target": "d3f_agent",
+      "relation": "instance of",
+      "publisher": "D3FEND",
+      "where_written": "rdf:type of named individuals",
+      "count": 1,
+      "note": "",
+      "status": "acquired"
+    },
+    {
+      "id": "E063",
+      "source": "d3f_art",
+      "target": "d3f_art",
+      "relation": "instance of",
+      "publisher": "D3FEND",
+      "where_written": "rdf:type of named individuals",
+      "count": 55,
+      "note": "",
+      "status": "acquired"
+    },
+    {
+      "id": "E064",
+      "source": "d3f_core_other",
+      "target": "d3f_core_other",
+      "relation": "instance of",
+      "publisher": "D3FEND",
+      "where_written": "rdf:type of named individuals",
+      "count": 3,
+      "note": "",
+      "status": "acquired"
+    },
+    {
+      "id": "E065",
+      "source": "d3f_group",
+      "target": "d3f_group",
+      "relation": "instance of",
+      "publisher": "D3FEND",
+      "where_written": "rdf:type of named individuals",
+      "count": 4,
+      "note": "",
+      "status": "acquired"
+    },
+    {
+      "id": "E066",
+      "source": "d3f_kb",
+      "target": "d3f_kb",
+      "relation": "instance of",
+      "publisher": "D3FEND",
+      "where_written": "rdf:type of named individuals",
+      "count": 397,
+      "note": "",
+      "status": "acquired"
+    },
+    {
+      "id": "E067",
+      "source": "d3f_tactic",
+      "target": "d3f_tactic",
+      "relation": "instance of",
+      "publisher": "D3FEND",
+      "where_written": "rdf:type of named individuals",
+      "count": 7,
+      "note": "",
+      "status": "acquired"
+    },
+    {
+      "id": "E068",
+      "source": "d3f_tech",
+      "target": "d3f_tech",
+      "relation": "instance of",
+      "publisher": "D3FEND",
+      "where_written": "rdf:type of named individuals",
+      "count": 265,
+      "note": "",
+      "status": "acquired"
+    },
+    {
+      "id": "E069",
+      "source": "sparta_tactic",
+      "target": "d3f_group",
+      "relation": "instance of",
+      "publisher": "D3FEND",
+      "where_written": "rdf:type of named individuals",
+      "count": 9,
+      "note": "",
+      "status": "acquired"
+    },
+    {
+      "id": "E070",
+      "source": "atk_tech",
+      "target": "atk_tactic",
+      "relation": "enables",
+      "publisher": "D3FEND",
+      "where_written": "OWL someValuesFrom restriction",
+      "count": 2,
+      "note": "enables 2",
+      "status": "acquired"
+    },
+    {
+      "id": "E071",
+      "source": "atk_tech",
+      "target": "d3f_agent",
+      "relation": "has-participant",
+      "publisher": "D3FEND",
+      "where_written": "OWL someValuesFrom restriction",
+      "count": 1,
+      "note": "has-participant 1",
+      "status": "acquired"
+    },
+    {
+      "id": "E072",
+      "source": "atk_tech",
+      "target": "d3f_art",
+      "relation": "D3FEND relation",
+      "publisher": "D3FEND",
+      "where_written": "OWL someValuesFrom restriction",
+      "count": 664,
+      "note": "modifies 128, produces 99, may-modify 78, accesses 62, creates 38, may-access 30 …",
+      "status": "acquired"
+    },
+    {
+      "id": "E073",
+      "source": "atk_tech",
+      "target": "d3f_core_other",
+      "relation": "D3FEND relation",
+      "publisher": "D3FEND",
+      "where_written": "OWL someValuesFrom restriction",
+      "count": 13,
+      "note": "produces 11, creates 2",
+      "status": "acquired"
+    },
+    {
+      "id": "E074",
+      "source": "atk_tech",
+      "target": "d3f_tech",
+      "relation": "may-modify",
+      "publisher": "D3FEND",
+      "where_written": "OWL someValuesFrom restriction",
+      "count": 1,
+      "note": "may-modify 1",
+      "status": "acquired"
+    },
+    {
+      "id": "E075",
+      "source": "cwe",
+      "target": "d3f_art",
+      "relation": "D3FEND relation",
+      "publisher": "D3FEND",
+      "where_written": "OWL someValuesFrom restriction",
+      "count": 32,
+      "note": "weakness-of 26, may-be-weakness-of 6",
+      "status": "acquired"
+    },
+    {
+      "id": "E076",
+      "source": "d3f_agent",
+      "target": "d3f_agent",
+      "relation": "has-member",
+      "publisher": "D3FEND",
+      "where_written": "OWL someValuesFrom restriction",
+      "count": 1,
+      "note": "has-member 1",
+      "status": "acquired"
+    },
+    {
+      "id": "E077",
+      "source": "d3f_agent",
+      "target": "d3f_art",
+      "relation": "D3FEND relation",
+      "publisher": "D3FEND",
+      "where_written": "OWL someValuesFrom restriction",
+      "count": 14,
+      "note": "accesses 12, restricted-by 1, has-account 1",
+      "status": "acquired"
+    },
+    {
+      "id": "E078",
+      "source": "d3f_art",
+      "target": "d3f_agent",
+      "relation": "D3FEND relation",
+      "publisher": "D3FEND",
+      "where_written": "OWL someValuesFrom restriction",
+      "count": 3,
+      "note": "used-by 2, provider 1",
+      "status": "acquired"
+    },
+    {
+      "id": "E079",
+      "source": "d3f_art",
+      "target": "d3f_art",
+      "relation": "D3FEND relation",
+      "publisher": "D3FEND",
+      "where_written": "OWL someValuesFrom restriction",
+      "count": 440,
+      "note": "contains 102, invokes 68, may-contain 52, modifies 22, manages 13, monitors 11 …",
+      "status": "acquired"
+    },
+    {
+      "id": "E080",
+      "source": "d3f_art",
+      "target": "d3f_core_other",
+      "relation": "D3FEND relation",
+      "publisher": "D3FEND",
+      "where_written": "OWL someValuesFrom restriction",
+      "count": 10,
+      "note": "records 3, monitors 2, originates-from 1, has-location 1, dependent 1, provider 1 …",
+      "status": "acquired"
+    },
+    {
+      "id": "E081",
+      "source": "d3f_art",
+      "target": "d3f_event",
+      "relation": "records",
+      "publisher": "D3FEND",
+      "where_written": "OWL someValuesFrom restriction",
+      "count": 1,
+      "note": "records 1",
+      "status": "acquired"
+    },
+    {
+      "id": "E082",
+      "source": "d3f_core_other",
+      "target": "d3f_agent",
+      "relation": "D3FEND relation",
+      "publisher": "D3FEND",
+      "where_written": "OWL someValuesFrom restriction",
+      "count": 3,
+      "note": "has-agent 1, contains 1, authenticates 1",
+      "status": "acquired"
+    },
+    {
+      "id": "E083",
+      "source": "d3f_core_other",
+      "target": "d3f_art",
+      "relation": "D3FEND relation",
+      "publisher": "D3FEND",
+      "where_written": "OWL someValuesFrom restriction",
+      "count": 5,
+      "note": "may-create 2, accesses 1, has-mediator 1, may-be-associated-with 1",
+      "status": "acquired"
+    },
+    {
+      "id": "E084",
+      "source": "d3f_core_other",
+      "target": "d3f_core_other",
+      "relation": "D3FEND relation",
+      "publisher": "D3FEND",
+      "where_written": "OWL someValuesFrom restriction",
+      "count": 10,
+      "note": "originates-from 1, authorizes 1, initiates 1, implemented-by 1, enabled-by 1, enables 1 …",
+      "status": "acquired"
+    },
+    {
+      "id": "E085",
+      "source": "d3f_event",
+      "target": "d3f_agent",
+      "relation": "has-participant",
+      "publisher": "D3FEND",
+      "where_written": "OWL someValuesFrom restriction",
+      "count": 2,
+      "note": "has-participant 2",
+      "status": "acquired"
+    },
+    {
+      "id": "E086",
+      "source": "d3f_event",
+      "target": "d3f_art",
+      "relation": "has-participant",
+      "publisher": "D3FEND",
+      "where_written": "OWL someValuesFrom restriction",
+      "count": 139,
+      "note": "has-participant 139",
+      "status": "acquired"
+    },
+    {
+      "id": "E087",
+      "source": "d3f_event",
+      "target": "d3f_core_other",
+      "relation": "D3FEND relation",
+      "publisher": "D3FEND",
+      "where_written": "OWL someValuesFrom restriction",
+      "count": 4,
+      "note": "caused-by 3, precedes 1",
+      "status": "acquired"
+    },
+    {
+      "id": "E088",
+      "source": "d3f_event",
+      "target": "d3f_event",
+      "relation": "D3FEND relation",
+      "publisher": "D3FEND",
+      "where_written": "OWL someValuesFrom restriction",
+      "count": 124,
+      "note": "preceded-by 115, precedes 9",
+      "status": "acquired"
+    },
+    {
+      "id": "E089",
+      "source": "d3f_group",
+      "target": "atk_tactic",
+      "relation": "enables",
+      "publisher": "D3FEND",
+      "where_written": "OWL someValuesFrom restriction",
+      "count": 40,
+      "note": "enables 40",
+      "status": "acquired"
+    },
+    {
+      "id": "E090",
+      "source": "d3f_group",
+      "target": "atlas_tactic",
+      "relation": "enables",
+      "publisher": "D3FEND",
+      "where_written": "OWL someValuesFrom restriction",
+      "count": 16,
+      "note": "enables 16",
+      "status": "acquired"
+    },
+    {
+      "id": "E091",
+      "source": "d3f_group",
+      "target": "d3f_art",
+      "relation": "D3FEND relation",
+      "publisher": "D3FEND",
+      "where_written": "OWL someValuesFrom restriction",
+      "count": 3,
+      "note": "accesses 1, may-access 1, may-invoke 1",
+      "status": "acquired"
+    },
+    {
+      "id": "E092",
+      "source": "d3f_group",
+      "target": "d3f_group",
+      "relation": "D3FEND relation",
+      "publisher": "D3FEND",
+      "where_written": "OWL someValuesFrom restriction",
+      "count": 6,
+      "note": "member-of 3, has-member 3",
+      "status": "acquired"
+    },
+    {
+      "id": "E093",
+      "source": "d3f_group",
+      "target": "d3f_tech",
+      "relation": "semantic-relation",
+      "publisher": "D3FEND",
+      "where_written": "OWL someValuesFrom restriction",
+      "count": 2,
+      "note": "semantic-relation 2",
+      "status": "acquired"
+    },
+    {
+      "id": "E094",
+      "source": "d3f_group",
+      "target": "sparta_tactic",
+      "relation": "enables",
+      "publisher": "D3FEND",
+      "where_written": "OWL someValuesFrom restriction",
+      "count": 9,
+      "note": "enables 9",
+      "status": "acquired"
+    },
+    {
+      "id": "E095",
+      "source": "d3f_kb",
+      "target": "d3f_tech",
+      "relation": "kb-reference-of",
+      "publisher": "D3FEND",
+      "where_written": "OWL someValuesFrom restriction",
+      "count": 1,
+      "note": "kb-reference-of 1",
+      "status": "acquired"
+    },
+    {
+      "id": "E096",
+      "source": "d3f_tactic",
+      "target": "d3f_tech",
+      "relation": "enabled-by",
+      "publisher": "D3FEND",
+      "where_written": "OWL someValuesFrom restriction",
+      "count": 1,
+      "note": "enabled-by 1",
+      "status": "acquired"
+    },
+    {
+      "id": "E097",
+      "source": "d3f_tech",
+      "target": "atk_tech",
+      "relation": "restricts",
+      "publisher": "D3FEND",
+      "where_written": "OWL someValuesFrom restriction",
+      "count": 1,
+      "note": "restricts 1",
+      "status": "acquired"
+    },
+    {
+      "id": "E098",
+      "source": "d3f_tech",
+      "target": "d3f_agent",
+      "relation": "D3FEND relation",
+      "publisher": "D3FEND",
+      "where_written": "OWL someValuesFrom restriction",
+      "count": 6,
+      "note": "authenticates 2, maps 2, spoofs 1, evaluates 1",
+      "status": "acquired"
+    },
+    {
+      "id": "E099",
+      "source": "d3f_tech",
+      "target": "d3f_art",
+      "relation": "D3FEND relation",
+      "publisher": "D3FEND",
+      "where_written": "OWL someValuesFrom restriction",
+      "count": 257,
+      "note": "analyzes 64, monitors 18, filters 17, hardens 16, maps 14, isolates 14 …",
+      "status": "acquired"
+    },
+    {
+      "id": "E100",
+      "source": "d3f_tech",
+      "target": "d3f_core_other",
+      "relation": "D3FEND relation",
+      "publisher": "D3FEND",
+      "where_written": "OWL someValuesFrom restriction",
+      "count": 13,
+      "note": "analyzes 7, identifies 4, maps 1, may-map 1",
+      "status": "acquired"
+    },
+    {
+      "id": "E101",
+      "source": "d3f_tech",
+      "target": "d3f_kb",
+      "relation": "kb-reference",
+      "publisher": "D3FEND",
+      "where_written": "OWL someValuesFrom restriction",
+      "count": 1,
+      "note": "kb-reference 1",
+      "status": "acquired"
+    },
+    {
+      "id": "E102",
+      "source": "d3f_tech",
+      "target": "d3f_tactic",
+      "relation": "enables",
+      "publisher": "D3FEND",
+      "where_written": "OWL someValuesFrom restriction",
+      "count": 32,
+      "note": "enables 32",
+      "status": "acquired"
+    },
+    {
+      "id": "E103",
+      "source": "sparta_tech",
+      "target": "d3f_art",
+      "relation": "D3FEND relation",
+      "publisher": "D3FEND",
+      "where_written": "OWL someValuesFrom restriction",
+      "count": 82,
+      "note": "may-modify 29, modifies 25, produces 6, may-corrupt 4, abuses 3, spoofs 3 …",
+      "status": "acquired"
+    },
+    {
+      "id": "E104",
+      "source": "atk_tech",
+      "target": "atk_tech",
+      "relation": "see also",
+      "publisher": "D3FEND",
+      "where_written": "rdfs:seeAlso",
+      "count": 188,
+      "note": "",
+      "status": "acquired"
+    },
+    {
+      "id": "E105",
+      "source": "d3f_agent",
+      "target": "d3f_art",
+      "relation": "see also",
+      "publisher": "D3FEND",
+      "where_written": "rdfs:seeAlso",
+      "count": 1,
+      "note": "",
+      "status": "acquired"
+    },
+    {
+      "id": "E106",
+      "source": "d3f_agent",
+      "target": "d3f_group",
+      "relation": "see also",
+      "publisher": "D3FEND",
+      "where_written": "rdfs:seeAlso",
+      "count": 2,
+      "note": "",
+      "status": "acquired"
+    },
+    {
+      "id": "E107",
+      "source": "d3f_agent",
+      "target": "d3f_kb",
+      "relation": "see also",
+      "publisher": "D3FEND",
+      "where_written": "rdfs:seeAlso",
+      "count": 1,
+      "note": "",
+      "status": "acquired"
+    },
+    {
+      "id": "E108",
+      "source": "d3f_art",
+      "target": "atk_asset",
+      "relation": "see also",
+      "publisher": "D3FEND",
+      "where_written": "rdfs:seeAlso",
+      "count": 2,
+      "note": "",
+      "status": "acquired"
+    },
+    {
+      "id": "E109",
+      "source": "d3f_art",
+      "target": "atk_tech",
+      "relation": "see also",
+      "publisher": "D3FEND",
+      "where_written": "rdfs:seeAlso",
+      "count": 2,
+      "note": "",
+      "status": "acquired"
+    },
+    {
+      "id": "E110",
+      "source": "d3f_art",
+      "target": "d3f_art",
+      "relation": "see also",
+      "publisher": "D3FEND",
+      "where_written": "rdfs:seeAlso",
+      "count": 22,
+      "note": "",
+      "status": "acquired"
+    },
+    {
+      "id": "E111",
+      "source": "d3f_art",
+      "target": "d3f_tech",
+      "relation": "see also",
+      "publisher": "D3FEND",
+      "where_written": "rdfs:seeAlso",
+      "count": 1,
+      "note": "",
+      "status": "acquired"
+    },
+    {
+      "id": "E112",
+      "source": "d3f_core_other",
+      "target": "d3f_core_other",
+      "relation": "see also",
+      "publisher": "D3FEND",
+      "where_written": "rdfs:seeAlso",
+      "count": 5,
+      "note": "",
+      "status": "acquired"
+    },
+    {
+      "id": "E113",
+      "source": "d3f_tech",
+      "target": "capec",
+      "relation": "see also",
+      "publisher": "D3FEND",
+      "where_written": "rdfs:seeAlso",
+      "count": 1,
+      "note": "",
+      "status": "acquired"
+    },
+    {
+      "id": "E114",
+      "source": "d3f_tech",
+      "target": "cwe",
+      "relation": "see also",
+      "publisher": "D3FEND",
+      "where_written": "rdfs:seeAlso",
+      "count": 1,
+      "note": "",
+      "status": "acquired"
+    },
+    {
+      "id": "E115",
+      "source": "atk_tactic",
+      "target": "d3f_core_other",
+      "relation": "sub-class of",
+      "publisher": "D3FEND",
+      "where_written": "rdfs:subClassOf",
+      "count": 39,
+      "note": "",
+      "status": "acquired"
+    },
+    {
+      "id": "E116",
+      "source": "atk_tactic",
+      "target": "d3f_group",
+      "relation": "sub-class of",
+      "publisher": "D3FEND",
+      "where_written": "rdfs:subClassOf",
+      "count": 39,
+      "note": "",
+      "status": "acquired"
+    },
+    {
+      "id": "E117",
+      "source": "atk_tech",
+      "target": "atk_tech",
+      "relation": "sub-class of",
+      "publisher": "D3FEND",
+      "where_written": "rdfs:subClassOf",
+      "count": 559,
+      "note": "",
+      "status": "acquired"
+    },
+    {
+      "id": "E118",
+      "source": "atk_tech",
+      "target": "d3f_group",
+      "relation": "sub-class of",
+      "publisher": "D3FEND",
+      "where_written": "rdfs:subClassOf",
+      "count": 716,
+      "note": "",
+      "status": "acquired"
+    },
+    {
+      "id": "E119",
+      "source": "atlas_tactic",
+      "target": "d3f_core_other",
+      "relation": "sub-class of",
+      "publisher": "D3FEND",
+      "where_written": "rdfs:subClassOf",
+      "count": 16,
+      "note": "",
+      "status": "acquired"
+    },
+    {
+      "id": "E120",
+      "source": "atlas_tactic",
+      "target": "d3f_group",
+      "relation": "sub-class of",
+      "publisher": "D3FEND",
+      "where_written": "rdfs:subClassOf",
+      "count": 16,
+      "note": "",
+      "status": "acquired"
+    },
+    {
+      "id": "E121",
+      "source": "atlas_tech",
+      "target": "atlas_tech",
+      "relation": "sub-class of",
+      "publisher": "D3FEND",
+      "where_written": "rdfs:subClassOf",
+      "count": 70,
+      "note": "",
+      "status": "acquired"
+    },
+    {
+      "id": "E122",
+      "source": "atlas_tech",
+      "target": "d3f_group",
+      "relation": "sub-class of",
+      "publisher": "D3FEND",
+      "where_written": "rdfs:subClassOf",
+      "count": 113,
+      "note": "",
+      "status": "acquired"
+    },
+    {
+      "id": "E123",
+      "source": "capec",
+      "target": "d3f_group",
+      "relation": "sub-class of",
+      "publisher": "D3FEND",
+      "where_written": "rdfs:subClassOf",
+      "count": 1,
+      "note": "",
+      "status": "acquired"
+    },
+    {
+      "id": "E124",
+      "source": "cwe",
+      "target": "cwe",
+      "relation": "sub-class of",
+      "publisher": "D3FEND",
+      "where_written": "rdfs:subClassOf",
+      "count": 1103,
+      "note": "",
+      "status": "acquired"
+    },
+    {
+      "id": "E125",
+      "source": "cwe",
+      "target": "d3f_core_other",
+      "relation": "sub-class of",
+      "publisher": "D3FEND",
+      "where_written": "rdfs:subClassOf",
+      "count": 10,
+      "note": "",
+      "status": "acquired"
+    },
+    {
+      "id": "E126",
+      "source": "d3f_agent",
+      "target": "d3f_agent",
+      "relation": "sub-class of",
+      "publisher": "D3FEND",
+      "where_written": "rdfs:subClassOf",
+      "count": 21,
+      "note": "",
+      "status": "acquired"
+    },
+    {
+      "id": "E127",
+      "source": "d3f_agent",
+      "target": "d3f_core_other",
+      "relation": "sub-class of",
+      "publisher": "D3FEND",
+      "where_written": "rdfs:subClassOf",
+      "count": 2,
+      "note": "",
+      "status": "acquired"
+    },
+    {
+      "id": "E128",
+      "source": "d3f_art",
+      "target": "d3f_art",
+      "relation": "sub-class of",
+      "publisher": "D3FEND",
+      "where_written": "rdfs:subClassOf",
+      "count": 1005,
+      "note": "",
+      "status": "acquired"
+    },
+    {
+      "id": "E129",
+      "source": "d3f_art",
+      "target": "d3f_core_other",
+      "relation": "sub-class of",
+      "publisher": "D3FEND",
+      "where_written": "rdfs:subClassOf",
+      "count": 4,
+      "note": "",
+      "status": "acquired"
+    },
+    {
+      "id": "E130",
+      "source": "d3f_core_other",
+      "target": "d3f_core_other",
+      "relation": "sub-class of",
+      "publisher": "D3FEND",
+      "where_written": "rdfs:subClassOf",
+      "count": 280,
+      "note": "",
+      "status": "acquired"
+    },
+    {
+      "id": "E131",
+      "source": "d3f_event",
+      "target": "d3f_core_other",
+      "relation": "sub-class of",
+      "publisher": "D3FEND",
+      "where_written": "rdfs:subClassOf",
+      "count": 1,
+      "note": "",
+      "status": "acquired"
+    },
+    {
+      "id": "E132",
+      "source": "d3f_event",
+      "target": "d3f_event",
+      "relation": "sub-class of",
+      "publisher": "D3FEND",
+      "where_written": "rdfs:subClassOf",
+      "count": 327,
+      "note": "",
+      "status": "acquired"
+    },
+    {
+      "id": "E133",
+      "source": "d3f_group",
+      "target": "d3f_core_other",
+      "relation": "sub-class of",
+      "publisher": "D3FEND",
+      "where_written": "rdfs:subClassOf",
+      "count": 16,
+      "note": "",
+      "status": "acquired"
+    },
+    {
+      "id": "E134",
+      "source": "d3f_group",
+      "target": "d3f_group",
+      "relation": "sub-class of",
+      "publisher": "D3FEND",
+      "where_written": "rdfs:subClassOf",
+      "count": 95,
+      "note": "",
+      "status": "acquired"
+    },
+    {
+      "id": "E135",
+      "source": "d3f_kb",
+      "target": "d3f_kb",
+      "relation": "sub-class of",
+      "publisher": "D3FEND",
+      "where_written": "rdfs:subClassOf",
+      "count": 11,
+      "note": "",
+      "status": "acquired"
+    },
+    {
+      "id": "E136",
+      "source": "d3f_tactic",
+      "target": "d3f_core_other",
+      "relation": "sub-class of",
+      "publisher": "D3FEND",
+      "where_written": "rdfs:subClassOf",
+      "count": 1,
+      "note": "",
+      "status": "acquired"
+    },
+    {
+      "id": "E137",
+      "source": "d3f_tactic",
+      "target": "d3f_tactic",
+      "relation": "sub-class of",
+      "publisher": "D3FEND",
+      "where_written": "rdfs:subClassOf",
+      "count": 7,
+      "note": "",
+      "status": "acquired"
+    },
+    {
+      "id": "E138",
+      "source": "d3f_tech",
+      "target": "d3f_core_other",
+      "relation": "sub-class of",
+      "publisher": "D3FEND",
+      "where_written": "rdfs:subClassOf",
+      "count": 1,
+      "note": "",
+      "status": "acquired"
+    },
+    {
+      "id": "E139",
+      "source": "d3f_tech",
+      "target": "d3f_tech",
+      "relation": "sub-class of",
+      "publisher": "D3FEND",
+      "where_written": "rdfs:subClassOf",
+      "count": 272,
+      "note": "",
+      "status": "acquired"
+    },
+    {
+      "id": "E140",
+      "source": "sparta_tactic",
+      "target": "d3f_core_other",
+      "relation": "sub-class of",
+      "publisher": "D3FEND",
+      "where_written": "rdfs:subClassOf",
+      "count": 9,
+      "note": "",
+      "status": "acquired"
+    },
+    {
+      "id": "E141",
+      "source": "sparta_tactic",
+      "target": "d3f_group",
+      "relation": "sub-class of",
+      "publisher": "D3FEND",
+      "where_written": "rdfs:subClassOf",
+      "count": 9,
+      "note": "",
+      "status": "acquired"
+    },
+    {
+      "id": "E142",
+      "source": "sparta_tech",
+      "target": "d3f_group",
+      "relation": "sub-class of",
+      "publisher": "D3FEND",
+      "where_written": "rdfs:subClassOf",
+      "count": 93,
+      "note": "",
+      "status": "acquired"
+    },
+    {
+      "id": "E143",
+      "source": "sparta_tech",
+      "target": "sparta_tech",
+      "relation": "sub-class of",
+      "publisher": "D3FEND",
+      "where_written": "rdfs:subClassOf",
+      "count": 133,
+      "note": "",
+      "status": "acquired"
+    },
+    {
+      "id": "E144",
+      "source": "ss_mit",
+      "target": "ss_tech",
+      "relation": "mitigates",
+      "publisher": "SPACE-SHIELD",
+      "where_written": "STIX relationship",
+      "count": 249,
+      "note": "",
+      "status": "acquired"
+    },
+    {
+      "id": "E145",
+      "source": "ss_tech",
+      "target": "ss_tech",
+      "relation": "sub-technique of",
+      "publisher": "SPACE-SHIELD",
+      "where_written": "STIX relationship",
+      "count": 108,
+      "note": "",
+      "status": "acquired"
+    },
+    {
+      "id": "E146",
+      "source": "ss_tech",
+      "target": "ss_tactic",
+      "relation": "belongs to",
+      "publisher": "SPACE-SHIELD",
+      "where_written": "STIX kill_chain_phases",
+      "count": 171,
+      "note": "",
+      "status": "acquired"
+    },
+    {
+      "id": "E147",
+      "source": "emb_mit",
+      "target": "emb_thr",
+      "relation": "mitigates",
+      "publisher": "EMB3D",
+      "where_written": "STIX relationship",
+      "count": 213,
+      "note": "",
+      "status": "acquired"
+    },
+    {
+      "id": "E148",
+      "source": "emb_prop",
+      "target": "emb_thr",
+      "relation": "relates to",
+      "publisher": "EMB3D",
+      "where_written": "STIX relationship",
+      "count": 90,
+      "note": "",
+      "status": "acquired"
+    },
+    {
+      "id": "E149",
+      "source": "emb_prop",
+      "target": "emb_prop",
+      "relation": "sub-property of",
+      "publisher": "EMB3D",
+      "where_written": "STIX relationship",
+      "count": 40,
+      "note": "",
+      "status": "acquired"
+    },
+    {
+      "id": "E150",
+      "source": "emb_thr",
+      "target": "atk_tech",
+      "relation": "evidence: observed technique",
+      "publisher": "EMB3D",
+      "where_written": "x_mitre_emb3d_threat_evidence (links)",
+      "count": 37,
+      "note": "",
+      "status": "acquired"
+    },
+    {
+      "id": "E151",
+      "source": "emb_thr",
+      "target": "cwe",
+      "relation": "related weakness",
+      "publisher": "EMB3D",
+      "where_written": "x_mitre_emb3d_threat_CWEs",
+      "count": 109,
+      "note": "",
+      "status": "acquired"
+    },
+    {
+      "id": "E152",
+      "source": "emb_thr",
+      "target": "cve",
+      "relation": "related vulnerability",
+      "publisher": "EMB3D",
+      "where_written": "x_mitre_emb3d_threat_CVEs + threat evidence",
+      "count": 122,
+      "note": "",
+      "status": "acquired"
+    },
+    {
+      "id": "E153",
+      "source": "emb_mit",
+      "target": "iec62443",
+      "relation": "maps to",
+      "publisher": "EMB3D",
+      "where_written": "x_mitre_emb3d_mitigation_IEC_62443_mappings",
+      "count": 111,
+      "note": "",
+      "status": "acquired"
+    },
+    {
+      "id": "E154",
+      "source": "capec",
+      "target": "cwe",
+      "relation": "related weakness",
+      "publisher": "CAPEC",
+      "where_written": "external_references (cwe)",
+      "count": 1214,
+      "note": "",
+      "status": "acquired"
+    },
+    {
+      "id": "E155",
+      "source": "capec",
+      "target": "atk_tech",
+      "relation": "taxonomy mapping",
+      "publisher": "CAPEC",
+      "where_written": "external_references (ATTACK)",
+      "count": 272,
+      "note": "",
+      "status": "acquired"
+    },
+    {
+      "id": "E156",
+      "source": "capec",
+      "target": "wasc",
+      "relation": "taxonomy mapping",
+      "publisher": "CAPEC",
+      "where_written": "external_references (WASC)",
+      "count": 37,
+      "note": "",
+      "status": "acquired"
+    },
+    {
+      "id": "E157",
+      "source": "capec_mit",
+      "target": "capec",
+      "relation": "mitigates",
+      "publisher": "CAPEC",
+      "where_written": "STIX relationship",
+      "count": 1172,
+      "note": "",
+      "status": "acquired"
+    },
+    {
+      "id": "E158",
+      "source": "capec",
+      "target": "capec",
+      "relation": "child of / can precede / peer of",
+      "publisher": "CAPEC",
+      "where_written": "x_capec_child_of_refs, _can_precede_refs, _peer_of_refs",
+      "count": 714,
+      "note": "_child_of 533, _can_precede 162, _peer_of 19; parent_of and can_follow are the same links in reverse",
+      "status": "acquired"
+    },
+    {
+      "id": "E159",
+      "source": "cwe",
+      "target": "capec",
+      "relation": "related attack pattern",
+      "publisher": "CWE",
+      "where_written": "Related_Attack_Patterns",
+      "count": 1210,
+      "note": "",
+      "status": "acquired"
+    },
+    {
+      "id": "E160",
+      "source": "cwe",
+      "target": "cwe",
+      "relation": "child of / can precede / peer of …",
+      "publisher": "CWE",
+      "where_written": "Related_Weaknesses",
+      "count": 1621,
+      "note": "ChildOf 1323, PeerOf 103, CanPrecede 148, CanAlsoBe 28, Overlaps 3, Requires 13, StartsWith 3",
+      "status": "acquired"
+    },
+    {
+      "id": "E161",
+      "source": "cwe",
+      "target": "cve",
+      "relation": "observed example",
+      "publisher": "CWE",
+      "where_written": "Observed_Examples",
+      "count": 3183,
+      "note": "",
+      "status": "acquired"
+    },
+    {
+      "id": "E162",
+      "source": "cwe",
+      "target": "iec62443",
+      "relation": "taxonomy mapping",
+      "publisher": "CWE",
+      "where_written": "Taxonomy_Mappings",
+      "count": 199,
+      "note": "",
+      "status": "acquired"
+    },
+    {
+      "id": "E163",
+      "source": "cwe",
+      "target": "wasc",
+      "relation": "taxonomy mapping",
+      "publisher": "CWE",
+      "where_written": "Taxonomy_Mappings",
+      "count": 55,
+      "note": "",
+      "status": "acquired"
+    },
+    {
+      "id": "E164",
+      "source": "cwe",
+      "target": "cwe_tax",
+      "relation": "taxonomy mapping",
+      "publisher": "CWE",
+      "where_written": "Taxonomy_Mappings",
+      "count": 1467,
+      "note": "",
+      "status": "acquired"
+    },
+    {
+      "id": "E165",
+      "source": "cwe_view",
+      "target": "cwe",
+      "relation": "has member",
+      "publisher": "CWE",
+      "where_written": "View Has_Member",
+      "count": 813,
+      "note": "members can be weaknesses, groupings or views",
+      "status": "acquired"
+    },
+    {
+      "id": "E166",
+      "source": "cwe_group",
+      "target": "cwe",
+      "relation": "has member",
+      "publisher": "CWE",
+      "where_written": "Grouping Has_Member",
+      "count": 4350,
+      "note": "members can be weaknesses or groupings",
+      "status": "acquired"
+    },
+    {
+      "id": "E167",
+      "source": "cwe_group",
+      "target": "cwe_tax",
+      "relation": "taxonomy mapping",
+      "publisher": "CWE",
+      "where_written": "Grouping Taxonomy_Mappings",
+      "count": 21,
+      "note": "",
+      "status": "acquired"
+    },
+    {
+      "id": "E168",
+      "source": "cwe_group",
+      "target": "wasc",
+      "relation": "taxonomy mapping",
+      "publisher": "CWE",
+      "where_written": "Grouping Taxonomy_Mappings",
+      "count": 2,
+      "note": "",
+      "status": "acquired"
+    },
+    {
+      "id": "E169",
+      "source": "cwe",
+      "target": "cwe",
+      "relation": "mapping note: use instead",
+      "publisher": "CWE",
+      "where_written": "Mapping_Notes Suggestions",
+      "count": 58,
+      "note": "CWE recommends mapping to these entries instead",
+      "status": "acquired"
+    },
+    {
+      "id": "E170",
+      "source": "nist53",
+      "target": "atk_tech",
+      "relation": "mitigates",
+      "publisher": "CTID",
+      "where_written": "nist_800_53-rev5_attack-16.1-enterprise.json",
+      "count": 5314,
+      "note": "ATT&CK IDs are v16.1",
+      "status": "acquired"
+    },
+    {
+      "id": "E171",
+      "source": "cve",
+      "target": "atk_tech",
+      "relation": "exploitation / primary / secondary impact",
+      "publisher": "CTID",
+      "where_written": "kev-07.28.2025_attack-16.1-enterprise.json",
+      "count": 1183,
+      "note": "KEV CVEs only; ATT&CK IDs are v16.1",
+      "status": "acquired"
+    },
+    {
+      "id": "E172",
+      "source": "sparta_subsys",
+      "target": "sparta_subsys",
+      "relation": "part of",
+      "publisher": "SPARTA",
+      "where_written": "Spacecraft Functional Decomposition: node hierarchy",
+      "count": 184,
+      "note": "parent from the node number (0.0_1.0_1.0 → 0.0_1.0)",
+      "status": "acquired"
+    },
+    {
+      "id": "E173",
+      "source": "sparta_subsys",
+      "target": "sparta_tech",
+      "relation": "related techniques",
+      "publisher": "SPARTA",
+      "where_written": "subsystem page: Related SPARTA Techniques and Sub-Techniques",
+      "count": 18490,
+      "note": "web pages only",
+      "status": "acquired"
+    },
+    {
+      "id": "E174",
+      "source": "sparta_subsys",
+      "target": "sparta_cm",
+      "relation": "countermeasures for subsystem",
+      "publisher": "SPARTA",
+      "where_written": "subsystem page: SPARTA Countermeasures For Subsystem",
+      "count": 4005,
+      "note": "web pages only",
+      "status": "acquired"
+    },
+    {
+      "id": "E175",
+      "source": "sparta_subsys",
+      "target": "nist160_v1",
+      "relation": "secure-by-design principle",
+      "publisher": "SPARTA",
+      "where_written": "subsystem page: NIST 800-160 Vol1 Secure By Design Principles",
+      "count": 2235,
+      "note": "names, not IDs; web pages only",
+      "status": "acquired"
+    },
+    {
+      "id": "E176",
+      "source": "sparta_subsys",
+      "target": "nist160_v2",
+      "relation": "resiliency technique",
+      "publisher": "SPARTA",
+      "where_written": "subsystem page: NIST 800-160 Vol2 Secure By Design Resiliency Techniques",
+      "count": 3127,
+      "note": "names, not IDs; web pages only",
+      "status": "acquired"
+    },
+    {
+      "id": "E177",
+      "source": "sparta_subsys",
+      "target": "cwe",
+      "relation": "related CWE classes (priority 1-4)",
+      "publisher": "SPARTA",
+      "where_written": "subsystem page: Related CWE Classes",
+      "count": 7086,
+      "note": "web pages only",
+      "status": "acquired"
+    },
+    {
+      "id": "E178",
+      "source": "sparta_req",
+      "target": "nist53",
+      "relation": "mapped to",
+      "publisher": "SPARTA",
+      "where_written": "SPARTA Requirements page: NIST 800-53 Rev 5 Controls column",
+      "count": 1965,
+      "note": "web page only",
+      "status": "acquired"
+    },
+    {
+      "id": "E179",
+      "source": "nist53",
+      "target": "sparta_cm",
+      "relation": "SPARTA countermeasures",
+      "publisher": "SPARTA",
+      "where_written": "Space Segment Control Tailoring page: SPARTA Countermeasures column",
+      "count": 4474,
+      "note": "web page only; each row also carries the MIN and CNSS baseline flags",
+      "status": "acquired"
+    },
+    {
+      "id": "E180",
+      "source": "nist53",
+      "target": "sparta_baseline",
+      "relation": "in baseline (YES)",
+      "publisher": "SPARTA",
+      "where_written": "Space Segment Control Tailoring page: MIN and CNSS columns",
+      "count": 627,
+      "note": "only YES cells are links; NA = not in that baseline",
+      "status": "acquired"
+    },
+    {
+      "id": "E181",
+      "source": "sparta_question",
+      "target": "sparta_cm",
+      "relation": "informative resource",
+      "publisher": "SPARTA",
+      "where_written": "Questionnaire page: Informative Resources column",
+      "count": 155,
+      "note": "web page only",
+      "status": "acquired"
+    },
+    {
+      "id": "E182",
+      "source": "sparta_question",
+      "target": "sparta_tech",
+      "relation": "informative resource",
+      "publisher": "SPARTA",
+      "where_written": "Questionnaire page: Informative Resources column",
+      "count": 119,
+      "note": "web page only",
+      "status": "acquired"
+    },
+    {
+      "id": "E183",
+      "source": "sparta_question",
+      "target": "aero_threat",
+      "relation": "informative resource",
+      "publisher": "SPARTA",
+      "where_written": "Questionnaire page: Informative Resources column",
+      "count": 76,
+      "note": "web page only",
+      "status": "acquired"
+    },
+    {
+      "id": "E184",
+      "source": "sparta_question",
+      "target": "nist53",
+      "relation": "informative resource",
+      "publisher": "SPARTA",
+      "where_written": "Questionnaire page: Informative Resources column",
+      "count": 6,
+      "note": "web page only",
+      "status": "acquired"
+    },
+    {
+      "id": "E185",
+      "source": "sparta_riskcat",
+      "target": "aero_threat",
+      "relation": "essential threat to mitigate",
+      "publisher": "SPARTA",
+      "where_written": "Risk Assessment page",
+      "count": 23,
+      "note": "web page only",
+      "status": "acquired"
+    },
+    {
+      "id": "E186",
+      "source": "sparta_did",
+      "target": "aero_threat",
+      "relation": "threat at this layer",
+      "publisher": "SPARTA",
+      "where_written": "Threats by DiD Layer page (matrix cells)",
+      "count": 44,
+      "note": "web page only; sub-layer names exist only as page text",
+      "status": "acquired"
+    },
+    {
+      "id": "E187",
+      "source": "sparta_req",
+      "target": "aero_threat",
+      "relation": "relevant space threats",
+      "publisher": "SPARTA",
+      "where_written": "SPARTA-Requirements.xlsx (Requirements page download): Relevant Space Threats column; space threat page: Low-Level Requirements",
+      "count": 1059,
+      "note": "not shown in the Requirements web table; the space threat pages list the same pairs the other way",
+      "status": "acquired"
+    },
+    {
+      "id": "E188",
+      "source": "gnd_func",
+      "target": "gnd_fg",
+      "relation": "part of",
+      "publisher": "Aerospace",
+      "where_written": "VTR-2026-00702 Attachment 1, App C Table 3: Functions column",
+      "count": 84,
+      "note": "",
+      "status": "acquired"
+    },
+    {
+      "id": "E189",
+      "source": "gnd_fg",
+      "target": "gnd_area",
+      "relation": "part of",
+      "publisher": "Aerospace",
+      "where_written": "VTR-2026-00702 Attachment 1, App C Table 3: Mission Area column",
+      "count": 30,
+      "note": "",
+      "status": "acquired"
+    },
+    {
+      "id": "E190",
+      "source": "gnd_fg",
+      "target": "atk_tech",
+      "relation": "representative ATT&CK techniques",
+      "publisher": "Aerospace",
+      "where_written": "VTR-2026-00702 Attachment 1, App C Table 3: Representative MITRE ATT&CK Techniques column",
+      "count": 377,
+      "note": "ID with the name as shown; \"(ICS)\" marks kept in the detail",
+      "status": "acquired"
+    },
+    {
+      "id": "E191",
+      "source": "gnd_did",
+      "target": "atk_tech",
+      "relation": "ATT&CK techniques in cell (function group × sub-layer)",
+      "publisher": "Aerospace",
+      "where_written": "VTR-2026-00702 Attachment 1, App C Table 3: sub-layer columns DAT-1 … PRE-7",
+      "count": 1787,
+      "note": "the function group is in the detail",
+      "status": "acquired"
+    },
+    {
+      "id": "E192",
+      "source": "sparta_cm",
+      "target": "atk_mit",
+      "relation": "cites (reference list)",
+      "publisher": "SPARTA",
+      "where_written": "STIX external_references (URL to an ATT&CK mitigation page)",
+      "count": 10,
+      "note": "",
+      "status": "acquired"
+    },
+    {
+      "id": "E193",
+      "source": "sparta_cm",
+      "target": "atk_datasrc",
+      "relation": "cites (reference list)",
+      "publisher": "SPARTA",
+      "where_written": "STIX external_references (URL to an ATT&CK data source page)",
+      "count": 1,
+      "note": "",
+      "status": "acquired"
+    },
+    {
+      "id": "E194",
+      "source": "sparta_cm",
+      "target": "atk_tech",
+      "relation": "cites (reference list)",
+      "publisher": "SPARTA",
+      "where_written": "STIX external_references (URL to an ATT&CK technique page)",
+      "count": 1,
+      "note": "",
+      "status": "acquired"
+    },
+    {
+      "id": "E195",
+      "source": "sparta_tech",
+      "target": "ss_tech",
+      "relation": "derived from",
+      "publisher": "SPARTA",
+      "where_written": "STIX external_references \"Derived from ESA SPACE-SHIELD T…\"",
+      "count": 4,
+      "note": "3 of the 4 pairs are also in E002",
+      "status": "acquired"
+    },
+    {
+      "id": "E196",
+      "source": "atk_mit",
+      "target": "iec62443",
+      "relation": "label (IEC 62443)",
+      "publisher": "ATT&CK",
+      "where_written": "ICS mitigation labels",
+      "count": 79,
+      "note": "requirement ID with the IEC 62443 part in the detail",
+      "status": "acquired"
+    },
+    {
+      "id": "E197",
+      "source": "atk_mit",
+      "target": "nist53",
+      "relation": "label (NIST 800-53)",
+      "publisher": "ATT&CK",
+      "where_written": "ICS mitigation labels",
+      "count": 51,
+      "note": "revision in the detail (some Rev. 4)",
+      "status": "acquired"
+    },
+    {
+      "id": "E198",
+      "source": "emb_thr",
+      "target": "atk_soft",
+      "relation": "evidence: observed software",
+      "publisher": "EMB3D",
+      "where_written": "x_mitre_emb3d_threat_evidence (links)",
+      "count": 21,
+      "note": "",
+      "status": "acquired"
+    },
+    {
+      "id": "E199",
+      "source": "emb_thr",
+      "target": "atk_camp",
+      "relation": "evidence: observed campaign",
+      "publisher": "EMB3D",
+      "where_written": "x_mitre_emb3d_threat_evidence (links)",
+      "count": 2,
+      "note": "",
+      "status": "acquired"
+    },
+    {
+      "id": "E200",
+      "source": "emb_mit",
+      "target": "atk_mit",
+      "relation": "reference",
+      "publisher": "EMB3D",
+      "where_written": "x_mitre_emb3d_mitigation_references (links)",
+      "count": 2,
+      "note": "",
+      "status": "acquired"
+    },
+    {
+      "id": "E201",
+      "source": "d3f_kb",
+      "target": "car",
+      "relation": "has-link",
+      "publisher": "D3FEND",
+      "where_written": "D3FEND reference records: :has-link URL",
+      "count": 89,
+      "note": "",
+      "status": "acquired"
+    },
+    {
+      "id": "E202",
+      "source": "d3f_kb",
+      "target": "atk_mit",
+      "relation": "has-link",
+      "publisher": "D3FEND",
+      "where_written": "D3FEND reference records: :has-link URL",
+      "count": 2,
+      "note": "",
+      "status": "acquired"
+    },
+    {
+      "id": "E203",
+      "source": "d3f_kb",
+      "target": "cwe",
+      "relation": "has-link",
+      "publisher": "D3FEND",
+      "where_written": "D3FEND reference records: :has-link URL",
+      "count": 2,
+      "note": "",
+      "status": "acquired"
+    },
+    {
+      "id": "E204",
+      "source": "d3f_tech",
+      "target": "atk_mit",
+      "relation": "see also",
+      "publisher": "D3FEND",
+      "where_written": "rdfs:seeAlso literal naming an ATT&CK mitigation",
+      "count": 1,
+      "note": "",
+      "status": "acquired"
+    },
+    {
+      "id": "E205",
+      "source": "cwe",
+      "target": "d3f_tech",
+      "relation": "reference",
+      "publisher": "CWE",
+      "where_written": "Weakness References → External_Reference URL of a D3FEND technique page",
+      "count": 40,
+      "note": "",
+      "status": "acquired"
+    },
+    {
+      "id": "E206",
+      "source": "cwe",
+      "target": "d3f_art",
+      "relation": "reference",
+      "publisher": "CWE",
+      "where_written": "Weakness References → External_Reference URL of a D3FEND artifact page",
+      "count": 11,
+      "note": "",
+      "status": "acquired"
+    },
+    {
+      "id": "E207",
+      "source": "cwe",
+      "target": "atlas_tech",
+      "relation": "reference",
+      "publisher": "CWE",
+      "where_written": "Weakness References → External_Reference URL of an ATLAS technique page",
+      "count": 1,
+      "note": "",
+      "status": "acquired"
+    }
+  ],
+  "excluded": [
+    {
+      "item": "MITRE FiGHT",
+      "reason": "no in-scope knowledge base links to it; it only links out to ATT&CK"
+    },
+    {
+      "item": "D3FEND defensive technique ↔ ATT&CK technique",
+      "reason": "D3FEND infers it through shared artifacts; no direct published link"
+    },
+    {
+      "item": "Links from boundary nodes to further knowledge bases",
+      "reason": "scope rule 5"
+    },
+    {
+      "item": "D3FEND statements excluded from edges, with counts",
+      "reason": "owl:allValuesFrom (one property-range axiom): 1; owl:inverseOf (property definitions): 46; rdfs:isDefinedBy: free-text citation: 12; rdfs:isDefinedBy: statement about a relation definition or an OWL/RDFS term: 63; rdfs:isDefinedBy: web citation (articles, WordNet, DBpedia, documents): 353; rdfs:isDefinedBy: web page of the same entry (identifier, not a link): 1; rdfs:seeAlso: free-text citation: 9; rdfs:seeAlso: malformed value \":\" (empty name) on T1415, T1419, T1454: 3; rdfs:seeAlso: statement about a relation definition or an OWL/RDFS term: 48; rdfs:seeAlso: web citation (articles, WordNet, DBpedia, documents): 631; rdfs:seeAlso: web page of the same entry (identifier, not a link): 401; restriction: involves undeclared name (d3f_agent→external IRI): 1; restriction: involves undeclared name (d3f_art→external IRI): 6; restriction: involves undeclared name (d3f_group→external IRI): 3; restriction: involves undeclared name (d3f_kb→external IRI): 2; restriction: involves undeclared name (d3f_tech→external IRI): 2; restriction: value is not a named entry: 1"
+    }
+  ],
+  "coverage_rules": [
+    {
+      "pattern": "^SPARTA STIX \\| object type \\| technique$",
+      "covered_by": [],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": "sparta_tech",
+      "excluded": null
+    },
+    {
+      "pattern": "^SPARTA STIX \\| object type \\| countermeasure$",
+      "covered_by": [],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": "sparta_cm",
+      "excluded": null
+    },
+    {
+      "pattern": "^SPARTA STIX \\| object type \\| indicator$",
+      "covered_by": [],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": "sparta_iob",
+      "excluded": null
+    },
+    {
+      "pattern": "^SPARTA STIX \\| object type \\| space-threat$",
+      "covered_by": [],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": "aero_threat",
+      "excluded": null
+    },
+    {
+      "pattern": "^SPARTA STIX \\| object type \\| d3fend-technique-copy$",
+      "covered_by": [],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": "d3f_tech",
+      "excluded": null
+    },
+    {
+      "pattern": "^SPARTA STIX \\| object type \\| course-of-action-other$",
+      "covered_by": [],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": "placeholder countermeasure \"CM-NA\" (not applicable)"
+    },
+    {
+      "pattern": "^SPARTA STIX \\| object type \\| (relationship|x-sparta-collection)$",
+      "covered_by": [],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": "metadata about the file or its author"
+    },
+    {
+      "pattern": "^SPARTA STIX \\| relationship \\| countermeasure -related-to-> d3fend-technique-copy$",
+      "covered_by": [
+        "E018"
+      ],
+      "count_check": "equal",
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^SPARTA STIX \\| relationship \\| countermeasure -related-to-> technique$",
+      "covered_by": [
+        "E012"
+      ],
+      "count_check": "equal",
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^SPARTA STIX \\| relationship \\| indicator -indicates-> technique$",
+      "covered_by": [
+        "E011"
+      ],
+      "count_check": "equal",
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^SPARTA STIX \\| relationship \\| space-threat -related-to-> technique$",
+      "covered_by": [
+        "E006"
+      ],
+      "count_check": "equal",
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^SPARTA STIX \\| relationship \\| technique -related-to-> technique$",
+      "covered_by": [
+        "E009"
+      ],
+      "count_check": "equal",
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^SPARTA STIX \\| external_references \\| \\S+ \\| citation \\(other source_name\\)$",
+      "covered_by": [],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": "citation of a document or web page, not a link to a catalog entry (reference list)"
+    },
+    {
+      "pattern": "^SPARTA STIX \\| external_references \\| technique \\| ATT&CK URL$",
+      "covered_by": [
+        "E001"
+      ],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^SPARTA STIX \\| external_references \\| countermeasure \\| ATT&CK mitigation page$",
+      "covered_by": [
+        "E192"
+      ],
+      "count_check": "equal",
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^SPARTA STIX \\| external_references \\| countermeasure \\| ATT&CK data source page$",
+      "covered_by": [
+        "E193"
+      ],
+      "count_check": "equal",
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^SPARTA STIX \\| external_references \\| countermeasure \\| ATT&CK technique page$",
+      "covered_by": [
+        "E194"
+      ],
+      "count_check": "equal",
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^SPARTA STIX \\| external_references \\| technique \\| derived-from SPACE-SHIELD note$",
+      "covered_by": [
+        "E195"
+      ],
+      "count_check": "equal",
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^SPARTA STIX \\| external_references \\| \\S+ \\| sparta url /(own page|related-work/threats|countermeasures/d)$",
+      "covered_by": [],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": "the entry's own identifier or own web page"
+    },
+    {
+      "pattern": "^SPARTA STIX \\| external_references \\| d3fend-technique-copy \\| D3FEND$",
+      "covered_by": [],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": "the entry's own identifier or own web page (ID of the D3FEND technique SPARTA copies)"
+    },
+    {
+      "pattern": "^SPARTA STIX \\| external_references \\| countermeasure \\| csf_2\\.0$",
+      "covered_by": [
+        "E016"
+      ],
+      "count_check": "equal",
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^SPARTA STIX \\| external_references \\| countermeasure \\| mitre_emb3d$",
+      "covered_by": [
+        "E017"
+      ],
+      "count_check": "equal",
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^SPARTA STIX \\| external_references \\| countermeasure \\| sparta url /countermeasures/iso$",
+      "covered_by": [
+        "E015"
+      ],
+      "count_check": "equal",
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^SPARTA STIX \\| external_references \\| countermeasure \\| sparta url /countermeasures/references$",
+      "covered_by": [
+        "E014"
+      ],
+      "count_check": "equal",
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^SPARTA STIX \\| external_references \\| space-threat \\| capec-mitre$",
+      "covered_by": [
+        "E025"
+      ],
+      "count_check": "equal",
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^SPARTA STIX \\| external_references \\| space-threat \\| sparta url /countermeasures/references$",
+      "covered_by": [
+        "E026"
+      ],
+      "count_check": "equal",
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^SPARTA STIX \\| external_references \\| technique \\| aerospace_threats$",
+      "covered_by": [
+        "E005"
+      ],
+      "count_check": "equal",
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^SPARTA STIX \\| external_references \\| technique \\| mitre_emb3d$",
+      "covered_by": [
+        "E003"
+      ],
+      "count_check": "equal",
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^SPARTA STIX \\| field \\| d3fend-technique-copy \\| x_d3fend_artifacts$",
+      "covered_by": [
+        "E020"
+      ],
+      "count_check": "equal",
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^SPARTA STIX \\| field \\| d3fend-technique-copy \\| x_d3fend_tactics$",
+      "covered_by": [
+        "E021"
+      ],
+      "count_check": "equal",
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^SPARTA STIX \\| field \\| technique \\| kill_chain_phases$",
+      "covered_by": [
+        "E008"
+      ],
+      "count_check": "equal",
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^SPARTA STIX \\| field \\| \\S+ \\| x_mitre_id$",
+      "covered_by": [],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": "the entry's own identifier or own web page"
+    },
+    {
+      "pattern": "^SPARTA STIX \\| field \\| \\S+ \\| (x_sparta_category|x_sparta_deployment|x_sparta_is_subtechnique|x_aerospace_\\w+)$",
+      "covered_by": [],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": "attribute value of the entry, not a link"
+    },
+    {
+      "pattern": "^SPARTA STIX \\| field \\| indicator \\| pattern$",
+      "covered_by": [],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": "detection pattern text of the indicator"
+    },
+    {
+      "pattern": "^SPARTA STIX \\| field \\| x-sparta-collection \\| x_sparta_version$",
+      "covered_by": [],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": "metadata about the file or its author"
+    },
+    {
+      "pattern": "^SPARTA site \\[technique sections file\\] \\| technique page \\| Related\\ MITRE\\ ATT\\&CK\\ TTPs$",
+      "covered_by": [
+        "E001"
+      ],
+      "count_check": "equal",
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^SPARTA site \\[technique sections file\\] \\| technique page \\| Related\\ ESA\\ SPACE\\-SHIELD\\ TTPs$",
+      "covered_by": [
+        "E002"
+      ],
+      "count_check": "equal",
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^SPARTA site \\[technique sections file\\] \\| technique page \\| Related\\ MITRE\\ EMB3D\\ Threats$",
+      "covered_by": [
+        "E003"
+      ],
+      "count_check": "equal",
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^SPARTA site \\[technique sections file\\] \\| technique page \\| Related\\ CWE\\ Classes$",
+      "covered_by": [
+        "E004"
+      ],
+      "count_check": "equal",
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^SPARTA site \\[technique sections file\\] \\| technique page \\| Related\\ Aerospace\\ Threat\\ ID$",
+      "covered_by": [
+        "E005"
+      ],
+      "count_check": "equal",
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^SPARTA site \\[countermeasure sections file\\] \\| countermeasure page \\| NIST\\ Rev5\\ Controls$",
+      "covered_by": [
+        "E014"
+      ],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^SPARTA site \\[countermeasure sections file\\] \\| countermeasure page \\| ISO\\ 27001$",
+      "covered_by": [
+        "E015"
+      ],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^SPARTA site \\[countermeasure sections file\\] \\| countermeasure page \\| Related\\ CSF\\ 2\\.0$",
+      "covered_by": [
+        "E016"
+      ],
+      "count_check": "equal",
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^SPARTA site \\[countermeasure sections file\\] \\| countermeasure page \\| Related\\ MITRE\\ EMB3D\\ Mitigations$",
+      "covered_by": [
+        "E017"
+      ],
+      "count_check": "equal",
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^SPARTA site \\[countermeasure sections file\\] \\| countermeasure page \\| D3FEND\\ Techniques$",
+      "covered_by": [
+        "E018"
+      ],
+      "count_check": "equal",
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^SPARTA site \\[countermeasure sections file\\] \\| countermeasure page \\| D3FEND\\ Artifacts$",
+      "covered_by": [
+        "E019"
+      ],
+      "count_check": "equal",
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^SPARTA site \\[countermeasure sections file\\] \\| countermeasure page \\| NASA\\ Best\\ Practice\\ Guide$",
+      "covered_by": [
+        "E023"
+      ],
+      "count_check": "equal",
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^SPARTA site \\[countermeasure sections file\\] \\| countermeasure page \\| Related\\ BSI\\ Security\\ Measures$",
+      "covered_by": [
+        "E024"
+      ],
+      "count_check": "equal",
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^SPARTA site \\[countermeasure sections file\\] \\| countermeasure page \\| Techniques\\ Addressed\\ by\\ Countermeasure$",
+      "covered_by": [
+        "E012"
+      ],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^SPARTA site \\[countermeasure sections file\\] \\| countermeasure page \\| Space\\ Threats\\ Addressed\\ by\\ Countermeasure$",
+      "covered_by": [
+        "E013"
+      ],
+      "count_check": "equal",
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^SPARTA site \\[countermeasure sections file\\] \\| countermeasure page \\| ESA Space Shield Mitigation$",
+      "covered_by": [
+        "E022"
+      ],
+      "count_check": "equal",
+      "excluded_count": 46,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^SPARTA site \\[all page types file\\] \\| technique page heading \\| Countermeasures$",
+      "covered_by": [
+        "E012"
+      ],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^SPARTA site \\[all page types file\\] \\| technique page \\| Countermeasures$",
+      "covered_by": [
+        "E012"
+      ],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^SPARTA site \\[all page types file\\] \\| technique page heading \\| Associated\\ SPARTA\\ Techniques$",
+      "covered_by": [
+        "E010"
+      ],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^SPARTA site \\[all page types file\\] \\| technique page \\| Associated\\ SPARTA\\ Techniques$",
+      "covered_by": [
+        "E010"
+      ],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^SPARTA site \\[all page types file\\] \\| technique page heading \\| Related\\ Aerospace\\ Threat\\ ID$",
+      "covered_by": [
+        "E005"
+      ],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^SPARTA site \\[all page types file\\] \\| technique page \\| Related\\ Aerospace\\ Threat\\ ID$",
+      "covered_by": [
+        "E005"
+      ],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^SPARTA site \\[all page types file\\] \\| technique page heading \\| Related\\ CWE\\ Classes$",
+      "covered_by": [
+        "E004"
+      ],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^SPARTA site \\[all page types file\\] \\| technique page heading \\| Related\\ MITRE\\ ATT\\&CK\\ TTPs$",
+      "covered_by": [
+        "E001"
+      ],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^SPARTA site \\[all page types file\\] \\| technique page heading \\| Related\\ ESA\\ SPACE\\-SHIELD\\ TTPs$",
+      "covered_by": [
+        "E002"
+      ],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^SPARTA site \\[all page types file\\] \\| technique page heading \\| Related\\ MITRE\\ EMB3D\\ Threats$",
+      "covered_by": [
+        "E003"
+      ],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^SPARTA site \\[all page types file\\] \\| technique page heading \\| Related\\ BSI\\ Threats$",
+      "covered_by": [
+        "E007"
+      ],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^SPARTA site \\[all page types file\\] \\| technique page heading \\| Indicators\\ of\\ Behavior$",
+      "covered_by": [
+        "E011"
+      ],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^SPARTA site \\[all page types file\\] \\| technique page heading \\| References$",
+      "covered_by": [],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": "citation of a document or web page, not a link to a catalog entry"
+    },
+    {
+      "pattern": "^SPARTA site \\[all page types file\\] \\| technique page heading \\| Replay$",
+      "covered_by": [],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": "second \"Replay\" heading inside page text (not a section)"
+    },
+    {
+      "pattern": "^SPARTA site \\[all page types file\\] \\| countermeasure page heading \\| NIST\\ Rev5\\ Controls$",
+      "covered_by": [
+        "E014"
+      ],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^SPARTA site \\[all page types file\\] \\| countermeasure page heading \\| ISO\\ 27001$",
+      "covered_by": [
+        "E015"
+      ],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^SPARTA site \\[all page types file\\] \\| countermeasure page heading \\| Related\\ CSF\\ 2\\.0$",
+      "covered_by": [
+        "E016"
+      ],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^SPARTA site \\[all page types file\\] \\| countermeasure page heading \\| Related\\ MITRE\\ EMB3D\\ Mitigations$",
+      "covered_by": [
+        "E017"
+      ],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^SPARTA site \\[all page types file\\] \\| countermeasure page heading \\| D3FEND\\ Techniques$",
+      "covered_by": [
+        "E018"
+      ],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^SPARTA site \\[all page types file\\] \\| countermeasure page heading \\| D3FEND\\ Artifacts$",
+      "covered_by": [
+        "E019"
+      ],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^SPARTA site \\[all page types file\\] \\| countermeasure page heading \\| ESA\\ Space\\ Shield\\ Mitigation$",
+      "covered_by": [
+        "E022"
+      ],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^SPARTA site \\[all page types file\\] \\| countermeasure page heading \\| NASA\\ Best\\ Practice\\ Guide$",
+      "covered_by": [
+        "E023"
+      ],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^SPARTA site \\[all page types file\\] \\| countermeasure page heading \\| Related\\ BSI\\ Security\\ Measures$",
+      "covered_by": [
+        "E024"
+      ],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^SPARTA site \\[all page types file\\] \\| countermeasure page heading \\| Techniques\\ Addressed\\ by\\ Countermeasure$",
+      "covered_by": [
+        "E012"
+      ],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^SPARTA site \\[all page types file\\] \\| countermeasure page \\| Techniques\\ Addressed\\ by\\ Countermeasure$",
+      "covered_by": [
+        "E012"
+      ],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^SPARTA site \\[all page types file\\] \\| countermeasure page heading \\| Space\\ Threats\\ Addressed\\ by\\ Countermeasure$",
+      "covered_by": [
+        "E013"
+      ],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^SPARTA site \\[all page types file\\] \\| countermeasure page \\| Space\\ Threats\\ Addressed\\ by\\ Countermeasure$",
+      "covered_by": [
+        "E013"
+      ],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^SPARTA site \\[all page types file\\] \\| countermeasure page heading \\| Sources$",
+      "covered_by": [],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": "citation of a document or web page, not a link to a catalog entry"
+    },
+    {
+      "pattern": "^SPARTA site \\[all page types file\\] \\| countermeasure page heading \\| Pre\\-Operations\\ Government$",
+      "covered_by": [],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": "free text (guidance, requirements)"
+    },
+    {
+      "pattern": "^SPARTA site \\[all page types file\\] \\| countermeasure page heading \\| Pre\\-Operations\\ Developer/Supplier$",
+      "covered_by": [],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": "free text (guidance, requirements)"
+    },
+    {
+      "pattern": "^SPARTA site \\[all page types file\\] \\| countermeasure page heading \\| Sustainment\\ \\&\\ Maintenance\\ Government$",
+      "covered_by": [],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": "free text (guidance, requirements)"
+    },
+    {
+      "pattern": "^SPARTA site \\[all page types file\\] \\| countermeasure page heading \\| Sustainment\\ \\&\\ Maintenance\\ Developer/Supplier$",
+      "covered_by": [],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": "free text (guidance, requirements)"
+    },
+    {
+      "pattern": "^SPARTA site \\[all page types file\\] \\| countermeasure page heading \\| Sample\\ Requirements$",
+      "covered_by": [],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": "free text (guidance, requirements)"
+    },
+    {
+      "pattern": "^SPARTA site \\[all page types file\\] \\| space_threat page heading \\| Related\\ SPARTA\\ Countermeasures$",
+      "covered_by": [
+        "E013"
+      ],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^SPARTA site \\[all page types file\\] \\| space_threat page \\| Related\\ SPARTA\\ Countermeasures$",
+      "covered_by": [
+        "E013"
+      ],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^SPARTA site \\[all page types file\\] \\| space_threat page heading \\| Related\\ SPARTA\\ Techniques\\ and\\ Sub\\-Techniques$",
+      "covered_by": [
+        "E006"
+      ],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^SPARTA site \\[all page types file\\] \\| space_threat page \\| Related\\ SPARTA\\ Techniques\\ and\\ Sub\\-Techniques$",
+      "covered_by": [
+        "E006"
+      ],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^SPARTA site \\[all page types file\\] \\| space_threat page heading \\| Informational\\ References$",
+      "covered_by": [],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": "citation of a document or web page, not a link to a catalog entry"
+    },
+    {
+      "pattern": "^SPARTA site \\[all page types file\\] \\| space_threat page heading \\| High\\-Level\\ Requirements$",
+      "covered_by": [],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": "free text (guidance, requirements)"
+    },
+    {
+      "pattern": "^SPARTA site \\[all page types file\\] \\| space_threat page heading \\| Low\\-Level\\ Requirements$",
+      "covered_by": [],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": "free text (guidance, requirements)"
+    },
+    {
+      "pattern": "^SPARTA site \\[all page types file\\] \\| d3fend_technique page heading \\| SPARTA\\ Countermeasures\\ Mapping$",
+      "covered_by": [
+        "E018"
+      ],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^SPARTA site \\[all page types file\\] \\| d3fend_technique page \\| SPARTA\\ Countermeasures\\ Mapping$",
+      "covered_by": [
+        "E018"
+      ],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^SPARTA site \\[all page types file\\] \\| d3fend_technique page heading \\| Related\\ SPARTA\\ Techniques\\ and\\ Sub\\-Techniques$",
+      "covered_by": [],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": "derived view: computed by SPARTA from other links, not a separate link"
+    },
+    {
+      "pattern": "^SPARTA site \\[all page types file\\] \\| d3fend_technique page heading \\| Space\\ Threats\\ Mapped$",
+      "covered_by": [],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": "derived view: computed by SPARTA from other links, not a separate link"
+    },
+    {
+      "pattern": "^SPARTA site \\[all page types file\\] \\| d3fend_technique page heading \\| Informational\\ References$",
+      "covered_by": [],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": "citation of a document or web page, not a link to a catalog entry"
+    },
+    {
+      "pattern": "^SPARTA site \\[all page types file\\] \\| d3fend_technique page heading \\| Sample\\ Requirements$",
+      "covered_by": [],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": "free text (guidance, requirements)"
+    },
+    {
+      "pattern": "^SPARTA site \\[all page types file\\] \\| d3fend_artifact page heading \\| D3FEND\\ Techniques$",
+      "covered_by": [
+        "E020"
+      ],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^SPARTA site \\[all page types file\\] \\| d3fend_artifact page \\| D3FEND\\ Techniques$",
+      "covered_by": [
+        "E020"
+      ],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^SPARTA site \\[all page types file\\] \\| d3fend_artifact page heading \\| SPARTA\\ Countermeasures$",
+      "covered_by": [
+        "E019"
+      ],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^SPARTA site \\[all page types file\\] \\| d3fend_artifact page \\| SPARTA\\ Countermeasures$",
+      "covered_by": [
+        "E019"
+      ],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^SPARTA site \\[all page types file\\] \\| d3fend_artifact page heading \\| Informational\\ References$",
+      "covered_by": [],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": "citation of a document or web page, not a link to a catalog entry"
+    },
+    {
+      "pattern": "^SPARTA site \\[all page types file\\] \\| iso page heading \\| NIST\\ SP\\ 800\\-53\\ Revision\\ 5\\ Mapping$",
+      "covered_by": [
+        "E027"
+      ],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^SPARTA site \\[all page types file\\] \\| iso page \\| NIST\\ SP\\ 800\\-53\\ Revision\\ 5\\ Mapping$",
+      "covered_by": [
+        "E027"
+      ],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^SPARTA site \\[all page types file\\] \\| iso page heading \\| SPARTA\\ Countermeasures\\ Mapping$",
+      "covered_by": [
+        "E015"
+      ],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^SPARTA site \\[all page types file\\] \\| iso page \\| SPARTA\\ Countermeasures\\ Mapping$",
+      "covered_by": [
+        "E015"
+      ],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^SPARTA site \\[all page types file\\] \\| iso page heading \\| Related\\ SPARTA\\ Techniques\\ and\\ Sub\\-Techniques$",
+      "covered_by": [],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": "derived view: computed by SPARTA from other links, not a separate link"
+    },
+    {
+      "pattern": "^SPARTA site \\[all page types file\\] \\| iso page heading \\| Space\\ Threats\\ Mapped$",
+      "covered_by": [],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": "derived view: computed by SPARTA from other links, not a separate link"
+    },
+    {
+      "pattern": "^SPARTA site \\[all page types file\\] \\| iso page heading \\| Sample\\ Requirements$",
+      "covered_by": [],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": "free text (guidance, requirements)"
+    },
+    {
+      "pattern": "^SPARTA site \\[all page types file\\] \\| iso page heading \\| 500$",
+      "covered_by": [],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": "error page on the SPARTA site"
+    },
+    {
+      "pattern": "^SPARTA site \\[all page types file\\] \\| iso page heading \\| Internal\\ Server\\ Error$",
+      "covered_by": [],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": "error page on the SPARTA site"
+    },
+    {
+      "pattern": "^SPARTA site \\[all page types file\\] \\| nist_control page heading \\| Countermeasures\\ Related\\ to\\ Control$",
+      "covered_by": [
+        "E014"
+      ],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^SPARTA site \\[all page types file\\] \\| nist_control page \\| Countermeasures\\ Related\\ to\\ Control$",
+      "covered_by": [
+        "E014"
+      ],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^SPARTA site \\[all page types file\\] \\| nist_control page heading \\| ISO\\ 27001$",
+      "covered_by": [
+        "E027"
+      ],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^SPARTA site \\[all page types file\\] \\| nist_control page \\| ISO\\ 27001$",
+      "covered_by": [
+        "E027"
+      ],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^SPARTA site \\[all page types file\\] \\| nist_control page heading \\| Space\\ Threats\\ Tagged\\ by\\ Control$",
+      "covered_by": [
+        "E026"
+      ],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^SPARTA site \\[all page types file\\] \\| nist_control page \\| Space\\ Threats\\ Tagged\\ by\\ Control$",
+      "covered_by": [
+        "E026"
+      ],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^SPARTA site \\[all page types file\\] \\| nist_control page heading \\| Related\\ SPARTA\\ Techniques\\ and\\ Sub\\-Techniques$",
+      "covered_by": [],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": "derived view: computed by SPARTA from other links, not a separate link"
+    },
+    {
+      "pattern": "^SPARTA site \\[all page types file\\] \\| nist_control page heading \\| Space\\ Segment\\ Guidance$",
+      "covered_by": [],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": "free text (guidance, requirements)"
+    },
+    {
+      "pattern": "^SPARTA site \\[all page types file\\] \\| nist_control page heading \\| Informational\\ References$",
+      "covered_by": [],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": "citation of a document or web page, not a link to a catalog entry"
+    },
+    {
+      "pattern": "^SPARTA site \\[all page types file\\] \\| nist_control page heading \\| Sample\\ Requirements$",
+      "covered_by": [],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": "free text (guidance, requirements)"
+    },
+    {
+      "pattern": "^SPARTA site \\[all page types file\\] \\| nist_control page heading \\| 404$",
+      "covered_by": [],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": "error page on the SPARTA site"
+    },
+    {
+      "pattern": "^SPARTA site \\[all page types file\\] \\| nist_control page heading \\| 500$",
+      "covered_by": [],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": "error page on the SPARTA site"
+    },
+    {
+      "pattern": "^SPARTA site \\[all page types file\\] \\| nist_control page heading \\| Webpage\\ Doesn't\\ Exist$",
+      "covered_by": [],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": "error page on the SPARTA site"
+    },
+    {
+      "pattern": "^SPARTA site \\[all page types file\\] \\| nist_control page heading \\| Internal\\ Server\\ Error$",
+      "covered_by": [],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": "error page on the SPARTA site"
+    },
+    {
+      "pattern": "^SPARTA site \\[NIST-ISO file\\] \\| nist_control page \\| ISO 27001$",
+      "covered_by": [
+        "E027"
+      ],
+      "count_check": "equal",
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^SPARTA site \\[sc-decomp file\\] \\| subsystem node$",
+      "covered_by": [],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": "sparta_subsys",
+      "excluded": null
+    },
+    {
+      "pattern": "^SPARTA site \\[sc-decomp file\\] \\| subsystem node \\| list field ttp$",
+      "covered_by": [
+        "E173"
+      ],
+      "count_check": "equal",
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^SPARTA site \\[sc-decomp file\\] \\| subsystem node \\| list field cm$",
+      "covered_by": [
+        "E174"
+      ],
+      "count_check": "equal",
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^SPARTA site \\[sc-decomp file\\] \\| subsystem node \\| list field nist160v1$",
+      "covered_by": [
+        "E175"
+      ],
+      "count_check": "equal",
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^SPARTA site \\[sc-decomp file\\] \\| subsystem node \\| list field nist160v2$",
+      "covered_by": [
+        "E176"
+      ],
+      "count_check": "equal",
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^SPARTA site \\[sc-decomp file\\] \\| subsystem node \\| list field cwe$",
+      "covered_by": [
+        "E177"
+      ],
+      "count_check": "equal",
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^SPARTA site \\[sc-decomp file\\] \\| subsystem node \\| parent node \\(from node number\\)$",
+      "covered_by": [
+        "E172"
+      ],
+      "count_check": "equal",
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^SPARTA site \\[related pages file\\] \\| /countermeasures/requirements \\| first table \\| link to NIST control page$",
+      "covered_by": [
+        "E178"
+      ],
+      "count_check": "equal",
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^SPARTA site \\[related pages file\\] \\| /countermeasures/space-segment-control-tailoring \\| first table \\| link to countermeasure page$",
+      "covered_by": [
+        "E179"
+      ],
+      "count_check": "equal",
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^SPARTA site \\[related pages file\\] \\| /countermeasures/space-segment-control-tailoring \\| first table \\| link to NIST control page$",
+      "covered_by": [],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": "the entry's own identifier or own web page (the row's own control or enhancement)"
+    },
+    {
+      "pattern": "^SPARTA site \\[related pages file\\] \\| /countermeasures/space-segment-control-tailoring \\| (MIN|CNSS) column \\| YES$",
+      "covered_by": [
+        "E180"
+      ],
+      "count_check": "equal",
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^SPARTA site \\[related pages file\\] \\| /countermeasures/space-segment-control-tailoring \\| (MIN|CNSS) column \\| NA$",
+      "covered_by": [],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": "not in that baseline (attribute value, not a link)"
+    },
+    {
+      "pattern": "^SPARTA site \\[related pages file\\] \\| /related-work/questionnaire \\| first table \\| link to countermeasure page$",
+      "covered_by": [
+        "E181"
+      ],
+      "count_check": "equal",
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^SPARTA site \\[related pages file\\] \\| /related-work/questionnaire \\| first table \\| link to technique page$",
+      "covered_by": [
+        "E182"
+      ],
+      "count_check": "equal",
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^SPARTA site \\[related pages file\\] \\| /related-work/questionnaire \\| first table \\| link to space threat page$",
+      "covered_by": [
+        "E183"
+      ],
+      "count_check": "equal",
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^SPARTA site \\[related pages file\\] \\| /related-work/questionnaire \\| first table \\| link to NIST control page$",
+      "covered_by": [
+        "E184"
+      ],
+      "count_check": "equal",
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^SPARTA site \\[related pages file\\] \\| /related-work/questionnaire \\| first table \\| link to external web page$",
+      "covered_by": [],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": "citation of a document or web page, not a link to a catalog entry; one is a csf.tools page of a whole NIST control family"
+    },
+    {
+      "pattern": "^SPARTA site \\[related pages file\\] \\| /related-work/questionnaire \\| first table \\| link to other site page$",
+      "covered_by": [],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": "SPARTA overview pages (6) and one broken technique link /PER-0002/01/ (no /technique/ prefix)"
+    },
+    {
+      "pattern": "^SPARTA site \\[related pages file\\] \\| /related-work/risk-assessment \\| first table \\| link to space threat page$",
+      "covered_by": [
+        "E185"
+      ],
+      "count_check": "equal",
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^SPARTA site \\[related pages file\\] \\| /related-work/threats \\| first table \\| link to space threat page$",
+      "covered_by": [
+        "E186"
+      ],
+      "count_check": "equal",
+      "excluded_count": 88,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^SPARTA site \\[related pages file\\] \\| /related-work/threats \\| other tables \\| link to space threat page$",
+      "covered_by": [],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": "nested cell tables of the DiD matrix (repeat the matrix links)"
+    },
+    {
+      "pattern": "^SPARTA site \\[page tables file\\] \\| countermeasure page \\| Space\\ Threats\\ Addressed\\ by\\ Countermeasure$",
+      "covered_by": [
+        "E013"
+      ],
+      "count_check": "equal",
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^SPARTA site \\[page tables file\\] \\| countermeasure page \\| Techniques\\ Addressed\\ by\\ Countermeasure$",
+      "covered_by": [
+        "E012"
+      ],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^SPARTA site \\[page tables file\\] \\| d3fend_technique page \\| SPARTA\\ Countermeasures\\ Mapping$",
+      "covered_by": [
+        "E018"
+      ],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^SPARTA site \\[page tables file\\] \\| iob page \\| SPARTA\\ TTPs$",
+      "covered_by": [
+        "E011"
+      ],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^SPARTA site \\[page tables file\\] \\| iso page \\| NIST\\ SP\\ 800\\-53\\ Revision\\ 5\\ Mapping$",
+      "covered_by": [
+        "E027"
+      ],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^SPARTA site \\[page tables file\\] \\| iso page \\| SPARTA\\ Countermeasures\\ Mapping$",
+      "covered_by": [
+        "E015"
+      ],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^SPARTA site \\[page tables file\\] \\| nasabpg page \\| Related\\ Countermeasures$",
+      "covered_by": [
+        "E023"
+      ],
+      "count_check": "equal",
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^SPARTA site \\[page tables file\\] \\| nist_control page \\| Countermeasures\\ Related\\ to\\ Control$",
+      "covered_by": [
+        "E014"
+      ],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^SPARTA site \\[page tables file\\] \\| nist_control page \\| Sample\\ Requirements$",
+      "covered_by": [
+        "E178"
+      ],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^SPARTA site \\[page tables file\\] \\| nist_control page \\| Space\\ Threats\\ Tagged\\ by\\ Control$",
+      "covered_by": [
+        "E026"
+      ],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^SPARTA site \\[page tables file\\] \\| space_threat page \\| Low\\-Level\\ Requirements$",
+      "covered_by": [
+        "E187"
+      ],
+      "count_check": "equal",
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^SPARTA site \\[page tables file\\] \\| space_threat page \\| Related\\ SPARTA\\ Countermeasures$",
+      "covered_by": [
+        "E013"
+      ],
+      "count_check": "equal",
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^SPARTA site \\[page tables file\\] \\| space_threat page \\| Related\\ SPARTA\\ Techniques\\ and\\ Sub\\-Techniques$",
+      "covered_by": [
+        "E006"
+      ],
+      "count_check": "equal",
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^SPARTA site \\[page tables file\\] \\| tactic page \\| Techniques$",
+      "covered_by": [
+        "E008"
+      ],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^SPARTA site \\[page tables file\\] \\| countermeasure page \\| Sample\\ Requirements$",
+      "covered_by": [],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": "derived view: requirements that share a NIST control with the countermeasure (89/89 pages equal)"
+    },
+    {
+      "pattern": "^SPARTA site \\[page tables file\\] \\| d3fend_technique page \\| Sample\\ Requirements$",
+      "covered_by": [],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": "derived view: union of the requirements of its SPARTA countermeasures (159/159 equal)"
+    },
+    {
+      "pattern": "^SPARTA site \\[page tables file\\] \\| nasabpg page \\| Low\\-Level\\ Requirements$",
+      "covered_by": [],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": "derived view: union of the requirements of its countermeasures (14/14 equal)"
+    },
+    {
+      "pattern": "^SPARTA site \\[page tables file\\] \\| iso page \\| Sample\\ Requirements$",
+      "covered_by": [],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": "derived view: requirements that share a NIST control with the clause's NIST mapping (105/105 equal)"
+    },
+    {
+      "pattern": "^SPARTA site \\[page tables file\\] \\| nasabpg page \\| Related\\ SPARTA\\ Techniques\\ and\\ Sub\\-Techniques$",
+      "covered_by": [],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": "derived view: techniques of its countermeasures (STIX) plus their parent techniques (14/14 equal)"
+    },
+    {
+      "pattern": "^SPARTA site \\[page tables file\\] \\| d3fend_technique page \\| Related\\ SPARTA\\ Techniques\\ and\\ Sub\\-Techniques$",
+      "covered_by": [],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": "derived view: computed by SPARTA from other links, not a separate link"
+    },
+    {
+      "pattern": "^SPARTA site \\[page tables file\\] \\| d3fend_technique page \\| Space\\ Threats\\ Mapped$",
+      "covered_by": [],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": "derived view: computed by SPARTA from other links, not a separate link"
+    },
+    {
+      "pattern": "^SPARTA site \\[page tables file\\] \\| iso page \\| Related\\ SPARTA\\ Techniques\\ and\\ Sub\\-Techniques$",
+      "covered_by": [],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": "derived view: computed by SPARTA from other links, not a separate link"
+    },
+    {
+      "pattern": "^SPARTA site \\[page tables file\\] \\| iso page \\| Space\\ Threats\\ Mapped$",
+      "covered_by": [],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": "derived view: computed by SPARTA from other links, not a separate link"
+    },
+    {
+      "pattern": "^SPARTA site \\[page tables file\\] \\| nist_control page \\| Related\\ SPARTA\\ Techniques\\ and\\ Sub\\-Techniques$",
+      "covered_by": [],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": "derived view: computed by SPARTA from other links, not a separate link"
+    },
+    {
+      "pattern": "^SPARTA site \\[page tables file\\] \\| d3fend_technique page \\| \\(no\\ heading\\)$",
+      "covered_by": [],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": "child techniques of a D3FEND technique (SPARTA's copy of the D3FEND hierarchy)"
+    },
+    {
+      "pattern": "^SPARTA site \\[page tables file\\] \\| d3fend_tactic page \\| Techniques$",
+      "covered_by": [],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": "SPARTA's copies of D3FEND techniques listed by D3FEND tactic (same as x_d3fend_tactics)"
+    },
+    {
+      "pattern": "^SPARTA site \\[page tables file\\] \\| iso page \\| \\(no\\ heading\\)$",
+      "covered_by": [],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": "presentation object (matrix, collection) (ISO index table)"
+    },
+    {
+      "pattern": "^SPARTA site \\[page tables file\\] \\| \\S+ page \\| .* \\| rows without an entry link$",
+      "covered_by": [],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": "header rows and rows without a link to an entry"
+    },
+    {
+      "pattern": "^SPARTA requirements download \\[xlsx\\] \\| requirement row$",
+      "covered_by": [],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": "sparta_req",
+      "excluded": null
+    },
+    {
+      "pattern": "^SPARTA requirements download \\[xlsx\\] \\| column Relevant Space Threats$",
+      "covered_by": [
+        "E187"
+      ],
+      "count_check": "equal",
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^SPARTA requirements download \\[xlsx\\] \\| column NIST 800-53 Rev5 Controls$",
+      "covered_by": [
+        "E178"
+      ],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^SPARTA requirements download \\[xlsx\\] \\| column (Top Category|Subcategory|Requirement|Notes)$",
+      "covered_by": [],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": "free text (guidance, requirements) / attribute of the requirement"
+    },
+    {
+      "pattern": "^VTR-2026-00702 Attachment 1 \\[xlsx\\] \\| App C Table 3 \\| mission area rows$",
+      "covered_by": [],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": "gnd_area",
+      "excluded": null
+    },
+    {
+      "pattern": "^VTR-2026-00702 Attachment 1 \\[xlsx\\] \\| App C Table 3 \\| function group rows$",
+      "covered_by": [
+        "E189"
+      ],
+      "count_check": "equal",
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^VTR-2026-00702 Attachment 1 \\[xlsx\\] \\| App C Table 3 \\| function rows$",
+      "covered_by": [
+        "E188"
+      ],
+      "count_check": "equal",
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^VTR-2026-00702 Attachment 1 \\[xlsx\\] \\| App C Table 3 \\| Representative MITRE ATT&CK Techniques \\| ATT&CK IDs$",
+      "covered_by": [
+        "E190"
+      ],
+      "count_check": "equal",
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^VTR-2026-00702 Attachment 1 \\[xlsx\\] \\| App C Table 3 \\| sub-layer columns \\| ATT&CK IDs$",
+      "covered_by": [
+        "E191"
+      ],
+      "count_check": "equal",
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^VTR-2026-00702 Attachment 1 \\[xlsx\\] \\| App A Table 1 \\| sub-layer rows$",
+      "covered_by": [],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": "gnd_did",
+      "excluded": null
+    },
+    {
+      "pattern": "^VTR-2026-00702 Attachment 1 \\[xlsx\\] \\| App B Table 2 \\| sub-layer rows$",
+      "covered_by": [],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": "free text (guidance, requirements) (baseline and enhanced defenses per sub-layer)"
+    },
+    {
+      "pattern": "^VTR-2026-00702 Attachment 1 \\[xlsx\\] \\| App D Viasat \\| rows$",
+      "covered_by": [],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": "case study: service columns empty, text only"
+    },
+    {
+      "pattern": "^VTR-2026-00702 Attachment 1 \\[xlsx\\] \\| COVER$",
+      "covered_by": [],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": "metadata about the file or its author"
+    },
+    {
+      "pattern": "^ATT&CK STIX \\| object type \\| attack-pattern \\| active$",
+      "covered_by": [],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": "atk_tech",
+      "excluded": null
+    },
+    {
+      "pattern": "^ATT&CK STIX \\| object type \\| x-mitre-tactic \\| active$",
+      "covered_by": [],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": "atk_tactic",
+      "excluded": null
+    },
+    {
+      "pattern": "^ATT&CK STIX \\| object type \\| course-of-action \\| active$",
+      "covered_by": [],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": "atk_mit",
+      "excluded": null
+    },
+    {
+      "pattern": "^ATT&CK STIX \\| object type \\| intrusion-set \\| active$",
+      "covered_by": [],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": "atk_group",
+      "excluded": null
+    },
+    {
+      "pattern": "^ATT&CK STIX \\| object type \\| (malware|tool) \\| active$",
+      "covered_by": [],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": "atk_soft",
+      "excluded": null
+    },
+    {
+      "pattern": "^ATT&CK STIX \\| object type \\| campaign \\| active$",
+      "covered_by": [],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": "atk_camp",
+      "excluded": null
+    },
+    {
+      "pattern": "^ATT&CK STIX \\| object type \\| x-mitre-detection-strategy \\| active$",
+      "covered_by": [],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": "atk_ds",
+      "excluded": null
+    },
+    {
+      "pattern": "^ATT&CK STIX \\| object type \\| x-mitre-analytic \\| active$",
+      "covered_by": [],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": "atk_an",
+      "excluded": null
+    },
+    {
+      "pattern": "^ATT&CK STIX \\| object type \\| x-mitre-data-component \\| active$",
+      "covered_by": [],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": "atk_dc",
+      "excluded": null
+    },
+    {
+      "pattern": "^ATT&CK STIX \\| object type \\| x-mitre-asset \\| active$",
+      "covered_by": [],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": "atk_asset",
+      "excluded": null
+    },
+    {
+      "pattern": "^ATT&CK STIX \\| object type \\| x-mitre-data-source \\| revoked/deprecated$",
+      "covered_by": [],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": "atk_datasrc",
+      "excluded": null
+    },
+    {
+      "pattern": "^ATT&CK STIX \\| object type \\| (?!x-mitre-data-source )\\S+ \\| revoked/deprecated$",
+      "covered_by": [],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": "revoked or deprecated entry"
+    },
+    {
+      "pattern": "^ATT&CK STIX \\| object type \\| (identity|marking-definition) \\| active$",
+      "covered_by": [],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": "metadata about the file or its author"
+    },
+    {
+      "pattern": "^ATT&CK STIX \\| object type \\| (x-mitre-collection|x-mitre-matrix) \\| active$",
+      "covered_by": [],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": "presentation object (matrix, collection)"
+    },
+    {
+      "pattern": "^ATT&CK STIX \\| relationship \\| attack-pattern -subtechnique-of-> attack-pattern \\| active$",
+      "covered_by": [
+        "E029"
+      ],
+      "count_check": "equal",
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^ATT&CK STIX \\| relationship \\| course-of-action -mitigates-> attack-pattern \\| active$",
+      "covered_by": [
+        "E032"
+      ],
+      "count_check": "equal",
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^ATT&CK STIX \\| relationship \\| intrusion-set -uses-> attack-pattern \\| active$",
+      "covered_by": [
+        "E033"
+      ],
+      "count_check": "equal",
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^ATT&CK STIX \\| relationship \\| (malware|tool) -uses-> attack-pattern \\| active$",
+      "covered_by": [
+        "E034"
+      ],
+      "count_check": "equal",
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^ATT&CK STIX \\| relationship \\| campaign -uses-> attack-pattern \\| active$",
+      "covered_by": [
+        "E035"
+      ],
+      "count_check": "equal",
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^ATT&CK STIX \\| relationship \\| intrusion-set -uses-> (malware|tool) \\| active$",
+      "covered_by": [
+        "E036"
+      ],
+      "count_check": "equal",
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^ATT&CK STIX \\| relationship \\| campaign -uses-> (malware|tool) \\| active$",
+      "covered_by": [
+        "E037"
+      ],
+      "count_check": "equal",
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^ATT&CK STIX \\| relationship \\| campaign -attributed-to-> intrusion-set \\| active$",
+      "covered_by": [
+        "E038"
+      ],
+      "count_check": "equal",
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^ATT&CK STIX \\| relationship \\| x-mitre-detection-strategy -detects-> attack-pattern \\| active$",
+      "covered_by": [
+        "E041"
+      ],
+      "count_check": "equal",
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^ATT&CK STIX \\| relationship \\| attack-pattern -targets-> x-mitre-asset \\| active$",
+      "covered_by": [
+        "E044"
+      ],
+      "count_check": "equal",
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^ATT&CK STIX \\| relationship \\| attack-pattern -revoked-by-> attack-pattern \\| revoked-by$",
+      "covered_by": [
+        "E030"
+      ],
+      "count_check": "equal",
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^ATT&CK STIX \\| relationship \\| intrusion-set -revoked-by-> intrusion-set \\| revoked-by$",
+      "covered_by": [
+        "E039"
+      ],
+      "count_check": "equal",
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^ATT&CK STIX \\| relationship \\| malware -revoked-by-> (malware|tool) \\| revoked-by$",
+      "covered_by": [
+        "E040"
+      ],
+      "count_check": "equal",
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^ATT&CK STIX \\| relationship \\| .* \\| involves revoked/deprecated$",
+      "covered_by": [],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": "link on a revoked or deprecated entry"
+    },
+    {
+      "pattern": "^ATT&CK STIX \\| external_references with ID \\| \\S+ \\| own ID \\| \\S+$",
+      "covered_by": [],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": "the entry's own identifier or own web page"
+    },
+    {
+      "pattern": "^ATT&CK STIX \\| external_references with ID \\| attack-pattern \\| NIST Mobile Threat Catalogue \\| active$",
+      "covered_by": [
+        "E045"
+      ],
+      "count_check": "equal",
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^ATT&CK STIX \\| external_references with ID \\| attack-pattern \\| (NIST Mobile Threat Catalogue|capec) \\| revoked/deprecated$",
+      "covered_by": [],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": "link on a revoked or deprecated entry (all of ATT&CK's CAPEC references are in this group)"
+    },
+    {
+      "pattern": "^ATT&CK STIX \\| field \\| attack-pattern \\| kill_chain_phases \\| active$",
+      "covered_by": [
+        "E031"
+      ],
+      "count_check": "equal",
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^ATT&CK STIX \\| field \\| x-mitre-detection-strategy \\| x_mitre_analytic_refs \\| active$",
+      "covered_by": [
+        "E042"
+      ],
+      "count_check": "equal",
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^ATT&CK STIX \\| field \\| x-mitre-analytic \\| x_mitre_log_source_references \\| active$",
+      "covered_by": [
+        "E043"
+      ],
+      "count_check": "equal",
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^ATT&CK STIX \\| field \\| \\S+ \\| \\S+ \\| revoked/deprecated$",
+      "covered_by": [],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": "link on a revoked or deprecated entry"
+    },
+    {
+      "pattern": "^ATT&CK STIX \\| field \\| \\S+ \\| (created_by_ref|object_marking_refs|x_mitre_modified_by_ref) \\| active$",
+      "covered_by": [],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": "metadata about the file or its author"
+    },
+    {
+      "pattern": "^ATT&CK STIX \\| field \\| (x-mitre-collection \\| x_mitre_contents|x-mitre-matrix \\| tactic_refs) \\| active$",
+      "covered_by": [],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": "presentation object (matrix, collection)"
+    },
+    {
+      "pattern": "^D3FEND TTL \\| entry \\| class$",
+      "covered_by": [],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": "several D3FEND nodes and the D3FEND copies of ATT&CK, SPARTA, ATLAS, CWE entries",
+      "excluded": null
+    },
+    {
+      "pattern": "^D3FEND TTL \\| entry \\| individual/other$",
+      "covered_by": [],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": "named individuals; counted through the \"instance of\" edges",
+      "excluded": null
+    },
+    {
+      "pattern": "^D3FEND TTL \\| entry \\| property$",
+      "covered_by": [],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": "relation (property) definitions, not links between entries"
+    },
+    {
+      "pattern": "^D3FEND TTL \\| someValuesFrom restriction$",
+      "covered_by": [
+        "E070",
+        "E071",
+        "E072",
+        "E073",
+        "E074",
+        "E075",
+        "E076",
+        "E077",
+        "E078",
+        "E079",
+        "E080",
+        "E081",
+        "E082",
+        "E083",
+        "E084",
+        "E085",
+        "E086",
+        "E087",
+        "E088",
+        "E089",
+        "E090",
+        "E091",
+        "E092",
+        "E093",
+        "E094",
+        "E095",
+        "E096",
+        "E097",
+        "E098",
+        "E099",
+        "E100",
+        "E101",
+        "E102",
+        "E103"
+      ],
+      "count_check": "equal",
+      "excluded_count": 15,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^D3FEND TTL \\| rdfs:subClassOf named parent$",
+      "covered_by": [
+        "E115",
+        "E116",
+        "E117",
+        "E118",
+        "E119",
+        "E120",
+        "E121",
+        "E122",
+        "E123",
+        "E124",
+        "E125",
+        "E126",
+        "E127",
+        "E128",
+        "E129",
+        "E130",
+        "E131",
+        "E132",
+        "E133",
+        "E134",
+        "E135",
+        "E136",
+        "E137",
+        "E138",
+        "E139",
+        "E140",
+        "E141",
+        "E142",
+        "E143"
+      ],
+      "count_check": "equal",
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^D3FEND TTL \\| individual typed by class$",
+      "covered_by": [
+        "E057",
+        "E058",
+        "E059",
+        "E060",
+        "E061",
+        "E062",
+        "E063",
+        "E064",
+        "E065",
+        "E066",
+        "E067",
+        "E068",
+        "E069"
+      ],
+      "count_check": "equal",
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^D3FEND TTL \\| rdfs:seeAlso$",
+      "covered_by": [
+        "E104",
+        "E105",
+        "E106",
+        "E107",
+        "E108",
+        "E109",
+        "E110",
+        "E111",
+        "E112",
+        "E113",
+        "E114",
+        "E204"
+      ],
+      "count_check": "equal",
+      "excluded_count": 1092,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^D3FEND TTL \\| rdfs:isDefinedBy$",
+      "covered_by": [
+        "E046"
+      ],
+      "count_check": "equal",
+      "excluded_count": 429,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^D3FEND TTL \\| owl:allValuesFrom$",
+      "covered_by": [],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": "one property-range axiom, not a link between entries"
+    },
+    {
+      "pattern": "^D3FEND TTL \\| statement \\| :\\S+ \\| name$",
+      "covered_by": [
+        "E047",
+        "E048",
+        "E049",
+        "E050",
+        "E051",
+        "E052",
+        "E053",
+        "E054",
+        "E055",
+        "E056"
+      ],
+      "count_check": "equal",
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^D3FEND TTL \\| statement \\| :(attack-id|cwe-id|capec-id|d3fend-id) \\| literal$",
+      "covered_by": [],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": "the entry's own identifier or own web page (ID of the entry or of the catalog entry D3FEND copies)"
+    },
+    {
+      "pattern": "^D3FEND TTL \\| statement \\| :(?!(attack-id|cwe-id|capec-id|d3fend-id|has-link) )\\S+ \\| literal$",
+      "covered_by": [],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": "attribute value of the entry, not a link (text, labels, dates, display order)"
+    },
+    {
+      "pattern": "^D3FEND TTL \\| statement \\| :has-link \\| literal \\| CAR analytic page$",
+      "covered_by": [
+        "E201"
+      ],
+      "count_check": "equal",
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^D3FEND TTL \\| statement \\| :has-link \\| literal \\| ATT&CK mitigation page$",
+      "covered_by": [
+        "E202"
+      ],
+      "count_check": "equal",
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^D3FEND TTL \\| statement \\| :has-link \\| literal \\| CWE entry page$",
+      "covered_by": [
+        "E203"
+      ],
+      "count_check": "equal",
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^D3FEND TTL \\| statement \\| :has-link \\| literal \\| other web page$",
+      "covered_by": [],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": "citation of a document or web page, not a link to a catalog entry (URL of the cited document)"
+    },
+    {
+      "pattern": "^D3FEND TTL \\| statement \\| (rdfs:label|rdfs:comment|skos:\\w+|dcterms:\\w+|owl:deprecated) \\| \\S+$",
+      "covered_by": [],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": "attribute value of the entry, not a link"
+    },
+    {
+      "pattern": "^D3FEND TTL \\| statement \\| rdf:type \\| name$",
+      "covered_by": [
+        "E057",
+        "E058",
+        "E059",
+        "E060",
+        "E061",
+        "E062",
+        "E063",
+        "E064",
+        "E065",
+        "E066",
+        "E067",
+        "E068",
+        "E069"
+      ],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^D3FEND TTL \\| statement \\| rdfs:subClassOf \\| name$",
+      "covered_by": [
+        "E115",
+        "E116",
+        "E117",
+        "E118",
+        "E119",
+        "E120",
+        "E121",
+        "E122",
+        "E123",
+        "E124",
+        "E125",
+        "E126",
+        "E127",
+        "E128",
+        "E129",
+        "E130",
+        "E131",
+        "E132",
+        "E133",
+        "E134",
+        "E135",
+        "E136",
+        "E137",
+        "E138",
+        "E139",
+        "E140",
+        "E141",
+        "E142",
+        "E143"
+      ],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^D3FEND TTL \\| statement \\| rdfs:subClassOf \\| blank node$",
+      "covered_by": [
+        "E070",
+        "E071",
+        "E072",
+        "E073",
+        "E074",
+        "E075",
+        "E076",
+        "E077",
+        "E078",
+        "E079",
+        "E080",
+        "E081",
+        "E082",
+        "E083",
+        "E084",
+        "E085",
+        "E086",
+        "E087",
+        "E088",
+        "E089",
+        "E090",
+        "E091",
+        "E092",
+        "E093",
+        "E094",
+        "E095",
+        "E096",
+        "E097",
+        "E098",
+        "E099",
+        "E100",
+        "E101",
+        "E102",
+        "E103"
+      ],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^D3FEND TTL \\| statement \\| rdfs:seeAlso \\| \\S+$",
+      "covered_by": [
+        "E104",
+        "E105",
+        "E106",
+        "E107",
+        "E108",
+        "E109",
+        "E110",
+        "E111",
+        "E112",
+        "E113",
+        "E114",
+        "E204"
+      ],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^D3FEND TTL \\| statement \\| rdfs:isDefinedBy \\| \\S+$",
+      "covered_by": [
+        "E046"
+      ],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^D3FEND TTL \\| statement \\| (rdfs:subPropertyOf|rdfs:domain|rdfs:range|owl:inverseOf|owl:propertyChainAxiom) \\| \\S+( node)?$",
+      "covered_by": [],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": "relation (property) definitions, not links between entries"
+    },
+    {
+      "pattern": "^D3FEND TTL \\| statement \\| (owl:disjointWith|owl:members) \\| \\S+$",
+      "covered_by": [],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": "logical axiom about classes (disjointness), not a published link"
+    },
+    {
+      "pattern": "^D3FEND TTL \\| owl:inverseOf$",
+      "covered_by": [],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": "relation (property) definitions, not links between entries"
+    },
+    {
+      "pattern": "^SPACE-SHIELD STIX \\| object type \\| attack-pattern$",
+      "covered_by": [],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": "ss_tech",
+      "excluded": null
+    },
+    {
+      "pattern": "^SPACE-SHIELD STIX \\| object type \\| course-of-action$",
+      "covered_by": [],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": "ss_mit",
+      "excluded": null
+    },
+    {
+      "pattern": "^SPACE-SHIELD STIX \\| object type \\| x-mitre-tactic$",
+      "covered_by": [],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": "ss_tactic",
+      "excluded": null
+    },
+    {
+      "pattern": "^SPACE-SHIELD STIX \\| object type \\| identity$",
+      "covered_by": [],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": "metadata about the file or its author"
+    },
+    {
+      "pattern": "^SPACE-SHIELD STIX \\| object type \\| (x-mitre-collection|x-mitre-matrix)$",
+      "covered_by": [],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": "presentation object (matrix, collection)"
+    },
+    {
+      "pattern": "^SPACE-SHIELD STIX \\| relationship \\| course-of-action -mitigates-> attack-pattern$",
+      "covered_by": [
+        "E144"
+      ],
+      "count_check": "equal",
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^SPACE-SHIELD STIX \\| relationship \\| attack-pattern -subtechnique-of-> attack-pattern$",
+      "covered_by": [
+        "E145"
+      ],
+      "count_check": "equal",
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^SPACE-SHIELD STIX \\| field \\| attack-pattern \\| kill_chain_phases$",
+      "covered_by": [
+        "E146"
+      ],
+      "count_check": "equal",
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^SPACE-SHIELD STIX \\| external_references with ID \\| \\S+ \\| mitre-attack$",
+      "covered_by": [],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": "the entry's own identifier or own web page (SPACE-SHIELD uses the source name \"mitre-attack\" for its own IDs)"
+    },
+    {
+      "pattern": "^SPACE-SHIELD STIX \\| field \\| \\S+ \\| (created_by_ref|x_mitre_modified_by_ref)$",
+      "covered_by": [],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": "metadata about the file or its author"
+    },
+    {
+      "pattern": "^SPACE-SHIELD STIX \\| field \\| (x-mitre-collection \\| x_mitre_contents|x-mitre-matrix \\| tactic_refs)$",
+      "covered_by": [],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": "presentation object (matrix, collection)"
+    },
+    {
+      "pattern": "^SPACE-SHIELD STIX \\| text citation of ATT&CK \\| \\S+$",
+      "covered_by": [],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": "\"(Citation: MITRE ATT&CK)\" credits ATT&CK as a source of the text; it names no ATT&CK entry"
+    },
+    {
+      "pattern": "^EMB3D STIX \\| object type \\| vulnerability$",
+      "covered_by": [],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": "emb_thr",
+      "excluded": null
+    },
+    {
+      "pattern": "^EMB3D STIX \\| object type \\| course-of-action$",
+      "covered_by": [],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": "emb_mit",
+      "excluded": null
+    },
+    {
+      "pattern": "^EMB3D STIX \\| object type \\| x-mitre-emb3d-property$",
+      "covered_by": [],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": "emb_prop",
+      "excluded": null
+    },
+    {
+      "pattern": "^EMB3D STIX \\| object type \\| identity$",
+      "covered_by": [],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": "metadata about the file or its author"
+    },
+    {
+      "pattern": "^EMB3D STIX \\| relationship \\| course-of-action -mitigates-> vulnerability$",
+      "covered_by": [
+        "E147"
+      ],
+      "count_check": "equal",
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^EMB3D STIX \\| relationship \\| x-mitre-emb3d-property -relates-to-> vulnerability$",
+      "covered_by": [
+        "E148"
+      ],
+      "count_check": "equal",
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^EMB3D STIX \\| relationship \\| x-mitre-emb3d-property -subproperty-of-> x-mitre-emb3d-property$",
+      "covered_by": [
+        "E149"
+      ],
+      "count_check": "equal",
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^EMB3D STIX \\| text field \\| vulnerability \\| x_mitre_emb3d_threat_evidence \\| ATT&CK technique link$",
+      "covered_by": [
+        "E150"
+      ],
+      "count_check": "equal",
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^EMB3D STIX \\| text field \\| vulnerability \\| x_mitre_emb3d_threat_CWEs \\| CWE ID$",
+      "covered_by": [
+        "E151"
+      ],
+      "count_check": "equal",
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^EMB3D STIX \\| text field \\| vulnerability \\| (x_mitre_emb3d_threat_CVEs|x_mitre_emb3d_threat_evidence) \\| CVE ID$",
+      "covered_by": [
+        "E152"
+      ],
+      "count_check": "equal",
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^EMB3D STIX \\| text field \\| course-of-action \\| x_mitre_emb3d_mitigation_IEC_62443_mappings \\| IEC 62443 item$",
+      "covered_by": [
+        "E153"
+      ],
+      "count_check": "equal",
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^EMB3D STIX \\| text field \\| course-of-action \\| x_mitre_emb3d_mitigation_references \\| CVE ID$",
+      "covered_by": [],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": "citation of a document or web page, not a link to a catalog entry (mitigation reference list)"
+    },
+    {
+      "pattern": "^EMB3D STIX \\| text field \\| course-of-action \\| x_mitre_emb3d_mitigation_references \\| ATT&CK mitigation link$",
+      "covered_by": [
+        "E200"
+      ],
+      "count_check": "equal",
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^EMB3D STIX \\| text field \\| vulnerability \\| x_mitre_emb3d_threat_evidence \\| ATT&CK software link$",
+      "covered_by": [
+        "E198"
+      ],
+      "count_check": "equal",
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^EMB3D STIX \\| text field \\| vulnerability \\| x_mitre_emb3d_threat_evidence \\| ATT&CK campaign link$",
+      "covered_by": [
+        "E199"
+      ],
+      "count_check": "equal",
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^CAPEC STIX \\| object type \\| attack-pattern \\| active$",
+      "covered_by": [],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": "capec",
+      "excluded": null
+    },
+    {
+      "pattern": "^CAPEC STIX \\| object type \\| course-of-action \\| active$",
+      "covered_by": [],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": "capec_mit",
+      "excluded": null
+    },
+    {
+      "pattern": "^CAPEC STIX \\| object type \\| \\S+ \\| deprecated$",
+      "covered_by": [],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": "deprecated entry"
+    },
+    {
+      "pattern": "^CAPEC STIX \\| object type \\| (identity|marking-definition) \\| active$",
+      "covered_by": [],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": "metadata about the file or its author"
+    },
+    {
+      "pattern": "^CAPEC STIX \\| relationship \\| mitigates$",
+      "covered_by": [
+        "E157"
+      ],
+      "count_check": "equal",
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^CAPEC STIX \\| external_references with ID \\| attack-pattern \\| cwe \\| active$",
+      "covered_by": [
+        "E154"
+      ],
+      "count_check": "equal",
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^CAPEC STIX \\| external_references with ID \\| attack-pattern \\| ATTACK \\| active$",
+      "covered_by": [
+        "E155"
+      ],
+      "count_check": "equal",
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^CAPEC STIX \\| external_references with ID \\| attack-pattern \\| WASC \\| active$",
+      "covered_by": [
+        "E156"
+      ],
+      "count_check": "equal",
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^CAPEC STIX \\| external_references with ID \\| attack-pattern \\| capec \\| \\S+$",
+      "covered_by": [],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": "the entry's own identifier or own web page"
+    },
+    {
+      "pattern": "^CAPEC STIX \\| external_references with ID \\| attack-pattern \\| reference_from_CAPEC \\| \\S+$",
+      "covered_by": [],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": "citation of a document or web page, not a link to a catalog entry"
+    },
+    {
+      "pattern": "^CAPEC STIX \\| field \\| attack-pattern \\| x_capec_(child_of|can_precede|peer_of)_refs \\| active$",
+      "covered_by": [
+        "E158"
+      ],
+      "count_check": "equal",
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^CAPEC STIX \\| field \\| attack-pattern \\| x_capec_(parent_of|can_follow)_refs \\| active$",
+      "covered_by": [
+        "E158"
+      ],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^CAPEC STIX \\| field \\| \\S+ \\| object_marking_refs \\| \\S+$",
+      "covered_by": [],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": "metadata about the file or its author"
+    },
+    {
+      "pattern": "^CWE XML \\| Weakness \\| Related_Weakness \\| \\S+ \\| active$",
+      "covered_by": [
+        "E160"
+      ],
+      "count_check": "equal",
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^CWE XML \\| Weakness \\| Related_Attack_Pattern \\| active$",
+      "covered_by": [
+        "E159"
+      ],
+      "count_check": "equal",
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^CWE XML \\| Weakness \\| Observed_Example \\| active$",
+      "covered_by": [
+        "E161"
+      ],
+      "count_check": "equal",
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^CWE XML \\| Weakness \\| Taxonomy_Mapping \\| ISA/IEC 62443 \\| active$",
+      "covered_by": [
+        "E162"
+      ],
+      "count_check": "equal",
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^CWE XML \\| Weakness \\| Taxonomy_Mapping \\| WASC \\| active$",
+      "covered_by": [
+        "E163"
+      ],
+      "count_check": "equal",
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^CWE XML \\| Weakness \\| Taxonomy_Mapping \\| (?!ISA/IEC 62443 \\||WASC \\|).+ \\| active$",
+      "covered_by": [
+        "E164"
+      ],
+      "count_check": "equal",
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^CWE XML \\| Weakness \\| Suggestion \\| active$",
+      "covered_by": [
+        "E169"
+      ],
+      "count_check": "equal",
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^CWE XML \\| View \\| Has_Member \\| active$",
+      "covered_by": [
+        "E165"
+      ],
+      "count_check": "equal",
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^CWE XML \\| Grouping \\| Has_Member \\| active$",
+      "covered_by": [
+        "E166"
+      ],
+      "count_check": "equal",
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^CWE XML \\| Grouping \\| Taxonomy_Mapping \\| WASC \\| active$",
+      "covered_by": [
+        "E168"
+      ],
+      "count_check": "equal",
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^CWE XML \\| Grouping \\| Taxonomy_Mapping \\| (?!WASC \\|).+ \\| active$",
+      "covered_by": [
+        "E167"
+      ],
+      "count_check": "equal",
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^CWE XML \\| \\S+ \\| .+ \\| deprecated$",
+      "covered_by": [],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": "link on a deprecated entry"
+    },
+    {
+      "pattern": "^CWE XML \\| \\S+ \\| Reference \\(citation\\) \\| active$",
+      "covered_by": [],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": "citation of a document or web page, not a link to a catalog entry"
+    },
+    {
+      "pattern": "^CWE XML \\| \\S+ \\| ID inside text \\| active$",
+      "covered_by": [],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": "free text (guidance, requirements); an ID written inside a description or note"
+    },
+    {
+      "pattern": "^CWE XML \\| Weakness \\| Reference to a D3FEND technique page \\| active$",
+      "covered_by": [
+        "E205"
+      ],
+      "count_check": "equal",
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^CWE XML \\| Weakness \\| Reference to a D3FEND artifact page \\| active$",
+      "covered_by": [
+        "E206"
+      ],
+      "count_check": "equal",
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^CWE XML \\| Weakness \\| Reference to an ATLAS technique page \\| active$",
+      "covered_by": [
+        "E207"
+      ],
+      "count_check": "equal",
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^ATT&CK STIX \\| labels \\| course-of-action \\| IEC 62443 requirement \\| active$",
+      "covered_by": [
+        "E196"
+      ],
+      "count_check": "equal",
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^ATT&CK STIX \\| labels \\| course-of-action \\| NIST 800-53 control \\| active$",
+      "covered_by": [
+        "E197"
+      ],
+      "count_check": "equal",
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^CWE XML \\| Weakness \\| other ID attribute Weakness\\.ID \\| active$",
+      "covered_by": [],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": "cwe",
+      "excluded": null
+    },
+    {
+      "pattern": "^CWE XML \\| Grouping \\| other ID attribute Grouping\\.ID \\| active$",
+      "covered_by": [],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": "cwe_group",
+      "excluded": null
+    },
+    {
+      "pattern": "^CWE XML \\| View \\| other ID attribute View\\.ID \\| active$",
+      "covered_by": [],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": "cwe_view",
+      "excluded": null
+    },
+    {
+      "pattern": "^CWE XML \\| (Weakness \\| other ID attribute (Demonstrative_Example|Detection_Method|Mitigation)\\.\\w+|External_Reference \\| other ID attribute External_Reference\\.Reference_ID) \\| active$",
+      "covered_by": [],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": "numbering of an entry's own examples, detection methods, mitigations or of the reference list"
+    },
+    {
+      "pattern": "^(ATT&CK|CAPEC|EMB3D|SPACE-SHIELD) STIX \\| ID or KB link inside field \\| \\S+ \\| (description|x_capec_\\w+|x_mitre_mutable_elements) \\| \\S+$",
+      "covered_by": [],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": "an ID or KB web link written inside a free-text field (description, example, guidance); not a structured link"
+    },
+    {
+      "pattern": "^SPARTA STIX \\| ID or KB link inside field \\| \\S+ \\| \\S+$",
+      "covered_by": [],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": "an ID or KB web link written inside a free-text field (description, example, guidance); not a structured link"
+    },
+    {
+      "pattern": "^ATT&CK STIX \\| ID or KB link inside field \\| \\S+ \\| (aliases|x_mitre_aliases) \\| \\S+$",
+      "covered_by": [],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": "alias name that only looks like an ID"
+    },
+    {
+      "pattern": "^(ATT&CK|CAPEC|SPACE-SHIELD) STIX \\| external_references without ID \\| \\S+ \\| \\S+$",
+      "covered_by": [],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": "citation of a document or web page, not a link to a catalog entry"
+    },
+    {
+      "pattern": "^CTID \\| nist_800_53.* \\| mitigates$",
+      "covered_by": [
+        "E170"
+      ],
+      "count_check": "equal",
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    },
+    {
+      "pattern": "^CTID \\| nist_800_53.* \\| None$",
+      "covered_by": [],
+      "count_check": null,
+      "excluded_count": 0,
+      "node": null,
+      "excluded": "marked \"non_mappable\" by CTID"
+    },
+    {
+      "pattern": "^CTID \\| kev.* \\| \\S+$",
+      "covered_by": [
+        "E171"
+      ],
+      "count_check": "equal",
+      "excluded_count": 0,
+      "node": null,
+      "excluded": null
+    }
+  ]
+}

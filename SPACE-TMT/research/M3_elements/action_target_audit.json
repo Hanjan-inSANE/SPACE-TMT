@@ -1,0 +1,14 @@
+{
+  "links_checked": 27,
+  "source_quotes_checked": 27,
+  "relation_definitions_checked": 27,
+  "target_definitions_checked": 27,
+  "by_kb": {
+    "A38": 10,
+    "CAPEC": 11,
+    "SPACESHIELD": 4,
+    "SPARTA": 2
+  },
+  "all_equal": true,
+  "meaning_of_check": "source and definition text, endpoints, labels, IDs and row equality; semantic judgment remains in the quoted grounds"
+}

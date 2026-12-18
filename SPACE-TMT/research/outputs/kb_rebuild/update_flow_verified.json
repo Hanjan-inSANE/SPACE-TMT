@@ -1,0 +1,281 @@
+{
+  "role": "P.mission_operations_center.contact_conflict_resolution",
+  "combined": {
+    "previous": "base",
+    "revision": "68e0a87508eb518a34ff7306cad8f6b4b25103a570011eb9824c8d1be6952aaf",
+    "installed": true,
+    "difference": {
+      "stencils": {
+        "added": [
+          "P.mission_operations_center.contact_allocation_reconciliation",
+          "P.mission_operations_center.contact_conflict_resolution"
+        ],
+        "removed": [],
+        "changed": [
+          "P.computing",
+          "P.computing.flight_software_execution",
+          "P.mission_operations_center",
+          "S.data_storage",
+          "S.data_storage.firmware"
+        ]
+      },
+      "domains": {
+        "S.data_storage.firmware": {
+          "firmware_target": {
+            "before": "graphics_card|hard_disk|human_input_device|network_card|peripheral|peripheral_hub|system",
+            "after": "graphics_card|hard_disk|human_input_device|network_card|peripheral|peripheral_hub|portable|system"
+          }
+        }
+      },
+      "threats": {
+        "added": [
+          "unauthorized-modification-of-portable-firmware"
+        ],
+        "removed": [],
+        "changed": [
+          "unauthorized-file-read",
+          "unauthorized-modification-of-firmware",
+          "unvalidated-uav-command-input-flight-software-execution"
+        ]
+      }
+    },
+    "changed_files": [
+      "web/tmt_map.json",
+      "web/object_name_index.json",
+      "resources/model_skeleton.xml",
+      "web/SPACE_CURRENT.tb7",
+      "web/kb/threat_catalog.json",
+      "web/kb/catalog.json",
+      "build.json"
+    ],
+    "changes": [
+      "AUDIT:action",
+      "AUDIT:exact",
+      "AUDIT:role",
+      "AUDIT:second_role",
+      "AUDIT:synonym",
+      "AUDIT:variant",
+      "AUDIT:weakness"
+    ],
+    "removed": [],
+    "aliases": {
+      "AUDIT:synonym": "D3FEND:FlightSoftware"
+    },
+    "counts": {
+      "branches": 851,
+      "stencils": 212,
+      "threats": 186
+    }
+  },
+  "interrupted_install_rolled_back": true,
+  "editor": {
+    "new_role_drag": true,
+    "selected_value": "portable",
+    "identified": 1,
+    "authorization_enforced": 0,
+    "tm7_reopened": 1
+  },
+  "blocked": [
+    "AUDIT:action: missing action description",
+    "AUDIT#1: action and definition disagree (d3f:modifies)"
+  ],
+  "withdraw_action": {
+    "previous": "68e0a87508eb518a34ff7306cad8f6b4b25103a570011eb9824c8d1be6952aaf",
+    "revision": "7e1d9bfd42c894401b02c25c3cceaa9f174850d7cacd2c96b6f0bf64141fb110",
+    "installed": true,
+    "difference": {
+      "stencils": {
+        "added": [],
+        "removed": [],
+        "changed": []
+      },
+      "domains": {},
+      "threats": {
+        "added": [],
+        "removed": [
+          "unauthorized-modification-of-portable-firmware"
+        ],
+        "changed": [
+          "unauthorized-modification-of-firmware"
+        ]
+      }
+    },
+    "changed_files": [
+      "web/kb/threat_catalog.json",
+      "web/kb/catalog.json",
+      "build.json"
+    ],
+    "changes": [
+      "AUDIT:action",
+      "AUDIT:exact",
+      "AUDIT:role",
+      "AUDIT:second_role",
+      "AUDIT:synonym",
+      "AUDIT:variant",
+      "AUDIT:weakness"
+    ],
+    "removed": [],
+    "aliases": {
+      "AUDIT:synonym": "D3FEND:FlightSoftware"
+    },
+    "counts": {
+      "branches": 850,
+      "stencils": 212,
+      "threats": 185
+    }
+  },
+  "restore_revision": {
+    "previous": "7e1d9bfd42c894401b02c25c3cceaa9f174850d7cacd2c96b6f0bf64141fb110",
+    "revision": "68e0a87508eb518a34ff7306cad8f6b4b25103a570011eb9824c8d1be6952aaf",
+    "installed": true,
+    "difference": {
+      "stencils": {
+        "added": [],
+        "removed": [],
+        "changed": []
+      },
+      "domains": {},
+      "threats": {
+        "added": [
+          "unauthorized-modification-of-portable-firmware"
+        ],
+        "removed": [],
+        "changed": [
+          "unauthorized-modification-of-firmware"
+        ]
+      }
+    },
+    "changed_files": [
+      "web/kb/threat_catalog.json",
+      "web/kb/catalog.json",
+      "build.json"
+    ],
+    "changes": [
+      "AUDIT:action",
+      "AUDIT:exact",
+      "AUDIT:role",
+      "AUDIT:second_role",
+      "AUDIT:synonym",
+      "AUDIT:variant",
+      "AUDIT:weakness"
+    ],
+    "removed": [],
+    "aliases": {
+      "AUDIT:synonym": "D3FEND:FlightSoftware"
+    },
+    "counts": {
+      "branches": 851,
+      "stencils": 212,
+      "threats": 186
+    }
+  },
+  "retire_and_unlink": {
+    "previous": "68e0a87508eb518a34ff7306cad8f6b4b25103a570011eb9824c8d1be6952aaf",
+    "revision": "bdc35c4b394401c60914dfa457957173060b3e7c890430594591d372bcd92d3f",
+    "installed": true,
+    "difference": {
+      "stencils": {
+        "added": [],
+        "removed": [
+          "P.mission_operations_center.contact_allocation_reconciliation",
+          "P.mission_operations_center.contact_conflict_resolution"
+        ],
+        "changed": [
+          "P.computing",
+          "P.computing.flight_software_execution",
+          "P.mission_operations_center",
+          "S.data_storage",
+          "S.data_storage.firmware"
+        ]
+      },
+      "domains": {
+        "S.data_storage.firmware": {
+          "firmware_target": {
+            "before": "graphics_card|hard_disk|human_input_device|network_card|peripheral|peripheral_hub|portable|system",
+            "after": "graphics_card|hard_disk|human_input_device|network_card|peripheral|peripheral_hub|system"
+          }
+        }
+      },
+      "threats": {
+        "added": [],
+        "removed": [
+          "radio-link-interference",
+          "unauthorized-modification-of-portable-firmware"
+        ],
+        "changed": [
+          "jamming-of-wireless-link-uav-network-communication",
+          "spoofing-of-gnss-signal-navigation-reference",
+          "unauthorized-file-read",
+          "unauthorized-modification-of-firmware",
+          "unvalidated-uav-command-input-flight-software-execution"
+        ]
+      }
+    },
+    "changed_files": [
+      "web/tmt_map.json",
+      "web/object_name_index.json",
+      "resources/model_skeleton.xml",
+      "web/SPACE_CURRENT.tb7",
+      "web/kb/threat_catalog.json",
+      "web/kb/catalog.json",
+      "build.json"
+    ],
+    "changes": [
+      "CAPEC:CAPEC-601"
+    ],
+    "removed": [],
+    "aliases": {},
+    "counts": {
+      "branches": 834,
+      "stencils": 210,
+      "threats": 184
+    }
+  },
+  "restore_base": {
+    "previous": "bdc35c4b394401c60914dfa457957173060b3e7c890430594591d372bcd92d3f",
+    "revision": "base",
+    "installed": true,
+    "difference": {
+      "stencils": {
+        "added": [],
+        "removed": [],
+        "changed": []
+      },
+      "domains": {},
+      "threats": {
+        "added": [
+          "radio-link-interference"
+        ],
+        "removed": [],
+        "changed": [
+          "jamming-of-wireless-link-uav-network-communication",
+          "spoofing-of-gnss-signal-navigation-reference"
+        ]
+      }
+    },
+    "changed_files": [
+      "web/object_name_index.json",
+      "web/kb/threat_catalog.json",
+      "web/kb/catalog.json",
+      "build.json"
+    ],
+    "changes": [],
+    "removed": [],
+    "aliases": {},
+    "counts": {
+      "stencils": 210,
+      "threats": 185,
+      "branches": 850
+    }
+  },
+  "byte_identical_restore": true,
+  "installed_files_unchanged": {
+    "web/tmt_map.json": "bd18a7ee73a3127d090226384df06c121ba766db7df76366c9a0814ee72f4ed1",
+    "web/object_name_index.json": "123bc5bca78585e75d230eda58e7ce9f32ca96441bea9579f44ebbdcf9fbb75f",
+    "resources/model_skeleton.xml": "aebf309c3e85dd294c72c7e371a9629b3dcab9e611a4f8f39e675edf4b28f440",
+    "web/SPACE_CURRENT.tb7": "d2f07286a5de8ce6030c7d91e679a82298f2906e78f4a61f84a5b26b17a08070",
+    "web/kb/threat_catalog.json": "b77d38007825e997eadca0511f17f09a16a1365d786e7a1ac16e0396df6bfa81",
+    "web/kb/catalog.json": "cb00a56afcafc5cb6ad4c2e9cba54d906c8d8304b2946a064420d236d2191644",
+    "build.json": "42220ccd75dcbe260a1a96a659a9f7137e1827a6dc5a661136cb6265f5f1dc54"
+  }
+}

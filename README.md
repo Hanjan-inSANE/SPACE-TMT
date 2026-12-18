@@ -1,66 +1,47 @@
-<p align="center">
-  <img src="images/logo.png" alt="Space Systems Threat Modeling Template" width="300">
-</p>
+# SPACE-TMT
 
-<h1 align="center">Space Systems Threat Modeling Template</h1>
+Model a satellite, an unmanned aircraft, or a supporting ground system as a data flow diagram. Inspect the threats that match the diagram and follow each finding back to its source records.
 
-<p align="center">
-  A domain-specific template (<code>.tb7</code>) for the <a href="https://learn.microsoft.com/en-us/azure/security/develop/threat-modeling-tool">Microsoft Threat Modeling Tool</a> that <b>automatically identifies space-domain cyber threats</b> when users build Data Flow Diagrams of satellite and ground system architectures.
-</p>
+**SPACE-TMT is an independent research tool that imitates the [Microsoft Threat Modeling Tool (MS-TMT)](https://learn.microsoft.com/en-us/azure/security/develop/threat-modeling-tool).** It runs locally and uses its own stencil library and threat identification rules. It is not a Microsoft product.
 
----
+[Get started](SPACE-TMT/README.md) · [User guide](SPACE-TMT/docs/USER_GUIDE.md) · [Worked example](SPACE-TMT/examples/2-502-ice/) · [Library reference](SPACE-TMT/docs/reference/) · [Research data](SPACE-TMT/research/)
 
-## About
+![SPACE-TMT showing a system diagram and the Inspector](SPACE-TMT/examples/2-502-ice/figures/inspector.png)
 
-As space systems become increasingly interconnected and dependent on open platformsE, their cyber-attack surface continues to expand. Accordingly, major space cybersecurity policies and standards — including SPD-5, NIST, and ISO — emphasize the importance of threat modeling as a foundational security activity. However, existing threat modeling tools and templates do not address the unique threat landscape of the space domain.
+## Run the editor
 
-This template enables **automated, space-specific threat identification** within the Microsoft Threat Modeling Tool by bridging three cybersecurity knowledge bases — [SPARTA](https://sparta.aerospace.org), [MITRE ATT&CK](https://attack.mitre.org), and [D3FEND](https://d3fend.mitre.org). The MITRE ATT&CK serves as the logical intermediary that maps space-specific threats (SPARTA) to defensive artifact properties (D3FEND DAO) embedded in each stencil.
+[Download the repository ZIP](https://github.com/Hanjan-inSANE/SPACE-TMT/archive/refs/heads/main.zip) and extract it, or clone the repository. Enter the **inner** `SPACE-TMT` directory containing `server.py`. The editor needs Python 3.10 or newer and a desktop browser. There are no Python packages to install for the editor.
 
-When a user constructs a Data Flow Diagram of a space system architecture, the tool automatically generates relevant SPARTA-mapped threats based on the components and data flows in the diagram.
+**Windows** — double-click `SPACE-TMT/start.cmd` in the extracted repository, or run the following commands from the repository root.
 
-<p align="center">
-  <img src="images/methodology.png" alt="Methodology — SPARTA, ATT&CK, D3FEND Bridge" width="700">
-</p>
+```powershell
+cd SPACE-TMT
+py -3 server.py
+```
 
-## Prerequisites
+**macOS or Linux** — from the repository root, run the following.
 
-| Requirement | Note |
+```sh
+cd SPACE-TMT
+python3 server.py
+```
+
+Open [http://127.0.0.1:8765/](http://127.0.0.1:8765/) manually. Keep the terminal running. Use **Open model** to load [system.space.json](SPACE-TMT/examples/2-502-ice/system.space.json). Choose **Identified threats → Entire model** to see the findings. Save edits with **Download model**. Press **Ctrl+C** in the terminal to stop the server.
+
+## Choose a starting point
+
+| I want to… | Start here |
 |---|---|
-| **Microsoft Threat Modeling Tool** | Free download from [Microsoft](https://aka.ms/threatmodelingtool). Windows only. |
+| Draw a model and see a finding appear and disappear | [Two-way file exchange](SPACE-TMT/docs/USER_GUIDE.md#draw-a-two-way-file-exchange) |
+| Compare a system model with its functions | [2/502 IR communications example](SPACE-TMT/examples/2-502-ice/) |
+| Browse the 210 stencils, property values, 185 threat types and 850 branches | [English library reference](SPACE-TMT/docs/reference/) |
+| Understand what counts as evidence | [Methodology](SPACE-TMT/docs/METHODOLOGY.md) and [worked evidence traces](SPACE-TMT/docs/EVIDENCE.md) |
+| Reproduce or update the release from 24 KBs | [Data, scripts, audits and build commands](SPACE-TMT/research/) |
+| Use the original Microsoft template and VIASAT model | [MS-TMT-Space-Template(legacy)](MS-TMT-Space-Template%28legacy%29/) |
 
-No other software or library is required.
+## Repository layout
 
-## Quick Start
+- [SPACE-TMT](SPACE-TMT/) contains the application, examples, tests, research records and English documentation. The editable model format is `.space.json`. The editor also exports `.tm7` drawings and includes a [Microsoft-compatible stencil template](SPACE-TMT/web/SPACE_CURRENT.tb7). SPACE-TMT evaluates its own detection rules.
+- [MS-TMT-Space-Template(legacy)](MS-TMT-Space-Template%28legacy%29/) preserves the original template, model, paper, README, license and images as they appeared in [the previous repository tree](https://github.com/Hanjan-inSANE/SPACE-TMT/tree/c678dbfc34b14b46a0ca706a576df2fa0da6f36a).
 
-1. Download the `.tb7` template file from this repository.
-2. Open Microsoft Threat Modeling Tool.
-3. Go to **File → New Template** (or **Open Template**) and load the downloaded `.tb7` file.
-4. Create a new model or load an existing one on the loaded template.
-5. Build a Data Flow Diagram by dragging stencils onto the canvas, selecting the properties that match your system components, and connecting them with data flows.
-6. Switch to the **Analysis View** — the tool automatically generates SPARTA-mapped threats based on the diagram.
-
-<p align="center">
-  <img src="images/preview.png" alt="Tool Usage Preview" width="700">
-</p>
-
-## Publication and Presentation
-
-This template implements the methodology proposed in the following paper, which was presented at [SpaceSec 2026 (4th Workshop on the Security of Space and Satellite Systems Co-located with the NDSS Symposium)](https://www.ndss-symposium.org/ndss2026/co-located-events/spacesec/) and [CYSAT Europe 2026](https://cysat.eu/cysat-europe/):
-
-> **Towards Automated Threat Modeling for Space Systems via SPARTA Matrix**
->
-> Joonhyuk Park, Jiwon Kwak, Geunwoo Baek, Dohee Kang and Seungjoo Kim*
->
-> SpaceSec 2026, co-located with NDSS 2026, February 23, 2026, San Diego, CA, USA
->
-> [[Paper]](https://www.ndss-symposium.org/wp-content/uploads/spacesec26-67.pdf)
-
-## License
-
-This project is licensed under the [MIT License](LICENSE).
-
-## Contact
-
-- **Joonhyuk Park** — Korea University, School of Cybersecurity (peter990527@korea.ac.kr)
-- **Our Lab** — [Security Automation aNd Engineering Lab (SANE Lab)](https://sites.google.com/view/seceng/home)
-- **Link to short Survey** - https://docs.google.com/forms/d/e/1FAIpQLSd6thG28_vddNuhwQ77xjJSMZ-slffw31CyKSXNZqogMCmdSw/viewform?usp=header
+The repository's [MIT license](LICENSE) covers the project software. Upstream data, standards references, publications and third-party figures retain their respective terms. See [source notes](SPACE-TMT/SOURCES.md) and the [source inventory](SPACE-TMT/research/M0_inputs/).

@@ -1,0 +1,23 @@
+{
+ "active": 183,
+ "assets": {
+  "attribute": 728,
+  "context": 894,
+  "stencil": 233
+ },
+ "branches": 795,
+ "input_sha256": "02fc59f86eaea3986e59d5fa114fc657f92f374e02823fbe677b81d4e79d88df",
+ "kbs": 24,
+ "levels": {
+  "function": 180,
+  "generic": 3,
+  "system": 27
+ },
+ "links": 941898,
+ "objects": 18634,
+ "properties": 863,
+ "references": 415,
+ "stencils": 210,
+ "threats": 183,
+ "ttp": 3700
+}

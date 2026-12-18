@@ -1,0 +1,121 @@
+element_id	kb	name	source_loaded_by_this_batch	accepted_action_target_links
+A38:GCS-FQA	A38	Forced quitting application	yes	1
+A38:HW-FF	A38	Firmware Flashing	yes	1
+A38:HW-J	A38	Jamming	yes	0
+A38:HW-J/A	A38	Jamming - Actuator	yes	0
+A38:HW-J/ADSB-ID	A38	Jamming - ADS-B, Remote ID	yes	1
+A38:HW-J/GPS	A38	Jamming - GPS	yes	1
+A38:HW-J/OS	A38	Jamming - Other Sensors	yes	0
+A38:HW-S	A38	Spoofing	yes	0
+A38:HW-S/ADSB-ID	A38	Spoofing - ADS-B, Remote ID	yes	0
+A38:HW-S/ADSB-ID#2	A38	Spoofing - Actuator	yes	0
+A38:HW-S/GPS	A38	Spoofing - GPS	yes	1
+A38:HW-S/OS	A38	Spoofing - Other Sensors	yes	0
+A38:HW-SCA	A38	Supply Chain Attack	yes	0
+A38:NL-CJ	A38	Command Injection	yes	1
+A38:NL-PBJam	A38	Protocol-based Jamming (Message Flooding)	yes	0
+A38:NL-PS/A	A38	Packet Sniffing/Analysis	yes	1
+A38:NL-RFJam	A38	Radio Frequency (RF)-based Jamming	yes	1
+A38:SW-FM	A38	Firmware Modification	yes	1
+A38:SW-SCA	A38	Supply Chain Attack	yes	1
+ATTACK:C0057	ATTACK	3CX Supply Chain Attack	no	0
+ATTACK:T0800	ATTACK	Activate Firmware Update Mode	no	0
+ATTACK:T0839	ATTACK	Module Firmware	no	0
+ATTACK:T0856	ATTACK	Spoof Reporting Message	no	0
+ATTACK:T0857	ATTACK	System Firmware	no	0
+ATTACK:T0862	ATTACK	Supply Chain Compromise	no	0
+ATTACK:T1019	ATTACK	System Firmware	no	0
+ATTACK:T1109	ATTACK	Component Firmware	no	0
+ATTACK:T1134.004	ATTACK	Parent PID Spoofing	no	0
+ATTACK:T1195	ATTACK	Supply Chain Compromise	no	0
+ATTACK:T1195.002	ATTACK	Compromise Software Supply Chain	no	0
+ATTACK:T1195.003	ATTACK	Compromise Hardware Supply Chain	no	0
+ATTACK:T1460	ATTACK	Biometric Spoofing	no	0
+ATTACK:T1474	ATTACK	Supply Chain Compromise	no	0
+ATTACK:T1474.002	ATTACK	Compromise Hardware Supply Chain	no	0
+ATTACK:T1474.003	ATTACK	Compromise Software Supply Chain	no	0
+ATTACK:T1495	ATTACK	Firmware Corruption	no	0
+ATTACK:T1502	ATTACK	Parent PID Spoofing	no	0
+ATTACK:T1542.001	ATTACK	System Firmware	no	0
+ATTACK:T1542.002	ATTACK	Component Firmware	no	0
+ATTACK:T1557.003	ATTACK	DHCP Spoofing	no	0
+ATTACK:T1562.011	ATTACK	Spoof Security Alerting	no	0
+ATTACK:T1564.010	ATTACK	Process Argument Spoofing	no	0
+ATTACK:T1592.003	ATTACK	Firmware	no	0
+ATTACK:T1672	ATTACK	Email Spoofing	no	0
+ATTACK:T1684.002	ATTACK	Email Spoofing	no	0
+ATTACK:T1685.003	ATTACK	Modify or Spoof Tool UI	no	0
+ATTACK:T1693	ATTACK	Modify Firmware	no	0
+ATTACK:T1693.001	ATTACK	System Firmware	no	0
+ATTACK:T1693.002	ATTACK	Module Firmware	no	0
+CAPEC:CAPEC-145	CAPEC	Checksum Spoofing	yes	0
+CAPEC:CAPEC-148	CAPEC	Content Spoofing	yes	0
+CAPEC:CAPEC-151	CAPEC	Identity Spoofing	yes	0
+CAPEC:CAPEC-154	CAPEC	Resource Location Spoofing	yes	0
+CAPEC:CAPEC-173	CAPEC	Action Spoofing	yes	0
+CAPEC:CAPEC-183	CAPEC	IMAP/SMTP Command Injection	yes	1
+CAPEC:CAPEC-195	CAPEC	Principal Spoof	yes	0
+CAPEC:CAPEC-218	CAPEC	Spoofing of UDDI/ebXML Messages	yes	0
+CAPEC:CAPEC-248	CAPEC	Command Injection	yes	1
+CAPEC:CAPEC-389	CAPEC	Content Spoofing Via Application API Manipulation	yes	0
+CAPEC:CAPEC-473	CAPEC	Signature Spoof	yes	0
+CAPEC:CAPEC-474	CAPEC	Signature Spoofing by Key Theft	yes	0
+CAPEC:CAPEC-475	CAPEC	Signature Spoofing by Improper Validation	yes	0
+CAPEC:CAPEC-476	CAPEC	Signature Spoofing by Misrepresentation	yes	0
+CAPEC:CAPEC-477	CAPEC	Signature Spoofing by Mixing Signed and Unsigned Content	yes	0
+CAPEC:CAPEC-485	CAPEC	Signature Spoofing by Key Recreation	yes	0
+CAPEC:CAPEC-502	CAPEC	Intent Spoof	yes	0
+CAPEC:CAPEC-559	CAPEC	Orbital Jamming	yes	1
+CAPEC:CAPEC-598	CAPEC	DNS Spoofing	yes	0
+CAPEC:CAPEC-599	CAPEC	Terrestrial Jamming	yes	1
+CAPEC:CAPEC-601	CAPEC	Jamming	yes	1
+CAPEC:CAPEC-604	CAPEC	Wi-Fi Jamming	yes	1
+CAPEC:CAPEC-605	CAPEC	Cellular Jamming	yes	1
+CAPEC:CAPEC-627	CAPEC	Counterfeit GPS Signals	yes	1
+CAPEC:CAPEC-628	CAPEC	Carry-Off GPS Attack	yes	1
+CAPEC:CAPEC-638	CAPEC	Altered Component Firmware	yes	1
+CAPEC:CAPEC-657	CAPEC	Malicious Automated Software Update via Spoofing	yes	0
+CAPEC:CAPEC-682	CAPEC	Exploitation of Firmware or ROM Code with Unpatchable Vulnerabilities	yes	0
+CAPEC:CAPEC-690	CAPEC	Metadata Spoofing	yes	0
+CAPEC:CAPEC-691	CAPEC	Spoof Open-Source Software Metadata	yes	0
+CAPEC:CAPEC-692	CAPEC	Spoof Version Control System Commit Metadata	yes	0
+CAPEC:CAPEC-697	CAPEC	DHCP Spoofing	yes	0
+CAPEC:CAPEC-88	CAPEC	OS Command Injection	yes	1
+ESTM:EST000004	ESTM	Supply Chain Compromise	no	0
+ESTM:EST000036	ESTM	Persistent Firmware	no	0
+ESTM:EST000052	ESTM	Evasive System Firmware	no	0
+ESTM:EST000059	ESTM	Supply Chain and Third Party Library	no	0
+ESTM:EST000072	ESTM	Component Firmware	no	0
+ESTM:EST000104	ESTM	Spoof Reporting Message	no	0
+ESTM:EST000188	ESTM	Activate Firmware Update Mode	no	0
+ESTM:EST000201	ESTM	Inhibiting System Firmware	no	0
+ESTM:EST000210	ESTM	Malicious Firmware Implant	no	0
+ESTM:EST000214	ESTM	Impair Process via Spoofed Reporting Message	no	0
+SPACESHIELD:T1195	SPACESHIELD	Supply Chain Compromise	yes	0
+SPACESHIELD:T1195.002	SPACESHIELD	Compromise Software Supply Chain	yes	0
+SPACESHIELD:T1195.003	SPACESHIELD	Compromise Hardware Supply Chain	yes	0
+SPACESHIELD:T1542.001	SPACESHIELD	System Firmware Exploitation	yes	1
+SPACESHIELD:T1583.003	SPACESHIELD	Acquire jamming equipment	yes	0
+SPACESHIELD:T2007.005	SPACESHIELD	Malicious supply chain capabilities	yes	0
+SPACESHIELD:T2041.001	SPACESHIELD	System Firmware Exploitation	yes	1
+SPACESHIELD:T2049	SPACESHIELD	Spacecraft Jamming	yes	1
+SPACESHIELD:T2049.002	SPACESHIELD	Optical Jamming (Links/Sensor Blinding)	yes	0
+SPACESHIELD:T2050	SPACESHIELD	Ground Segment Jamming	yes	1
+SPACESHIELD:T2050.001	SPACESHIELD	Jamming from the ground	yes	0
+SPACESHIELD:T2050.002	SPACESHIELD	Jamming from a large (LEO) constellation from space	yes	0
+SPARTA:EX-0005	SPARTA	Exploit Hardware/Firmware Corruption	yes	0
+SPARTA:EX-0014	SPARTA	Spoofing	yes	0
+SPARTA:EX-0014.01	SPARTA	Time Spoof	yes	0
+SPARTA:EX-0014.02	SPARTA	Bus Traffic Spoofing	yes	0
+SPARTA:EX-0014.04	SPARTA	Position, Navigation, and Timing (PNT) Spoofing	yes	0
+SPARTA:EX-0014.05	SPARTA	Ballistic Missile Spoof	yes	0
+SPARTA:EX-0016	SPARTA	Jamming	yes	0
+SPARTA:EX-0016.01	SPARTA	Uplink Jamming	yes	0
+SPARTA:EX-0016.02	SPARTA	Downlink Jamming	yes	0
+SPARTA:EX-0016.03	SPARTA	Position, Navigation, and Timing (PNT) Jamming	yes	1
+SPARTA:IA-0001	SPARTA	Compromise Supply Chain	yes	0
+SPARTA:IA-0001.02	SPARTA	Software Supply Chain	yes	0
+SPARTA:IA-0001.03	SPARTA	Hardware Supply Chain	yes	0
+SPARTA:IMP-0012	SPARTA	Software, Firmware, or Programmable Logic Manipulation	yes	1
+SPARTA:REC-0001.02	SPARTA	Firmware	yes	0
+SPARTA:REC-0008	SPARTA	Gather Supply Chain Information	yes	0

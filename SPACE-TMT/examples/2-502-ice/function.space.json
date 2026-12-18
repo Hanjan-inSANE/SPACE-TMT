@@ -1,0 +1,1781 @@
+{
+  "schema": "sane-dfd-model/2",
+  "templateVersion": "kb-rebuild/5",
+  "name": "2/502 IR - ICE with BN Ops Log - Function",
+  "nodes": [
+    {
+      "id": "976975f2-967f-5c8c-896d-9570514bc64a",
+      "name": "BDE server",
+      "stencilId": "B.trust_domain",
+      "x": 801,
+      "y": 158,
+      "w": 812,
+      "h": 522,
+      "attrs": {},
+      "refParentNodeId": "976975f2-967f-5c8c-896d-9570514bc64a"
+    },
+    {
+      "id": "ea55309b-3253-571c-8698-e4cbc2c91041",
+      "name": "BN server",
+      "stencilId": "B.trust_domain",
+      "x": 801,
+      "y": 948,
+      "w": 812,
+      "h": 400,
+      "attrs": {},
+      "refParentNodeId": "ea55309b-3253-571c-8698-e4cbc2c91041"
+    },
+    {
+      "id": "e838cd4b-b35a-4f1f-a671-93cff34a7993",
+      "stencilId": "B.trust_domain",
+      "name": "BN Ops Log",
+      "x": 1628,
+      "y": 612,
+      "w": 755,
+      "h": 433,
+      "attrs": {},
+      "refParentNodeId": "cc691974-d238-4b57-9b46-52240f4d336a"
+    },
+    {
+      "id": "328f314c-84ef-51df-85d2-6e00e54445ad",
+      "stencilId": "B.trust_domain",
+      "name": "BDE phone",
+      "x": 261,
+      "y": 8,
+      "w": 520,
+      "h": 330,
+      "attrs": {},
+      "refParentNodeId": "328f314c-84ef-51df-85d2-6e00e54445ad"
+    },
+    {
+      "id": "a1ce6fb4-93f4-5436-8d59-37f458160ef2",
+      "stencilId": "B.trust_domain",
+      "name": "BDE ATAK",
+      "x": 262,
+      "y": 344,
+      "w": 505,
+      "h": 183,
+      "attrs": {},
+      "refParentNodeId": "a1ce6fb4-93f4-5436-8d59-37f458160ef2"
+    },
+    {
+      "id": "d1470342-f39a-53bb-b04a-53bb2a7aa28f",
+      "stencilId": "B.trust_domain",
+      "name": "BDE NIPR client",
+      "x": 240,
+      "y": 597,
+      "w": 535,
+      "h": 216,
+      "attrs": {},
+      "refParentNodeId": "d1470342-f39a-53bb-b04a-53bb2a7aa28f"
+    },
+    {
+      "id": "ab1d9bf4-e6ae-5c91-9aed-363d1ba39499",
+      "stencilId": "B.trust_domain",
+      "name": "BDE radio",
+      "x": 1680,
+      "y": 225,
+      "w": 263,
+      "h": 367,
+      "attrs": {},
+      "refParentNodeId": "ab1d9bf4-e6ae-5c91-9aed-363d1ba39499"
+    },
+    {
+      "id": "64590c6e-afbc-5a83-ba0e-041a04738621",
+      "stencilId": "B.trust_domain",
+      "name": "BN phone",
+      "x": 261,
+      "y": 821,
+      "w": 520,
+      "h": 330,
+      "attrs": {},
+      "refParentNodeId": "64590c6e-afbc-5a83-ba0e-041a04738621"
+    },
+    {
+      "id": "4fa87309-6d8c-5f62-a6c3-e3c56ce7bd63",
+      "stencilId": "B.trust_domain",
+      "name": "BN ATAK",
+      "x": 262,
+      "y": 1157,
+      "w": 477,
+      "h": 183,
+      "attrs": {},
+      "refParentNodeId": "4fa87309-6d8c-5f62-a6c3-e3c56ce7bd63"
+    },
+    {
+      "id": "b6fe9ce1-1209-53cb-b7f0-b5953a785316",
+      "stencilId": "B.trust_domain",
+      "name": "BN NIPR client",
+      "x": 240,
+      "y": 1421,
+      "w": 535,
+      "h": 212,
+      "attrs": {},
+      "refParentNodeId": "b6fe9ce1-1209-53cb-b7f0-b5953a785316"
+    },
+    {
+      "id": "fe94cfce-d64d-5726-b704-71bd9288d2de",
+      "stencilId": "B.trust_domain",
+      "name": "BN radio",
+      "x": 1680,
+      "y": 1055,
+      "w": 263,
+      "h": 365,
+      "attrs": {},
+      "refParentNodeId": "fe94cfce-d64d-5726-b704-71bd9288d2de"
+    },
+    {
+      "id": "eb20e563-3fcd-5e5a-aacb-e43fa4f7330e",
+      "name": "1.1 Client audio I/O",
+      "stencilId": "P.computing.application_execution",
+      "x": 818,
+      "y": 391,
+      "w": 174,
+      "h": 78,
+      "attrs": {
+        "deployment": "ground",
+        "execution_role": "service",
+        "product": "Instant Connect Enterprise",
+        "network_service": "present"
+      },
+      "parentNodeId": "71b69bf5-abeb-5526-9f47-c102f5454eb8"
+    },
+    {
+      "id": "21a46d96-0fdc-5b0a-a2a7-68222569b0a8",
+      "name": "1.2 PTT distribution",
+      "stencilId": "P.computing.application_execution",
+      "x": 1113,
+      "y": 391,
+      "w": 174,
+      "h": 78,
+      "attrs": {
+        "deployment": "ground",
+        "execution_role": "service",
+        "product": "Instant Connect Enterprise"
+      },
+      "parentNodeId": "71b69bf5-abeb-5526-9f47-c102f5454eb8"
+    },
+    {
+      "id": "8be6dbd2-da0f-5639-8d83-ee4d0725e2d3",
+      "name": "1.3 Network relay",
+      "stencilId": "P.computing.application_execution",
+      "x": 1408,
+      "y": 391,
+      "w": 174,
+      "h": 78,
+      "attrs": {
+        "deployment": "ground",
+        "execution_role": "service",
+        "product": "Instant Connect Enterprise",
+        "network_service": "present"
+      },
+      "parentNodeId": "71b69bf5-abeb-5526-9f47-c102f5454eb8"
+    },
+    {
+      "id": "221b12e2-2b7a-5278-8124-c1633ee81fae",
+      "name": "BDE channel members",
+      "stencilId": "S.data_storage.configuration",
+      "x": 1203,
+      "y": 569,
+      "w": 174,
+      "h": 78,
+      "attrs": {
+        "deployment": "ground",
+        "configuration_kind": "user_group"
+      },
+      "refParentNodeId": "221b12e2-2b7a-5278-8124-c1633ee81fae"
+    },
+    {
+      "id": "0c10966b-76ec-57d8-b2e2-04c422c0f284",
+      "name": "BDE ICE administrator",
+      "stencilId": "E.participant",
+      "x": 1053,
+      "y": 731,
+      "w": 174,
+      "h": 78,
+      "attrs": {
+        "deployment": "ground",
+        "participant_type": "person",
+        "participant_role": "user"
+      },
+      "refParentNodeId": "0c10966b-76ec-57d8-b2e2-04c422c0f284"
+    },
+    {
+      "id": "bbdea1ec-8a7e-5061-a532-1ee97d15f2ae",
+      "name": "1.4 Channel setup",
+      "stencilId": "P.computing.application_execution",
+      "x": 938,
+      "y": 569,
+      "w": 174,
+      "h": 78,
+      "attrs": {
+        "deployment": "ground",
+        "execution_role": "service",
+        "product": "Instant Connect Enterprise"
+      },
+      "parentNodeId": "71b69bf5-abeb-5526-9f47-c102f5454eb8"
+    },
+    {
+      "id": "908e9c6c-4964-5c77-951b-67ad4ffade53",
+      "name": "BDE Phone user",
+      "stencilId": "E.participant",
+      "x": 12,
+      "y": 90,
+      "w": 174,
+      "h": 78,
+      "attrs": {
+        "deployment": "ground",
+        "participant_type": "person",
+        "participant_role": "user"
+      },
+      "refParentNodeId": "908e9c6c-4964-5c77-951b-67ad4ffade53"
+    },
+    {
+      "id": "b133b7e6-5426-5b88-a723-c11e41cedca7",
+      "name": "3.1 Phone audio I/O",
+      "stencilId": "P.computing.operator_interface",
+      "x": 292,
+      "y": 74,
+      "w": 174,
+      "h": 78,
+      "attrs": {
+        "deployment": "ground",
+        "interface_type": "generic"
+      },
+      "parentNodeId": "41f3e585-8b8a-59d9-922f-376fb644a104"
+    },
+    {
+      "id": "cecb2c6b-d1a9-5b8a-b93f-5892a11c9b6a",
+      "name": "3.2 Phone ICE client",
+      "stencilId": "P.computing.application_execution",
+      "x": 578,
+      "y": 74,
+      "w": 174,
+      "h": 78,
+      "attrs": {
+        "deployment": "ground",
+        "execution_role": "client",
+        "product": "Instant Connect Enterprise"
+      },
+      "parentNodeId": "41f3e585-8b8a-59d9-922f-376fb644a104"
+    },
+    {
+      "id": "0bdc7c19-d190-595f-9ed2-da5db9a35c09",
+      "name": "BDE ATAK user",
+      "stencilId": "E.participant",
+      "x": 23,
+      "y": 391,
+      "w": 174,
+      "h": 78,
+      "attrs": {
+        "deployment": "ground",
+        "participant_type": "person",
+        "participant_role": "user"
+      },
+      "refParentNodeId": "0bdc7c19-d190-595f-9ed2-da5db9a35c09"
+    },
+    {
+      "id": "f3e06987-0205-5f08-bf57-f9af54002006",
+      "name": "4.1 ATAK audio I/O",
+      "stencilId": "P.computing.operator_interface",
+      "x": 281,
+      "y": 393,
+      "w": 174,
+      "h": 78,
+      "attrs": {
+        "deployment": "ground",
+        "interface_type": "generic"
+      },
+      "parentNodeId": "3da70d81-f74b-5baf-99cd-34fc005d87e7"
+    },
+    {
+      "id": "17f87eb3-d0e4-5f50-82ff-b09c3502f740",
+      "name": "4.2 ATAK ICE client",
+      "stencilId": "P.computing.application_execution",
+      "x": 533,
+      "y": 391,
+      "w": 174,
+      "h": 78,
+      "attrs": {
+        "deployment": "ground",
+        "execution_role": "client",
+        "product": "Instant Connect Enterprise"
+      },
+      "parentNodeId": "3da70d81-f74b-5baf-99cd-34fc005d87e7"
+    },
+    {
+      "id": "c9e6cb86-a557-5c6c-9cd1-1bcbfc8d458a",
+      "name": "BDE NIPR user",
+      "stencilId": "E.participant",
+      "x": 23,
+      "y": 701,
+      "w": 174,
+      "h": 78,
+      "attrs": {
+        "deployment": "ground",
+        "participant_type": "person",
+        "participant_role": "user"
+      },
+      "refParentNodeId": "c9e6cb86-a557-5c6c-9cd1-1bcbfc8d458a"
+    },
+    {
+      "id": "32574ad0-c700-5331-be3d-6910e1e050f5",
+      "name": "5.1 NIPR audio I/O",
+      "stencilId": "P.computing.operator_interface",
+      "x": 267,
+      "y": 701,
+      "w": 174,
+      "h": 78,
+      "attrs": {
+        "deployment": "ground",
+        "interface_type": "generic"
+      },
+      "parentNodeId": "63b14636-21cd-534c-ae96-6d73edba214b"
+    },
+    {
+      "id": "8b68ba54-22ba-5f5f-b9f2-2d8b071418a1",
+      "name": "5.2 NIPR ICE client",
+      "stencilId": "P.computing.application_execution",
+      "x": 578,
+      "y": 701,
+      "w": 174,
+      "h": 78,
+      "attrs": {
+        "deployment": "ground",
+        "execution_role": "client",
+        "product": "Instant Connect Enterprise"
+      },
+      "parentNodeId": "63b14636-21cd-534c-ae96-6d73edba214b"
+    },
+    {
+      "id": "343b652c-8823-53ab-ade6-147702185d14",
+      "name": "BDE remote radios",
+      "stencilId": "E.participant",
+      "x": 2033,
+      "y": 391,
+      "w": 174,
+      "h": 78,
+      "attrs": {
+        "deployment": "ground",
+        "participant_type": "non_person_entity"
+      },
+      "refParentNodeId": "343b652c-8823-53ab-ade6-147702185d14"
+    },
+    {
+      "id": "0e211ee9-6fca-5599-9dfc-eb3ef370c398",
+      "name": "6.1 Radio transmit",
+      "stencilId": "P.communications.transmission_and_reception",
+      "x": 1728,
+      "y": 285,
+      "w": 174,
+      "h": 78,
+      "attrs": {
+        "deployment": "ground",
+        "carrier": "RF",
+        "transceiver_role": "transmit"
+      },
+      "parentNodeId": "d0c2424e-15c1-5764-a117-cdc024499b46"
+    },
+    {
+      "id": "1ae20fcf-b48d-5ccb-aa2c-0ca744a2b95e",
+      "name": "6.2 Radio receive",
+      "stencilId": "P.communications.transmission_and_reception",
+      "x": 1728,
+      "y": 497,
+      "w": 174,
+      "h": 78,
+      "attrs": {
+        "deployment": "ground",
+        "carrier": "RF",
+        "transceiver_role": "receive"
+      },
+      "parentNodeId": "d0c2424e-15c1-5764-a117-cdc024499b46"
+    },
+    {
+      "id": "6d35bdba-a507-5af5-b78f-50cabdd05ec6",
+      "name": "BDE Upper TI",
+      "stencilId": "E.service_provider",
+      "x": 1408,
+      "y": 41,
+      "w": 174,
+      "h": 78,
+      "attrs": {
+        "deployment": "ground"
+      },
+      "refParentNodeId": "6d35bdba-a507-5af5-b78f-50cabdd05ec6"
+    },
+    {
+      "id": "22050c60-4f21-5aa3-a18a-19cc9cc60650",
+      "name": "2.1 Client audio I/O",
+      "stencilId": "P.computing.application_execution",
+      "x": 818,
+      "y": 1181,
+      "w": 174,
+      "h": 78,
+      "attrs": {
+        "deployment": "ground",
+        "execution_role": "service",
+        "product": "Instant Connect Enterprise",
+        "network_service": "present"
+      },
+      "parentNodeId": "b10a34f0-f813-50f0-a642-f34b4cab0162"
+    },
+    {
+      "id": "2d59e8bb-8f73-56a0-bc28-615e283bc375",
+      "name": "2.2 PTT distribution",
+      "stencilId": "P.computing.application_execution",
+      "x": 1113,
+      "y": 1181,
+      "w": 174,
+      "h": 78,
+      "attrs": {
+        "deployment": "ground",
+        "execution_role": "service",
+        "product": "Instant Connect Enterprise"
+      },
+      "parentNodeId": "b10a34f0-f813-50f0-a642-f34b4cab0162"
+    },
+    {
+      "id": "73e9f151-1e99-5baa-b4b7-02e255a838e2",
+      "name": "2.3 Network relay",
+      "stencilId": "P.computing.application_execution",
+      "x": 1408,
+      "y": 1181,
+      "w": 174,
+      "h": 78,
+      "attrs": {
+        "deployment": "ground",
+        "execution_role": "service",
+        "product": "Instant Connect Enterprise",
+        "network_service": "present"
+      },
+      "parentNodeId": "b10a34f0-f813-50f0-a642-f34b4cab0162"
+    },
+    {
+      "id": "e93e4042-da5e-53f6-bdcb-4a5cf403bc55",
+      "name": "BN channel members",
+      "stencilId": "S.data_storage.configuration",
+      "x": 1203,
+      "y": 1003,
+      "w": 174,
+      "h": 78,
+      "attrs": {
+        "deployment": "ground",
+        "configuration_kind": "user_group"
+      },
+      "refParentNodeId": "e93e4042-da5e-53f6-bdcb-4a5cf403bc55"
+    },
+    {
+      "id": "140bda47-8fd4-584c-9645-26b268d0be55",
+      "name": "BN ICE administrator",
+      "stencilId": "E.participant",
+      "x": 1053,
+      "y": 841,
+      "w": 174,
+      "h": 78,
+      "attrs": {
+        "deployment": "ground",
+        "participant_type": "person",
+        "participant_role": "user"
+      },
+      "refParentNodeId": "140bda47-8fd4-584c-9645-26b268d0be55"
+    },
+    {
+      "id": "8d96e2b7-6703-5458-855c-88f33dc6414d",
+      "name": "2.4 Channel setup",
+      "stencilId": "P.computing.application_execution",
+      "x": 938,
+      "y": 1003,
+      "w": 174,
+      "h": 78,
+      "attrs": {
+        "deployment": "ground",
+        "execution_role": "service",
+        "product": "Instant Connect Enterprise"
+      },
+      "parentNodeId": "b10a34f0-f813-50f0-a642-f34b4cab0162"
+    },
+    {
+      "id": "c92563f8-189a-500d-8842-7f19ea6a5cf8",
+      "name": "BN Phone user",
+      "stencilId": "E.participant",
+      "x": 12,
+      "y": 894,
+      "w": 174,
+      "h": 78,
+      "attrs": {
+        "deployment": "ground",
+        "participant_type": "person",
+        "participant_role": "user"
+      },
+      "refParentNodeId": "c92563f8-189a-500d-8842-7f19ea6a5cf8"
+    },
+    {
+      "id": "b813a313-f434-552f-83bb-afb37e73b80a",
+      "name": "7.1 Phone audio I/O",
+      "stencilId": "P.computing.operator_interface",
+      "x": 292,
+      "y": 878,
+      "w": 174,
+      "h": 78,
+      "attrs": {
+        "deployment": "ground",
+        "interface_type": "generic"
+      },
+      "parentNodeId": "6a35f233-0b35-5132-bb02-ebf1b48b471f"
+    },
+    {
+      "id": "34943f99-a14e-55f7-903e-cb0bef9bc5e4",
+      "name": "7.2 Phone ICE client",
+      "stencilId": "P.computing.application_execution",
+      "x": 578,
+      "y": 878,
+      "w": 174,
+      "h": 78,
+      "attrs": {
+        "deployment": "ground",
+        "execution_role": "client",
+        "product": "Instant Connect Enterprise"
+      },
+      "parentNodeId": "6a35f233-0b35-5132-bb02-ebf1b48b471f"
+    },
+    {
+      "id": "64c4b259-e071-58c9-8ef2-7b397daae1c8",
+      "name": "BN ATAK user",
+      "stencilId": "E.participant",
+      "x": 23,
+      "y": 1210,
+      "w": 174,
+      "h": 78,
+      "attrs": {
+        "deployment": "ground",
+        "participant_type": "person",
+        "participant_role": "user"
+      },
+      "refParentNodeId": "64c4b259-e071-58c9-8ef2-7b397daae1c8"
+    },
+    {
+      "id": "e0aecf27-4a45-5ef6-bb59-a7af45e0f61b",
+      "name": "8.1 ATAK audio I/O",
+      "stencilId": "P.computing.operator_interface",
+      "x": 281,
+      "y": 1210,
+      "w": 174,
+      "h": 78,
+      "attrs": {
+        "deployment": "ground",
+        "interface_type": "generic"
+      },
+      "parentNodeId": "54a1ce4f-7edd-5145-8e9c-3b1bc2524e63"
+    },
+    {
+      "id": "17ac6441-7893-5c74-9dbd-f53a9564fefc",
+      "name": "8.2 ATAK ICE client",
+      "stencilId": "P.computing.application_execution",
+      "x": 533,
+      "y": 1210,
+      "w": 174,
+      "h": 78,
+      "attrs": {
+        "deployment": "ground",
+        "execution_role": "client",
+        "product": "Instant Connect Enterprise"
+      },
+      "parentNodeId": "54a1ce4f-7edd-5145-8e9c-3b1bc2524e63"
+    },
+    {
+      "id": "96ffa637-59de-5684-b95d-113c05465bde",
+      "name": "BN NIPR user",
+      "stencilId": "E.participant",
+      "x": 23,
+      "y": 1511,
+      "w": 174,
+      "h": 78,
+      "attrs": {
+        "deployment": "ground",
+        "participant_type": "person",
+        "participant_role": "user"
+      },
+      "refParentNodeId": "96ffa637-59de-5684-b95d-113c05465bde"
+    },
+    {
+      "id": "07ca90ed-02d2-520c-826b-119f2e072b28",
+      "name": "9.1 NIPR audio I/O",
+      "stencilId": "P.computing.operator_interface",
+      "x": 267,
+      "y": 1511,
+      "w": 174,
+      "h": 78,
+      "attrs": {
+        "deployment": "ground",
+        "interface_type": "generic"
+      },
+      "parentNodeId": "521416d1-cfa0-5c19-9fbf-afab7586698c"
+    },
+    {
+      "id": "b98a7eb9-4367-55fb-9615-50b0d450f51f",
+      "name": "9.2 NIPR ICE client",
+      "stencilId": "P.computing.application_execution",
+      "x": 578,
+      "y": 1511,
+      "w": 174,
+      "h": 78,
+      "attrs": {
+        "deployment": "ground",
+        "execution_role": "client",
+        "product": "Instant Connect Enterprise"
+      },
+      "parentNodeId": "521416d1-cfa0-5c19-9fbf-afab7586698c"
+    },
+    {
+      "id": "5d22e63e-cd16-5639-9217-3c4f7f0f33c9",
+      "name": "BN remote radios",
+      "stencilId": "E.participant",
+      "x": 2033,
+      "y": 1181,
+      "w": 174,
+      "h": 78,
+      "attrs": {
+        "deployment": "ground",
+        "participant_type": "non_person_entity"
+      },
+      "refParentNodeId": "5d22e63e-cd16-5639-9217-3c4f7f0f33c9"
+    },
+    {
+      "id": "2232a4ea-fa3c-5c81-838c-beb058aa7faa",
+      "name": "10.1 Radio transmit",
+      "stencilId": "P.communications.transmission_and_reception",
+      "x": 1728,
+      "y": 1103,
+      "w": 174,
+      "h": 78,
+      "attrs": {
+        "deployment": "ground",
+        "carrier": "RF",
+        "transceiver_role": "transmit"
+      },
+      "parentNodeId": "e5321a28-1388-5b5e-9b0d-3391b2385d74"
+    },
+    {
+      "id": "82739bad-f21d-5dd1-8562-7862ba110b48",
+      "name": "10.2 Radio receive",
+      "stencilId": "P.communications.transmission_and_reception",
+      "x": 1728,
+      "y": 1287,
+      "w": 174,
+      "h": 78,
+      "attrs": {
+        "deployment": "ground",
+        "carrier": "RF",
+        "transceiver_role": "receive"
+      },
+      "parentNodeId": "e5321a28-1388-5b5e-9b0d-3391b2385d74"
+    },
+    {
+      "id": "47de0c46-a960-5c78-91e0-b7564425e011",
+      "name": "BN Upper TI",
+      "stencilId": "E.service_provider",
+      "x": 1408,
+      "y": 1531,
+      "w": 174,
+      "h": 78,
+      "attrs": {
+        "deployment": "ground"
+      },
+      "refParentNodeId": "47de0c46-a960-5c78-91e0-b7564425e011"
+    },
+    {
+      "id": "05cad5e6-28c0-51b7-ad30-f262b2f83ae3",
+      "name": "XVIII ABN Corps cloud",
+      "stencilId": "E.service_provider",
+      "x": 1083,
+      "y": 13,
+      "w": 174,
+      "h": 78,
+      "attrs": {
+        "deployment": "cloud",
+        "service_domain": "cloud"
+      },
+      "refParentNodeId": "05cad5e6-28c0-51b7-ad30-f262b2f83ae3"
+    },
+    {
+      "id": "b61b57fa-47b6-4236-841c-8ca57e3950f7",
+      "stencilId": "P.computing.application_execution",
+      "name": "11.1 Record and transcribe",
+      "x": 1641,
+      "y": 786,
+      "w": 190,
+      "h": 92,
+      "attrs": {
+        "deployment": "ground",
+        "execution_role": "service",
+        "product": "Instant Connect Enterprise",
+        "network_service": "present"
+      },
+      "parentNodeId": "4e7cc04b-d8d9-4cc4-8cc4-b442244ae388"
+    },
+    {
+      "id": "a1a978e4-845e-40e8-80e9-fb6700a82084",
+      "stencilId": "P.computing.operator_interface",
+      "name": "11.2 Review console",
+      "x": 2184,
+      "y": 786,
+      "w": 190,
+      "h": 92,
+      "attrs": {
+        "deployment": "ground",
+        "interface_type": "graphical_user_interface",
+        "product": "Instant Connect Enterprise"
+      },
+      "parentNodeId": "4e7cc04b-d8d9-4cc4-8cc4-b442244ae388"
+    },
+    {
+      "id": "8b288c3a-e5ed-4700-94c8-5f18abd61190",
+      "stencilId": "S.data_storage.repository",
+      "name": "BN voice recordings",
+      "x": 1910,
+      "y": 634,
+      "w": 190,
+      "h": 92,
+      "attrs": {
+        "deployment": "ground",
+        "stored_content": "digital_audio",
+        "representation": "file"
+      },
+      "refParentNodeId": "a40acf56-ce2c-4f3a-8a6e-4b96acfe5b97"
+    },
+    {
+      "id": "6ad04b6c-58f7-44f0-86aa-ed9b5e96bdbe",
+      "stencilId": "S.data_storage.repository",
+      "name": "BN channel transcripts",
+      "x": 1910,
+      "y": 947,
+      "w": 190,
+      "h": 92,
+      "attrs": {
+        "deployment": "ground",
+        "stored_content": "digital_text",
+        "representation": "record"
+      },
+      "refParentNodeId": "35ea0cf7-3456-454d-8db4-e5175afdb574"
+    },
+    {
+      "id": "c50efb32-75d4-4e7a-8ef1-1228ca709251",
+      "stencilId": "E.participant",
+      "name": "BN log reviewer",
+      "x": 2175,
+      "y": 499,
+      "w": 190,
+      "h": 92,
+      "attrs": {
+        "deployment": "ground",
+        "participant_role": "user",
+        "participant_type": "person"
+      },
+      "refParentNodeId": "f906a032-26e8-43ba-a5ae-21aeab6ca33f"
+    },
+    {
+      "id": "647b0784-47a1-424a-9f28-6a89b3eba2ff",
+      "stencilId": "S.data_storage.configuration",
+      "name": "BDE phone audio profile",
+      "x": 507,
+      "y": 235,
+      "w": 190,
+      "h": 92,
+      "attrs": {
+        "deployment": "ground",
+        "configuration_kind": "application_configuration"
+      },
+      "refParentNodeId": "1cd12f71-0a52-4e75-ad3c-f56f37eb3451"
+    },
+    {
+      "id": "960a18db-6398-44b5-91f2-dae80e50ecc2",
+      "stencilId": "P.computing.operator_interface",
+      "name": "3.3 Audio setup",
+      "x": 278,
+      "y": 235,
+      "w": 190,
+      "h": 92,
+      "attrs": {
+        "deployment": "ground",
+        "interface_type": "graphical_user_interface",
+        "product": "Instant Connect Enterprise"
+      },
+      "parentNodeId": "41f3e585-8b8a-59d9-922f-376fb644a104"
+    },
+    {
+      "id": "7fae9d2f-940e-4a9f-bf85-781745025bf7",
+      "stencilId": "S.data_storage.configuration",
+      "name": "BN phone audio profile",
+      "x": 507,
+      "y": 1040,
+      "w": 190,
+      "h": 92,
+      "attrs": {
+        "deployment": "ground",
+        "configuration_kind": "application_configuration"
+      },
+      "refParentNodeId": "512edb5c-4e86-4bc2-ac87-c9774e351104"
+    },
+    {
+      "id": "b10a16b1-d202-4a9c-94be-8378870e5fc5",
+      "stencilId": "P.computing.operator_interface",
+      "name": "7.3 Audio setup",
+      "x": 278,
+      "y": 1040,
+      "w": 190,
+      "h": 92,
+      "attrs": {
+        "deployment": "ground",
+        "interface_type": "graphical_user_interface",
+        "product": "Instant Connect Enterprise"
+      },
+      "parentNodeId": "6a35f233-0b35-5132-bb02-ebf1b48b471f"
+    }
+  ],
+  "edges": [
+    {
+      "id": "dba971de-6076-52f9-9fd0-898063484bd4",
+      "source": "21a46d96-0fdc-5b0a-a2a7-68222569b0a8",
+      "target": "eb20e563-3fcd-5e5a-aacb-e43fa4f7330e",
+      "name": "Client feed",
+      "stencilId": "F.exchange",
+      "attrs": {
+        "service": "streaming",
+        "stream_content": "audio"
+      }
+    },
+    {
+      "id": "65c1ba09-ea04-5a74-9efd-baddaa0ffa9c",
+      "source": "21a46d96-0fdc-5b0a-a2a7-68222569b0a8",
+      "target": "8be6dbd2-da0f-5639-8d83-ee4d0725e2d3",
+      "name": "Net feed",
+      "stencilId": "F.exchange",
+      "attrs": {
+        "service": "streaming",
+        "stream_content": "audio"
+      }
+    },
+    {
+      "id": "bc9ef56b-9176-5b0a-abbb-b25f7602be88",
+      "source": "0c10966b-76ec-57d8-b2e2-04c422c0f284",
+      "target": "bbdea1ec-8a7e-5061-a532-1ee97d15f2ae",
+      "name": "Group edit",
+      "stencilId": "F.exchange.management_request",
+      "attrs": {
+        "operation": "set_value"
+      },
+      "refParentFlowId": "31f34ddc-50a1-5d23-98cd-1b54ccb08f26"
+    },
+    {
+      "id": "306fda3c-ebe2-51b9-bbb1-bd083be9c42b",
+      "source": "908e9c6c-4964-5c77-951b-67ad4ffade53",
+      "target": "b133b7e6-5426-5b88-a723-c11e41cedca7",
+      "name": "Voice",
+      "stencilId": "F.exchange",
+      "attrs": {},
+      "refParentFlowId": "3626cf14-1c68-5af3-83c1-a5ae5fe9e689"
+    },
+    {
+      "id": "2496bde2-3ed1-5230-bbb6-a2c0149df5e0",
+      "source": "b133b7e6-5426-5b88-a723-c11e41cedca7",
+      "target": "cecb2c6b-d1a9-5b8a-b93f-5892a11c9b6a",
+      "name": "Mic audio",
+      "stencilId": "F.exchange",
+      "attrs": {
+        "service": "streaming",
+        "stream_content": "audio"
+      }
+    },
+    {
+      "id": "0f44b7e3-7f64-536d-b0b3-32ccd3c09cd5",
+      "source": "cecb2c6b-d1a9-5b8a-b93f-5892a11c9b6a",
+      "target": "eb20e563-3fcd-5e5a-aacb-e43fa4f7330e",
+      "name": "Talk",
+      "stencilId": "F.exchange",
+      "attrs": {
+        "delivery": "network",
+        "service": "streaming",
+        "stream_content": "audio",
+        "link_medium": "wireless",
+        "medium": "RF",
+        "radio_network": "wifi"
+      },
+      "refParentFlowId": "00de6952-76a7-5077-981f-1389bc10163d"
+    },
+    {
+      "id": "65bc239e-9349-5680-b84d-f613d65e4d68",
+      "source": "0bdc7c19-d190-595f-9ed2-da5db9a35c09",
+      "target": "f3e06987-0205-5f08-bf57-f9af54002006",
+      "name": "Voice",
+      "stencilId": "F.exchange",
+      "attrs": {},
+      "refParentFlowId": "185f5dbc-37d5-5084-80ef-a098bb10b562"
+    },
+    {
+      "id": "92655844-eaa7-595f-90a3-365f42be1c4b",
+      "source": "17f87eb3-d0e4-5f50-82ff-b09c3502f740",
+      "target": "f3e06987-0205-5f08-bf57-f9af54002006",
+      "name": "Output audio",
+      "stencilId": "F.exchange",
+      "attrs": {
+        "service": "streaming",
+        "stream_content": "audio"
+      }
+    },
+    {
+      "id": "eb043f8d-a01b-52cc-a00f-93ad73bde478",
+      "source": "17f87eb3-d0e4-5f50-82ff-b09c3502f740",
+      "target": "eb20e563-3fcd-5e5a-aacb-e43fa4f7330e",
+      "name": "Talk",
+      "stencilId": "F.exchange",
+      "attrs": {
+        "delivery": "network",
+        "service": "streaming",
+        "stream_content": "audio",
+        "link_medium": "wireless",
+        "medium": "RF",
+        "radio_network": "wifi"
+      },
+      "refParentFlowId": "1592f90b-dd45-52d5-8624-438b8be53f7c"
+    },
+    {
+      "id": "a8fc1f87-710a-5ec3-bb0a-3d14a2f2d451",
+      "source": "32574ad0-c700-5331-be3d-6910e1e050f5",
+      "target": "c9e6cb86-a557-5c6c-9cd1-1bcbfc8d458a",
+      "name": "Playback",
+      "stencilId": "F.exchange",
+      "attrs": {},
+      "refParentFlowId": "30436ca8-bad5-543e-ae7f-8b30601fa3e3"
+    },
+    {
+      "id": "114e26b3-d701-5f31-833b-e6aedbed461f",
+      "source": "32574ad0-c700-5331-be3d-6910e1e050f5",
+      "target": "8b68ba54-22ba-5f5f-b9f2-2d8b071418a1",
+      "name": "Mic audio",
+      "stencilId": "F.exchange",
+      "attrs": {
+        "service": "streaming",
+        "stream_content": "audio"
+      }
+    },
+    {
+      "id": "f341a1a5-4fb7-5f86-8530-ddeba3e0fb57",
+      "source": "8b68ba54-22ba-5f5f-b9f2-2d8b071418a1",
+      "target": "eb20e563-3fcd-5e5a-aacb-e43fa4f7330e",
+      "name": "Talk",
+      "stencilId": "F.exchange",
+      "attrs": {
+        "delivery": "network",
+        "service": "streaming",
+        "stream_content": "audio"
+      },
+      "refParentFlowId": "b64afa68-068e-5ea8-a84e-da18c2346626"
+    },
+    {
+      "id": "4e4f4ed9-7d13-5634-9233-d3ddb449b9f9",
+      "source": "1ae20fcf-b48d-5ccb-aa2c-0ca744a2b95e",
+      "target": "8be6dbd2-da0f-5639-8d83-ee4d0725e2d3",
+      "name": "Radio audio",
+      "stencilId": "F.exchange",
+      "attrs": {
+        "service": "streaming",
+        "stream_content": "audio"
+      },
+      "refParentFlowId": "8d90bab3-5f96-587b-83c2-c71951cfc61e"
+    },
+    {
+      "id": "e3fe3d9b-15d4-539e-a782-133951a2af45",
+      "source": "0e211ee9-6fca-5599-9dfc-eb3ef370c398",
+      "target": "343b652c-8823-53ab-ade6-147702185d14",
+      "name": "Transmitted voice",
+      "stencilId": "F.exchange",
+      "attrs": {
+        "service": "streaming",
+        "stream_content": "audio",
+        "medium": "RF",
+        "link_medium": "wireless"
+      },
+      "refParentFlowId": "881456e9-bf4f-5b1f-8b8a-c0709fa231ac"
+    },
+    {
+      "id": "18e01be7-8e00-581c-8fc2-2c56f99cdc91",
+      "source": "6d35bdba-a507-5af5-b78f-50cabdd05ec6",
+      "target": "8be6dbd2-da0f-5639-8d83-ee4d0725e2d3",
+      "name": "Inbound data",
+      "stencilId": "F.exchange",
+      "attrs": {
+        "delivery": "network"
+      },
+      "refParentFlowId": "bef49356-f226-5d99-960b-159ed6c90bbd"
+    },
+    {
+      "id": "fdb05ad2-e438-5781-82c2-47f4f84af444",
+      "source": "22050c60-4f21-5aa3-a18a-19cc9cc60650",
+      "target": "2d59e8bb-8f73-56a0-bc28-615e283bc375",
+      "name": "Client speech",
+      "stencilId": "F.exchange",
+      "attrs": {
+        "service": "streaming",
+        "stream_content": "audio"
+      }
+    },
+    {
+      "id": "8b2aa429-7410-5d9e-a253-5d361a41c2ef",
+      "source": "2d59e8bb-8f73-56a0-bc28-615e283bc375",
+      "target": "73e9f151-1e99-5baa-b4b7-02e255a838e2",
+      "name": "Net feed",
+      "stencilId": "F.exchange",
+      "attrs": {
+        "service": "streaming",
+        "stream_content": "audio"
+      }
+    },
+    {
+      "id": "4bfc9bdd-a0c4-55d3-8013-5a96b696b4f9",
+      "source": "140bda47-8fd4-584c-9645-26b268d0be55",
+      "target": "8d96e2b7-6703-5458-855c-88f33dc6414d",
+      "name": "Group edit",
+      "stencilId": "F.exchange.management_request",
+      "attrs": {
+        "operation": "set_value"
+      },
+      "refParentFlowId": "cddf4831-8a3a-5aa7-8f86-e277210b62ca"
+    },
+    {
+      "id": "c374ff2f-42bc-58ba-b094-1982d02a6253",
+      "source": "8d96e2b7-6703-5458-855c-88f33dc6414d",
+      "target": "e93e4042-da5e-53f6-bdcb-4a5cf403bc55",
+      "name": "New roster",
+      "stencilId": "F.exchange.store_access",
+      "attrs": {
+        "operation": "write"
+      },
+      "refParentFlowId": "a24b5576-8afd-55e2-ae58-61604e4175e6"
+    },
+    {
+      "id": "4bf41708-f183-5234-a933-8ced026b99bc",
+      "source": "b813a313-f434-552f-83bb-afb37e73b80a",
+      "target": "c92563f8-189a-500d-8842-7f19ea6a5cf8",
+      "name": "Playback",
+      "stencilId": "F.exchange",
+      "attrs": {},
+      "refParentFlowId": "6791a5fe-2ca4-546d-beeb-a318b1778dbf"
+    },
+    {
+      "id": "74ab01fb-1de5-5b12-90e6-8847eb628fe9",
+      "source": "34943f99-a14e-55f7-903e-cb0bef9bc5e4",
+      "target": "b813a313-f434-552f-83bb-afb37e73b80a",
+      "name": "Output audio",
+      "stencilId": "F.exchange",
+      "attrs": {
+        "service": "streaming",
+        "stream_content": "audio"
+      }
+    },
+    {
+      "id": "222dc470-fdc1-58bd-99ea-85a5aa0ce5a8",
+      "source": "22050c60-4f21-5aa3-a18a-19cc9cc60650",
+      "target": "34943f99-a14e-55f7-903e-cb0bef9bc5e4",
+      "name": "Listen",
+      "stencilId": "F.exchange",
+      "attrs": {
+        "delivery": "network",
+        "service": "streaming",
+        "stream_content": "audio",
+        "link_medium": "wireless",
+        "medium": "RF",
+        "radio_network": "wifi"
+      },
+      "refParentFlowId": "7a243243-c14b-5351-87ef-a1b5ac8dedf3"
+    },
+    {
+      "id": "fffbfaa2-f8ed-5b6a-bcc2-e3350a206e98",
+      "source": "64c4b259-e071-58c9-8ef2-7b397daae1c8",
+      "target": "e0aecf27-4a45-5ef6-bb59-a7af45e0f61b",
+      "name": "Voice",
+      "stencilId": "F.exchange",
+      "attrs": {},
+      "refParentFlowId": "514df27e-754a-582b-9f22-dc4896ce1124"
+    },
+    {
+      "id": "3907eff2-30ed-5e82-aeee-a0a0283aee04",
+      "source": "17ac6441-7893-5c74-9dbd-f53a9564fefc",
+      "target": "e0aecf27-4a45-5ef6-bb59-a7af45e0f61b",
+      "name": "Output audio",
+      "stencilId": "F.exchange",
+      "attrs": {
+        "service": "streaming",
+        "stream_content": "audio"
+      }
+    },
+    {
+      "id": "2b5c3d1f-a4fa-5774-8ebb-85199e4ff770",
+      "source": "17ac6441-7893-5c74-9dbd-f53a9564fefc",
+      "target": "22050c60-4f21-5aa3-a18a-19cc9cc60650",
+      "name": "Talk",
+      "stencilId": "F.exchange",
+      "attrs": {
+        "delivery": "network",
+        "service": "streaming",
+        "stream_content": "audio",
+        "link_medium": "wireless",
+        "medium": "RF",
+        "radio_network": "wifi"
+      },
+      "refParentFlowId": "b7b736dd-7ce8-58ff-a1f4-a795cdef096e"
+    },
+    {
+      "id": "ea84560b-d954-5816-90f1-8c748da5d0b0",
+      "source": "07ca90ed-02d2-520c-826b-119f2e072b28",
+      "target": "96ffa637-59de-5684-b95d-113c05465bde",
+      "name": "Playback",
+      "stencilId": "F.exchange",
+      "attrs": {},
+      "refParentFlowId": "06bc16c9-2280-5146-bf1a-5381fa6f3e47"
+    },
+    {
+      "id": "86e00844-9ecc-510c-9993-f373c0c7dffd",
+      "source": "07ca90ed-02d2-520c-826b-119f2e072b28",
+      "target": "b98a7eb9-4367-55fb-9615-50b0d450f51f",
+      "name": "Mic audio",
+      "stencilId": "F.exchange",
+      "attrs": {
+        "service": "streaming",
+        "stream_content": "audio"
+      }
+    },
+    {
+      "id": "d999590d-3062-5ca2-8a7a-a45ddec193e0",
+      "source": "22050c60-4f21-5aa3-a18a-19cc9cc60650",
+      "target": "b98a7eb9-4367-55fb-9615-50b0d450f51f",
+      "name": "Listen",
+      "stencilId": "F.exchange",
+      "attrs": {
+        "delivery": "network",
+        "service": "streaming",
+        "stream_content": "audio"
+      },
+      "refParentFlowId": "c2d59d76-4bf0-5759-a57a-dbdbddf5635b"
+    },
+    {
+      "id": "46a7dd59-4f79-53ac-8f28-0483699faff0",
+      "source": "2232a4ea-fa3c-5c81-838c-beb058aa7faa",
+      "target": "5d22e63e-cd16-5639-9217-3c4f7f0f33c9",
+      "name": "Transmitted voice",
+      "stencilId": "F.exchange",
+      "attrs": {
+        "service": "streaming",
+        "stream_content": "audio",
+        "medium": "RF",
+        "link_medium": "wireless"
+      },
+      "refParentFlowId": "47a37cb0-878b-5bd4-9954-edd00c28cc8f"
+    },
+    {
+      "id": "78862d61-13fe-56ab-b1b3-cf0c1f505c7e",
+      "source": "5d22e63e-cd16-5639-9217-3c4f7f0f33c9",
+      "target": "82739bad-f21d-5dd1-8562-7862ba110b48",
+      "name": "Received voice",
+      "stencilId": "F.exchange",
+      "attrs": {
+        "service": "streaming",
+        "stream_content": "audio",
+        "medium": "RF",
+        "link_medium": "wireless"
+      },
+      "refParentFlowId": "14990ee4-f9ba-5397-b428-82d4268f20b0"
+    },
+    {
+      "id": "c934054b-dcdd-5c92-ac23-424ad7e98a08",
+      "source": "47de0c46-a960-5c78-91e0-b7564425e011",
+      "target": "73e9f151-1e99-5baa-b4b7-02e255a838e2",
+      "name": "Inbound data",
+      "stencilId": "F.exchange",
+      "attrs": {
+        "delivery": "network"
+      },
+      "refParentFlowId": "44cb3863-36b6-5ff3-99c7-eda2a1bcc924"
+    },
+    {
+      "id": "8995fca9-e5bf-573c-a26f-d7da397a531a",
+      "source": "05cad5e6-28c0-51b7-ad30-f262b2f83ae3",
+      "target": "8be6dbd2-da0f-5639-8d83-ee4d0725e2d3",
+      "name": "Cloud reply",
+      "stencilId": "F.exchange",
+      "attrs": {
+        "delivery": "network"
+      },
+      "refParentFlowId": "3380aaa8-86f6-54f7-aa80-24d42c19501c"
+    },
+    {
+      "id": "06767110-084f-57e0-a1e1-4cef78a7b5c2",
+      "source": "73e9f151-1e99-5baa-b4b7-02e255a838e2",
+      "target": "8be6dbd2-da0f-5639-8d83-ee4d0725e2d3",
+      "name": "Battalion traffic",
+      "stencilId": "F.exchange",
+      "attrs": {
+        "delivery": "network"
+      },
+      "refParentFlowId": "66c6424e-e9e5-53ae-a930-f01befbc9e44"
+    },
+    {
+      "id": "8dd03f3b-2ac5-553c-a017-a39f2503f0cd",
+      "source": "eb20e563-3fcd-5e5a-aacb-e43fa4f7330e",
+      "target": "21a46d96-0fdc-5b0a-a2a7-68222569b0a8",
+      "name": "Client speech",
+      "stencilId": "F.exchange",
+      "attrs": {
+        "service": "streaming",
+        "stream_content": "audio"
+      }
+    },
+    {
+      "id": "dd2649b1-0f8b-5dea-a241-790c2d523792",
+      "source": "8be6dbd2-da0f-5639-8d83-ee4d0725e2d3",
+      "target": "21a46d96-0fdc-5b0a-a2a7-68222569b0a8",
+      "name": "Net speech",
+      "stencilId": "F.exchange",
+      "attrs": {
+        "service": "streaming",
+        "stream_content": "audio"
+      }
+    },
+    {
+      "id": "db40e87d-b743-5fcf-b034-b633e29fda5a",
+      "source": "bbdea1ec-8a7e-5061-a532-1ee97d15f2ae",
+      "target": "0c10966b-76ec-57d8-b2e2-04c422c0f284",
+      "name": "Status",
+      "stencilId": "F.exchange",
+      "attrs": {},
+      "refParentFlowId": "5cbdad7c-0721-5475-9698-7135df16f138"
+    },
+    {
+      "id": "7629d9f4-dbce-5b4b-bc5c-cbde45de4de1",
+      "source": "bbdea1ec-8a7e-5061-a532-1ee97d15f2ae",
+      "target": "221b12e2-2b7a-5278-8124-c1633ee81fae",
+      "name": "New roster",
+      "stencilId": "F.exchange.store_access",
+      "attrs": {
+        "operation": "write"
+      },
+      "refParentFlowId": "98c1c2d9-4067-5515-8109-246b7b4912c8"
+    },
+    {
+      "id": "fd9f7c4b-a846-5ba0-ad61-b851d234f86e",
+      "source": "221b12e2-2b7a-5278-8124-c1633ee81fae",
+      "target": "21a46d96-0fdc-5b0a-a2a7-68222569b0a8",
+      "name": "Members",
+      "stencilId": "F.exchange.store_access",
+      "attrs": {
+        "operation": "read"
+      },
+      "refParentFlowId": "7f471762-3d7c-5ab4-9857-d103d9307517"
+    },
+    {
+      "id": "f63914f9-a9a6-5443-bc1c-7ec774aaf125",
+      "source": "b133b7e6-5426-5b88-a723-c11e41cedca7",
+      "target": "908e9c6c-4964-5c77-951b-67ad4ffade53",
+      "name": "Playback",
+      "stencilId": "F.exchange",
+      "attrs": {},
+      "refParentFlowId": "c326b0fa-7b3f-5f4c-aafd-1e3060aef06e"
+    },
+    {
+      "id": "3fc42154-a6a8-5aed-a397-c7e53d5d2304",
+      "source": "cecb2c6b-d1a9-5b8a-b93f-5892a11c9b6a",
+      "target": "b133b7e6-5426-5b88-a723-c11e41cedca7",
+      "name": "Output audio",
+      "stencilId": "F.exchange",
+      "attrs": {
+        "service": "streaming",
+        "stream_content": "audio"
+      }
+    },
+    {
+      "id": "daf6ad64-e587-55c7-8ea9-282c641a0bb1",
+      "source": "eb20e563-3fcd-5e5a-aacb-e43fa4f7330e",
+      "target": "cecb2c6b-d1a9-5b8a-b93f-5892a11c9b6a",
+      "name": "Listen",
+      "stencilId": "F.exchange",
+      "attrs": {
+        "delivery": "network",
+        "service": "streaming",
+        "stream_content": "audio",
+        "link_medium": "wireless",
+        "medium": "RF",
+        "radio_network": "wifi"
+      },
+      "refParentFlowId": "e1b01a9e-2f76-579a-a75a-0f955287a92c"
+    },
+    {
+      "id": "80df4b1a-e17f-51c5-a9dc-03adbfbd92d5",
+      "source": "f3e06987-0205-5f08-bf57-f9af54002006",
+      "target": "0bdc7c19-d190-595f-9ed2-da5db9a35c09",
+      "name": "Playback",
+      "stencilId": "F.exchange",
+      "attrs": {},
+      "refParentFlowId": "9f0a5b8d-8d6a-5da2-ae70-fdce66b8e673"
+    },
+    {
+      "id": "9fc30d7f-0118-5d4e-b55d-1ee4dd60633b",
+      "source": "f3e06987-0205-5f08-bf57-f9af54002006",
+      "target": "17f87eb3-d0e4-5f50-82ff-b09c3502f740",
+      "name": "Mic audio",
+      "stencilId": "F.exchange",
+      "attrs": {
+        "service": "streaming",
+        "stream_content": "audio"
+      }
+    },
+    {
+      "id": "e86a36dd-c71d-514e-96a2-c7d16ccca734",
+      "source": "eb20e563-3fcd-5e5a-aacb-e43fa4f7330e",
+      "target": "17f87eb3-d0e4-5f50-82ff-b09c3502f740",
+      "name": "Listen",
+      "stencilId": "F.exchange",
+      "attrs": {
+        "delivery": "network",
+        "service": "streaming",
+        "stream_content": "audio",
+        "link_medium": "wireless",
+        "medium": "RF",
+        "radio_network": "wifi"
+      },
+      "refParentFlowId": "0a6dc797-58f4-51ca-b8e4-6e3f14319e1f"
+    },
+    {
+      "id": "dd9523d7-41ae-5eb2-917a-4e181460eb63",
+      "source": "c9e6cb86-a557-5c6c-9cd1-1bcbfc8d458a",
+      "target": "32574ad0-c700-5331-be3d-6910e1e050f5",
+      "name": "Voice",
+      "stencilId": "F.exchange",
+      "attrs": {},
+      "refParentFlowId": "125116eb-23e4-5b9d-b997-f01c633d3532"
+    },
+    {
+      "id": "8b13acc8-0c5c-505c-9867-cfd99a17284d",
+      "source": "8b68ba54-22ba-5f5f-b9f2-2d8b071418a1",
+      "target": "32574ad0-c700-5331-be3d-6910e1e050f5",
+      "name": "Output audio",
+      "stencilId": "F.exchange",
+      "attrs": {
+        "service": "streaming",
+        "stream_content": "audio"
+      }
+    },
+    {
+      "id": "c3089aee-653d-5da7-b348-6b51ed42cc5f",
+      "source": "eb20e563-3fcd-5e5a-aacb-e43fa4f7330e",
+      "target": "8b68ba54-22ba-5f5f-b9f2-2d8b071418a1",
+      "name": "Listen",
+      "stencilId": "F.exchange",
+      "attrs": {
+        "delivery": "network",
+        "service": "streaming",
+        "stream_content": "audio"
+      },
+      "refParentFlowId": "00b8658f-cd03-50af-bce6-222aba8c8f0e"
+    },
+    {
+      "id": "5ece1710-ba6f-5635-bd59-455ab04df764",
+      "source": "8be6dbd2-da0f-5639-8d83-ee4d0725e2d3",
+      "target": "0e211ee9-6fca-5599-9dfc-eb3ef370c398",
+      "name": "PTT relay",
+      "stencilId": "F.exchange",
+      "attrs": {
+        "service": "streaming",
+        "stream_content": "audio"
+      },
+      "refParentFlowId": "57100fc3-123a-53af-a81d-2a9bfac3fc43"
+    },
+    {
+      "id": "104aadf4-86c4-5bb8-bcbb-f39e41765896",
+      "source": "343b652c-8823-53ab-ade6-147702185d14",
+      "target": "1ae20fcf-b48d-5ccb-aa2c-0ca744a2b95e",
+      "name": "Received voice",
+      "stencilId": "F.exchange",
+      "attrs": {
+        "service": "streaming",
+        "stream_content": "audio",
+        "medium": "RF",
+        "link_medium": "wireless"
+      },
+      "refParentFlowId": "9cd2b7d3-ebf1-5c1e-9af9-49d85ab057b5"
+    },
+    {
+      "id": "10ce34b1-9b73-51a6-a8d3-b9743910f509",
+      "source": "8be6dbd2-da0f-5639-8d83-ee4d0725e2d3",
+      "target": "6d35bdba-a507-5af5-b78f-50cabdd05ec6",
+      "name": "Outbound data",
+      "stencilId": "F.exchange",
+      "attrs": {
+        "delivery": "network"
+      },
+      "refParentFlowId": "de3b29b4-ccc7-5dda-9a20-bcfdf1b9a6eb"
+    },
+    {
+      "id": "bd3d4f50-b22c-5ffa-ba2a-cf35471c208f",
+      "source": "2d59e8bb-8f73-56a0-bc28-615e283bc375",
+      "target": "22050c60-4f21-5aa3-a18a-19cc9cc60650",
+      "name": "Client feed",
+      "stencilId": "F.exchange",
+      "attrs": {
+        "service": "streaming",
+        "stream_content": "audio"
+      }
+    },
+    {
+      "id": "25316add-7857-5477-b741-29359a774f66",
+      "source": "73e9f151-1e99-5baa-b4b7-02e255a838e2",
+      "target": "2d59e8bb-8f73-56a0-bc28-615e283bc375",
+      "name": "Net speech",
+      "stencilId": "F.exchange",
+      "attrs": {
+        "service": "streaming",
+        "stream_content": "audio"
+      }
+    },
+    {
+      "id": "9527668d-9895-523d-89c1-0716ad0962ca",
+      "source": "8d96e2b7-6703-5458-855c-88f33dc6414d",
+      "target": "140bda47-8fd4-584c-9645-26b268d0be55",
+      "name": "Status",
+      "stencilId": "F.exchange",
+      "attrs": {},
+      "refParentFlowId": "e981c4b7-a346-592f-ac18-f62148adcebb"
+    },
+    {
+      "id": "5062a5ca-5e7b-5efd-a4f3-41101e7b290d",
+      "source": "e93e4042-da5e-53f6-bdcb-4a5cf403bc55",
+      "target": "2d59e8bb-8f73-56a0-bc28-615e283bc375",
+      "name": "Members",
+      "stencilId": "F.exchange.store_access",
+      "attrs": {
+        "operation": "read"
+      },
+      "refParentFlowId": "1ecc6a6f-7781-5356-96e0-abf73b10543f"
+    },
+    {
+      "id": "6238534b-5b27-520f-bbc6-eedf00ba3c21",
+      "source": "c92563f8-189a-500d-8842-7f19ea6a5cf8",
+      "target": "b813a313-f434-552f-83bb-afb37e73b80a",
+      "name": "Voice",
+      "stencilId": "F.exchange",
+      "attrs": {},
+      "refParentFlowId": "80c24d36-b5d6-51ea-be4d-f6ac18aa629f"
+    },
+    {
+      "id": "3f23d101-e2bf-5aa8-96c3-509513821cae",
+      "source": "b813a313-f434-552f-83bb-afb37e73b80a",
+      "target": "34943f99-a14e-55f7-903e-cb0bef9bc5e4",
+      "name": "Mic audio",
+      "stencilId": "F.exchange",
+      "attrs": {
+        "service": "streaming",
+        "stream_content": "audio"
+      }
+    },
+    {
+      "id": "be4350c5-7224-5146-832c-8bcaa5ff731d",
+      "source": "34943f99-a14e-55f7-903e-cb0bef9bc5e4",
+      "target": "22050c60-4f21-5aa3-a18a-19cc9cc60650",
+      "name": "Talk",
+      "stencilId": "F.exchange",
+      "attrs": {
+        "delivery": "network",
+        "service": "streaming",
+        "stream_content": "audio",
+        "link_medium": "wireless",
+        "medium": "RF",
+        "radio_network": "wifi"
+      },
+      "refParentFlowId": "d6613dd9-fb99-52d1-a263-77bf19e3404e"
+    },
+    {
+      "id": "25834624-00b4-5f08-a9f2-6f36f5e0e9c6",
+      "source": "e0aecf27-4a45-5ef6-bb59-a7af45e0f61b",
+      "target": "64c4b259-e071-58c9-8ef2-7b397daae1c8",
+      "name": "Playback",
+      "stencilId": "F.exchange",
+      "attrs": {},
+      "refParentFlowId": "f8edfd7d-e784-5620-8ab9-fc3728adda31"
+    },
+    {
+      "id": "bdfc65cf-6b12-5d92-a120-dc730b680924",
+      "source": "e0aecf27-4a45-5ef6-bb59-a7af45e0f61b",
+      "target": "17ac6441-7893-5c74-9dbd-f53a9564fefc",
+      "name": "Mic audio",
+      "stencilId": "F.exchange",
+      "attrs": {
+        "service": "streaming",
+        "stream_content": "audio"
+      }
+    },
+    {
+      "id": "39ef8049-e7c9-55b9-bdc5-055e77330f28",
+      "source": "22050c60-4f21-5aa3-a18a-19cc9cc60650",
+      "target": "17ac6441-7893-5c74-9dbd-f53a9564fefc",
+      "name": "Listen",
+      "stencilId": "F.exchange",
+      "attrs": {
+        "delivery": "network",
+        "service": "streaming",
+        "stream_content": "audio",
+        "link_medium": "wireless",
+        "medium": "RF",
+        "radio_network": "wifi"
+      },
+      "refParentFlowId": "3b1413d7-166e-57ef-b6de-3ad4a3df88d1"
+    },
+    {
+      "id": "18cc2d5b-6e85-571d-bcfa-675c0e417ae5",
+      "source": "96ffa637-59de-5684-b95d-113c05465bde",
+      "target": "07ca90ed-02d2-520c-826b-119f2e072b28",
+      "name": "Voice",
+      "stencilId": "F.exchange",
+      "attrs": {},
+      "refParentFlowId": "1a89df8b-048f-5ee2-a17a-4f6f3563f2b2"
+    },
+    {
+      "id": "b6dc49d3-7ba1-5d9e-b5ca-a0d456d2db45",
+      "source": "b98a7eb9-4367-55fb-9615-50b0d450f51f",
+      "target": "07ca90ed-02d2-520c-826b-119f2e072b28",
+      "name": "Output audio",
+      "stencilId": "F.exchange",
+      "attrs": {
+        "service": "streaming",
+        "stream_content": "audio"
+      }
+    },
+    {
+      "id": "5f56a928-daf6-5211-8bea-145d307c52a9",
+      "source": "b98a7eb9-4367-55fb-9615-50b0d450f51f",
+      "target": "22050c60-4f21-5aa3-a18a-19cc9cc60650",
+      "name": "Talk",
+      "stencilId": "F.exchange",
+      "attrs": {
+        "delivery": "network",
+        "service": "streaming",
+        "stream_content": "audio"
+      },
+      "refParentFlowId": "8429b587-0137-5a45-9fc6-33b434504587"
+    },
+    {
+      "id": "1ff4b3e4-d9cb-5c83-96b2-3a3218fa4c9b",
+      "source": "82739bad-f21d-5dd1-8562-7862ba110b48",
+      "target": "73e9f151-1e99-5baa-b4b7-02e255a838e2",
+      "name": "Radio audio",
+      "stencilId": "F.exchange",
+      "attrs": {
+        "service": "streaming",
+        "stream_content": "audio"
+      },
+      "refParentFlowId": "49fbf788-99bf-5224-a4e3-056d8553d769"
+    },
+    {
+      "id": "20950ceb-d7ff-5a19-9324-8a01806391f9",
+      "source": "73e9f151-1e99-5baa-b4b7-02e255a838e2",
+      "target": "2232a4ea-fa3c-5c81-838c-beb058aa7faa",
+      "name": "PTT relay",
+      "stencilId": "F.exchange",
+      "attrs": {
+        "service": "streaming",
+        "stream_content": "audio"
+      },
+      "refParentFlowId": "d9802b2a-e62c-564a-89d7-290de62bf186"
+    },
+    {
+      "id": "67884985-6507-5528-85b5-0a5916a3f2e4",
+      "source": "73e9f151-1e99-5baa-b4b7-02e255a838e2",
+      "target": "47de0c46-a960-5c78-91e0-b7564425e011",
+      "name": "Outbound data",
+      "stencilId": "F.exchange",
+      "attrs": {
+        "delivery": "network"
+      },
+      "refParentFlowId": "5797c95a-4403-575b-abce-62d9c47bb5e1"
+    },
+    {
+      "id": "929b7c98-4a14-56e2-8ff5-8c0c74e1e690",
+      "source": "8be6dbd2-da0f-5639-8d83-ee4d0725e2d3",
+      "target": "05cad5e6-28c0-51b7-ad30-f262b2f83ae3",
+      "name": "Service request",
+      "stencilId": "F.exchange",
+      "attrs": {
+        "delivery": "network"
+      },
+      "refParentFlowId": "213cddd7-f309-5c6b-b821-b994b4dc300b"
+    },
+    {
+      "id": "e086079c-5ad9-5419-9e87-f32cdfa629ef",
+      "source": "8be6dbd2-da0f-5639-8d83-ee4d0725e2d3",
+      "target": "73e9f151-1e99-5baa-b4b7-02e255a838e2",
+      "name": "Brigade traffic",
+      "stencilId": "F.exchange",
+      "attrs": {
+        "delivery": "network"
+      },
+      "refParentFlowId": "48a36df1-1bc6-5982-a294-370288045b76"
+    },
+    {
+      "id": "7878c7f3-e6e7-4618-ba8b-4baa3d6d2265",
+      "stencilId": "F.exchange",
+      "name": "Audio for logging",
+      "source": "73e9f151-1e99-5baa-b4b7-02e255a838e2",
+      "target": "b61b57fa-47b6-4236-841c-8ca57e3950f7",
+      "attrs": {
+        "delivery": "network",
+        "service": "streaming",
+        "stream_content": "audio"
+      },
+      "refParentFlowId": "9f2bb61e-d2fd-458a-a17d-ea6582c502a1"
+    },
+    {
+      "id": "1767195f-67e6-4f58-8378-2b3b88ec267c",
+      "stencilId": "F.exchange.store_access",
+      "name": "Voice file",
+      "source": "b61b57fa-47b6-4236-841c-8ca57e3950f7",
+      "target": "8b288c3a-e5ed-4700-94c8-5f18abd61190",
+      "attrs": {
+        "operation": "write"
+      },
+      "refParentFlowId": "9c2bc6e6-f460-4730-8896-cca89dc04285"
+    },
+    {
+      "id": "d97a3cce-53b4-4f6e-acba-4277e30a498f",
+      "stencilId": "F.exchange.store_access",
+      "name": "Recording",
+      "source": "8b288c3a-e5ed-4700-94c8-5f18abd61190",
+      "target": "a1a978e4-845e-40e8-80e9-fb6700a82084",
+      "attrs": {
+        "operation": "read"
+      },
+      "refParentFlowId": "d3e6a81c-1f25-4e25-9ad7-324040a8942d"
+    },
+    {
+      "id": "079d62d2-7a49-47b2-b577-67d6b0798597",
+      "stencilId": "F.exchange.store_access",
+      "name": "Transcript",
+      "source": "b61b57fa-47b6-4236-841c-8ca57e3950f7",
+      "target": "6ad04b6c-58f7-44f0-86aa-ed9b5e96bdbe",
+      "attrs": {
+        "operation": "append"
+      },
+      "refParentFlowId": "ce1c6096-9f94-4671-b274-28146415e86c"
+    },
+    {
+      "id": "4b1a2aac-f537-41d7-a3ce-bb27c73e51f5",
+      "stencilId": "F.exchange.store_access",
+      "name": "Log entries",
+      "source": "6ad04b6c-58f7-44f0-86aa-ed9b5e96bdbe",
+      "target": "a1a978e4-845e-40e8-80e9-fb6700a82084",
+      "attrs": {
+        "operation": "read"
+      },
+      "refParentFlowId": "9fd14c4e-eb85-413a-b95b-431e2aff4c00"
+    },
+    {
+      "id": "53c30e7d-0ba9-4fa2-985d-a4469ff1f135",
+      "stencilId": "F.exchange",
+      "name": "Review query",
+      "source": "c50efb32-75d4-4e7a-8ef1-1228ca709251",
+      "target": "a1a978e4-845e-40e8-80e9-fb6700a82084",
+      "attrs": {},
+      "refParentFlowId": "8f8603b7-4b16-4208-bb29-211377a470e0"
+    },
+    {
+      "id": "7c919e2f-3ac3-4be9-8dae-f22a51da213c",
+      "stencilId": "F.exchange.data_release",
+      "name": "Review results",
+      "source": "a1a978e4-845e-40e8-80e9-fb6700a82084",
+      "target": "c50efb32-75d4-4e7a-8ef1-1228ca709251",
+      "attrs": {},
+      "refParentFlowId": "2996626c-90fe-4c22-b89f-85bb260f4621"
+    },
+    {
+      "id": "78d2fb37-64d0-49ce-a9b1-581df8a5bea5",
+      "stencilId": "F.exchange.management_request",
+      "name": "Audio choice",
+      "source": "908e9c6c-4964-5c77-951b-67ad4ffade53",
+      "target": "960a18db-6398-44b5-91f2-dae80e50ecc2",
+      "attrs": {
+        "operation": "set_value"
+      },
+      "refParentFlowId": "d2feca0b-c551-472c-bc80-4182d853857e"
+    },
+    {
+      "id": "f761d8a9-cd37-4d63-8766-2a29165661ff",
+      "stencilId": "F.exchange.store_access",
+      "name": "Save",
+      "source": "960a18db-6398-44b5-91f2-dae80e50ecc2",
+      "target": "647b0784-47a1-424a-9f28-6a89b3eba2ff",
+      "attrs": {
+        "operation": "write"
+      },
+      "refParentFlowId": "9f78fb88-7a5a-4daa-9690-8b4b1de6f59d"
+    },
+    {
+      "id": "d0266fc5-c1b8-42a8-8177-02ec2f2f82e5",
+      "stencilId": "F.exchange.store_access",
+      "name": "Audio profile",
+      "source": "647b0784-47a1-424a-9f28-6a89b3eba2ff",
+      "target": "cecb2c6b-d1a9-5b8a-b93f-5892a11c9b6a",
+      "attrs": {
+        "operation": "read"
+      },
+      "refParentFlowId": "6780efd1-444f-44da-93ad-a7c9087672a9"
+    },
+    {
+      "id": "13b0847c-be89-4b4a-9421-f9016b2f231a",
+      "stencilId": "F.exchange.management_request",
+      "name": "Audio choice",
+      "source": "c92563f8-189a-500d-8842-7f19ea6a5cf8",
+      "target": "b10a16b1-d202-4a9c-94be-8378870e5fc5",
+      "attrs": {
+        "operation": "set_value"
+      },
+      "refParentFlowId": "ca4afb38-d841-4b30-b891-7f507f0f62cd"
+    },
+    {
+      "id": "897464fc-dcf3-47b4-b48a-edfe3162d62e",
+      "stencilId": "F.exchange.store_access",
+      "name": "Save",
+      "source": "b10a16b1-d202-4a9c-94be-8378870e5fc5",
+      "target": "7fae9d2f-940e-4a9f-bf85-781745025bf7",
+      "attrs": {
+        "operation": "write"
+      },
+      "refParentFlowId": "b0f3a292-02d5-4093-bdf7-b9ae50b2fd70"
+    },
+    {
+      "id": "a2cf722b-3f4a-4e33-9660-57dd5560f92e",
+      "stencilId": "F.exchange.store_access",
+      "name": "Audio profile",
+      "source": "7fae9d2f-940e-4a9f-bf85-781745025bf7",
+      "target": "34943f99-a14e-55f7-903e-cb0bef9bc5e4",
+      "attrs": {
+        "operation": "read"
+      },
+      "refParentFlowId": "20f595f9-f70a-419f-b5eb-0a673be342d4"
+    }
+  ],
+  "decomposition": {
+    "parentModel": "2/502 IR - ICE with BN Ops Log - System",
+    "parentModelFile": "system.space.json",
+    "scope": "all-processes",
+    "parentNodeIds": [
+      "71b69bf5-abeb-5526-9f47-c102f5454eb8",
+      "41f3e585-8b8a-59d9-922f-376fb644a104",
+      "3da70d81-f74b-5baf-99cd-34fc005d87e7",
+      "63b14636-21cd-534c-ae96-6d73edba214b",
+      "d0c2424e-15c1-5764-a117-cdc024499b46",
+      "b10a34f0-f813-50f0-a642-f34b4cab0162",
+      "6a35f233-0b35-5132-bb02-ebf1b48b471f",
+      "54a1ce4f-7edd-5145-8e9c-3b1bc2524e63",
+      "521416d1-cfa0-5c19-9fbf-afab7586698c",
+      "e5321a28-1388-5b5e-9b0d-3391b2385d74",
+      "4e7cc04b-d8d9-4cc4-8cc4-b442244ae388"
+    ]
+  }
+}

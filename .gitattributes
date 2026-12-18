@@ -1,0 +1,13 @@
+# Reproducibility depends on exact original bytes, including upstream line endings.
+* -text
+*.png binary
+*.pdf binary
+*.gz binary
+*.zip binary
+*.xlsx binary
+SPACE-TMT/research/M0_inputs/** linguist-vendored
+SPACE-TMT/research/M3_elements/** linguist-generated
+SPACE-TMT/research/M3_crosswalk/** linguist-generated
+SPACE-TMT/research/outputs/** linguist-generated
+SPACE-TMT/docs/reference/** linguist-generated
+SPACE-TMT/web/kb/*.json linguist-generated

@@ -1,0 +1,27 @@
+{
+  "accepted_links": 27,
+  "by_kb": {
+    "A38": 10,
+    "CAPEC": 11,
+    "SPACESHIELD": 4,
+    "SPARTA": 2
+  },
+  "by_relation": {
+    "d3f:executes": 3,
+    "d3f:impairs": 1,
+    "d3f:jams": 11,
+    "d3f:modifies": 8,
+    "d3f:monitors": 1,
+    "d3f:spoofs": 3
+  },
+  "screened_name_candidates": 120,
+  "source_quotes_found": 27,
+  "target_definitions_found": 27,
+  "relation_definitions_found": 27,
+  "no_duplicate_existing_predicate_pair": true,
+  "sha256": {
+    "link_stage3.tsv": "ea3d541a9e65a1df54059ca0300e53eeb9bb48653b7258389ab3d8db92dce4ef",
+    "action_target_evidence.tsv": "37fc4b92a9350742198c3f08f5b02aa3123aee0f829608c53f8f1a7cea2686ab",
+    "action_target_screen.tsv": "a686a3130c9bf1bac6bae4d38a8ad155480235521c73dabfffb3f265ce9d5615"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "name": "space-tmt",
+  "private": true,
+  "description": "Offline data flow modeling and threat identification for satellite and UAV systems",
+  "type": "module",
+  "scripts": {
+    "test": "python -B tests/check.py"
+  }
+}

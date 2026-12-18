@@ -1,0 +1,10 @@
+{
+  "kb_count": 24,
+  "ttp_entries": 3700,
+  "published_direct_links": 747,
+  "stage3_links": 27,
+  "ttp_entries_with_either_direct_link": 496,
+  "multi_kb_action_target_buckets": 19,
+  "name_search_candidates": 120,
+  "scope": "A direct d3f:* TTP-to-D3FEND-asset edge, not all possible cross-KB links"
+}

@@ -1,0 +1,4128 @@
+{
+  "A38:T22/GCS-DE": {
+    "name": "Minimize network exposure for all control system devices and/or systems and ensure that they are not accessible from the Internet."
+  },
+  "A38:T22/GCS-FQA": {
+    "name": "Use antivirus software, intrusion prevention software, firewall, content filtering/inspection and application whitelisting."
+  },
+  "A38:T22/GCS-PB": {
+    "name": "Use secure passwords and passphrase."
+  },
+  "A38:T22/HW-FF": {
+    "name": "Firmware update images should be signed using an approved digital signature algorithm."
+  },
+  "A38:T22/HW-J/*": {
+    "name": "Software and hardware can be integrated into the system and critical infrastructure components to detect and mitigate GNSS jamming and spoofing events and preserve data availability, continuity, and integrity."
+  },
+  "A38:T22/HW-SCA": {
+    "name": "Establish an organization governance structure that ICT SCRM requirements and incorporates these requirements into the organizational policies."
+  },
+  "A38:T22/NL-BH/GH": {
+    "name": "Monitor the rate of queries/requests per source address and detect if an abnormally high volume of responses is headed to the same destination (i.e., same IP address)."
+  },
+  "A38:T22/NL-D": {
+    "name": "Use an access control list and access control matrix."
+  },
+  "A38:T22/NL-F": {
+    "name": "A type of dynamic analysis, known as fuzz testing, induces program failures by deliberately introducing malformed or random data into software programs."
+  },
+  "A38:T22/NL-M": {
+    "name": "Remove or disable unneeded default accounts, disable non interactive accounts."
+  },
+  "A38:T22/NL-PB": {
+    "name": "Use an authenticator with high entropy authenticator secret."
+  },
+  "A38:T22/NL-PS/A": {
+    "name": "Use antivirus, firewalls, application whitelisting sandboxing techniques."
+  },
+  "A38:T22/NL-PitM": {
+    "name": "Communication between the claimant and verifier should be via an authenticated protected channel to provide confidentiality of the authenticator output."
+  },
+  "A38:T22/NL-RelayA": {
+    "name": "Locate control system networks and remote devices behind firewalls and isolate them from the business network."
+  },
+  "A38:T22/NL-ReplayA": {
+    "name": "Use nonce that is used as challenge in challenge-response authentication protocol that are not repeated."
+  },
+  "A38:T22/NL-Sink": {
+    "name": "Different situations necessitate various combinations of eradication techniques."
+  },
+  "A38:T22/NL-Syb": {
+    "name": "Sybil attack resistance is achieved, respectively, through built-in crypto economic incentives that enable nodes to work together in zero-trust environments and through access control, wherein nodes must be authorized by system owners or consortium members."
+  },
+  "A38:T22/SRV-PIL": {
+    "name": "Use a Credential Service Provider (CSP) that validates personal details in the evidence with the issuer or other authoritative source."
+  },
+  "A38:T22/SW-BD": {
+    "name": "Use an uninterruptible power supply (UPS) that provides emergency power when there is a failure of the main power source."
+  },
+  "A38:T22/SW-BO": {
+    "name": "Collect, protect, and regularly check provenance data for all software deployed in each environment, and determine if any of the software or their dependencies have new known vulnerabilities."
+  },
+  "A38:T22/SW-CI": {
+    "name": "Use secure programming practices and maintain secure configuration through application."
+  },
+  "A38:T22/SW-DI": {
+    "name": "Check the values in every field of a web form, looking for any characters that should not be in that type of data, and looking for patterns that look like database commands."
+  },
+  "A38:T22/SW-FM": {
+    "name": "Use digital signatures for secure BIOS authentication."
+  },
+  "AEROGND:CND-3": {
+    "name": "Threat Intelligence"
+  },
+  "AEROGND:CND-4": {
+    "name": "Intrusion Detection and Prevention Systems"
+  },
+  "AEROGND:CND-5": {
+    "name": "Incident Response Policy / Procedures"
+  },
+  "AEROGND:CND-6": {
+    "name": "Security Sensors "
+  },
+  "AEROGND:CND-7": {
+    "name": "Security Information & Event Manager"
+  },
+  "AEROGND:CND-8": {
+    "name": "Security Operations Center"
+  },
+  "AEROGND:CSW-2": {
+    "name": "Secure Coding Standards"
+  },
+  "AEROGND:CSW-3": {
+    "name": "Common Weakness Enumeration Prevention"
+  },
+  "AEROGND:CSW-4": {
+    "name": "Documentation/Diagrams - Software"
+  },
+  "AEROGND:CSW-5": {
+    "name": "Dynamic Analysis Testing"
+  },
+  "AEROGND:CSW-7": {
+    "name": "Static Analysis Testing"
+  },
+  "AEROGND:CSW-8": {
+    "name": "Threat Modeling"
+  },
+  "AEROGND:DAT-1": {
+    "name": "Encryption"
+  },
+  "AEROGND:DAT-2": {
+    "name": "Data Loss Prevention - Data"
+  },
+  "AEROGND:DAT-3": {
+    "name": "Access Control - Data"
+  },
+  "AEROGND:DAT-4": {
+    "name": "Sensitive Data Access Control"
+  },
+  "AEROGND:END-10": {
+    "name": "Host Firewall"
+  },
+  "AEROGND:END-12": {
+    "name": "Host-based Intrusion Detection System / Host-based Intrusion Prevention System"
+  },
+  "AEROGND:END-13": {
+    "name": "Memory Protection"
+  },
+  "AEROGND:END-14": {
+    "name": "Patch Management"
+  },
+  "AEROGND:END-15": {
+    "name": "File Permissions"
+  },
+  "AEROGND:END-16": {
+    "name": "Remote Access"
+  },
+  "AEROGND:END-17": {
+    "name": "Service Configuration"
+  },
+  "AEROGND:END-18": {
+    "name": "User Least Privilege"
+  },
+  "AEROGND:END-19": {
+    "name": "Vulnerability Scanning"
+  },
+  "AEROGND:END-2": {
+    "name": "Logging & Auditing"
+  },
+  "AEROGND:END-3": {
+    "name": "Authentication - Endpoint"
+  },
+  "AEROGND:END-5": {
+    "name": "Backups"
+  },
+  "AEROGND:END-6": {
+    "name": "Configuration Control / Endpoint Baseline"
+  },
+  "AEROGND:END-7": {
+    "name": "Separation of Duties"
+  },
+  "AEROGND:END-8": {
+    "name": "Data Loss Prevention - Endpoint"
+  },
+  "AEROGND:END-9": {
+    "name": "File Integrity"
+  },
+  "AEROGND:NET-1": {
+    "name": "Reverse Proxy"
+  },
+  "AEROGND:NET-10": {
+    "name": "Network Access Control - Device Authorization"
+  },
+  "AEROGND:NET-11": {
+    "name": "Network Operations Center"
+  },
+  "AEROGND:NET-13": {
+    "name": "Port Security"
+  },
+  "AEROGND:NET-14": {
+    "name": "Segmentation"
+  },
+  "AEROGND:NET-17": {
+    "name": "Remote Management Access"
+  },
+  "AEROGND:NET-19": {
+    "name": "Wireless"
+  },
+  "AEROGND:NET-2": {
+    "name": "Access Control Lists"
+  },
+  "AEROGND:NET-3": {
+    "name": "Authentication – Network Administration"
+  },
+  "AEROGND:NET-4": {
+    "name": "Configuration Management - Network"
+  },
+  "AEROGND:NET-5": {
+    "name": "Hardening – Network Devices"
+  },
+  "AEROGND:NET-8": {
+    "name": "Internal Firewall"
+  },
+  "AEROGND:NET-9": {
+    "name": "Logging - Network"
+  },
+  "AEROGND:PER-1": {
+    "name": "Web Application Firewall"
+  },
+  "AEROGND:PER-2": {
+    "name": "Virtual Private Network / Remote Access"
+  },
+  "AEROGND:PER-3": {
+    "name": "Data Loss Prevention – Perimeter"
+  },
+  "AEROGND:PER-4": {
+    "name": "Demilitarized Zones / Security Zones"
+  },
+  "AEROGND:PER-5": {
+    "name": "Perimeter Firewall"
+  },
+  "AEROGND:PHY-1": {
+    "name": "Badging / Doors"
+  },
+  "AEROGND:PHY-6": {
+    "name": "Infrastructure Diversity"
+  },
+  "AEROGND:PRE-2": {
+    "name": "Personnel Management"
+  },
+  "AEROGND:PRE-3": {
+    "name": "Security Assessments"
+  },
+  "ATTACK:DET0001": {
+    "name": "Detect Access to Cloud Instance Metadata API (IaaS)"
+  },
+  "ATTACK:DET0003": {
+    "name": "T1136.002 Detection Strategy - Domain Account Creation Across Platforms"
+  },
+  "ATTACK:DET0012": {
+    "name": "Detection Strategy for VBA Stomping"
+  },
+  "ATTACK:DET0017": {
+    "name": "Detection Strategy for Application Shimming via sdbinst.exe and Registry Artifacts (Windows)"
+  },
+  "ATTACK:DET0020": {
+    "name": "Detect Shell Configuration Modification for Persistence via Event-Triggered Execution"
+  },
+  "ATTACK:DET0021": {
+    "name": "Behavioral Detection for Service Stop across Platforms"
+  },
+  "ATTACK:DET0030": {
+    "name": "Detect Conditional Access Policy Modification in Identity and Cloud Platforms"
+  },
+  "ATTACK:DET0032": {
+    "name": "Detection Strategy for Hidden Files and Directories"
+  },
+  "ATTACK:DET0047": {
+    "name": "Detect Local Email Collection via Outlook Data File Access and Command Line Tooling"
+  },
+  "ATTACK:DET0052": {
+    "name": "Behavioral Detection Strategy for Abuse of Sudo and Sudo Caching"
+  },
+  "ATTACK:DET0055": {
+    "name": "Detection strategy for Group Policy Discovery on Windows"
+  },
+  "ATTACK:DET0056": {
+    "name": "Detection Strategy for Subvert Trust Controls via Install Root Certificate."
+  },
+  "ATTACK:DET0057": {
+    "name": "Detect Suspicious Access to securityd Memory for Credential Extraction"
+  },
+  "ATTACK:DET0061": {
+    "name": "Detect Default File Association Hijack via Registry & Execution Correlation on Windows"
+  },
+  "ATTACK:DET0072": {
+    "name": "Detect Logon Script Modifications and Execution"
+  },
+  "ATTACK:DET0080": {
+    "name": "Exploit Public-Facing Application – multi-signal correlation (request → error → post-exploit process/egress)"
+  },
+  "ATTACK:DET0084": {
+    "name": "Detection Strategy for Modify Cloud Compute Infrastructure: Delete Cloud Instance"
+  },
+  "ATTACK:DET0090": {
+    "name": "Cross-host C2 via Removable Media Relay"
+  },
+  "ATTACK:DET0094": {
+    "name": "Cross-Platform Behavioral Detection of Scheduled Task/Job Abuse"
+  },
+  "ATTACK:DET0095": {
+    "name": "Detect Persistence via Malicious Outlook Rules"
+  },
+  "ATTACK:DET0096": {
+    "name": "Account Manipulation Behavior Chain Detection"
+  },
+  "ATTACK:DET0099": {
+    "name": "Detection Strategy for T1542.001 Pre-OS Boot: System Firmware"
+  },
+  "ATTACK:DET0110": {
+    "name": "Setuid/Setgid Privilege Abuse Detection (Linux/macOS)"
+  },
+  "ATTACK:DET0117": {
+    "name": "Detection of Masqueraded Tasks or Services with Suspicious Naming and Execution"
+  },
+  "ATTACK:DET0120": {
+    "name": "Account Access Removal via Multi-Platform Audit Correlation"
+  },
+  "ATTACK:DET0121": {
+    "name": "Detection Strategy for T1547.015 – Login Items on macOS"
+  },
+  "ATTACK:DET0122": {
+    "name": "Detect Abuse of Windows Time Providers for Persistence"
+  },
+  "ATTACK:DET0125": {
+    "name": "Detect persistence via reopened application plist modification (macOS)"
+  },
+  "ATTACK:DET0129": {
+    "name": "Domain Account Enumeration Across Platforms"
+  },
+  "ATTACK:DET0136": {
+    "name": "Behavior-chain detection for T1134.005 Access Token Manipulation: SID-History Injection (Windows)"
+  },
+  "ATTACK:DET0140": {
+    "name": "Behavioral Detection of Malicious File Deletion"
+  },
+  "ATTACK:DET0154": {
+    "name": "Detect Screensaver-Based Persistence via Registry and Execution Chains"
+  },
+  "ATTACK:DET0155": {
+    "name": "Detection Strategy for Modify Cloud Resource Hierarchy"
+  },
+  "ATTACK:DET0165": {
+    "name": "Behavioral Detection of Command History Clearing"
+  },
+  "ATTACK:DET0175": {
+    "name": "Detection Strategy for T1542.004 Pre-OS Boot: ROMMONkit"
+  },
+  "ATTACK:DET0177": {
+    "name": "Detect Persistence via Outlook Home Page Exploitation"
+  },
+  "ATTACK:DET0186": {
+    "name": "Automated File and API Collection Detection Across Platforms"
+  },
+  "ATTACK:DET0192": {
+    "name": "Detection Strategy for Email Hiding Rules"
+  },
+  "ATTACK:DET0193": {
+    "name": "Detection Strategy for Stored Data Manipulation across OS Platforms."
+  },
+  "ATTACK:DET0204": {
+    "name": "Detection Strategy for T1547.010 – Port Monitor DLL Persistence via spoolsv.exe (Windows)"
+  },
+  "ATTACK:DET0207": {
+    "name": "Detect LSA Authentication Package Persistence via Registry and LSASS DLL Load"
+  },
+  "ATTACK:DET0209": {
+    "name": "Detection of Registry Query for Environmental Discovery"
+  },
+  "ATTACK:DET0220": {
+    "name": "Detection of USB-Based Data Exfiltration"
+  },
+  "ATTACK:DET0237": {
+    "name": "Detection Strategy for Boot or Logon Initialization Scripts: RC Scripts"
+  },
+  "ATTACK:DET0240": {
+    "name": "Detection Strategy for Steal or Forge Authentication Certificates"
+  },
+  "ATTACK:DET0244": {
+    "name": "Detection Strategy for Login Hook Persistence on macOS"
+  },
+  "ATTACK:DET0250": {
+    "name": "Detect Credential Discovery via Windows Registry Enumeration"
+  },
+  "ATTACK:DET0263": {
+    "name": "Detecting Bulk or Anomalous Access to Private Code Repositories via SaaS Platforms"
+  },
+  "ATTACK:DET0268": {
+    "name": "Detect Archiving via Library (T1560.002)"
+  },
+  "ATTACK:DET0270": {
+    "name": "Detection of Domain or Tenant Policy Modifications via AD and Identity Provider"
+  },
+  "ATTACK:DET0276": {
+    "name": "Detection Strategy for Rogue Domain Controller (DCShadow) Registration and Replication Abuse"
+  },
+  "ATTACK:DET0277": {
+    "name": "Detection Strategy for Role Addition to Cloud Accounts"
+  },
+  "ATTACK:DET0280": {
+    "name": "Behavior-Based Registry Modification Detection on Windows"
+  },
+  "ATTACK:DET0288": {
+    "name": "Detect Gatekeeper Bypass via Quarantine Flag and Trust Control Manipulation"
+  },
+  "ATTACK:DET0291": {
+    "name": "Detection of Cloud Service Dashboard Usage via GUI-Based Cloud Access"
+  },
+  "ATTACK:DET0292": {
+    "name": "Masquerading via Space After Filename - Behavioral Detection Strategy"
+  },
+  "ATTACK:DET0298": {
+    "name": "Detect Archiving via Utility (T1560.001)"
+  },
+  "ATTACK:DET0299": {
+    "name": "Multi-Platform File and Directory Permissions Modification Detection Strategy"
+  },
+  "ATTACK:DET0303": {
+    "name": "Local Account Enumeration Across Host Platforms"
+  },
+  "ATTACK:DET0307": {
+    "name": "Detect Access to Unsecured Credential Files Across Platforms"
+  },
+  "ATTACK:DET0309": {
+    "name": "Compromised software/update chain (installer/write → first-run/child → egress/signature anomaly)"
+  },
+  "ATTACK:DET0314": {
+    "name": "Detection Strategy for Network Sniffing Across Platforms"
+  },
+  "ATTACK:DET0315": {
+    "name": "Detect Persistence via Office Test Registry DLL Injection"
+  },
+  "ATTACK:DET0316": {
+    "name": "Detection Strategy for Disk Content Wipe via Direct Access and Overwrite"
+  },
+  "ATTACK:DET0319": {
+    "name": "Detection Strategy for T1136.003 - Cloud Account Creation across IaaS, IdP, SaaS, Office"
+  },
+  "ATTACK:DET0321": {
+    "name": "Detection Strategy for Hidden Virtual Instance Execution"
+  },
+  "ATTACK:DET0323": {
+    "name": "Detection Strategy for T1542.002 Pre-OS Boot: Component Firmware"
+  },
+  "ATTACK:DET0327": {
+    "name": "Multi-event Detection Strategy for RDP-Based Remote Logins and Post-Access Activity"
+  },
+  "ATTACK:DET0329": {
+    "name": "Behavioral Detection for T1490 - Inhibit System Recovery"
+  },
+  "ATTACK:DET0337": {
+    "name": "Detection Strategy for Modify Cloud Compute Infrastructure: Revert Cloud Instance"
+  },
+  "ATTACK:DET0341": {
+    "name": "Clipboard Data Access with Anomalous Context"
+  },
+  "ATTACK:DET0343": {
+    "name": "Direct Network Flood Detection across IaaS, Linux, Windows, and macOS"
+  },
+  "ATTACK:DET0353": {
+    "name": "Detection Strategy for Hidden User Accounts"
+  },
+  "ATTACK:DET0354": {
+    "name": "Behavior-chain detection for T1133 External Remote Services across Windows, Linux, macOS, Containers"
+  },
+  "ATTACK:DET0358": {
+    "name": "Programmatic and Excessive Access to Confluence Documentation"
+  },
+  "ATTACK:DET0362": {
+    "name": "Detection Strategy for AppCert DLLs Persistence via Registry Injection"
+  },
+  "ATTACK:DET0366": {
+    "name": "Detection Strategy for Double File Extension Masquerading"
+  },
+  "ATTACK:DET0367": {
+    "name": "Detect Network Logon Script Abuse via Multi-Event Correlation on Windows"
+  },
+  "ATTACK:DET0370": {
+    "name": "Recursive Enumeration of Files and Directories Across Privilege Contexts"
+  },
+  "ATTACK:DET0373": {
+    "name": "Detection Strategy for Addition of Email Delegate Permissions"
+  },
+  "ATTACK:DET0380": {
+    "name": "Detection of Local Data Collection Prior to Exfiltration"
+  },
+  "ATTACK:DET0381": {
+    "name": "Detect Access and Decryption of Group Policy Preference (GPP) Credentials in SYSVOL"
+  },
+  "ATTACK:DET0385": {
+    "name": "Detect Access and Parsing of .bash_history Files for Credential Harvesting"
+  },
+  "ATTACK:DET0386": {
+    "name": "Cloud Account Enumeration via API, CLI, and Scripting Interfaces"
+  },
+  "ATTACK:DET0396": {
+    "name": "Detect Access to macOS Keychain for Credential Theft"
+  },
+  "ATTACK:DET0401": {
+    "name": "Detection Strategy for Launch Daemon Creation or Modification (macOS)"
+  },
+  "ATTACK:DET0402": {
+    "name": "Detection Strategy for Cloud Service Discovery"
+  },
+  "ATTACK:DET0404": {
+    "name": "Detect Winlogon Helper DLL Abuse via Registry and Process Artifacts on Windows"
+  },
+  "ATTACK:DET0410": {
+    "name": "Detection Strategy for Data from Network Shared Drive"
+  },
+  "ATTACK:DET0412": {
+    "name": "Detect Access or Search for Unsecured Credentials Across Platforms"
+  },
+  "ATTACK:DET0422": {
+    "name": "Detection Strategy for IFEO Injection on Windows"
+  },
+  "ATTACK:DET0423": {
+    "name": "Detection Strategy for Modify Cloud Compute Infrastructure: Create Snapshot"
+  },
+  "ATTACK:DET0426": {
+    "name": "Detection of Direct Volume Access for File System Evasion"
+  },
+  "ATTACK:DET0427": {
+    "name": "Detection Strategy for Hijack Execution Flow through Service Registry Premission Weakness."
+  },
+  "ATTACK:DET0429": {
+    "name": "Detect Modification of macOS Startup Items"
+  },
+  "ATTACK:DET0430": {
+    "name": "Detect Credentials Access from Password Stores"
+  },
+  "ATTACK:DET0432": {
+    "name": "Detection Strategy for NTFS File Attribute Abuse (ADS/EAs)"
+  },
+  "ATTACK:DET0434": {
+    "name": "Detection of Launch Agent Creation or Modification on macOS"
+  },
+  "ATTACK:DET0435": {
+    "name": "Detection Strategy for Hijack Execution Flow: Dynamic Linker Hijacking"
+  },
+  "ATTACK:DET0438": {
+    "name": "Detect Archiving via Custom Method (T1560.003)"
+  },
+  "ATTACK:DET0442": {
+    "name": "Detection Strategy for Subvert Trust Controls using SIP and Trust Provider Hijacking."
+  },
+  "ATTACK:DET0446": {
+    "name": "Credential Access via /etc/passwd and /etc/shadow Parsing"
+  },
+  "ATTACK:DET0447": {
+    "name": "T1136.001 Detection Strategy - Local Account Creation Across Platforms"
+  },
+  "ATTACK:DET0449": {
+    "name": "Detection Strategy for Modify Cloud Compute Infrastructure: Create Cloud Instance"
+  },
+  "ATTACK:DET0450": {
+    "name": "Detection Strategy for Kernel Modules and Extensions Autostart Execution"
+  },
+  "ATTACK:DET0451": {
+    "name": "Detection Strategy for PowerShell Profile Persistence via profile.ps1 Modification"
+  },
+  "ATTACK:DET0472": {
+    "name": "Detect Malicious Password Filter DLL Registration"
+  },
+  "ATTACK:DET0479": {
+    "name": "Detection Strategy for Hijack Execution Flow using the Windows COR_PROFILER."
+  },
+  "ATTACK:DET0481": {
+    "name": "Windows COM Hijacking Detection via Registry and DLL Load Correlation"
+  },
+  "ATTACK:DET0487": {
+    "name": "Distributed Password Spraying via Authentication Failures Across Multiple Accounts"
+  },
+  "ATTACK:DET0488": {
+    "name": "Detect abuse of Trusted Relationships (third-party and delegated admin access)"
+  },
+  "ATTACK:DET0492": {
+    "name": "Detection Strategy for Modify Cloud Compute Infrastructure: Modify Cloud Compute Configurations"
+  },
+  "ATTACK:DET0500": {
+    "name": "Detecting Abnormal SharePoint Data Mining by Privileged or Rare Users"
+  },
+  "ATTACK:DET0509": {
+    "name": "Detection of Web Session Cookie Theft via File, Memory, and Network Artifacts"
+  },
+  "ATTACK:DET0511": {
+    "name": "Detection of Data Access and Collection from Removable Media"
+  },
+  "ATTACK:DET0513": {
+    "name": "Detection of Cached Domain Credential Dumping via Local Hash Cache Access"
+  },
+  "ATTACK:DET0515": {
+    "name": "Detection Strategy for T1528 - Steal Application Access Token"
+  },
+  "ATTACK:DET0526": {
+    "name": "Detect Archiving and Encryption of Collected Data (T1560)"
+  },
+  "ATTACK:DET0527": {
+    "name": "Right-to-Left Override Masquerading Detection via Filename and Execution Context"
+  },
+  "ATTACK:DET0531": {
+    "name": "Detection Strategy for Additional Cloud Credentials in IaaS/IdP/SaaS"
+  },
+  "ATTACK:DET0542": {
+    "name": "Registry and LSASS Monitoring for Security Support Provider Abuse"
+  },
+  "ATTACK:DET0549": {
+    "name": "Detect Suspicious Access to Private Key Files and Export Attempts Across Platforms"
+  },
+  "ATTACK:DET0551": {
+    "name": "Password Guessing via Multi-Source Authentication Failure Correlation"
+  },
+  "ATTACK:DET0552": {
+    "name": "Detection of Windows Service Creation or Modification"
+  },
+  "ATTACK:DET0555": {
+    "name": "Detection Strategy for Event Triggered Execution via emond on macOS"
+  },
+  "ATTACK:DET0557": {
+    "name": "Detection Strategy for Event Triggered Execution: AppInit DLLs (Windows)"
+  },
+  "ATTACK:DET0575": {
+    "name": "Detection Strategy for Netsh Helper DLL Persistence via Registry and Child Process Monitoring (Windows)"
+  },
+  "ATTACK:DET0576": {
+    "name": "Email Forwarding Rule Abuse Detection Across Platforms"
+  },
+  "ATTACK:DET0578": {
+    "name": "Detection Strategy for Cloud Storage Object Discovery"
+  },
+  "ATTACK:DET0583": {
+    "name": "Detection Strategy for T1136 - Create Account across platforms"
+  },
+  "ATTACK:DET0586": {
+    "name": "Detection of NTDS.dit Credential Dumping from Domain Controllers"
+  },
+  "ATTACK:DET0593": {
+    "name": "Detecting OS Credential Dumping via /proc Filesystem Access on Linux"
+  },
+  "ATTACK:DET0596": {
+    "name": "Behavioral Detection of Remote SSH Logins Followed by Post-Login Execution"
+  },
+  "ATTACK:DET0737": {
+    "name": "Detection of Brute Force I/O"
+  },
+  "ATTACK:DET0740": {
+    "name": "Detection of Exploit Public-Facing Application"
+  },
+  "ATTACK:DET0741": {
+    "name": "Detection of Modify Controller Tasking"
+  },
+  "ATTACK:DET0743": {
+    "name": "Detection of Wireless Sniffing"
+  },
+  "ATTACK:DET0746": {
+    "name": "Detection of Spoof Reporting Message"
+  },
+  "ATTACK:DET0752": {
+    "name": "Detection of Program Download"
+  },
+  "ATTACK:DET0754": {
+    "name": "Detection of Data from Information Repositories"
+  },
+  "ATTACK:DET0755": {
+    "name": "Detection of Change Operating Mode"
+  },
+  "ATTACK:DET0761": {
+    "name": "Detection of Program Upload"
+  },
+  "ATTACK:DET0771": {
+    "name": "Detection of Change Credential"
+  },
+  "ATTACK:DET0776": {
+    "name": "Detection of Modify Parameter"
+  },
+  "ATTACK:DET0783": {
+    "name": "Detection of Modify Program"
+  },
+  "ATTACK:DET0786": {
+    "name": "Detection of Denial of Control"
+  },
+  "ATTACK:DET0794": {
+    "name": "Detection of Unauthorized Command Message"
+  },
+  "ATTACK:DET0800": {
+    "name": "Detection of Network Sniffing"
+  },
+  "ATTACK:DET0801": {
+    "name": "Detection of Device Restart/Shutdown"
+  },
+  "ATTACK:DET0802": {
+    "name": "Detection of Activate Firmware Update Mode"
+  },
+  "ATTACK:DET0804": {
+    "name": "Detection of Remote Services"
+  },
+  "ATTACK:G0001": {
+    "name": "Axiom"
+  },
+  "ATTACK:G0004": {
+    "name": "Ke3chang"
+  },
+  "ATTACK:G0006": {
+    "name": "APT1"
+  },
+  "ATTACK:G0007": {
+    "name": "APT28"
+  },
+  "ATTACK:G0008": {
+    "name": "Carbanak"
+  },
+  "ATTACK:G0010": {
+    "name": "Turla"
+  },
+  "ATTACK:G0012": {
+    "name": "Darkhotel"
+  },
+  "ATTACK:G0016": {
+    "name": "APT29"
+  },
+  "ATTACK:G0018": {
+    "name": "admin@338"
+  },
+  "ATTACK:G0019": {
+    "name": "Naikon"
+  },
+  "ATTACK:G0020": {
+    "name": "Equation"
+  },
+  "ATTACK:G0022": {
+    "name": "APT3"
+  },
+  "ATTACK:G0026": {
+    "name": "APT18"
+  },
+  "ATTACK:G0027": {
+    "name": "Threat Group-3390"
+  },
+  "ATTACK:G0029": {
+    "name": "Scarlet Mimic"
+  },
+  "ATTACK:G0030": {
+    "name": "Lotus Blossom"
+  },
+  "ATTACK:G0032": {
+    "name": "Lazarus Group"
+  },
+  "ATTACK:G0033": {
+    "name": "Poseidon Group"
+  },
+  "ATTACK:G0034": {
+    "name": "Sandworm Team"
+  },
+  "ATTACK:G0035": {
+    "name": "Dragonfly"
+  },
+  "ATTACK:G0036": {
+    "name": "GCMAN"
+  },
+  "ATTACK:G0037": {
+    "name": "FIN6"
+  },
+  "ATTACK:G0038": {
+    "name": "Stealth Falcon"
+  },
+  "ATTACK:G0040": {
+    "name": "Patchwork"
+  },
+  "ATTACK:G0041": {
+    "name": "Strider"
+  },
+  "ATTACK:G0043": {
+    "name": "Group5"
+  },
+  "ATTACK:G0044": {
+    "name": "Winnti Group"
+  },
+  "ATTACK:G0045": {
+    "name": "menuPass"
+  },
+  "ATTACK:G0046": {
+    "name": "FIN7"
+  },
+  "ATTACK:G0047": {
+    "name": "Gamaredon Group"
+  },
+  "ATTACK:G0049": {
+    "name": "OilRig"
+  },
+  "ATTACK:G0050": {
+    "name": "APT32"
+  },
+  "ATTACK:G0051": {
+    "name": "FIN10"
+  },
+  "ATTACK:G0052": {
+    "name": "CopyKittens"
+  },
+  "ATTACK:G0053": {
+    "name": "FIN5"
+  },
+  "ATTACK:G0054": {
+    "name": "Sowbug"
+  },
+  "ATTACK:G0056": {
+    "name": "PROMETHIUM"
+  },
+  "ATTACK:G0059": {
+    "name": "Magic Hound"
+  },
+  "ATTACK:G0060": {
+    "name": "BRONZE BUTLER"
+  },
+  "ATTACK:G0061": {
+    "name": "FIN8"
+  },
+  "ATTACK:G0064": {
+    "name": "APT33"
+  },
+  "ATTACK:G0065": {
+    "name": "Leviathan"
+  },
+  "ATTACK:G0067": {
+    "name": "APT37"
+  },
+  "ATTACK:G0069": {
+    "name": "MuddyWater"
+  },
+  "ATTACK:G0070": {
+    "name": "Dark Caracal"
+  },
+  "ATTACK:G0073": {
+    "name": "APT19"
+  },
+  "ATTACK:G0077": {
+    "name": "Leafminer"
+  },
+  "ATTACK:G0078": {
+    "name": "Gorgon Group"
+  },
+  "ATTACK:G0080": {
+    "name": "Cobalt Group"
+  },
+  "ATTACK:G0081": {
+    "name": "Tropic Trooper"
+  },
+  "ATTACK:G0082": {
+    "name": "APT38"
+  },
+  "ATTACK:G0084": {
+    "name": "Gallmaker"
+  },
+  "ATTACK:G0085": {
+    "name": "FIN4"
+  },
+  "ATTACK:G0087": {
+    "name": "APT39"
+  },
+  "ATTACK:G0089": {
+    "name": "The White Company"
+  },
+  "ATTACK:G0090": {
+    "name": "WIRTE"
+  },
+  "ATTACK:G0091": {
+    "name": "Silence"
+  },
+  "ATTACK:G0092": {
+    "name": "TA505"
+  },
+  "ATTACK:G0093": {
+    "name": "GALLIUM"
+  },
+  "ATTACK:G0094": {
+    "name": "Kimsuky"
+  },
+  "ATTACK:G0096": {
+    "name": "APT41"
+  },
+  "ATTACK:G0098": {
+    "name": "BlackTech"
+  },
+  "ATTACK:G0099": {
+    "name": "APT-C-36"
+  },
+  "ATTACK:G0100": {
+    "name": "Inception"
+  },
+  "ATTACK:G0102": {
+    "name": "Wizard Spider"
+  },
+  "ATTACK:G0105": {
+    "name": "DarkVishnya"
+  },
+  "ATTACK:G0106": {
+    "name": "Rocke"
+  },
+  "ATTACK:G0108": {
+    "name": "Blue Mockingbird"
+  },
+  "ATTACK:G0114": {
+    "name": "Chimera"
+  },
+  "ATTACK:G0115": {
+    "name": "GOLD SOUTHFIELD"
+  },
+  "ATTACK:G0117": {
+    "name": "Fox Kitten"
+  },
+  "ATTACK:G0119": {
+    "name": "Indrik Spider"
+  },
+  "ATTACK:G0120": {
+    "name": "Evilnum"
+  },
+  "ATTACK:G0121": {
+    "name": "Sidewinder"
+  },
+  "ATTACK:G0122": {
+    "name": "Silent Librarian"
+  },
+  "ATTACK:G0123": {
+    "name": "Volatile Cedar"
+  },
+  "ATTACK:G0124": {
+    "name": "Windigo"
+  },
+  "ATTACK:G0125": {
+    "name": "HAFNIUM"
+  },
+  "ATTACK:G0126": {
+    "name": "Higaisa"
+  },
+  "ATTACK:G0128": {
+    "name": "ZIRCONIUM"
+  },
+  "ATTACK:G0129": {
+    "name": "Mustang Panda"
+  },
+  "ATTACK:G0134": {
+    "name": "Transparent Tribe"
+  },
+  "ATTACK:G0135": {
+    "name": "BackdoorDiplomacy"
+  },
+  "ATTACK:G0137": {
+    "name": "Ferocious Kitten"
+  },
+  "ATTACK:G0138": {
+    "name": "Andariel"
+  },
+  "ATTACK:G0139": {
+    "name": "TeamTNT"
+  },
+  "ATTACK:G0142": {
+    "name": "Confucius"
+  },
+  "ATTACK:G0143": {
+    "name": "Aquatic Panda"
+  },
+  "ATTACK:G1001": {
+    "name": "HEXANE"
+  },
+  "ATTACK:G1002": {
+    "name": "BITTER"
+  },
+  "ATTACK:G1003": {
+    "name": "Ember Bear"
+  },
+  "ATTACK:G1004": {
+    "name": "LAPSUS$"
+  },
+  "ATTACK:G1005": {
+    "name": "POLONIUM"
+  },
+  "ATTACK:G1006": {
+    "name": "Earth Lusca"
+  },
+  "ATTACK:G1007": {
+    "name": "Aoqin Dragon"
+  },
+  "ATTACK:G1009": {
+    "name": "Moses Staff"
+  },
+  "ATTACK:G1012": {
+    "name": "CURIUM"
+  },
+  "ATTACK:G1013": {
+    "name": "Metador"
+  },
+  "ATTACK:G1014": {
+    "name": "LuminousMoth"
+  },
+  "ATTACK:G1015": {
+    "name": "Scattered Spider"
+  },
+  "ATTACK:G1016": {
+    "name": "FIN13"
+  },
+  "ATTACK:G1017": {
+    "name": "Volt Typhoon"
+  },
+  "ATTACK:G1021": {
+    "name": "Cinnamon Tempest"
+  },
+  "ATTACK:G1022": {
+    "name": "ToddyCat"
+  },
+  "ATTACK:G1023": {
+    "name": "APT5"
+  },
+  "ATTACK:G1024": {
+    "name": "Akira"
+  },
+  "ATTACK:G1026": {
+    "name": "Malteiro"
+  },
+  "ATTACK:G1027": {
+    "name": "CyberAv3ngers"
+  },
+  "ATTACK:G1030": {
+    "name": "Agrius"
+  },
+  "ATTACK:G1031": {
+    "name": "Saint Bear"
+  },
+  "ATTACK:G1032": {
+    "name": "INC Ransom"
+  },
+  "ATTACK:G1033": {
+    "name": "Star Blizzard"
+  },
+  "ATTACK:G1034": {
+    "name": "Daggerfly"
+  },
+  "ATTACK:G1035": {
+    "name": "Winter Vivern"
+  },
+  "ATTACK:G1036": {
+    "name": "Moonstone Sleet"
+  },
+  "ATTACK:G1039": {
+    "name": "RedCurl"
+  },
+  "ATTACK:G1040": {
+    "name": "Play"
+  },
+  "ATTACK:G1041": {
+    "name": "Sea Turtle"
+  },
+  "ATTACK:G1043": {
+    "name": "BlackByte"
+  },
+  "ATTACK:G1044": {
+    "name": "APT42"
+  },
+  "ATTACK:G1045": {
+    "name": "Salt Typhoon"
+  },
+  "ATTACK:G1046": {
+    "name": "Storm-1811"
+  },
+  "ATTACK:G1047": {
+    "name": "Velvet Ant"
+  },
+  "ATTACK:G1048": {
+    "name": "UNC3886"
+  },
+  "ATTACK:G1051": {
+    "name": "Medusa Group"
+  },
+  "ATTACK:G1052": {
+    "name": "Contagious Interview"
+  },
+  "ATTACK:G1053": {
+    "name": "Storm-0501"
+  },
+  "ATTACK:G1054": {
+    "name": "MirrorFace"
+  },
+  "ATTACK:G1055": {
+    "name": "VOID MANTICORE"
+  },
+  "ATTACK:G1056": {
+    "name": "TeamPCP"
+  },
+  "ATTACK:G1057": {
+    "name": "ShinyHunters"
+  },
+  "ATTACK:G1058": {
+    "name": "The Gentlemen"
+  },
+  "ATTACK:G1059": {
+    "name": "NIMBUS MANTICORE"
+  },
+  "ATTACK:M0800": {
+    "name": "Authorization Enforcement"
+  },
+  "ATTACK:M0802": {
+    "name": "Communication Authenticity"
+  },
+  "ATTACK:M0804": {
+    "name": "Human User Authentication"
+  },
+  "ATTACK:M0806": {
+    "name": "Minimize Wireless Signal Propagation"
+  },
+  "ATTACK:M0807": {
+    "name": "Network Allowlists"
+  },
+  "ATTACK:M0808": {
+    "name": "Encrypt Network Traffic"
+  },
+  "ATTACK:M0810": {
+    "name": "Out-of-Band Communications Channel"
+  },
+  "ATTACK:M0811": {
+    "name": "Redundancy of Service"
+  },
+  "ATTACK:M0813": {
+    "name": "Software Process and Device Authentication"
+  },
+  "ATTACK:M0814": {
+    "name": "Static Network Configuration"
+  },
+  "ATTACK:M0818": {
+    "name": "Validate Program Inputs"
+  },
+  "ATTACK:M0916": {
+    "name": "Vulnerability Scanning"
+  },
+  "ATTACK:M0917": {
+    "name": "User Training"
+  },
+  "ATTACK:M0918": {
+    "name": "User Account Management"
+  },
+  "ATTACK:M0922": {
+    "name": "Restrict File and Directory Permissions"
+  },
+  "ATTACK:M0926": {
+    "name": "Privileged Account Management"
+  },
+  "ATTACK:M0927": {
+    "name": "Password Policies"
+  },
+  "ATTACK:M0930": {
+    "name": "Network Segmentation"
+  },
+  "ATTACK:M0932": {
+    "name": "Multi-factor Authentication"
+  },
+  "ATTACK:M0937": {
+    "name": "Filter Network Traffic"
+  },
+  "ATTACK:M0941": {
+    "name": "Encrypt Sensitive Information"
+  },
+  "ATTACK:M0942": {
+    "name": "Disable or Remove Feature or Program"
+  },
+  "ATTACK:M0945": {
+    "name": "Code Signing"
+  },
+  "ATTACK:M0947": {
+    "name": "Audit"
+  },
+  "ATTACK:M0948": {
+    "name": "Application Isolation and Sandboxing"
+  },
+  "ATTACK:M0950": {
+    "name": "Exploit Protection"
+  },
+  "ATTACK:M0951": {
+    "name": "Update Software"
+  },
+  "ATTACK:M0953": {
+    "name": "Data Backup"
+  },
+  "ATTACK:M1015": {
+    "name": "Active Directory Configuration"
+  },
+  "ATTACK:M1016": {
+    "name": "Vulnerability Scanning"
+  },
+  "ATTACK:M1017": {
+    "name": "User Training"
+  },
+  "ATTACK:M1018": {
+    "name": "User Account Management"
+  },
+  "ATTACK:M1021": {
+    "name": "Restrict Web-Based Content"
+  },
+  "ATTACK:M1024": {
+    "name": "Restrict Registry Permissions"
+  },
+  "ATTACK:M1025": {
+    "name": "Privileged Process Integrity"
+  },
+  "ATTACK:M1026": {
+    "name": "Privileged Account Management"
+  },
+  "ATTACK:M1027": {
+    "name": "Password Policies"
+  },
+  "ATTACK:M1028": {
+    "name": "Operating System Configuration"
+  },
+  "ATTACK:M1029": {
+    "name": "Remote Data Storage"
+  },
+  "ATTACK:M1030": {
+    "name": "Network Segmentation"
+  },
+  "ATTACK:M1031": {
+    "name": "Network Intrusion Prevention"
+  },
+  "ATTACK:M1032": {
+    "name": "Multi-factor Authentication"
+  },
+  "ATTACK:M1034": {
+    "name": "Limit Hardware Installation"
+  },
+  "ATTACK:M1035": {
+    "name": "Limit Access to Resource Over Network"
+  },
+  "ATTACK:M1036": {
+    "name": "Account Use Policies"
+  },
+  "ATTACK:M1037": {
+    "name": "Filter Network Traffic"
+  },
+  "ATTACK:M1038": {
+    "name": "Execution Prevention"
+  },
+  "ATTACK:M1039": {
+    "name": "Environment Variable Permissions"
+  },
+  "ATTACK:M1040": {
+    "name": "Behavior Prevention on Endpoint"
+  },
+  "ATTACK:M1041": {
+    "name": "Encrypt Sensitive Information"
+  },
+  "ATTACK:M1042": {
+    "name": "Disable or Remove Feature or Program"
+  },
+  "ATTACK:M1046": {
+    "name": "Boot Integrity"
+  },
+  "ATTACK:M1047": {
+    "name": "Audit"
+  },
+  "ATTACK:M1048": {
+    "name": "Application Isolation and Sandboxing"
+  },
+  "ATTACK:M1049": {
+    "name": "Antivirus/Antimalware"
+  },
+  "ATTACK:M1050": {
+    "name": "Exploit Protection"
+  },
+  "ATTACK:M1051": {
+    "name": "Update Software"
+  },
+  "ATTACK:M1052": {
+    "name": "User Account Control"
+  },
+  "ATTACK:M1053": {
+    "name": "Data Backup"
+  },
+  "ATTACK:M1054": {
+    "name": "Software Configuration"
+  },
+  "ATTACK:M1057": {
+    "name": "Data Loss Prevention"
+  },
+  "ATTACK:M1060": {
+    "name": "Out-of-Band Communications Channel"
+  },
+  "CAPEC:course-of-action--5afa1aa9-7585-4544-991c-9152f9024393": {
+    "name": "coa-605-0"
+  },
+  "CAPEC:course-of-action--60934a01-b877-4253-9984-be3bf3629ab7": {
+    "name": "coa-604-0"
+  },
+  "CAPEC:course-of-action--e992e312-e11f-4f4a-8e35-0f0e3178301e": {
+    "name": "coa-638-1"
+  },
+  "CAPEC:course-of-action--ee51f6de-33e8-47c5-8d8b-17a99bc76e1c": {
+    "name": "coa-638-0"
+  },
+  "CVE:CVE-2009-3960": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2010-2861": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2012-0767": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2013-0625": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2013-0629": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2013-0631": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2013-0632": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2014-6271": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2014-7169": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2016-10033": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2016-4437": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2017-11292": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2017-12637": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2017-5638": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2017-9805": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2017-9822": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2018-0296": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2018-11776": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2018-13379": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2018-15961": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2018-4939": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2018-6789": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2018-7600": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2019-0604": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2019-0708": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2019-11510": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2019-11634": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2019-13608": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2019-1653": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2019-17558": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2019-18935": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2019-19781": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2019-3396": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2019-5591": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2020-0688": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2020-1472": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2020-15505": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2020-17530": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2020-25506": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2020-29557": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2020-3452": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2020-5902": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2020-8193": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2020-8195": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2020-8196": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2020-8515": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2021-1497": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2021-1498": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2021-21972": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2021-21973": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2021-21975": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2021-22005": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2021-22017": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2021-22204": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2021-22205": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2021-22893": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2021-22986": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2021-26085": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2021-26855": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2021-26857": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2021-26858": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2021-27065": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2021-27101": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2021-27102": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2021-27103": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2021-27104": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2021-27860": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2021-29256": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2021-31166": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2021-3129": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2021-32030": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2021-34473": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2021-34523": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2021-35394": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2021-35464": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2021-36380": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2021-37415": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2021-39144": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2021-39226": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2021-40539": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2021-40655": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2021-44077": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2021-44228": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2021-44515": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2021-44529": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2021-45382": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2022-0028": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2022-1040": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2022-20699": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2022-20700": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2022-20708": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2022-20821": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2022-21999": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2022-22947": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2022-22960": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2022-22963": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2022-22965": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2022-23131": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2022-24086": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2022-26134": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2022-26138": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2022-26258": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2022-26500": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2022-26501": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2022-28810": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2022-29464": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2022-35914": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2022-36804": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2022-39197": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2022-40684": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2022-41328": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2022-42475": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2022-42948": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2022-43939": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2022-47966": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2023-0386": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2023-0669": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2023-20198": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2023-20269": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2023-20887": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2023-22515": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2023-22518": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2023-22952": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2023-26359": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2023-26360": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2023-27350": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2023-27524": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2023-27532": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2023-27997": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2023-28252": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2023-29298": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2023-29300": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2023-29492": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2023-32315": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2023-33246": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2023-34362": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2023-35078": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2023-35081": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2023-3519": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2023-36844": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2023-36845": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2023-36846": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2023-36847": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2023-36851": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2023-36884": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2023-38035": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2023-38203": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2023-38205": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2023-38831": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2023-38950": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2023-39780": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2023-42793": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2023-44487": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2023-46604": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2023-46805": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2023-48365": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2023-48788": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2023-49103": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2023-4966": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2023-7101": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2024-0769": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2024-11120": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2024-13159": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2024-13160": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2024-13161": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2024-20353": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2024-20439": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2024-20953": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2024-21762": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2024-21887": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2024-21893": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2024-23692": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2024-24919": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2024-26169": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2024-27198": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2024-34102": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2024-38475": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2024-41713": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2024-4358": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2024-45195": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2024-4577": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2024-48248": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2024-4879": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2024-4978": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2024-50302": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2024-5217": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2024-53150": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2024-53704": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2024-55550": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2024-55591": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2024-57727": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2025-0108": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2025-0111": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2025-0282": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2025-1316": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2025-21391": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2025-21418": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2025-22226": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2025-22457": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2025-23006": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2025-24054": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2025-24991": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2025-25257": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2025-30400": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2025-31161": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2025-32433": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2025-32756": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2025-34028": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2025-35939": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2025-42599": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2025-42999": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2025-43200": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2025-4427": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2025-4428": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2025-48927": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2025-48928": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2025-49704": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2025-49706": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2025-53770": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CVE:CVE-2025-5777": {
+    "name": "Referenced vulnerability",
+    "referenceOnly": true
+  },
+  "CWE:CWE-1023": {
+    "name": "Incomplete Comparison with Missing Factors"
+  },
+  "CWE:CWE-114": {
+    "name": "Process Control"
+  },
+  "CWE:CWE-116": {
+    "name": "Improper Encoding or Escaping of Output"
+  },
+  "CWE:CWE-118": {
+    "name": "Incorrect Access of Indexable Resource"
+  },
+  "CWE:CWE-119": {
+    "name": "Improper Restriction of Operations within the Bounds of a Memory Buffer"
+  },
+  "CWE:CWE-1191": {
+    "name": "On-Chip Debug and Test Interface With Improper Access Control"
+  },
+  "CWE:CWE-1263": {
+    "name": "Improper Physical Access Control"
+  },
+  "CWE:CWE-138": {
+    "name": "Improper Neutralization of Special Elements"
+  },
+  "CWE:CWE-1384": {
+    "name": "Improper Handling of Physical or Environmental Conditions"
+  },
+  "CWE:CWE-1390": {
+    "name": "Weak Authentication"
+  },
+  "CWE:CWE-1391": {
+    "name": "Use of Weak Credentials"
+  },
+  "CWE:CWE-172": {
+    "name": "Improper Encoding or Decoding of Data"
+  },
+  "CWE:CWE-200": {
+    "name": "Exposure of Sensitive Information to an Unauthorized Actor"
+  },
+  "CWE:CWE-221": {
+    "name": "Information Loss or Omission"
+  },
+  "CWE:CWE-228": {
+    "name": "Improper Handling of Syntactically Invalid Structure"
+  },
+  "CWE:CWE-259": {
+    "name": "Use of Hard-coded Password"
+  },
+  "CWE:CWE-261": {
+    "name": "Weak Encoding for Password"
+  },
+  "CWE:CWE-266": {
+    "name": "Incorrect Privilege Assignment"
+  },
+  "CWE:CWE-269": {
+    "name": "Improper Privilege Management"
+  },
+  "CWE:CWE-276": {
+    "name": "Incorrect Default Permissions"
+  },
+  "CWE:CWE-284": {
+    "name": "Improper Access Control"
+  },
+  "CWE:CWE-285": {
+    "name": "Improper Authorization"
+  },
+  "CWE:CWE-290": {
+    "name": "Authentication Bypass by Spoofing"
+  },
+  "CWE:CWE-300": {
+    "name": "Channel Accessible by Non-Endpoint"
+  },
+  "CWE:CWE-311": {
+    "name": "Missing Encryption of Sensitive Data"
+  },
+  "CWE:CWE-326": {
+    "name": "Inadequate Encryption Strength"
+  },
+  "CWE:CWE-327": {
+    "name": "Use of a Broken or Risky Cryptographic Algorithm"
+  },
+  "CWE:CWE-328": {
+    "name": "Use of Weak Hash"
+  },
+  "CWE:CWE-330": {
+    "name": "Use of Insufficiently Random Values"
+  },
+  "CWE:CWE-346": {
+    "name": "Origin Validation Error"
+  },
+  "CWE:CWE-362": {
+    "name": "Concurrent Execution using Shared Resource with Improper Synchronization"
+  },
+  "CWE:CWE-404": {
+    "name": "Improper Resource Shutdown or Release"
+  },
+  "CWE:CWE-406": {
+    "name": "Insufficient Control of Network Message Volume (Network Amplification)"
+  },
+  "CWE:CWE-441": {
+    "name": "Unintended Proxy or Intermediary"
+  },
+  "CWE:CWE-497": {
+    "name": "Exposure of Sensitive System Information to an Unauthorized Control Sphere"
+  },
+  "CWE:CWE-506": {
+    "name": "Embedded Malicious Code"
+  },
+  "CWE:CWE-507": {
+    "name": "Trojan Horse"
+  },
+  "CWE:CWE-511": {
+    "name": "Logic/Time Bomb"
+  },
+  "CWE:CWE-512": {
+    "name": "Spyware"
+  },
+  "CWE:CWE-514": {
+    "name": "Covert Channel"
+  },
+  "CWE:CWE-521": {
+    "name": "Weak Password Requirements"
+  },
+  "CWE:CWE-522": {
+    "name": "Insufficiently Protected Credentials"
+  },
+  "CWE:CWE-523": {
+    "name": "Unprotected Transport of Credentials"
+  },
+  "CWE:CWE-573": {
+    "name": "Improper Following of Specification by Caller"
+  },
+  "CWE:CWE-602": {
+    "name": "Client-Side Enforcement of Server-Side Security"
+  },
+  "CWE:CWE-610": {
+    "name": "Externally Controlled Reference to a Resource in Another Sphere"
+  },
+  "CWE:CWE-642": {
+    "name": "External Control of Critical State Data"
+  },
+  "CWE:CWE-653": {
+    "name": "Improper Isolation or Compartmentalization"
+  },
+  "CWE:CWE-657": {
+    "name": "Violation of Secure Design Principles"
+  },
+  "CWE:CWE-662": {
+    "name": "Improper Synchronization"
+  },
+  "CWE:CWE-665": {
+    "name": "Improper Initialization"
+  },
+  "CWE:CWE-666": {
+    "name": "Operation on Resource in Wrong Phase of Lifetime"
+  },
+  "CWE:CWE-667": {
+    "name": "Improper Locking"
+  },
+  "CWE:CWE-668": {
+    "name": "Exposure of Resource to Wrong Sphere"
+  },
+  "CWE:CWE-669": {
+    "name": "Incorrect Resource Transfer Between Spheres"
+  },
+  "CWE:CWE-671": {
+    "name": "Lack of Administrator Control over Security"
+  },
+  "CWE:CWE-682": {
+    "name": "Incorrect Calculation"
+  },
+  "CWE:CWE-684": {
+    "name": "Incorrect Provision of Specified Functionality"
+  },
+  "CWE:CWE-691": {
+    "name": "Insufficient Control Flow Management"
+  },
+  "CWE:CWE-693": {
+    "name": "Protection Mechanism Failure"
+  },
+  "CWE:CWE-694": {
+    "name": "Use of Multiple Resources with Duplicate Identifier"
+  },
+  "CWE:CWE-696": {
+    "name": "Incorrect Behavior Order"
+  },
+  "CWE:CWE-704": {
+    "name": "Incorrect Type Conversion or Cast"
+  },
+  "CWE:CWE-707": {
+    "name": "Improper Neutralization"
+  },
+  "CWE:CWE-732": {
+    "name": "Incorrect Permission Assignment for Critical Resource"
+  },
+  "CWE:CWE-74": {
+    "name": "Improper Neutralization of Special Elements in Output Used by a Downstream Component"
+  },
+  "CWE:CWE-754": {
+    "name": "Improper Check for Unusual or Exceptional Conditions"
+  },
+  "CWE:CWE-755": {
+    "name": "Improper Handling of Exceptional Conditions"
+  },
+  "CWE:CWE-759": {
+    "name": "Use of a One-Way Hash without a Salt"
+  },
+  "CWE:CWE-760": {
+    "name": "Use of a One-Way Hash with a Predictable Salt"
+  },
+  "CWE:CWE-77": {
+    "name": "Improper Neutralization of Special Elements used in a Command"
+  },
+  "CWE:CWE-78": {
+    "name": "Improper Neutralization of Special Elements used in an OS Command"
+  },
+  "CWE:CWE-834": {
+    "name": "Excessive Iteration"
+  },
+  "CWE:CWE-863": {
+    "name": "Incorrect Authorization"
+  },
+  "CWE:CWE-912": {
+    "name": "Hidden Functionality"
+  },
+  "CWE:CWE-913": {
+    "name": "Improper Control of Dynamically-Managed Code Resources"
+  },
+  "CWE:CWE-922": {
+    "name": "Insecure Storage of Sensitive Information"
+  },
+  "CWE:CWE-923": {
+    "name": "Improper Restriction of Communication Channel to Intended Endpoints"
+  },
+  "CWE:CWE-940": {
+    "name": "Improper Verification of Source of a Communication Channel"
+  },
+  "CWE:CWE-943": {
+    "name": "Improper Neutralization of Special Elements in Data Query Logic"
+  },
+  "D3FEND:Authentication": {
+    "name": "Authentication"
+  },
+  "D3FEND:Authorization": {
+    "name": "Authorization"
+  },
+  "D3FEND:DomainTrustPolicy": {
+    "name": "Domain Trust Policy"
+  },
+  "EMB3D:TID-000": {
+    "name": "Referenced EMB3D threat",
+    "referenceOnly": true
+  },
+  "EMB3D:TID-106": {
+    "name": "Data Bus Interception"
+  },
+  "EMB3D:TID-107": {
+    "name": "Unauthorized Direct Memory Access (DMA)"
+  },
+  "EMB3D:TID-110": {
+    "name": "Hardware Fault Injection – Data Manipulation"
+  },
+  "EMB3D:TID-114": {
+    "name": "Peripheral Data Bus Interception"
+  },
+  "EMB3D:TID-119": {
+    "name": "Latent Hardware Debug Port Allows Memory/Code Manipulation"
+  },
+  "EMB3D:TID-201": {
+    "name": "Inadequate Bootloader Protection and Verification"
+  },
+  "EMB3D:TID-202": {
+    "name": "Exploitable System Network Stack Component"
+  },
+  "EMB3D:TID-203": {
+    "name": "Malicious OS Kernel Driver/Module Installable"
+  },
+  "EMB3D:TID-204": {
+    "name": "Untrusted Programs Can Access Privileged OS Functions"
+  },
+  "EMB3D:TID-205": {
+    "name": "Existing OS Tools Maliciously Used for Device Manipulation"
+  },
+  "EMB3D:TID-206": {
+    "name": "Memory Management Protections Subverted"
+  },
+  "EMB3D:TID-211": {
+    "name": "Device Allows Unauthenticated Firmware Installation"
+  },
+  "EMB3D:TID-212": {
+    "name": "FW/SW Update Integrity Shared Secrets Extraction"
+  },
+  "EMB3D:TID-213": {
+    "name": "Faulty FW/SW Update Integrity Verification"
+  },
+  "EMB3D:TID-215": {
+    "name": "Unencrypted SW/FW Updates"
+  },
+  "EMB3D:TID-216": {
+    "name": "Firmware Update Rollbacks Allowed"
+  },
+  "EMB3D:TID-217": {
+    "name": "Remotely Initiated Updates Can Cause DoS"
+  },
+  "EMB3D:TID-219": {
+    "name": "OS/Kernel Privilege Escalation"
+  },
+  "EMB3D:TID-221": {
+    "name": "Authentication Bypass By Message Replay"
+  },
+  "EMB3D:TID-301": {
+    "name": "Applications Binaries Modified"
+  },
+  "EMB3D:TID-302": {
+    "name": "Install Untrusted Application"
+  },
+  "EMB3D:TID-304": {
+    "name": "Manipulate Runtime Environment"
+  },
+  "EMB3D:TID-305": {
+    "name": "Program Executes Dangerous System Calls"
+  },
+  "EMB3D:TID-311": {
+    "name": "Default Credentials"
+  },
+  "EMB3D:TID-312": {
+    "name": "Credential Change Mechanism Can Be Abused"
+  },
+  "EMB3D:TID-313": {
+    "name": "Unauthenticated Session Changes Credential"
+  },
+  "EMB3D:TID-314": {
+    "name": "Passwords Can Be Guessed Using Brute-Force Attempts"
+  },
+  "EMB3D:TID-315": {
+    "name": "Password Retrieval Mechanism Abused"
+  },
+  "EMB3D:TID-320": {
+    "name": "SQL Injection"
+  },
+  "EMB3D:TID-321": {
+    "name": "HTTP Application Session Hijacking"
+  },
+  "EMB3D:TID-327": {
+    "name": "Out of Bounds Memory Access"
+  },
+  "EMB3D:TID-328": {
+    "name": "Hardcoded Credentials"
+  },
+  "EMB3D:TID-329": {
+    "name": "Improper Password Storage"
+  },
+  "EMB3D:TID-405": {
+    "name": "Network Stack Resource Exhaustion"
+  },
+  "EMB3D:TID-407": {
+    "name": "Missing Message Replay Protection"
+  },
+  "EMB3D:TID-408": {
+    "name": "Unencrypted Sensitive Data Communication"
+  },
+  "EMB3D:TID-412": {
+    "name": "Network Routing Capability Abuse"
+  },
+  "NIST53:AC-10": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:AC-11": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:AC-12": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:AC-14": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:AC-16": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:AC-17": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:AC-18": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:AC-18(5)": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:AC-19": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:AC-2": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:AC-20": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:AC-21": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:AC-23": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:AC-3": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:AC-3(10)": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:AC-3(2)": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:AC-4": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:AC-4(23)": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:AC-5": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:AC-6": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:AC-7": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:AC-8": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:CA-2": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:CA-2(2)": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:CA-3": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:CA-3(7)": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:CA-7": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:CA-7(6)": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:CA-8": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:CM-10": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:CM-11": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:CM-11(3)": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:CM-12": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:CM-14": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:CM-2": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:CM-3": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:CM-3(2)": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:CM-3(7)": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:CM-3(8)": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:CM-4": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:CM-4(1)": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:CM-5": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:CM-6": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:CM-7": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:CM-7(8)": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:CM-8": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:CP-10": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:CP-2": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:CP-4": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:CP-4(5)": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:CP-6": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:CP-7": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:CP-8": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:CP-9": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:IA-11": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:IA-13": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:IA-2": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:IA-3": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:IA-4": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:IA-5": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:IA-6": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:IA-7": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:IA-8": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:IA-9": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:MP-7": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:PE-19": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:PE-19(1)": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:RA-10": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:RA-5": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:RA-5(2)": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:RA-9": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:SA-10": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:SA-10(7)": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:SA-11": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:SA-11(1)": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:SA-11(2)": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:SA-11(4)": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:SA-11(5)": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:SA-11(6)": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:SA-11(7)": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:SA-11(8)": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:SA-11(9)": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:SA-15": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:SA-15(5)": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:SA-15(7)": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:SA-15(8)": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:SA-17": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:SA-22": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:SA-3": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:SA-3(1)": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:SA-4": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:SA-4(3)": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:SA-4(5)": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:SA-8": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:SA-8(15)": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:SA-8(18)": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:SA-8(21)": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:SA-8(22)": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:SA-8(23)": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:SA-8(24)": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:SA-8(9)": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:SA-9": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:SA-9(7)": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:SC-12": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:SC-13": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:SC-16": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:SC-16(2)": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:SC-18": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:SC-2": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:SC-20": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:SC-28": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:SC-28(1)": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:SC-29": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:SC-3": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:SC-30": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:SC-34": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:SC-36": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:SC-37": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:SC-38": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:SC-39": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:SC-4": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:SC-40": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:SC-40(1)": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:SC-40(3)": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:SC-41": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:SC-43": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:SC-44": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:SC-45": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:SC-45(1)": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:SC-45(2)": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:SC-46": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:SC-47": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:SC-5": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:SC-7": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:SC-7(18)": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:SC-8": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:SI-10": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:SI-10(3)": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:SI-12": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:SI-14": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:SI-15": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:SI-16": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:SI-2": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:SI-2(6)": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:SI-23": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:SI-3": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:SI-4": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:SI-7": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:SI-7(17)": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:SI-7(6)": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:SI-8": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:SR-11": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:SR-11(3)": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:SR-4": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:SR-5": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:SR-5(2)": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:SR-9": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "NIST53:SR-9(1)": {
+    "name": "Referenced NIST SP 800-53 control",
+    "referenceOnly": true
+  },
+  "SPACESHIELD:M1046": {
+    "name": "Boot Integrity"
+  },
+  "SPACESHIELD:M2014": {
+    "name": "Spread Spectrum"
+  },
+  "SPACESHIELD:M2016": {
+    "name": "Frequency Hopping"
+  },
+  "SPARTA:ARFS-1": {
+    "name": "ARFS-1: Authentication Process Tampering"
+  },
+  "SPARTA:ARFS-12": {
+    "name": "ARFS-12: Rejection of CLTU BIND Due to Tampered/Invalid Credentials"
+  },
+  "SPARTA:ARFS-2": {
+    "name": "ARFS-2: Anomalous Authentication Attempts"
+  },
+  "SPARTA:ARFS-3": {
+    "name": "ARFS-3: Invalid RF Command Lock"
+  },
+  "SPARTA:ARFS-4": {
+    "name": "ARFS-4: Unexpected Latency in Command Packet Processing"
+  },
+  "SPARTA:ARFS-6": {
+    "name": "ARFS-6: Abnormal Signal Strength"
+  },
+  "SPARTA:ARFS-9": {
+    "name": "ARFS-9: Safe-Mode Activation Due to Signal Jamming"
+  },
+  "SPARTA:CM0001": {
+    "name": "Protect Sensitive Information"
+  },
+  "SPARTA:CM0002": {
+    "name": "COMSEC"
+  },
+  "SPARTA:CM0003": {
+    "name": "TEMPEST / EMSEC"
+  },
+  "SPARTA:CM0004": {
+    "name": "Development Environment Security"
+  },
+  "SPARTA:CM0005": {
+    "name": "Ground-based Countermeasures"
+  },
+  "SPARTA:CM0006": {
+    "name": "Cloaking Safe-mode"
+  },
+  "SPARTA:CM0007": {
+    "name": "Software Version Numbers"
+  },
+  "SPARTA:CM0009": {
+    "name": "Threat Intelligence Program"
+  },
+  "SPARTA:CM0010": {
+    "name": "Update Software"
+  },
+  "SPARTA:CM0011": {
+    "name": "Vulnerability Scanning"
+  },
+  "SPARTA:CM0012": {
+    "name": "Software Bill of Materials"
+  },
+  "SPARTA:CM0013": {
+    "name": "Dependency Confusion"
+  },
+  "SPARTA:CM0014": {
+    "name": "Secure boot"
+  },
+  "SPARTA:CM0015": {
+    "name": "Software Source Control"
+  },
+  "SPARTA:CM0016": {
+    "name": "CWE List"
+  },
+  "SPARTA:CM0017": {
+    "name": "Coding Standard"
+  },
+  "SPARTA:CM0018": {
+    "name": "Dynamic Testing"
+  },
+  "SPARTA:CM0019": {
+    "name": "Static Analysis"
+  },
+  "SPARTA:CM0020": {
+    "name": "Threat modeling"
+  },
+  "SPARTA:CM0021": {
+    "name": "Software Digital Signature"
+  },
+  "SPARTA:CM0022": {
+    "name": "Criticality Analysis"
+  },
+  "SPARTA:CM0023": {
+    "name": "Configuration Management"
+  },
+  "SPARTA:CM0025": {
+    "name": "Supplier Review"
+  },
+  "SPARTA:CM0026": {
+    "name": "Original Component Manufacturer"
+  },
+  "SPARTA:CM0027": {
+    "name": "ASIC/FPGA Manufacturing  "
+  },
+  "SPARTA:CM0028": {
+    "name": "Tamper Protection"
+  },
+  "SPARTA:CM0029": {
+    "name": "TRANSEC"
+  },
+  "SPARTA:CM0030": {
+    "name": "Crypto Key Management"
+  },
+  "SPARTA:CM0031": {
+    "name": "Authentication"
+  },
+  "SPARTA:CM0032": {
+    "name": "On-board Intrusion Detection & Prevention"
+  },
+  "SPARTA:CM0033": {
+    "name": "Relay Protection"
+  },
+  "SPARTA:CM0034": {
+    "name": "Monitor Critical Telemetry Points"
+  },
+  "SPARTA:CM0035": {
+    "name": "Protect Authenticators"
+  },
+  "SPARTA:CM0036": {
+    "name": "Session Termination"
+  },
+  "SPARTA:CM0038": {
+    "name": "Segmentation"
+  },
+  "SPARTA:CM0039": {
+    "name": "Least Privilege"
+  },
+  "SPARTA:CM0040": {
+    "name": "Shared Resource Leakage"
+  },
+  "SPARTA:CM0041": {
+    "name": "User Training"
+  },
+  "SPARTA:CM0042": {
+    "name": "Robust Fault Management"
+  },
+  "SPARTA:CM0044": {
+    "name": "Cyber-safe Mode"
+  },
+  "SPARTA:CM0046": {
+    "name": "Long Duration Testing"
+  },
+  "SPARTA:CM0047": {
+    "name": "Operating System Security"
+  },
+  "SPARTA:CM0048": {
+    "name": "Resilient Position, Navigation, and Timing"
+  },
+  "SPARTA:CM0050": {
+    "name": "On-board Message Encryption"
+  },
+  "SPARTA:CM0052": {
+    "name": "Insider Threat Protection"
+  },
+  "SPARTA:CM0053": {
+    "name": "Physical Security Controls"
+  },
+  "SPARTA:CM0054": {
+    "name": "Two-Person Rule"
+  },
+  "SPARTA:CM0055": {
+    "name": "Secure Command Mode(s)"
+  },
+  "SPARTA:CM0056": {
+    "name": "Data Backup"
+  },
+  "SPARTA:CM0058": {
+    "name": "Power Randomization"
+  },
+  "SPARTA:CM0059": {
+    "name": "Power Consumption Obfuscation"
+  },
+  "SPARTA:CM0060": {
+    "name": "Secret Shares"
+  },
+  "SPARTA:CM0061": {
+    "name": "Power Masking"
+  },
+  "SPARTA:CM0062": {
+    "name": "Dummy Process - Aggregator Node"
+  },
+  "SPARTA:CM0063": {
+    "name": "Increase Clock Cycles/Timing"
+  },
+  "SPARTA:CM0066": {
+    "name": "Model-based System Verification"
+  },
+  "SPARTA:CM0067": {
+    "name": "Smart Contracts"
+  },
+  "SPARTA:CM0068": {
+    "name": "Reinforcement Learning"
+  },
+  "SPARTA:CM0069": {
+    "name": "Process White Listing"
+  },
+  "SPARTA:CM0070": {
+    "name": "Alternate Communications Paths"
+  },
+  "SPARTA:CM0072": {
+    "name": "Protocol Update / Refactoring"
+  },
+  "SPARTA:CM0073": {
+    "name": "Traffic Flow Analysis Defense"
+  },
+  "SPARTA:CM0074": {
+    "name": "Distributed Constellations"
+  },
+  "SPARTA:CM0075": {
+    "name": "Proliferated Constellations"
+  },
+  "SPARTA:CM0076": {
+    "name": "Diversified Architectures"
+  },
+  "SPARTA:CM0077": {
+    "name": "Space Domain Awareness"
+  },
+  "SPARTA:CM0078": {
+    "name": "Space-Based Radio Frequency Mapping"
+  },
+  "SPARTA:CM0079": {
+    "name": "Maneuverability"
+  },
+  "SPARTA:CM0080": {
+    "name": "Stealth Technology"
+  },
+  "SPARTA:CM0081": {
+    "name": "Defensive Jamming and Spoofing"
+  },
+  "SPARTA:CM0082": {
+    "name": "Deception and Decoys"
+  },
+  "SPARTA:CM0083": {
+    "name": "Antenna Nulling and Adaptive Filtering"
+  },
+  "SPARTA:CM0084": {
+    "name": "Physical Seizure"
+  },
+  "SPARTA:CM0086": {
+    "name": "Filtering and Shuttering"
+  },
+  "SPARTA:CM0087": {
+    "name": "Defensive Dazzling/Blinding"
+  },
+  "SPARTA:CSNE-1": {
+    "name": "CSNE-1: Unexpected Ground Station IP Address in Communication"
+  },
+  "SPARTA:CSNE-10": {
+    "name": "CSNE-10: Transmission to Unauthorized Ground Station Detected"
+  },
+  "SPARTA:CSNE-11": {
+    "name": "CSNE-11: Data Exfiltration Detected During Scheduled Communication Windows"
+  },
+  "SPARTA:CSNE-14": {
+    "name": "CSNE-14: Unusual Data Transmission Between SpaceWire Routing Switches"
+  },
+  "SPARTA:CSNE-15": {
+    "name": "CSNE-15: Unexpected Communication Between Subsystems"
+  },
+  "SPARTA:CSNE-16": {
+    "name": "CSNE-16: Suspicious Network Traffic Without Expected Encryption"
+  },
+  "SPARTA:CSNE-19": {
+    "name": "CSNE-19: Unexpected High-Priority Messages on the CAN Bus"
+  },
+  "SPARTA:CSNE-20": {
+    "name": "CSNE-20: Unauthorized Downlink Communication at Unexpected Time"
+  },
+  "SPARTA:CSNE-21": {
+    "name": "CSNE-21: Unauthorized Data Transmission from Ground System to External IP"
+  },
+  "SPARTA:CSNE-23": {
+    "name": "CSNE-23: Sudden Increase in Bandwidth Usage from Ground System"
+  },
+  "SPARTA:CSNE-28": {
+    "name": "CSNE-28: Detection of CANBus Replay Attack with Duplicate Message ID and Timing Anomalies"
+  },
+  "SPARTA:CSNE-29": {
+    "name": "CSNE-29: Replay of Legitimate CANBus Message with Known Message ID"
+  },
+  "SPARTA:CSNE-31": {
+    "name": "CSNE-31: Specially Crafted CAN Messages Sent to Critical Subsystems"
+  },
+  "SPARTA:CSNE-32": {
+    "name": "CSNE-32: Repeated CAN Message Spoofing Detected Between Subsystems"
+  },
+  "SPARTA:CSNE-33": {
+    "name": "CSNE-33: Unusual Communication Between Payload and Critical Subsystems"
+  },
+  "SPARTA:CSNE-34": {
+    "name": "CSNE-34: Unusual Data Transmission from Remote Terminal to Subsystem. (1553)"
+  },
+  "SPARTA:CSNE-41": {
+    "name": "CSNE-41: High Latency Detected in Downlink Communication"
+  },
+  "SPARTA:CSNE-42": {
+    "name": "CSNE-42: Multiple Failed Downlink Attempts from Spacecraft"
+  },
+  "SPARTA:CSNE-43": {
+    "name": "CSNE-43: Anomalous Increase in Crosslink Traffic Volume"
+  },
+  "SPARTA:CSNE-44": {
+    "name": "CSNE-44: Communication to Unauthorized Neighboring Spacecraft"
+  },
+  "SPARTA:CSNE-6": {
+    "name": "CSNE-6: Unexpected Communication Protocols in Uplink"
+  },
+  "SPARTA:CSNE-8": {
+    "name": "CSNE-8: Denial of Service Due to Saturated Bandwidth Detected"
+  },
+  "SPARTA:CSNE-9": {
+    "name": "CSNE-9: Unexpected Downlink Traffic Dropped or Disrupted"
+  },
+  "SPARTA:DISE-1": {
+    "name": "DISE-1: File or Data Integrity Check Failure"
+  },
+  "SPARTA:DISE-10": {
+    "name": "DISE-10: Abnormal Data Flow in Attitude Control Telemetry"
+  },
+  "SPARTA:DISE-13": {
+    "name": "DISE-13: Flight Software Configuration Anomalies"
+  },
+  "SPARTA:DISE-14": {
+    "name": "DISE-14: Unexpected Audit Log Rotation"
+  },
+  "SPARTA:DISE-15": {
+    "name": "DISE-15: High Volume of Audit Log Entries Detected"
+  },
+  "SPARTA:DISE-16": {
+    "name": "DISE-16: Audit Log Capacity Limit Reached"
+  },
+  "SPARTA:DISE-17": {
+    "name": "DISE-17: Unauthorized Modification of Critical Onboard Values"
+  },
+  "SPARTA:DISE-2": {
+    "name": "DISE-2: Unauthorized Modification of On-Orbit Update Binary"
+  },
+  "SPARTA:DISE-3": {
+    "name": "DISE-3: Multiple Failed Attempts to Access Encrypted Data"
+  },
+  "SPARTA:DISE-4": {
+    "name": "DISE-4: Storage Exhaustion (Disk Full)"
+  },
+  "SPARTA:DISE-5": {
+    "name": "DISE-5: Unusual File Encryption Activity Detected"
+  },
+  "SPARTA:DISE-6": {
+    "name": "DISE-6: Suspicious Activity Leading to Storage Exhaustion"
+  },
+  "SPARTA:DISE-7": {
+    "name": "DISE-7: Attitude Sensor Data and Actuator Behavior"
+  },
+  "SPARTA:DISE-9": {
+    "name": "DISE-9: Unexpected Change in Gyroscope Sensor Data"
+  },
+  "SPARTA:GNTM-1": {
+    "name": "GNTM-1: Unexpected GNSS Signal Delay"
+  },
+  "SPARTA:GNTM-10": {
+    "name": "GNTM-10: Anomalous Sensor Data (Time Rewind Detected)"
+  },
+  "SPARTA:GNTM-11": {
+    "name": "GNTM-11: Unexpected Position Delta Detected via Anomalous GNSS Position Data"
+  },
+  "SPARTA:GNTM-12": {
+    "name": "GNTM-12: ICD Field Non-Compliance Detected"
+  },
+  "SPARTA:GNTM-2": {
+    "name": "GNTM-2: Signal-to-Noise Ratio Drop in GNSS Receiver"
+  },
+  "SPARTA:GNTM-3": {
+    "name": "GNTM-3: GNSS Signal Outage Detected"
+  },
+  "SPARTA:GNTM-4": {
+    "name": "GNTM-4: GNSS Receiver Power Fluctuations"
+  },
+  "SPARTA:GNTM-5": {
+    "name": "GNTM-5: Time Discrepancy Detected in GPS/External Signal Input"
+  },
+  "SPARTA:GNTM-6": {
+    "name": "GNTM-6: Unexpected Time Delta Detected"
+  },
+  "SPARTA:GNTM-7": {
+    "name": "GNTM-7: Time Adjustment Commands Detected"
+  },
+  "SPARTA:GNTM-9": {
+    "name": "GNTM-9: Anomalous GNSS Timing Behavior (Time Rewind Detected)"
+  },
+  "SPARTA:MIRE-1": {
+    "name": "MIRE-1: Anomalous Flash Write Operations Detected in Short Timeframe"
+  },
+  "SPARTA:MIRE-10": {
+    "name": "MIRE-10: Anomalous Boot Sequence Execution"
+  },
+  "SPARTA:MIRE-11": {
+    "name": "MIRE-11: Detection of Malicious Code in Boot Memory (Integrity Failure)"
+  },
+  "SPARTA:MIRE-12": {
+    "name": "MIRE-12: Unexpected Modification to Encryption Memory/Table"
+  },
+  "SPARTA:MIRE-15": {
+    "name": "MIRE-15: Unexpected Modification of Memory Location Associated with Payload Data"
+  },
+  "SPARTA:MIRE-16": {
+    "name": "MIRE-16: Unexpected Boot Memory Modifications"
+  },
+  "SPARTA:MIRE-17": {
+    "name": "MIRE-17: Unauthorized System Call to Open Flash Memory Blocks (/dev/mtd)"
+  },
+  "SPARTA:MIRE-18": {
+    "name": "MIRE-18: Bit Flip in Critical Memory Region Detected via Error Detection"
+  },
+  "SPARTA:MIRE-2": {
+    "name": "MIRE-2: Anomalous Flash/EEPROM Memory Checksums Detected"
+  },
+  "SPARTA:MIRE-3": {
+    "name": "MIRE-3: Unusual Access Frequency to Critical Memory Regions"
+  },
+  "SPARTA:MIRE-4": {
+    "name": "MIRE-4: Skipped Boot Integrity Check"
+  },
+  "SPARTA:MIRE-5": {
+    "name": "MIRE-5: Memory Corruption Detected in Flight Software"
+  },
+  "SPARTA:MIRE-7": {
+    "name": "MIRE-7: Unexpected Memory Value Write or Modification"
+  },
+  "SPARTA:MIRE-9": {
+    "name": "MIRE-9: Failed Boot Memory Validation"
+  },
+  "SPARTA:Q-04": {
+    "name": "If your space segment receives commanding, then how is the system resilient against communication and other jamming effects?"
+  },
+  "SPARTA:Q-05": {
+    "name": "If your space segment receives commanding, then how is the systemresilient against communications and other spoofing attempts?"
+  },
+  "SPARTA:Q-08": {
+    "name": "How are you protecting communication \n link confidentiality?"
+  },
+  "SPARTA:Q-10": {
+    "name": "How are you protecting confidentiality \n and integrity of all system information \n (e.g., transmission, preparation, \n storage)?"
+  },
+  "SPARTA:Q-11": {
+    "name": "Do you have configuration management \n policies and procedures for the system \n hardware and software?"
+  },
+  "SPARTA:Q-12": {
+    "name": "How are you ensuring security of the \n development environments to prevent \n source code compromise or information \n leakage?"
+  },
+  "SPARTA:Q-14": {
+    "name": "Are all system segments protected against improper, invalid, or malicious input—regardless of the source?"
+  },
+  "SPARTA:Q-15": {
+    "name": "Are/How are you preventing individuals \n (i.e., insiders) from masquerading as \n individuals with valid access to areas \n where platform commanding of is \n possible (i.e., what is the insider threat \n"
+  },
+  "SPARTA:Q-16": {
+    "name": "Have all external partner, including commercial service, interconnections including data flows crossing the organization's boundary been fully documented, assessed, and validated to ensure appropriate"
+  },
+  "SPARTA:Q-18": {
+    "name": "Have least privilege and role-based access principles been implemented across the space system—including spacecraft architecture, communications, control interfaces, and the ground environment? How ar"
+  },
+  "SPARTA:Q-20": {
+    "name": "Does the space segment architecture include safeguards at subsystem and component interfaces to prevent the propagation of faults, anomalies, or malicious activity?"
+  },
+  "SPARTA:Q-21": {
+    "name": "Are there telemetry monitoring \n capabilities on the ground or onboard\n the spacecraft to detect any \n unexpected conditions?"
+  },
+  "SPARTA:Q-25": {
+    "name": "Has a comprehensive end-to-end cybersecurity risk assessment been conducted across the entire operational thread and all network interconnections, encompassing both the space and ground segments?"
+  },
+  "SPARTA:Q-26": {
+    "name": "Are/How are you establishing a root of \n trust on the boot process for the space\n segment software?"
+  },
+  "SPARTA:Q-29": {
+    "name": "Are/How are you preventing \n unauthorized access to the space\n vehicle from the ground segment?"
+  },
+  "SPARTA:Q-31": {
+    "name": "Are/How are you protecting the \n integrity and availability of the \n authoritative time source?"
+  },
+  "SPARTA:Q-33": {
+    "name": "Are/How are you performing software \n assurance of internally developed and \n acquired software to include using \n established robust procedures and \n technical methods?"
+  },
+  "SPARTA:Q-34": {
+    "name": "Are software updates validated for \n integrity (i.e., digital signing/certs) and \n functionality prior to deployment?"
+  },
+  "SPARTA:Q-38": {
+    "name": "Are/How are you ensuring any update \n to on-board software, memory, or \n stored procedures has met high \n assurance standards before execution?"
+  },
+  "SPARTA:Q-39": {
+    "name": "Are/How are you performing supply \n chain risk management of all hardware \n and platform software to include using \n established robust procedures and \n technical methods?"
+  },
+  "SPARTA:RA-Comms Link": {
+    "name": "Comms Link"
+  },
+  "SPARTA:SIUU-11": {
+    "name": "SIUU-11: Suspicious Binary or Script Execution"
+  },
+  "SPARTA:SIUU-14": {
+    "name": "SIUU-14: Abnormal System Calls Indicative of a Software Backdoor/Malicious Code"
+  },
+  "SPARTA:SIUU-17": {
+    "name": "SIUU-17: Detection of Anomalous API Calls in Flight Software"
+  },
+  "SPARTA:SIUU-2": {
+    "name": "SIUU-2: Unexpected System Integrity Failures in Software"
+  },
+  "SPARTA:SIUU-21": {
+    "name": "SIUU-21: Detection of Anomalous Process Behavior Due to Code Exploitation"
+  },
+  "SPARTA:SIUU-22": {
+    "name": "SIUU-22: Abnormal Subsystem Behavior Following Malicious Code Execution"
+  },
+  "SPARTA:SIUU-24": {
+    "name": "SIUU-24: Suspicious Firmware Version Rollback"
+  },
+  "SPARTA:SIUU-25": {
+    "name": "SIUU-25: Unauthorized Function Hooking in Telemetry Process"
+  },
+  "SPARTA:SIUU-26": {
+    "name": "SIUU-26: Unauthorized Modification of Downlink Configuration"
+  },
+  "SPARTA:SIUU-4": {
+    "name": "SIUU-4: Abnormal Software Update Activity Detected"
+  },
+  "SPARTA:SIUU-5": {
+    "name": "SIUU-5: Unscheduled Software Updates Detected"
+  },
+  "SPARTA:SIUU-6": {
+    "name": "SIUU-6: Compromised Software Certificates or Digital Signatures"
+  },
+  "SPARTA:SIUU-7": {
+    "name": "SIUU-7: Invalid Digital Signature in On-Orbit Update Package"
+  },
+  "SPARTA:SIUU-8": {
+    "name": "SIUU-8: Malicious Code via New Process"
+  },
+  "SPARTA:SIUU-9": {
+    "name": "SIUU-9: Unexpected Software Crash Detected in Flight Software"
+  },
+  "SPARTA:SMSR-1": {
+    "name": "SMSR-1: Sensor Data Exceeds Operational Ranges"
+  },
+  "SPARTA:SMSR-14": {
+    "name": "SMSR-14: Multiple Failed System Reinitializations Due to Exploit"
+  },
+  "SPARTA:SMSR-15": {
+    "name": "SMSR-15: Unexpected Changes to Software-Defined Radio (SDR) Configuration"
+  },
+  "SPARTA:SMSR-16": {
+    "name": "SMSR-16: Unexpected Fault Management Process Termination"
+  },
+  "SPARTA:SMSR-3": {
+    "name": "SMSR-3: Unauthorized State Changes in Critical Sensors"
+  },
+  "SPARTA:SMSR-4": {
+    "name": "SMSR-4: ADCS Onboard Values Manipulation"
+  },
+  "SPARTA:SMSR-5": {
+    "name": "SMSR-5: Unexpected Spacecraft Telemetry or Movement Detected on Attitude"
+  },
+  "SPARTA:SMSR-6": {
+    "name": "SMSR-6: Unauthorized Fault Management Configuration Change Detected Outside Expected Time"
+  },
+  "SPARTA:SMSR-7": {
+    "name": "SMSR-7: Unauthorized Star Map Changes in Star Trackers"
+  },
+  "SPARTA:SMSR-8": {
+    "name": "SMSR-8: Sudden Orbit Correction Detected Outside of Planned Windows"
+  },
+  "SPARTA:SPR-107": {
+    "name": "The [spacecraft] shall have multiple uplink paths"
+  },
+  "SPARTA:SPR-113": {
+    "name": "The [spacecraft] shall implement protections against external and internal communications from jamming attempts; verification for anti‑jam shall be distinct from EMI/EPM, EMP/HANE hardness, and anti‑s"
+  },
+  "SPARTA:SPR-114": {
+    "name": "The [spacecraft] shall protect external and internal communications from jamming and spoofing attempts; verification for anti‑spoof shall be distinct from EMI/EPM and EMP/HANE hardness."
+  },
+  "SPARTA:SPR-115": {
+    "name": "The [organization] shall describe (a) the separation between RED and BLACK cables, (b) the filtering on RED power lines, (c) the grounding criteria for the RED safety grounds, (d) and the approach for"
+  },
+  "SPARTA:SPR-119": {
+    "name": "The [spacecraft] shall implement cryptography for the indicated uses using the indicated protocols, algorithms, and mechanisms, in accordance with applicable federal laws, Executive Orders, directives"
+  },
+  "SPARTA:SPR-121": {
+    "name": "The [organiztion] shall maintain the ability to establish communication with the spacecraft in the event of an anomaly to the primary receive path."
+  },
+  "SPARTA:SPR-126": {
+    "name": "The [spacecraft] shall protect the confidentiality and integrity of the [all information] using cryptography while it is at rest."
+  },
+  "SPARTA:SPR-15": {
+    "name": "The [spacecraft] shall implement cryptographic mechanisms to identify and reject wireless transmissions that are deliberate attempts to achieve imitative or manipulative communications deception based"
+  },
+  "SPARTA:SPR-154": {
+    "name": "The [spacecraft] shall be capable of removing flight software after updated versions have been installed."
+  },
+  "SPARTA:SPR-156": {
+    "name": "The [spacecraft] shall enforce access restrictions associated with changes to the spacecraft."
+  },
+  "SPARTA:SPR-162": {
+    "name": "The [spacecraft] shall use [directional or beamforming] antennas in normal ops to reduce the likelihood that unintended receivers will be able to intercept signals."
+  },
+  "SPARTA:SPR-17": {
+    "name": "The [spacecraft] shall protect the confidentiality and integrity of all information at rest using cryptography."
+  },
+  "SPARTA:SPR-178": {
+    "name": "The [spacecraft] shall limit changes to system components and system-related information during operations."
+  },
+  "SPARTA:SPR-185": {
+    "name": "The [spacecraft] shall synchronize the internal system clocks for each processor to the authoritative time source when the time difference is greater than the FSW-defined interval."
+  },
+  "SPARTA:SPR-189": {
+    "name": "The [spacecraft] shall internally monitor PNT performance so that changes or interruptions in the navigation or timing are flagged."
+  },
+  "SPARTA:SPR-192": {
+    "name": "The [spacecraft] shall implement denial-of-service protection mechanisms that restrict the ability of the spacecraft to be used in an attack against other systems."
+  },
+  "SPARTA:SPR-193": {
+    "name": "The [spacecraft] shall implement denial-of-service protection measures for managing capacity, bandwidth, and redundancy within the spacecraft to limit the effects of flooding attacks."
+  },
+  "SPARTA:SPR-195": {
+    "name": "The [spacecraft] shall audit the communications characteristics (signals, frequencies, etc.) associated with denied communications."
+  },
+  "SPARTA:SPR-20": {
+    "name": "The [spacecraft] shall prevent use of a mode of operations where cryptography on the TT&C link can be disabled; encryption and authentication shall remain enabled even when automated access control me"
+  },
+  "SPARTA:SPR-215": {
+    "name": "The [spacecraft] root of trust shall be loadable only once, post-purchase."
+  },
+  "SPARTA:SPR-236": {
+    "name": "The [organization] shall implement a verifiable flaw remediation process into the developmental and operational configuration management process."
+  },
+  "SPARTA:SPR-238": {
+    "name": "The [organization] shall require subcontractors developing information system components or providing information system services (as appropriate) to demonstrate the use of a system development life c"
+  },
+  "SPARTA:SPR-250": {
+    "name": "The [organization] shall verify that the scope of security testing/evaluation provides complete coverage of required security controls (to include abuse cases and penetration testing) at the depth of "
+  },
+  "SPARTA:SPR-251": {
+    "name": "The [organization] shall maintain evidence of the execution of the security assessment plan and the results of the security testing/evaluation."
+  },
+  "SPARTA:SPR-252": {
+    "name": "The [organization] shall create and implement a security assessment plan that includes: (1) The types of analyses, testing, evaluation, and reviews of all software and firmware components; (2) The deg"
+  },
+  "SPARTA:SPR-254": {
+    "name": "The [organization] shall employ dynamic analysis (e.g.using simulation, penetration testing, fuzzing, etc.) to identify software/firmware weaknesses and vulnerabilities in developed and incorporated c"
+  },
+  "SPARTA:SPR-257": {
+    "name": "The [organization] shall analyze changes to the spacecraft to determine potential security impacts prior to change implementation."
+  },
+  "SPARTA:SPR-266": {
+    "name": "The [organization] shall determine the vulnerabilities/weaknesses that require remediation, and coordinate the timeline for that remediation, in accordance with the analysis of the vulnerability scan "
+  },
+  "SPARTA:SPR-269": {
+    "name": "The [organization] shall ensure that the vulnerability scanning tools (e.g., static analysis and/or component analysis tools) used include the capability to readily update the list of potential inform"
+  },
+  "SPARTA:SPR-270": {
+    "name": "The [organization] shall perform vulnerability analysis and risk assessment of all systems and software. The analysis shall include results from hardware‑in‑the‑loop vulnerability scanning of flight s"
+  },
+  "SPARTA:SPR-271": {
+    "name": "The [organization] shall ensure that vulnerability scanning tools and techniques are employed that facilitate interoperability among tools and automate parts of the vulnerability management process by"
+  },
+  "SPARTA:SPR-273": {
+    "name": "The [organization] shall perform static source code analysis for all available source code looking for [[organization]-defined Top CWE List] weaknesses using complimentary set of static code analysis "
+  },
+  "SPARTA:SPR-274": {
+    "name": "The [organization] shall analyze vulnerability/weakness scan reports and results from security control assessments."
+  },
+  "SPARTA:SPR-275": {
+    "name": "The [organization] shall have automated means to evaluate adherence to coding standards."
+  },
+  "SPARTA:SPR-276": {
+    "name": "The [organization] shall perform component analysis (a.k.a.origin analysis) for developed or acquired software."
+  },
+  "SPARTA:SPR-278": {
+    "name": "The [organization] shall correct flaws identified during security testing/evaluation."
+  },
+  "SPARTA:SPR-279": {
+    "name": "The [organization] shall perform [Selection (one or more): unit; integration; system; regression] testing/evaluation at [Program-defined depth and coverage]."
+  },
+  "SPARTA:SPR-280": {
+    "name": "The [organization] shall require the developer of the system, system component, or system service to deliver the system, component, or service with [Program-defined security configurations] implemente"
+  },
+  "SPARTA:SPR-291": {
+    "name": "The [organization] shall use the threat and vulnerability analyses of the as-built system, system components, or system services to inform and direct subsequent testing/evaluation of the as-built syst"
+  },
+  "SPARTA:SPR-294": {
+    "name": "The [organization] shall use threat modeling and vulnerability analysis to inform the current development process using analysis from similar systems, components, or services where applicable."
+  },
+  "SPARTA:SPR-295": {
+    "name": "The [organization] shall perform and document threat and vulnerability analyses of the as-built system, system components, or system services."
+  },
+  "SPARTA:SPR-296": {
+    "name": "The [organization] shall conduct an Attack Surface Analysis and reduce attack surfaces to a level that presents a low level of compromise by an attacker."
+  },
+  "SPARTA:SPR-299": {
+    "name": "The [organization] shall develop, document, and maintain under configuration control, a current baseline configuration of the spacecrafts."
+  },
+  "SPARTA:SPR-300": {
+    "name": "The [organization] shall maintain the integrity of the mapping between the master build data (hardware drawings and software/firmware code) describing the current version of hardware, software, and fi"
+  },
+  "SPARTA:SPR-31": {
+    "name": "The [spacecraft] shall fail securely to a secondary device in the event of an operational failure of a primary boundary protection device (i.e., crypto solution)."
+  },
+  "SPARTA:SPR-320": {
+    "name": "The [organization] shall develop and document program-specific configuration management policies and procedures for the hardware and software for the spacecraft."
+  },
+  "SPARTA:SPR-322": {
+    "name": "The [organization] shall retain at least two previous versions of all spacecraft associated software on the ground with the capability to restore previous version on the spacecraft."
+  },
+  "SPARTA:SPR-328": {
+    "name": "The [organization] shall ensure any update to on-board software, memory, or stored procedures has met high assurance standards before execution."
+  },
+  "SPARTA:SPR-33": {
+    "name": "The [spacecraft] shall utilize TRANSEC. TRANSEC shall be implemented and verified as a distinct layer in coordination with Traffic Flow Security and RF anti‑fingerprinting."
+  },
+  "SPARTA:SPR-331": {
+    "name": "The [organization] shall test software and firmware updates related to flaw remediation for effectiveness and potential side effects on mission systems in a separate test environment before installati"
+  },
+  "SPARTA:SPR-337": {
+    "name": "The [organization] shall ensure that the list of potential system vulnerabilities scanned is updated [prior to a new scan]"
+  },
+  "SPARTA:SPR-37": {
+    "name": "The [spacecraft] shall protect system components, associated data communications, and communication buses in accordance with: (i) national emissions and TEMPEST policies and procedures, and (ii) the s"
+  },
+  "SPARTA:SPR-372": {
+    "name": "The [organization] shall develop and document program-specific system maintenance policies for performing maintenance on the spacecraft hardware (pre-launch) and software (post-launch)."
+  },
+  "SPARTA:SPR-38": {
+    "name": "The [spacecraft] shall be designed so that it protects itself from information leakage due to electromagnetic signals emanations."
+  },
+  "SPARTA:SPR-391": {
+    "name": "The [organization] shall release updated versions of the mission information systems incorporating security-relevant software and firmware updates, after suitable regression testing, at a frequency no"
+  },
+  "SPARTA:SPR-392": {
+    "name": "The [organization] shall review proposed changes to the spacecraft, assessing both mission and security impacts."
+  },
+  "SPARTA:SPR-393": {
+    "name": "The [organization] shall confirm that the operational spacecrafts correspond to the baseline configuration."
+  },
+  "SPARTA:SPR-395": {
+    "name": "The [organization] shall prohibit the use of binary or machine-executable code from sources with limited or no warranty and without the provision of source code."
+  },
+  "SPARTA:SPR-396": {
+    "name": "The [organization] shall perform configuration management during system, component, or service during [design; development; implementation; operations]."
+  },
+  "SPARTA:SPR-397": {
+    "name": "The [organization] shall create prioritized list of software weakness classes (e.g., Common Weakness Enumerations) to be used during static code analysis for prioritization of static analysis results."
+  },
+  "SPARTA:SPR-398": {
+    "name": "The [organization] shall perform a manual code review of all flight code."
+  },
+  "SPARTA:SPR-399": {
+    "name": "The [organization] shall define acceptable coding languages to be used by the software developer."
+  },
+  "SPARTA:SPR-40": {
+    "name": "The [spacecraft] shall only use communication protocols that support encryption within the mission."
+  },
+  "SPARTA:SPR-400": {
+    "name": "The [organization] shall define acceptable secure coding standards for use by the software developers."
+  },
+  "SPARTA:SPR-401": {
+    "name": "The [organization] shall correct reported cybersecurity-related information system flaws."
+  },
+  "SPARTA:SPR-402": {
+    "name": "The [organization] shall identify, report, and coordinate correction of cybersecurity-related information system flaws."
+  },
+  "SPARTA:SPR-408": {
+    "name": "The [organization] shall produce a plan for the continuous monitoring of security control effectiveness. The plan shall explicitly cover the space platform and link segment telemetry, automated anomal"
+  },
+  "SPARTA:SPR-415": {
+    "name": "The [organization] shall engage relevant stakeholders to discuss performance impacts/tradeoffs for implementing the desired monitoring approach, document any deviations from initial desired approach, "
+  },
+  "SPARTA:SPR-417": {
+    "name": "The [organization] shall use automated mechanisms to: prohibit changes to the system until designated approvals are received; document all implemented changes to the system; document proposed changes "
+  },
+  "SPARTA:SPR-436": {
+    "name": "The [organization] shall require the developer of the system, system component, or system services to demonstrate the use of a system development life cycle that includes [state-of-the-practice system"
+  },
+  "SPARTA:SPR-44": {
+    "name": "The [spacecraft] shall maintain the confidentiality and integrity of information during preparation for transmission and during reception in accordance with [organization] provided encryption matrix."
+  },
+  "SPARTA:SPR-45": {
+    "name": "The [spacecraft] shall implement cryptographic mechanisms that achieve protection against the effects of intentional electromagnetic interference; verification evidence for EMI/EPM shall be distinct f"
+  },
+  "SPARTA:SPR-462": {
+    "name": "The [spacecraft] shall support delegation of temporary data storage to [organization]-authorized alternate nodes or spacecraft and shall preserve confidentiality, integrity, and access controls for th"
+  },
+  "SPARTA:SPR-463": {
+    "name": "The [spacecraft] shall maintain configuration and cryptographic synchronization required to activate alternate processing or storage and shall verify the alternate before activation."
+  },
+  "SPARTA:SPR-469": {
+    "name": "The [spacecraft] shall log component activation, deactivation, replacement, and firmware updates with timestamps that map to UTC."
+  },
+  "SPARTA:SPR-480": {
+    "name": "The [organization] shall conduct technical surveillance countermeasures surveys of integration, test, and storage facilities for spacecraft and link-segment equipment to detect covert devices or unaut"
+  },
+  "SPARTA:SPR-483": {
+    "name": "The [organization] shall require trusted generation of flight and payload software and configuration baselines in a controlled build environment that enforces signed commits, reproducible builds, cryp"
+  },
+  "SPARTA:SPR-488": {
+    "name": "The [spacecraft] shall implement traffic flow security on uplink, downlink, and crosslink communications to conceal or randomize transmission timing, size, and observable patterns, using [organization"
+  },
+  "SPARTA:SPR-491": {
+    "name": "The [spacecraft] shall employ transmission security techniques that conceal or randomize RF signal parameters, including modulation, timing, and power characteristics, to prevent signal fingerprinting"
+  },
+  "SPARTA:SPR-492": {
+    "name": "The [spacecraft] shall update signal parameter selections using cryptographically sound PRNG inputs at [organization]‑defined intervals or triggers, coordinated with TRANSEC and Traffic Flow Security."
+  },
+  "SPARTA:SPR-505": {
+    "name": "The [spacecraft] shall cryptographically verify boot images and configurations at power-on and after any update"
+  },
+  "SPARTA:SPR-516": {
+    "name": "The [organization] shall define,and the [spacecraft] shall enforce,guardrails for any unauthenticated discovery beacons (if used), limiting content to non‑sensitive signals that cannot enable timing/k"
+  },
+  "SPARTA:SPR-526": {
+    "name": "The [organization] shall tie go/no‑go authorizations to verified artifacts (flatsat/twin results, signed images, key ceremonies) and define how authorization boundaries adjust under contingency condit"
+  },
+  "SPARTA:SPR-528": {
+    "name": "The [organization] shall package each flight change (software, bitstreams, configuration tables) with a signed manifest, precondition checks (mode, power/thermal, link), explicit hold/commit points, a"
+  },
+  "SPARTA:SPR-529": {
+    "name": "The [organization] shall define freeze windows around launch/maneuvers/high‑risk events, specify exception criteria and approvers, and require chunking, rate limits, checksum/signature gates, and tele"
+  },
+  "SPARTA:SPR-531": {
+    "name": "The [spacecraft] shall enforce whitelisting for executable images and mission scripts/procedures by ID, hash, or signature, accept only artifacts produced by the mission build pipeline, and constrain "
+  },
+  "SPARTA:SPR-537": {
+    "name": "The [organization] shall define event‑driven triggers for rapid risk reassessment (e.g., new images/bitstreams, key rotations, partner‑station onboarding, notable anomalies, vendor advisories) and reh"
+  },
+  "SPARTA:SPR-538": {
+    "name": "The [spacecraft] shall budget CPU/power/memory for security functions (crypto, logging, verification), implement graceful degradation (e.g., summarize logs, throttle verification) that preserves TT&C "
+  },
+  "SPARTA:SPR-539": {
+    "name": "The [spacecraft] shall ensure security‑critical functions (command authentication, key handling, secure boot) share minimal infrastructure with noncritical services by using separate processing domain"
+  },
+  "SPARTA:SPR-540": {
+    "name": "The [spacecraft] shall employ deterministic scheduling where feasible and bound retries/timeouts on command/telemetry paths by mode, exposing retry counters, backoff state, and finite‑state transition"
+  },
+  "SPARTA:SPR-541": {
+    "name": "The [spacecraft] shall provide a trusted path for sensitive actions (e.g., key management, image activation) with strengthened authentication/integrity checks, narrow interfaces, and explicit telemetr"
+  },
+  "SPARTA:SPR-542": {
+    "name": "The [spacecraft] shall reserve CPU/memory/link budget for essential TT&C (command authentication, attitude/power control loops, critical telemetry) and preempt/shape payload and nonessential traffic u"
+  },
+  "SPARTA:SPR-547": {
+    "name": "The [spacecraft] shall support chunked uploads of software/bitstreams/configuration with per‑chunk verification and commit markers, resumable across passes, with atomic activation and rollback if acti"
+  },
+  "SPARTA:SPR-548": {
+    "name": "The [spacecraft] shall retire superseded images, keys, and parameter sets using cryptographic erasure or verified wipe where supported, retain only golden and current versions needed for rollback, and"
+  },
+  "SPARTA:SPR-80": {
+    "name": "The [spacecraft] shall execute procedures for ensuring that security-relevant hardware, software, and firmware updates uploaded are exactly as specified by the gold copies."
+  },
+  "SPARTA:SPR-91": {
+    "name": "The [spacecraft] shall prevent the installation of Flight Software without verification that the component has been digitally signed."
+  },
+  "SPARTA:SPR-93": {
+    "name": "The [spacecraft] shall require multi‑factor authorization for: (a) all spacecraft operating system and application updates; (b) updates to task‑scheduling functionality; and (c) creation or update of "
+  },
+  "SPARTA:UACE-11": {
+    "name": "UACE-11: Unauthorized Command Execution via Flight Software"
+  },
+  "SPARTA:UACE-16": {
+    "name": "UACE-16: Irregular Orbit Maneuver Commands Detected on Attitude Control"
+  },
+  "SPARTA:UACE-17": {
+    "name": "UACE-17: Abnormal Burn Duration Detected in Propulsion Subsystem"
+  },
+  "SPARTA:UACE-18": {
+    "name": "UACE-18: Suspicious Burn Sequence Executed Outside Planned Timeline"
+  },
+  "SPARTA:UACE-19": {
+    "name": "UACE-19: Unexpected Thrust Direction Detected in Propulsion Subsystem"
+  },
+  "SPARTA:UACE-20": {
+    "name": "UACE-20: Repeated Downlink Commands with Identical Timestamps"
+  },
+  "SPARTA:UACE-21": {
+    "name": "UACE-21: Repeated Downlink Commands Sent Outside Authorized Time"
+  },
+  "SPARTA:UACE-22": {
+    "name": "UACE-22: Multiple Consecutive Burn Commands Exceeding Duration Limits"
+  },
+  "SPARTA:UACE-23": {
+    "name": "UACE-23: Unusual Commands from Subsystem Acting as Bus Controller (1553)"
+  },
+  "SPARTA:UACE-26": {
+    "name": "UACE-26: Unauthorized Crosslink Command at Unexpected Time"
+  },
+  "SPARTA:UACE-3": {
+    "name": "UACE-3: Legitimate Command with Malicious Parameters Targeting Subsystems"
+  },
+  "SPARTA:UACE-4": {
+    "name": "UACE-4: Unexpected Legitimate Command Sent"
+  },
+  "SPARTA:UACE-5": {
+    "name": "UACE-5: Unexpected counter increment (valid or invalid count)"
+  },
+  "SPARTA:UACE-6": {
+    "name": "UACE-6: Unauthorized Commands Issued from Unrecognized Ground Station"
+  },
+  "SPARTA:UACE-7": {
+    "name": "UACE-7: Duplicate Command Packet Executions"
+  },
+  "SPARTA:UACE-8": {
+    "name": "UACE-8: Anomalous Command Packet Signatures"
+  },
+  "SPARTA:UACE-9": {
+    "name": "UACE-9: Valid Command Flooding"
+  },
+  "SPARTA:UCEB-1": {
+    "name": "UCEB-1: Repeated Use of Cryptographic Keys from Unusual Locations"
+  },
+  "SPARTA:UCEB-10": {
+    "name": "UCEB-10: Crosslink Channel Operating Without Encryption"
+  },
+  "SPARTA:UCEB-11": {
+    "name": "UCEB-11: Use of Account or Cryptographic Keys at Unexpected Times"
+  },
+  "SPARTA:UCEB-2": {
+    "name": "UCEB-2: Use of Old or Rotated Cryptographic Keys for Authentication"
+  },
+  "SPARTA:UCEB-3": {
+    "name": "UCEB-3: Unexpected Access to Cryptographic Keys"
+  },
+  "SPARTA:UCEB-4": {
+    "name": "UCEB-4: Unexpected Changes to Encryption Configuration Settings"
+  },
+  "SPARTA:UCEB-5": {
+    "name": "UCEB-5: Unexpected SPI Value Triggering Segmentation Fault"
+  },
+  "SPARTA:UCEB-6": {
+    "name": "UCEB-6: Abnormal Security Association (SA) Pointer Retrieval"
+  },
+  "SPARTA:UCEB-7": {
+    "name": "UCEB-7: Modification of Encryption Algorithms"
+  },
+  "SPARTA:WTRE-1": {
+    "name": "WTRE-1: Reduced Watchdog Timer Reset Frequency"
+  },
+  "SPARTA:WTRE-2": {
+    "name": "WTRE-2: Abnormal Frequency of Watchdog Timer Resets"
+  },
+  "SPARTA:WTRE-3": {
+    "name": "WTRE-3: Watchdog Timer Status Disabled"
+  },
+  "SPARTA:WTRE-4": {
+    "name": "WTRE-4: Watchdog Timer Timeout Modified to Unexpected Value"
+  },
+  "SPARTA:WTRE-5": {
+    "name": "WTRE-5: Unauthorized Access Attempt to Critical Registers"
+  },
+  "SPARTA:WTRE-6": {
+    "name": "WTRE-6: Unexpected Register Reset Activity"
+  },
+  "SPARTA:WTRE-7": {
+    "name": "WTRE-7: Anomalous Register Value Modification"
+  }
+}

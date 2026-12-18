@@ -1,0 +1,22 @@
+report	place	read	role	ground
+A38	Table 10	yes	TTP	caption "Threats to UAV Hardware."; unit column "Method of Attack", own ID column "Attack Reference"
+A38	Table 11	yes	TTP	caption "Threats to UAV Software."; unit column "Method of Attack", own ID column "Attack Reference"
+A38	Table 12	yes	TTP	caption "Threats to GCS."; unit column "Method of Attack", own ID column "Attack Reference"
+A38	Table 13	yes	TTP	caption "Threats to Network/Communication Links."; unit column "Method of Attack", own ID column "Attack Reference"
+A38	Table 14	yes	TTP	caption "Threats to Server/Cloud."; unit column "Method of Attack", own ID column "Attack Reference"
+A38	Table 22	yes	mitigation	caption "Attacks, Frameworks, and Mitigation Strategies."; unit column "Mitigation Strategy"; §6.2: "The following table describes mitigation strategies for attacks described in Tables 10-14"
+A38	§4.2.1-§4.2.5	yes	asset	§4.2 "UAS Components"; §4.3: "As shown in section 4.2, we have 5 categories for UAS components"
+A38	component labels of Table 10	yes	asset	§4.3.1: "Two major attacks targeting hardware are jamming and spoofing, and they are labeled with the different kinds of hardware components"; the label is the Attack Reference part after "/" and the Method of Attack part after " - "
+A38	units HW-J/* and HW-S/*	yes	TTP	Table 22 names "HW-S/*" and "HW-J/*" as units; §4.3.1 defines them in the run-in paragraphs "Jamming:" and "Spoofing:"
+A38	§6.1.1-§6.1.5 run-in paragraphs	yes	mitigation	§6.1: "the countermeasures presented will first be categorized by the UAS component which is being protected"
+A38	§4.3.1-§4.3.5 other run-in paragraphs	no	TTP	C4: §4.3 "Potential threats against each category of UAS component are discussed below" and lists them in Tables 10-14; a paragraph whose name equals a row's Method of Attack is kept as that row's characteristics
+A38	Tables 23-26	no	TTP	C4: §8 "the attacks mentioned in this section are derived from Section 4.3, and the mitigation methods are derived from Section 6.1"
+A38	Tables 1-9, 15-21, 27-38	no		C2: the captions name use cases, platforms, keywords, paper counts, phases, likelihood, severity and agencies, not a risk-factor role
+MITRE-OG0067	mitigation list on page 18	yes	mitigation	lead-in "A list of mitigations proposed in the literature can be summarized as follows:"
+MITRE-OG0067	Table 1	no		C2: header "5G Security Aspect / UAS Component Benefiting"; the lead-in calls the rows "security-related benefits for communication via 5G", and the second column names protections, not components
+MITRE-OG0067	Table 2	no		C4: caption "TABLE 2. SUMMARY OF UAS KEY FEATURES AND TRENDS [13]" (another source's table)
+MITRE-OG0067	Figures 3-5	no		C4: captions "EXAMPLE IN [20]", "EXAMPLE IN [23]", "EXAMPLE IN [27]"
+NASA-UAM	§III.A-§III.D	yes	TTP	§III "Identified Threats for UAM Environments"
+NASA-UAM	§V.A-§V.D	yes	mitigation	§V "Safeguards and Countermeasures": "Four examples are listed below, that identify the safegards and countermeasures from security controls for threat mitigation"
+NASA-sUAS	slides 5-9	no		C4: titles "DoD Comprehensive Threat Model for Smart-Device Controlled UAS (Mansfield 2015)" and "sUAS Cybersecurity Threat Model Analysis (Javaid, 2002)" (other sources' models)
+NASA-sUAS	slides 2-4, 10-12	no		C2: questions, challenges and process statements ("UAS Cybersecurity Challenges", "Updating Threat Model Analysis"), not a risk-factor role

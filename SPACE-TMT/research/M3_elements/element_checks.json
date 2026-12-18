@@ -1,0 +1,2715 @@
+{
+ "attack": {
+  "objects_in_bundles_by_v1_rule": {
+   "atk_an": 2286,
+   "atk_asset": 18,
+   "atk_camp": 70,
+   "atk_datasrc": 61,
+   "atk_dc": 175,
+   "atk_ds": 935,
+   "atk_group": 212,
+   "atk_mit": 110,
+   "atk_soft": 996,
+   "atk_tactic": 39,
+   "atk_tech": 935
+  },
+  "stix_objects": 6212,
+  "ids_in_more_than_one_bundle": 120,
+  "objects_whose_copies_differ_in_status_or_name": 0,
+  "objects_both_revoked_and_deprecated": 0,
+  "id_prefix_convention_of_current_objects": {
+   "A": "atk_asset",
+   "AN": "atk_an",
+   "C": "atk_camp",
+   "DC": "atk_dc",
+   "DET": "atk_ds",
+   "G": "atk_group",
+   "M": "atk_mit",
+   "S": "atk_soft",
+   "T": "atk_tech",
+   "TA": "atk_tactic"
+  },
+  "ids_given_to_more_than_one_object": 225,
+  "objects_identified_by_stix_id_because_their_id_is_shared": {
+   "course-of-action (retired)": 224,
+   "malware (retired)": 1
+  },
+  "revoked_by_relationships_used": 218
+ },
+ "sparta": {
+  "stix_objects_not_elements": {
+   "cm_other": 1,
+   "sparta_d3f_copy": 177
+  },
+  "iob_codes_that_are_sparta_iob_page_ids": [
+   191,
+   191
+  ],
+  "iob_pages_without_a_stix_indicator": [
+   "ARFS-11",
+   "UACE-2"
+  ],
+  "tactic pages (ID: name from kill_chain_phases, techniques listed)": {
+   "ST0001": [
+    "Reconnaissance",
+    36
+   ],
+   "ST0002": [
+    "Resource Development",
+    20
+   ],
+   "ST0003": [
+    "Initial Access",
+    29
+   ],
+   "ST0004": [
+    "Execution",
+    60
+   ],
+   "ST0005": [
+    "Persistence",
+    7
+   ],
+   "ST0006": [
+    "Defense Evasion",
+    33
+   ],
+   "ST0007": [
+    "Lateral Movement",
+    8
+   ],
+   "ST0008": [
+    "Exfiltration",
+    19
+   ],
+   "ST0009": [
+    "Impact",
+    14
+   ]
+  }
+ },
+ "estm": {
+  "objects": {
+   "attack-pattern": 231,
+   "grouping": 1,
+   "identity": 1,
+   "marking-definition": 6
+  },
+  "entries": {
+   "estm_tactic": 13,
+   "estm_tech": 218
+  },
+  "named_Deprecated": 5,
+  "relationships": 0,
+  "external_references_to_another_kb": 0,
+  "descriptions_that_name_an_ATTACK_ID_in_prose (not used as links)": {
+   "ESTM:EST000003": [
+    "T0847"
+   ],
+   "ESTM:EST000006": [
+    "T1079.003"
+   ],
+   "ESTM:EST000054": [
+    "T1078",
+    "T1078"
+   ]
+  }
+ },
+ "uas": {
+  "entries": {
+   "a38_attack": 43,
+   "a38_component": 5,
+   "a38_defense": 20,
+   "a38_hw_component": 4,
+   "a38_strategy": 28,
+   "og0067_mitigation": 10,
+   "uam_safeguard": 4,
+   "uam_threat": 4
+  },
+  "links": {
+   "U01 A38 \"labeled with the hardware component\"": 8,
+   "U02 A38 \"mitigation strategy for\"": 28,
+   "U03 A38 \"protects\"": 20,
+   "U04 A38 \"relevant CWE\"": 97,
+   "U05 A38 \"similar mitigation strategy for\"": 6,
+   "U06 A38 \"threat to\"": 41,
+   "U07 NASA-UAM \"safeguard for\"": 4
+  }
+ },
+ "capec": {
+  "attack_patterns_without_capec_id": 0
+ },
+ "cwe": {
+  "top_level_sections": [
+   "Weaknesses",
+   "Groupings",
+   "Views",
+   "External_References"
+  ],
+  "taxonomy_mapping_fit_values": {
+   "(none)": 1473,
+   "CWE More Abstract": 81,
+   "CWE More Specific": 120,
+   "Exact": 38,
+   "Imprecise": 46
+  }
+ },
+ "d3fend": {
+  "class_counts_vs_v1_nodes": {
+   "d3f_art": [
+    922,
+    922
+   ],
+   "d3f_tech": [
+    273,
+    273
+   ],
+   "d3f_tactic": [
+    8,
+    8
+   ],
+   "d3f_event": [
+    305,
+    305
+   ],
+   "d3f_agent": [
+    22,
+    22
+   ],
+   "d3f_kb": [
+    12,
+    12
+   ]
+  },
+  "artifacts_vs_v1_sheet": {
+   "here": 971,
+   "sheet": 971,
+   "only_here": [],
+   "only_sheet": []
+  },
+  "owl_deprecated_by_kind": {
+   "atk_tech": 225,
+   "d3f_group": 1,
+   "sparta_tech": 6
+  },
+  "entries_without_label": 1,
+  "entries_written_as_a_full_IRI": [
+   "Reference-ApproachesForSecuringAnInternetEndpointUsingFine-grainedOperatingSystemVirtualization_Bromium,Inc.",
+   "Reference-ComputingApparatusWithAutomaticIntegrityReferenceGenerationAndMaintenance_Tripwire,Inc.",
+   "Reference-ContentExtractorAndAnalysisSystem_Bit9Inc,CarbonBlackInc",
+   "Reference-ContinuousAuthenticationByAnalysisOfKeyboardTypingCharacteristics_BradfordUniv.,UK",
+   "Reference-DecoyAndDeceptiveDataObjectTechnology_Cymmetria,Inc.",
+   "Reference-EvictionGuidanceforNetworksAffectedbytheSolarWindsandActiveDirectory/M365Compromise-CISA",
+   "Reference-IdentifyingADenial-of-serviceAttackInACloud-basedProxyService-CloudfareInc.",
+   "Reference-IsolationOfApplicationsWithinAVirtualMachine_Bromium,Inc.",
+   "Reference-MethodAndApparatusForUtilizingATokenForResourceAccess_RsaSecurityInc.",
+   "Reference-ProtectingAgainstDistributedDenialOfServiceAttacks-CiscoTechnologyInc.",
+   "Reference-ProtectingAgainstDistributedNetworkFloodAttacks-JuniperNetworksInc.",
+   "Reference-Remembranceofdatapassed:Astudyofdisksanitizationpractices",
+   "Reference-SupplyChainCyber-deception_Cymmetria,Inc.",
+   "Reference-System,Method,AndComputerProgramProductForDetectingAndAssessingSecurityRisksInANetwork_ExabeamInc",
+   "Reference-TPM2.0LibrarySpecification_TrustedComputingGroup,Incorporated"
+  ],
+  "kb_reference_records (individuals), attached to a defensive technique by kb-reference or kb-reference-of": [
+   397,
+   393
+  ]
+ },
+ "rule20": {
+  "entries_not_taken_by_ground": {
+   "D3FEND class under ExternalThing": 56,
+   "every published link files an entry of another KB under it": 2,
+   "its links group another KB's entries exactly as their own field x_aerospace_did_layer does": 8
+  },
+  "entries_whose_every_published_link_files_an_entry_of_another_kb_under_it": [
+   "D3FEND:OffensiveTactic",
+   "D3FEND:Weakness"
+  ],
+  "crosswalk_v1_links_not_taken": {
+   "E057": 41,
+   "E058": 42,
+   "E059": 39,
+   "E061": 1,
+   "E069": 9,
+   "E089": 40,
+   "E094": 9,
+   "E115": 39,
+   "E116": 39,
+   "E118": 716,
+   "E123": 1,
+   "E125": 10,
+   "E140": 9,
+   "E141": 9,
+   "E142": 93,
+   "E186": 44
+  },
+  "inside_links_not_taken": 190,
+  "entries_left_out (item kind | why)": {
+   "d3f_core_other | rule 20": 2,
+   "d3f_group | rule 20": 56,
+   "sparta_did | rule 20": 8
+  },
+  "D3FEND named classes under ExternalThing (entries or not)": 95,
+  "item kinds whose links group another KB entries exactly as one of their fields": {
+   "sparta_did": "x_aerospace_did_layer"
+  },
+  "D3FEND links restating a statement of that KB, not taken (edge | why)": {
+   "E070 | a technique and a tactic of that KB (tactic membership)": 2,
+   "E104 | the same pair as a link of that KB": 184
+  },
+  "D3FEND tactic classes against the techniques the KB itself puts under the tactic": {
+   "ATTACK enterprise": {
+    "classes": 15,
+    "classes whose members are exactly the techniques of the tactic": 11,
+    "members": 448,
+    "members that the KB puts under the tactic": 448,
+    "members not under the tactic that the KB withdrew (deprecated or revoked)": 0,
+    "members not under the tactic, current": 0,
+    "techniques of the tactic that are not members": 5,
+    "classes that hold no technique": 1
+   },
+   "ATTACK ics": {
+    "classes": 12,
+    "classes whose members are exactly the techniques of the tactic": 11,
+    "members": 118,
+    "members that the KB puts under the tactic": 118,
+    "members not under the tactic that the KB withdrew (deprecated or revoked)": 0,
+    "members not under the tactic, current": 0,
+    "techniques of the tactic that are not members": 1
+   },
+   "ATTACK mobile": {
+    "classes": 12,
+    "classes whose members are exactly the techniques of the tactic": 12,
+    "members": 150,
+    "members that the KB puts under the tactic": 150,
+    "members not under the tactic that the KB withdrew (deprecated or revoked)": 0,
+    "members not under the tactic, current": 0,
+    "techniques of the tactic that are not members": 0
+   },
+   "SPARTA": {
+    "classes": 9,
+    "classes whose members are exactly the techniques of the tactic": 9,
+    "members": 93,
+    "members that the KB puts under the tactic": 93,
+    "members not under the tactic that the KB withdrew (deprecated or revoked)": 0,
+    "members not under the tactic, current": 0,
+    "techniques of the tactic that are not members": 0
+   }
+  }
+ },
+ "links": {
+  "rows": 912227,
+  "crosswalk_v1_links": 52027,
+  "published_cross_kb_v1": 50613,
+  "crosswalk_v1_links_not_taken (KB not taken)": {
+   "E060": 16,
+   "E090": 16,
+   "E119": 16,
+   "E120": 16,
+   "E122": 113,
+   "E156": 37,
+   "E163": 55,
+   "E168": 2,
+   "E207": 1
+  },
+  "crosswalk_v1_links_not_taken (rule 20)": 1141,
+  "crosswalk_v1_links_not_taken (entry not taken)": {
+   "E050": 1
+  },
+  "published_inside_one_kb": {
+   "E010": 190,
+   "E011": 855,
+   "E012": 1446,
+   "E020": 214,
+   "E030": 210,
+   "E032": 2068,
+   "E033": 4889,
+   "E034": 13243,
+   "E035": 1351,
+   "E036": 1180,
+   "E037": 177,
+   "E038": 27,
+   "E040": 2,
+   "E041": 935,
+   "E043": 5268,
+   "E044": 933,
+   "E053": 5,
+   "E077": 14,
+   "E078": 3,
+   "E079": 281,
+   "E080": 1,
+   "E081": 1,
+   "E082": 1,
+   "E083": 1,
+   "E085": 2,
+   "E086": 139,
+   "E087": 3,
+   "E088": 124,
+   "E098": 6,
+   "E099": 256,
+   "E104": 4,
+   "E105": 1,
+   "E107": 1,
+   "E110": 22,
+   "E111": 1,
+   "E144": 127,
+   "E148": 90,
+   "E157": 1172,
+   "E158": 181,
+   "E173": 18490,
+   "E174": 4005,
+   "E182": 117
+  },
+  "stage1_rows": 803374,
+  "link_ids_unique": true,
+  "every_end_is_an_entry": true,
+  "predicate_id_of_published_rows": {
+   "rdfs:seeAlso": 107021,
+   "d3f:modifies": 177,
+   "d3f:has-participant": 145,
+   "d3f:produces": 123,
+   "d3f:preceded-by": 115,
+   "d3f:may-modify": 108,
+   "d3f:invokes": 98,
+   "d3f:related": 94,
+   "d3f:has-link": 93,
+   "d3f:accesses": 85,
+   "d3f:analyzes": 64,
+   "d3f:creates": 48,
+   "d3f:monitors": 34,
+   "d3f:may-access": 31,
+   "d3f:uses": 31,
+   "d3f:may-invoke": 30,
+   "d3f:may-produce": 28,
+   "d3f:weakness-of": 26,
+   "d3f:executes": 22,
+   "d3f:may-create": 21,
+   "d3f:filters": 18,
+   "d3f:hardens": 16,
+   "d3f:maps": 16,
+   "d3f:reads": 16,
+   "d3f:authenticates": 15,
+   "d3f:isolates": 14,
+   "d3f:manages": 14,
+   "d3f:restricts": 14,
+   "d3f:deletes": 13,
+   "d3f:exactly": 12,
+   "d3f:adds": 11,
+   "d3f:disables": 11,
+   "d3f:spoofs": 11,
+   "d3f:loads": 10,
+   "d3f:precedes": 10,
+   "d3f:blocks": 9,
+   "d3f:restores": 9,
+   "d3f:runs": 9,
+   "d3f:may-add": 8,
+   "d3f:identifies": 7,
+   "d3f:addresses": 6,
+   "d3f:copies": 6,
+   "d3f:forges": 6,
+   "d3f:instructs": 6,
+   "d3f:inventories": 6,
+   "d3f:may-be-weakness-of": 6,
+   "d3f:validates": 6,
+   "d3f:abuses": 5,
+   "d3f:enumerates": 5,
+   "d3f:evaluates": 5,
+   "d3f:impairs": 5,
+   "d3f:may-transfer": 5,
+   "d3f:strengthens": 5,
+   "d3f:verifies": 5,
+   "d3f:carries": 4,
+   "d3f:communicates-with": 4,
+   "d3f:drives": 4,
+   "d3f:encrypts": 4,
+   "d3f:may-corrupt": 4,
+   "d3f:queries": 4,
+   "d3f:records": 4,
+   "d3f:terminates": 4,
+   "d3f:broader": 3,
+   "d3f:implemented-by": 3,
+   "d3f:interprets": 3,
+   "d3f:may-execute": 3,
+   "d3f:may-run": 3,
+   "d3f:mediates-access-to": 3,
+   "d3f:narrower": 3,
+   "d3f:regenerates": 3,
+   "d3f:suspends": 3,
+   "d3f:caused-by": 2,
+   "d3f:configures": 2,
+   "d3f:connects": 2,
+   "d3f:controls": 2,
+   "d3f:detects": 2,
+   "d3f:enforces": 2,
+   "d3f:has-operating-mode": 2,
+   "d3f:identified-by": 2,
+   "d3f:implements": 2,
+   "d3f:injects": 2,
+   "d3f:jams": 2,
+   "d3f:may-be-associated-with": 2,
+   "d3f:may-query": 2,
+   "d3f:modified-by": 2,
+   "d3f:obfuscates": 2,
+   "d3f:operates": 2,
+   "d3f:quarantines": 2,
+   "d3f:restricted-by": 2,
+   "d3f:resumes": 2,
+   "d3f:summarizes": 2,
+   "d3f:unloads": 2,
+   "d3f:used-by": 2,
+   "d3f:accessed-by": 1,
+   "d3f:addressed-by": 1,
+   "d3f:attached-to": 1,
+   "d3f:authorizes": 1,
+   "d3f:carried-by": 1,
+   "d3f:connected-to": 1,
+   "d3f:copy-of": 1,
+   "d3f:created-by": 1,
+   "d3f:depends-on": 1,
+   "d3f:derived-from": 1,
+   "d3f:erases": 1,
+   "d3f:extends": 1,
+   "d3f:has-account": 1,
+   "d3f:has-dependent": 1,
+   "d3f:has-recipient": 1,
+   "d3f:has-sender": 1,
+   "d3f:hides": 1,
+   "d3f:installs": 1,
+   "d3f:instructed-by": 1,
+   "d3f:limits": 1,
+   "d3f:may-evaluate": 1,
+   "d3f:may-interpret": 1,
+   "d3f:neutralizes": 1,
+   "d3f:powered-by": 1,
+   "d3f:process-image-path": 1,
+   "d3f:process-user": 1,
+   "d3f:provider": 1,
+   "d3f:receives": 1,
+   "d3f:recorded-in": 1,
+   "d3f:signed-by": 1,
+   "d3f:transmits": 1,
+   "d3f:unmounts": 1,
+   "d3f:updates": 1,
+   "d3f:use-limits": 1,
+   "d3f:writes": 1,
+   "rdfs:isDefinedBy": 1
+  },
+  "mapping_provider": {
+   "": 803374,
+   "https://assure.msstate.edu/wp-content/uploads/2021/06/A38_Literature-Review_FINAL.pdf": 200,
+   "https://cwe.mitre.org/data/xml/cwec_latest.xml.zip": 6131,
+   "https://github.com/center-for-threat-informed-defense/mappings-explorer": 6497,
+   "https://github.com/d3fend/d3fend-ontology": 1868,
+   "https://github.com/mitre-attack/attack-stix-data": 30539,
+   "https://github.com/mitre/cti": 2839,
+   "https://github.com/mitre/emb3d": 494,
+   "https://ntrs.nasa.gov/citations/20205011059": 4,
+   "https://spaceshield.esa.int/stix/space-attack.json": 127,
+   "https://sparta.aerospace.org/": 57990,
+   "https://sparta.aerospace.org/resources/VTR-2026-00702%20Rev%20A%20-%20Attachment%201%20Combined.xlsx": 2164
+  },
+  "links_with_an_end_not_received": 29621
+ },
+ "id_fixes": {
+  "CWETAX: taxonomy name put in front of the entry ID": 1488,
+  "IEC62443: enhancement \"RE (n)\" written in the link put in the ID": 15,
+  "NIST53: leading zeros removed": 4297
+ },
+ "types": {
+  "rows": 84,
+  "item_kinds": 65,
+  "entries_per_row": [
+   "sparta_tech | (all others) | TTP | 226",
+   "atk_tech | (all others) | TTP | 1185",
+   "ss_tech | (all others) | TTP | 170",
+   "capec | (all others) | TTP | 615",
+   "aero_threat | (all others) | TTP | 44",
+   "atk_tactic | (all others) | TTP | 41",
+   "sparta_tactic | (all others) | TTP | 9",
+   "ss_tactic | (all others) | TTP | 14",
+   "atk_group | (all others) | threat actor | 197",
+   "atk_camp | (all others) | TTP | 62",
+   "atk_soft | (all others) | TTP | 983",
+   "estm_tactic | (all others) | TTP | 13",
+   "estm_tech | (all others) | TTP | 218",
+   "nist_mtc | (all others) | TTP | 73",
+   "d3f_agent | d3fend_under=Attacker | threat actor | 11",
+   "d3f_art | (all others) | asset | 982",
+   "atk_asset | (all others) | asset | 18",
+   "emb_prop | (all others) | asset | 59",
+   "sparta_subsys | (all others) | asset | 185",
+   "gnd_area | (all others) | asset | 6",
+   "gnd_fg | (all others) | asset | 30",
+   "gnd_func | (all others) | asset | 84",
+   "d3f_event | (all others) | asset | 305",
+   "d3f_agent | (all others) | asset | 12",
+   "atk_datasrc | (all others) | asset | 42",
+   "atk_dc | (all others) | asset | 123",
+   "sparta_cm | (all others) | mitigation | 90",
+   "atk_mit | (all others) | mitigation | 335",
+   "ss_mit | (all others) | mitigation | 86",
+   "emb_mit | (all others) | mitigation | 89",
+   "capec_mit | (all others) | mitigation | 877",
+   "d3f_tech | (all others) | mitigation | 276",
+   "d3f_tactic | (all others) | mitigation | 8",
+   "d3f_core_other | entry=D3FEND:Authentication | mitigation | 1",
+   "d3f_core_other | entry=D3FEND:Authorization | mitigation | 1",
+   "d3f_kb | (all others) | mitigation | 409",
+   "atk_ds | (all others) | mitigation | 939",
+   "atk_an | (all others) | mitigation | 2288",
+   "car | (all others) | mitigation | 89",
+   "sparta_iob | (all others) | mitigation | 191",
+   "sparta_req | (all others) | mitigation | 551",
+   "sparta_baseline | (all others) | mitigation | 2",
+   "sparta_riskcat | (all others) | mitigation | 8",
+   "sparta_question | (all others) | mitigation | 40",
+   "gnd_did | (all others) | mitigation | 78",
+   "nist53 | (all others) | mitigation | 836",
+   "nist160_v1 | (all others) | mitigation | 18",
+   "nist160_v2 | (all others) | mitigation | 25",
+   "iso27001 | (all others) | mitigation | 121",
+   "csf2 | (all others) | mitigation | 106",
+   "nasa_bpg | (all others) | mitigation | 14",
+   "bsi_meas | (all others) | mitigation | 58",
+   "iec62443 | (all others) | mitigation | 77",
+   "cwe_tax | cwe_taxonomy=CERT C Secure Coding | mitigation | 109",
+   "cwe_tax | cwe_taxonomy=The CERT Oracle Secure Coding Standard for Java (2011) | mitigation | 84",
+   "cwe_tax | cwe_taxonomy=SEI CERT Oracle Coding Standard for Java | mitigation | 6",
+   "cwe_tax | cwe_taxonomy=SEI CERT Perl Coding Standard | mitigation | 23",
+   "cwe_tax | cwe_taxonomy=OpenSSF Secure Coding Guide for Python | mitigation | 48",
+   "cwe_tax | cwe_taxonomy=OWASP Golang Secure Coding Practices Guide | mitigation | 14",
+   "cwe_tax | cwe_taxonomy=PLC Top 20 | mitigation | 13",
+   "cwe | (all others) | vulnerability | 985",
+   "cwe_group | (all others) | vulnerability | 431",
+   "cwe_view | (all others) | vulnerability | 62",
+   "cve | (all others) | vulnerability | 2697",
+   "emb_thr | (all others) | vulnerability | 84",
+   "cwe_tax | cwe_taxonomy=PLOVER | vulnerability | 303",
+   "cwe_tax | cwe_taxonomy=CLASP | vulnerability | 102",
+   "cwe_tax | cwe_taxonomy=7 Pernicious Kingdoms | vulnerability | 85",
+   "cwe_tax | cwe_taxonomy=Software Fault Patterns | vulnerability | 35",
+   "cwe_tax | cwe_taxonomy=OMG ASCRM | vulnerability | 29",
+   "cwe_tax | cwe_taxonomy=OMG ASCSM | vulnerability | 22",
+   "cwe_tax | cwe_taxonomy=OMG ASCMM | vulnerability | 20",
+   "cwe_tax | cwe_taxonomy=OMG ASCPEM | vulnerability | 15",
+   "cwe_tax | cwe_taxonomy=OWASP Top Ten 2004 | vulnerability | 10",
+   "cwe_tax | cwe_taxonomy=OWASP Top Ten 2007 | vulnerability | 10",
+   "cwe_tax | cwe_taxonomy=Landwehr | vulnerability | 9",
+   "a38_component | (all others) | asset | 5",
+   "a38_hw_component | (all others) | asset | 4",
+   "a38_attack | (all others) | TTP | 43",
+   "a38_strategy | (all others) | mitigation | 28",
+   "a38_defense | (all others) | mitigation | 20",
+   "og0067_mitigation | (all others) | mitigation | 10",
+   "uam_threat | (all others) | TTP | 4",
+   "uam_safeguard | (all others) | mitigation | 4"
+  ]
+ },
+ "inside": {
+  "taken_per_edge": {
+   "E010": 190,
+   "E011": 855,
+   "E012": 1446,
+   "E020": 214,
+   "E030": 210,
+   "E032": 2068,
+   "E033": 4889,
+   "E034": 13243,
+   "E035": 1351,
+   "E036": 1180,
+   "E037": 177,
+   "E038": 27,
+   "E040": 2,
+   "E041": 935,
+   "E043": 5268,
+   "E044": 933,
+   "E053": 5,
+   "E077": 14,
+   "E078": 3,
+   "E079": 281,
+   "E080": 1,
+   "E081": 1,
+   "E082": 1,
+   "E083": 1,
+   "E085": 2,
+   "E086": 139,
+   "E087": 3,
+   "E088": 124,
+   "E098": 6,
+   "E099": 256,
+   "E104": 4,
+   "E105": 1,
+   "E107": 1,
+   "E110": 22,
+   "E111": 1,
+   "E144": 127,
+   "E148": 90,
+   "E157": 1172,
+   "E158": 181,
+   "E173": 18490,
+   "E174": 4005,
+   "E182": 117
+  },
+  "not_taken": {
+   "E009 | rule 17": 133,
+   "E020 | an end is not an entry": 8,
+   "E020 | no TTP or asset end": 9,
+   "E029 | rule 17": 554,
+   "E039 | no TTP or asset end": 6,
+   "E049 | rule 17 (d3f:may-contain)": 1,
+   "E051 | an end is not an entry": 2,
+   "E052 | an end is not an entry": 2,
+   "E054 | no TTP or asset end": 472,
+   "E055 | no TTP or asset end": 517,
+   "E056 | no TTP or asset end": 17,
+   "E070 | rule 20 (D3FEND restates that KB: a technique and a tactic of that KB (tactic membership))": 2,
+   "E076 | rule 17 (d3f:has-member)": 1,
+   "E079 | rule 17 (d3f:contained-by)": 5,
+   "E079 | rule 17 (d3f:contains)": 102,
+   "E079 | rule 17 (d3f:may-contain)": 52,
+   "E080 | an end is not an entry": 9,
+   "E082 | an end is not an entry": 1,
+   "E082 | rule 17 (d3f:contains)": 1,
+   "E083 | an end is not an entry": 4,
+   "E084 | an end is not an entry": 10,
+   "E087 | an end is not an entry": 1,
+   "E091 | rule 20 (an end only files another KB entries)": 3,
+   "E092 | rule 17 (d3f:has-member)": 3,
+   "E092 | rule 17 (d3f:member-of)": 3,
+   "E093 | an end is not an entry": 1,
+   "E093 | rule 20 (an end only files another KB entries)": 1,
+   "E095 | no TTP or asset end": 1,
+   "E096 | no TTP or asset end": 1,
+   "E099 | rule 17 (d3f:may-contain)": 1,
+   "E100 | an end is not an entry": 6,
+   "E100 | no TTP or asset end": 7,
+   "E101 | no TTP or asset end": 1,
+   "E102 | no TTP or asset end": 32,
+   "E104 | rule 20 (D3FEND restates that KB: the same pair as a link of that KB)": 184,
+   "E106 | an end is not an entry": 2,
+   "E112 | an end is not an entry": 5,
+   "E144 | relationship withdrawn by its publisher (revoked or deprecated)": 122,
+   "E145 | relationship withdrawn by its publisher (revoked or deprecated)": 2,
+   "E145 | rule 17": 106,
+   "E149 | rule 17": 40,
+   "E158 | rule 17 (child of)": 533,
+   "E172 | rule 17": 184,
+   "E182 | an end is not an entry": 2,
+   "E188 | rule 17": 84,
+   "E189 | rule 17": 30
+  },
+  "edges_inside_one_kb": {
+   "E008": "not read: kill_chain_phases: values (element_value.tsv)",
+   "E009": "read",
+   "E010": "read",
+   "E011": "read",
+   "E012": "read",
+   "E020": "read",
+   "E021": "not read: D3FEND technique -> D3FEND tactic (SPARTA copy): mitigation and mitigation",
+   "E029": "read",
+   "E030": "read",
+   "E031": "not read: kill_chain_phases: values (element_value.tsv)",
+   "E032": "read",
+   "E033": "read",
+   "E034": "read",
+   "E035": "read",
+   "E036": "read",
+   "E037": "read",
+   "E038": "read",
+   "E039": "read",
+   "E040": "read",
+   "E041": "read",
+   "E042": "not read: detection strategy -> analytic: mitigation and mitigation",
+   "E043": "read",
+   "E044": "read",
+   "E049": "read",
+   "E051": "read",
+   "E052": "read",
+   "E053": "read",
+   "E054": "read",
+   "E055": "read",
+   "E056": "read",
+   "E062": "not read: rule 17 (rdf:type of named individuals)",
+   "E063": "not read: rule 17 (rdf:type of named individuals)",
+   "E064": "not read: rule 17 (rdf:type of named individuals)",
+   "E065": "not read: rule 17 (rdf:type of named individuals)",
+   "E066": "not read: rule 17 (rdf:type of named individuals)",
+   "E067": "not read: rule 17 (rdf:type of named individuals)",
+   "E068": "not read: rule 17 (rdf:type of named individuals)",
+   "E070": "read",
+   "E076": "read",
+   "E077": "read",
+   "E078": "read",
+   "E079": "read",
+   "E080": "read",
+   "E081": "read",
+   "E082": "read",
+   "E083": "read",
+   "E084": "read",
+   "E085": "read",
+   "E086": "read",
+   "E087": "read",
+   "E088": "read",
+   "E091": "read",
+   "E092": "read",
+   "E093": "read",
+   "E095": "read",
+   "E096": "read",
+   "E098": "read",
+   "E099": "read",
+   "E100": "read",
+   "E101": "read",
+   "E102": "read",
+   "E104": "read",
+   "E105": "read",
+   "E106": "read",
+   "E107": "read",
+   "E110": "read",
+   "E111": "read",
+   "E112": "read",
+   "E117": "not read: rule 17 (rdfs:subClassOf)",
+   "E121": "not read: rule 17 (rdfs:subClassOf)",
+   "E124": "not read: rule 17 (rdfs:subClassOf)",
+   "E126": "not read: rule 17 (rdfs:subClassOf)",
+   "E127": "not read: rule 17 (rdfs:subClassOf)",
+   "E128": "not read: rule 17 (rdfs:subClassOf)",
+   "E129": "not read: rule 17 (rdfs:subClassOf)",
+   "E130": "not read: rule 17 (rdfs:subClassOf)",
+   "E131": "not read: rule 17 (rdfs:subClassOf)",
+   "E132": "not read: rule 17 (rdfs:subClassOf)",
+   "E133": "not read: rule 17 (rdfs:subClassOf)",
+   "E134": "not read: rule 17 (rdfs:subClassOf)",
+   "E135": "not read: rule 17 (rdfs:subClassOf)",
+   "E136": "not read: rule 17 (rdfs:subClassOf)",
+   "E137": "not read: rule 17 (rdfs:subClassOf)",
+   "E138": "not read: rule 17 (rdfs:subClassOf)",
+   "E139": "not read: rule 17 (rdfs:subClassOf)",
+   "E143": "not read: rule 17 (rdfs:subClassOf)",
+   "E144": "read",
+   "E145": "read",
+   "E146": "not read: kill_chain_phases: values (element_value.tsv)",
+   "E147": "read",
+   "E148": "read",
+   "E149": "read",
+   "E157": "read",
+   "E158": "read",
+   "E160": "not read: CWE -> CWE: vulnerability and vulnerability",
+   "E165": "not read: CWE view -> CWE: vulnerability and vulnerability",
+   "E166": "not read: CWE grouping -> CWE: vulnerability and vulnerability",
+   "E169": "not read: CWE -> CWE: vulnerability and vulnerability",
+   "E172": "read",
+   "E173": "read",
+   "E174": "read",
+   "E181": "not read: questionnaire question -> countermeasure: mitigation and mitigation",
+   "E182": "read",
+   "E188": "read",
+   "E189": "read"
+  },
+  "rule17_edges": {
+   "E009": "sub-technique of: SPARTA writes each sub-technique -> its technique (related-to); D3FEND writes the same pairs as rdfs:subClassOf (E143)",
+   "E029": "sub-technique of: ATT&CK subtechnique-of; D3FEND writes these pairs as rdfs:subClassOf (E117)",
+   "E145": "sub-technique of: SPACE-SHIELD subtechnique-of, the STIX relationship type ATT&CK uses for its sub-techniques",
+   "E149": "subproperty-of: EMB3D property -> parent property (the sub-property carries is_subproperty)",
+   "E172": "part of: SPARTA Spacecraft Functional Decomposition, node -> node above it",
+   "E188": "part of: VTR function -> function group",
+   "E189": "part of: VTR function group -> mission area"
+  },
+  "count_as_the_v1_graph_counts [read here, v1.0 graph JSON]": {
+   "E009": [
+    133,
+    133
+   ],
+   "E010": [
+    190,
+    190
+   ],
+   "E011": [
+    855,
+    855
+   ],
+   "E012": [
+    1446,
+    1446
+   ],
+   "E020": [
+    231,
+    231
+   ],
+   "E029": [
+    552,
+    552
+   ],
+   "E030": [
+    210,
+    210
+   ],
+   "E032": [
+    2068,
+    2068
+   ],
+   "E033": [
+    4889,
+    4889
+   ],
+   "E034": [
+    13242,
+    13242
+   ],
+   "E035": [
+    1351,
+    1351
+   ],
+   "E036": [
+    1199,
+    1199
+   ],
+   "E037": [
+    182,
+    182
+   ],
+   "E038": [
+    32,
+    32
+   ],
+   "E039": [
+    10,
+    10
+   ],
+   "E040": [
+    2,
+    2
+   ],
+   "E041": [
+    935,
+    935
+   ],
+   "E043": [
+    5268,
+    5268
+   ],
+   "E044": [
+    933,
+    933
+   ],
+   "E049": [
+    1,
+    1
+   ],
+   "E051": [
+    2,
+    2
+   ],
+   "E052": [
+    2,
+    2
+   ],
+   "E053": [
+    5,
+    5
+   ],
+   "E054": [
+    472,
+    472
+   ],
+   "E055": [
+    517,
+    517
+   ],
+   "E056": [
+    17,
+    17
+   ],
+   "E070": [
+    2,
+    2
+   ],
+   "E076": [
+    1,
+    1
+   ],
+   "E077": [
+    14,
+    14
+   ],
+   "E078": [
+    3,
+    3
+   ],
+   "E079": [
+    440,
+    440
+   ],
+   "E080": [
+    10,
+    10
+   ],
+   "E081": [
+    1,
+    1
+   ],
+   "E082": [
+    3,
+    3
+   ],
+   "E083": [
+    5,
+    5
+   ],
+   "E084": [
+    10,
+    10
+   ],
+   "E085": [
+    2,
+    2
+   ],
+   "E086": [
+    139,
+    139
+   ],
+   "E087": [
+    4,
+    4
+   ],
+   "E088": [
+    124,
+    124
+   ],
+   "E091": [
+    3,
+    3
+   ],
+   "E092": [
+    6,
+    6
+   ],
+   "E093": [
+    2,
+    2
+   ],
+   "E095": [
+    1,
+    1
+   ],
+   "E096": [
+    1,
+    1
+   ],
+   "E098": [
+    6,
+    6
+   ],
+   "E099": [
+    257,
+    257
+   ],
+   "E100": [
+    13,
+    13
+   ],
+   "E101": [
+    1,
+    1
+   ],
+   "E102": [
+    32,
+    32
+   ],
+   "E104": [
+    188,
+    188
+   ],
+   "E105": [
+    1,
+    1
+   ],
+   "E106": [
+    2,
+    2
+   ],
+   "E107": [
+    1,
+    1
+   ],
+   "E110": [
+    22,
+    22
+   ],
+   "E111": [
+    1,
+    1
+   ],
+   "E112": [
+    5,
+    5
+   ],
+   "E144": [
+    249,
+    249
+   ],
+   "E145": [
+    108,
+    108
+   ],
+   "E147": [
+    213,
+    213
+   ],
+   "E148": [
+    90,
+    90
+   ],
+   "E149": [
+    40,
+    40
+   ],
+   "E157": [
+    1172,
+    1172
+   ],
+   "E158": [
+    714,
+    714
+   ],
+   "E172": [
+    184,
+    184
+   ],
+   "E173": [
+    18490,
+    18490
+   ],
+   "E174": [
+    4005,
+    4005
+   ],
+   "E182": [
+    119,
+    119
+   ],
+   "E188": [
+    84,
+    84
+   ],
+   "E189": [
+    30,
+    30
+   ]
+  },
+  "counts_equal_to_the_v1_graph": {
+   "E009": true,
+   "E010": true,
+   "E011": true,
+   "E012": true,
+   "E020": true,
+   "E029": true,
+   "E030": true,
+   "E032": true,
+   "E033": true,
+   "E034": true,
+   "E035": true,
+   "E036": true,
+   "E037": true,
+   "E038": true,
+   "E039": true,
+   "E040": true,
+   "E041": true,
+   "E043": true,
+   "E044": true,
+   "E049": true,
+   "E051": true,
+   "E052": true,
+   "E053": true,
+   "E054": true,
+   "E055": true,
+   "E056": true,
+   "E070": true,
+   "E076": true,
+   "E077": true,
+   "E078": true,
+   "E079": true,
+   "E080": true,
+   "E081": true,
+   "E082": true,
+   "E083": true,
+   "E084": true,
+   "E085": true,
+   "E086": true,
+   "E087": true,
+   "E088": true,
+   "E091": true,
+   "E092": true,
+   "E093": true,
+   "E095": true,
+   "E096": true,
+   "E098": true,
+   "E099": true,
+   "E100": true,
+   "E101": true,
+   "E102": true,
+   "E104": true,
+   "E105": true,
+   "E106": true,
+   "E107": true,
+   "E110": true,
+   "E111": true,
+   "E112": true,
+   "E144": true,
+   "E145": true,
+   "E147": true,
+   "E148": true,
+   "E149": true,
+   "E157": true,
+   "E158": true,
+   "E172": true,
+   "E173": true,
+   "E174": true,
+   "E182": true,
+   "E188": true,
+   "E189": true
+  }
+ },
+ "stage1": {
+  "published_links_not_used_as_a_step (relation in HIERARCHY, a TTP or asset end)": {
+   "E047 d3f:broader": 3,
+   "E047 d3f:narrower": 3
+  },
+  "published_links_usable_as_a_step": 108846,
+  "middle_entries_by_type": {
+   "TTP": 199238,
+   "asset": 1655,
+   "mitigation": 145633,
+   "vulnerability": 456848
+  },
+  "new_pairs_by_asset_kind": {
+   "atk_asset": 619,
+   "atk_datasrc": 56,
+   "d3f_agent": 54,
+   "d3f_art": 22547,
+   "d3f_event": 329,
+   "emb_prop": 286,
+   "gnd_fg": 7477,
+   "sparta_subsys": 85539
+  },
+  "new_pairs_to_sparta_subsys_reachable_through (middle kind; a pair can be reachable in several ways)": {
+   "cwe": 56565,
+   "sparta_cm": 17146,
+   "sparta_tech": 28001
+  },
+  "rows": 803374,
+  "distinct_ttp_asset_pairs": 135450,
+  "pairs_already_joined_by_a_published_link": 18543,
+  "new_pairs": 116907,
+  "by_path": {
+   "a38_attack -> via cwe -> d3f_art": {
+    "rows": 10,
+    "pairs": 9,
+    "new_pairs": 9
+   },
+   "a38_attack -> via cwe -> sparta_subsys": {
+    "rows": 3728,
+    "pairs": 2847,
+    "new_pairs": 2847
+   },
+   "aero_threat -> via sparta_cm -> atk_datasrc": {
+    "rows": 6,
+    "pairs": 6,
+    "new_pairs": 6
+   },
+   "aero_threat -> via sparta_cm -> d3f_agent": {
+    "rows": 12,
+    "pairs": 12,
+    "new_pairs": 12
+   },
+   "aero_threat -> via sparta_cm -> d3f_art": {
+    "rows": 2330,
+    "pairs": 1479,
+    "new_pairs": 1479
+   },
+   "aero_threat -> via sparta_cm -> sparta_subsys": {
+    "rows": 30839,
+    "pairs": 6808,
+    "new_pairs": 6808
+   },
+   "aero_threat -> via sparta_tech -> d3f_art": {
+    "rows": 384,
+    "pairs": 136,
+    "new_pairs": 136
+   },
+   "aero_threat -> via sparta_tech -> sparta_subsys": {
+    "rows": 96936,
+    "pairs": 6727,
+    "new_pairs": 6727
+   },
+   "atk_camp -> via atk_tech -> atk_asset": {
+    "rows": 808,
+    "pairs": 151,
+    "new_pairs": 151
+   },
+   "atk_camp -> via atk_tech -> d3f_art": {
+    "rows": 1358,
+    "pairs": 1028,
+    "new_pairs": 1028
+   },
+   "atk_camp -> via atk_tech -> gnd_fg": {
+    "rows": 1221,
+    "pairs": 714,
+    "new_pairs": 714
+   },
+   "atk_camp -> via emb_thr -> emb_prop": {
+    "rows": 2,
+    "pairs": 2,
+    "new_pairs": 2
+   },
+   "atk_soft -> via atk_tech -> atk_asset": {
+    "rows": 1636,
+    "pairs": 373,
+    "new_pairs": 373
+   },
+   "atk_soft -> via atk_tech -> d3f_agent": {
+    "rows": 2,
+    "pairs": 2,
+    "new_pairs": 2
+   },
+   "atk_soft -> via atk_tech -> d3f_art": {
+    "rows": 15905,
+    "pairs": 12253,
+    "new_pairs": 12253
+   },
+   "atk_soft -> via atk_tech -> gnd_fg": {
+    "rows": 8203,
+    "pairs": 5803,
+    "new_pairs": 5803
+   },
+   "atk_soft -> via emb_thr -> emb_prop": {
+    "rows": 23,
+    "pairs": 19,
+    "new_pairs": 19
+   },
+   "atk_tech -> via atk_asset -> d3f_art": {
+    "rows": 168,
+    "pairs": 168,
+    "new_pairs": 167
+   },
+   "atk_tech -> via atk_tech -> atk_asset": {
+    "rows": 82,
+    "pairs": 82,
+    "new_pairs": 82
+   },
+   "atk_tech -> via atk_tech -> d3f_art": {
+    "rows": 210,
+    "pairs": 203,
+    "new_pairs": 201
+   },
+   "atk_tech -> via atk_tech -> gnd_fg": {
+    "rows": 38,
+    "pairs": 38,
+    "new_pairs": 38
+   },
+   "atk_tech -> via d3f_agent -> d3f_art": {
+    "rows": 3,
+    "pairs": 2,
+    "new_pairs": 2
+   },
+   "atk_tech -> via d3f_art -> atk_asset": {
+    "rows": 1,
+    "pairs": 1,
+    "new_pairs": 0
+   },
+   "atk_tech -> via d3f_art -> atk_datasrc": {
+    "rows": 31,
+    "pairs": 30,
+    "new_pairs": 30
+   },
+   "atk_tech -> via d3f_art -> d3f_agent": {
+    "rows": 15,
+    "pairs": 10,
+    "new_pairs": 10
+   },
+   "atk_tech -> via d3f_art -> d3f_art": {
+    "rows": 1022,
+    "pairs": 947,
+    "new_pairs": 928
+   },
+   "atk_tech -> via d3f_art -> d3f_event": {
+    "rows": 286,
+    "pairs": 268,
+    "new_pairs": 268
+   },
+   "atk_tech -> via d3f_core_other -> d3f_agent": {
+    "rows": 10,
+    "pairs": 10,
+    "new_pairs": 10
+   },
+   "atk_tech -> via d3f_core_other -> d3f_art": {
+    "rows": 20,
+    "pairs": 20,
+    "new_pairs": 16
+   },
+   "atk_tech -> via d3f_core_other -> d3f_event": {
+    "rows": 23,
+    "pairs": 23,
+    "new_pairs": 23
+   },
+   "atk_tech -> via d3f_tech -> d3f_art": {
+    "rows": 3,
+    "pairs": 2,
+    "new_pairs": 2
+   },
+   "atk_tech -> via emb_thr -> emb_prop": {
+    "rows": 40,
+    "pairs": 36,
+    "new_pairs": 36
+   },
+   "atk_tech -> via sparta_cm -> d3f_art": {
+    "rows": 2,
+    "pairs": 2,
+    "new_pairs": 2
+   },
+   "atk_tech -> via sparta_tech -> d3f_art": {
+    "rows": 77,
+    "pairs": 57,
+    "new_pairs": 52
+   },
+   "atk_tech -> via sparta_tech -> sparta_subsys": {
+    "rows": 17560,
+    "pairs": 6331,
+    "new_pairs": 6331
+   },
+   "capec -> via atk_tech -> d3f_art": {
+    "rows": 280,
+    "pairs": 253,
+    "new_pairs": 253
+   },
+   "capec -> via atk_tech -> gnd_fg": {
+    "rows": 299,
+    "pairs": 286,
+    "new_pairs": 286
+   },
+   "capec -> via cwe -> d3f_art": {
+    "rows": 372,
+    "pairs": 165,
+    "new_pairs": 165
+   },
+   "capec -> via cwe -> sparta_subsys": {
+    "rows": 101356,
+    "pairs": 32680,
+    "new_pairs": 32680
+   },
+   "capec -> via d3f_tech -> d3f_art": {
+    "rows": 1,
+    "pairs": 1,
+    "new_pairs": 1
+   },
+   "sparta_tech -> via atk_tech -> atk_asset": {
+    "rows": 13,
+    "pairs": 13,
+    "new_pairs": 13
+   },
+   "sparta_tech -> via atk_tech -> d3f_art": {
+    "rows": 127,
+    "pairs": 118,
+    "new_pairs": 109
+   },
+   "sparta_tech -> via atk_tech -> gnd_fg": {
+    "rows": 814,
+    "pairs": 636,
+    "new_pairs": 636
+   },
+   "sparta_tech -> via cwe -> d3f_art": {
+    "rows": 325,
+    "pairs": 299,
+    "new_pairs": 299
+   },
+   "sparta_tech -> via cwe -> sparta_subsys": {
+    "rows": 350709,
+    "pairs": 39528,
+    "new_pairs": 21038
+   },
+   "sparta_tech -> via d3f_art -> d3f_art": {
+    "rows": 91,
+    "pairs": 89,
+    "new_pairs": 89
+   },
+   "sparta_tech -> via d3f_art -> d3f_event": {
+    "rows": 38,
+    "pairs": 38,
+    "new_pairs": 38
+   },
+   "sparta_tech -> via emb_thr -> emb_prop": {
+    "rows": 283,
+    "pairs": 229,
+    "new_pairs": 229
+   },
+   "sparta_tech -> via sparta_cm -> atk_datasrc": {
+    "rows": 20,
+    "pairs": 20,
+    "new_pairs": 20
+   },
+   "sparta_tech -> via sparta_cm -> d3f_agent": {
+    "rows": 22,
+    "pairs": 22,
+    "new_pairs": 22
+   },
+   "sparta_tech -> via sparta_cm -> d3f_art": {
+    "rows": 7802,
+    "pairs": 5284,
+    "new_pairs": 5269
+   },
+   "sparta_tech -> via sparta_cm -> sparta_subsys": {
+    "rows": 104543,
+    "pairs": 27179,
+    "new_pairs": 10338
+   },
+   "sparta_tech -> via sparta_tech -> d3f_art": {
+    "rows": 84,
+    "pairs": 68,
+    "new_pairs": 68
+   },
+   "sparta_tech -> via sparta_tech -> sparta_subsys": {
+    "rows": 23357,
+    "pairs": 1464,
+    "new_pairs": 1464
+   },
+   "ss_tech -> via sparta_tech -> d3f_art": {
+    "rows": 139,
+    "pairs": 95,
+    "new_pairs": 95
+   },
+   "ss_tech -> via sparta_tech -> sparta_subsys": {
+    "rows": 29705,
+    "pairs": 13479,
+    "new_pairs": 13479
+   }
+  },
+  "agreement_with_published_links": {
+   "atk_tech -> atk_asset": {
+    "ttp_entries": 1,
+    "direct_pairs": 1,
+    "stage1_pairs": 1,
+    "both": 1
+   },
+   "atk_tech -> d3f_art": {
+    "ttp_entries": 270,
+    "direct_pairs": 478,
+    "stage1_pairs": 1091,
+    "both": 31
+   },
+   "sparta_tech -> d3f_art": {
+    "ttp_entries": 56,
+    "direct_pairs": 81,
+    "stage1_pairs": 2022,
+    "both": 21
+   },
+   "sparta_tech -> sparta_subsys": {
+    "ttp_entries": 150,
+    "direct_pairs": 18490,
+    "stage1_pairs": 27450,
+    "both": 18490
+   }
+  }
+ },
+ "status_against_v1_sheets": {
+  "v1.0 current -> current": 54489,
+  "v1.0 catalog not received -> catalog not received": 30257,
+  "v1.0 current -> not stated": 15344,
+  "v1.0 retired -> deprecated": 688,
+  "v1.0 retired -> revoked": 376,
+  "v1.0 not found -> not found": 53,
+  "v1.0 wrong kind -> current (other item kind) [differs]": 12,
+  "v1.0 wrong kind -> not found [differs]": 3,
+  "v1.0 current -> obsolete [differs]": 2,
+  "v1.0 retired -> obsolete": 2
+ },
+ "ends_of_another_item_kind": {
+  "E019: d3f_art end is d3f_agent": 1,
+  "E019: d3f_art end is d3f_core_other": 9,
+  "E151: cwe end is cwe_group": 2
+ },
+ "ends_read_in_two_item_kinds": 3,
+ "resolution_notes": {
+  "D3FEND end by name: no single label match": 16,
+  "D3FEND end resolved by rdfs:label": 322
+ },
+ "values": {
+  "rows": 5084,
+  "by_field": {
+   "Common_Consequences/Consequence/Scope": 1875,
+   "kill_chain_phases": 2079,
+   "x_aerospace_did_layer": 44,
+   "x_capec_consequences": 1086
+  }
+ },
+ "elements": {
+  "rows": 18634,
+  "from": {
+   "catalog": 13560,
+   "catalog (D3FEND entry used by a link)": 2,
+   "crosswalk end": 5072
+  },
+  "by_type": {
+   "TTP": 3700,
+   "asset": 1855,
+   "mitigation": 7972,
+   "threat actor": 208,
+   "vulnerability": 4899
+  },
+  "per_item_kind": {
+   "a38_attack": {
+    "kb": "A38",
+    "type": {
+     "TTP": 43
+    },
+    "elements": 43,
+    "status": {
+     "current": 43
+    },
+    "from": {
+     "catalog": 43
+    },
+    "with_name": 43,
+    "with_level": 43,
+    "with_replaced_by": 0,
+    "v1_node_count": null
+   },
+   "a38_component": {
+    "kb": "A38",
+    "type": {
+     "asset": 5
+    },
+    "elements": 5,
+    "status": {
+     "current": 5
+    },
+    "from": {
+     "catalog": 5
+    },
+    "with_name": 5,
+    "with_level": 5,
+    "with_replaced_by": 0,
+    "v1_node_count": null
+   },
+   "a38_defense": {
+    "kb": "A38",
+    "type": {
+     "mitigation": 20
+    },
+    "elements": 20,
+    "status": {
+     "current": 20
+    },
+    "from": {
+     "catalog": 20
+    },
+    "with_name": 20,
+    "with_level": 20,
+    "with_replaced_by": 0,
+    "v1_node_count": null
+   },
+   "a38_hw_component": {
+    "kb": "A38",
+    "type": {
+     "asset": 4
+    },
+    "elements": 4,
+    "status": {
+     "current": 4
+    },
+    "from": {
+     "catalog": 4
+    },
+    "with_name": 4,
+    "with_level": 4,
+    "with_replaced_by": 0,
+    "v1_node_count": null
+   },
+   "a38_strategy": {
+    "kb": "A38",
+    "type": {
+     "mitigation": 28
+    },
+    "elements": 28,
+    "status": {
+     "current": 28
+    },
+    "from": {
+     "catalog": 28
+    },
+    "with_name": 28,
+    "with_level": 28,
+    "with_replaced_by": 0,
+    "v1_node_count": null
+   },
+   "aero_threat": {
+    "kb": "AERO",
+    "type": {
+     "TTP": 44
+    },
+    "elements": 44,
+    "status": {
+     "current": 44
+    },
+    "from": {
+     "catalog": 44
+    },
+    "with_name": 44,
+    "with_level": 0,
+    "with_replaced_by": 0,
+    "with_x_aerospace_did_layer": 44,
+    "v1_node_count": 44
+   },
+   "atk_an": {
+    "kb": "ATTACK",
+    "type": {
+     "mitigation": 2288
+    },
+    "elements": 2288,
+    "status": {
+     "current": 2286,
+     "deprecated": 2
+    },
+    "from": {
+     "catalog": 2288
+    },
+    "with_name": 2288,
+    "with_level": 0,
+    "with_replaced_by": 0,
+    "v1_node_count": 2286
+   },
+   "atk_asset": {
+    "kb": "ATTACK",
+    "type": {
+     "asset": 18
+    },
+    "elements": 18,
+    "status": {
+     "current": 18
+    },
+    "from": {
+     "catalog": 18
+    },
+    "with_name": 18,
+    "with_level": 0,
+    "with_replaced_by": 0,
+    "v1_node_count": 18
+   },
+   "atk_camp": {
+    "kb": "ATTACK",
+    "type": {
+     "TTP": 62
+    },
+    "elements": 62,
+    "status": {
+     "current": 61,
+     "deprecated": 1
+    },
+    "from": {
+     "catalog": 62
+    },
+    "with_name": 62,
+    "with_level": 0,
+    "with_replaced_by": 0,
+    "v1_node_count": 70
+   },
+   "atk_datasrc": {
+    "kb": "ATTACK",
+    "type": {
+     "asset": 42
+    },
+    "elements": 42,
+    "status": {
+     "deprecated": 42
+    },
+    "from": {
+     "catalog": 42
+    },
+    "with_name": 42,
+    "with_level": 0,
+    "with_replaced_by": 0,
+    "v1_node_count": 61
+   },
+   "atk_dc": {
+    "kb": "ATTACK",
+    "type": {
+     "asset": 123
+    },
+    "elements": 123,
+    "status": {
+     "current": 120,
+     "deprecated": 3
+    },
+    "from": {
+     "catalog": 123
+    },
+    "with_name": 123,
+    "with_level": 0,
+    "with_replaced_by": 0,
+    "v1_node_count": 175
+   },
+   "atk_ds": {
+    "kb": "ATTACK",
+    "type": {
+     "mitigation": 939
+    },
+    "elements": 939,
+    "status": {
+     "current": 935,
+     "deprecated": 4
+    },
+    "from": {
+     "catalog": 939
+    },
+    "with_name": 939,
+    "with_level": 0,
+    "with_replaced_by": 0,
+    "v1_node_count": 935
+   },
+   "atk_group": {
+    "kb": "ATTACK",
+    "type": {
+     "threat actor": 197
+    },
+    "elements": 197,
+    "status": {
+     "current": 182,
+     "deprecated": 9,
+     "revoked": 6
+    },
+    "from": {
+     "catalog": 197
+    },
+    "with_name": 197,
+    "with_level": 0,
+    "with_replaced_by": 6,
+    "v1_node_count": 212
+   },
+   "atk_mit": {
+    "kb": "ATTACK",
+    "type": {
+     "mitigation": 335
+    },
+    "elements": 335,
+    "status": {
+     "current": 109,
+     "deprecated": 226
+    },
+    "from": {
+     "catalog": 335
+    },
+    "with_name": 335,
+    "with_level": 0,
+    "with_replaced_by": 0,
+    "v1_node_count": 110
+   },
+   "atk_soft": {
+    "kb": "ATTACK",
+    "type": {
+     "TTP": 983
+    },
+    "elements": 983,
+    "status": {
+     "current": 972,
+     "deprecated": 9,
+     "revoked": 2
+    },
+    "from": {
+     "catalog": 983
+    },
+    "with_name": 983,
+    "with_level": 0,
+    "with_replaced_by": 2,
+    "v1_node_count": 996
+   },
+   "atk_tactic": {
+    "kb": "ATTACK",
+    "type": {
+     "TTP": 41
+    },
+    "elements": 41,
+    "status": {
+     "current": 39,
+     "deprecated": 2
+    },
+    "from": {
+     "catalog": 41
+    },
+    "with_name": 41,
+    "with_level": 0,
+    "with_replaced_by": 0,
+    "v1_node_count": 39
+   },
+   "atk_tech": {
+    "kb": "ATTACK",
+    "type": {
+     "TTP": 1185
+    },
+    "elements": 1185,
+    "status": {
+     "current": 935,
+     "deprecated": 38,
+     "not found": 1,
+     "revoked": 211
+    },
+    "from": {
+     "catalog": 1184,
+     "crosswalk end": 1
+    },
+    "with_name": 1184,
+    "with_level": 1184,
+    "with_replaced_by": 210,
+    "with_kill_chain_phases": 1170,
+    "v1_node_count": 935
+   },
+   "bsi_meas": {
+    "kb": "BSI",
+    "type": {
+     "mitigation": 58
+    },
+    "elements": 58,
+    "status": {
+     "catalog not received": 58
+    },
+    "from": {
+     "crosswalk end": 58
+    },
+    "with_name": 0,
+    "with_level": 0,
+    "with_replaced_by": 0,
+    "v1_node_count": null
+   },
+   "capec": {
+    "kb": "CAPEC",
+    "type": {
+     "TTP": 615
+    },
+    "elements": 615,
+    "status": {
+     "current": 558,
+     "deprecated": 56,
+     "obsolete": 1
+    },
+    "from": {
+     "catalog": 615
+    },
+    "with_name": 615,
+    "with_level": 615,
+    "with_replaced_by": 0,
+    "with_x_capec_consequences": 369,
+    "v1_node_count": 559
+   },
+   "capec_mit": {
+    "kb": "CAPEC",
+    "type": {
+     "mitigation": 877
+    },
+    "elements": 877,
+    "status": {
+     "current": 877
+    },
+    "from": {
+     "catalog": 877
+    },
+    "with_name": 877,
+    "with_level": 0,
+    "with_replaced_by": 0,
+    "v1_node_count": 877
+   },
+   "car": {
+    "kb": "CAR",
+    "type": {
+     "mitigation": 89
+    },
+    "elements": 89,
+    "status": {
+     "catalog not received": 89
+    },
+    "from": {
+     "crosswalk end": 89
+    },
+    "with_name": 0,
+    "with_level": 0,
+    "with_replaced_by": 0,
+    "v1_node_count": null
+   },
+   "csf2": {
+    "kb": "CSF",
+    "type": {
+     "mitigation": 106
+    },
+    "elements": 106,
+    "status": {
+     "catalog not received": 106
+    },
+    "from": {
+     "crosswalk end": 106
+    },
+    "with_name": 0,
+    "with_level": 0,
+    "with_replaced_by": 0,
+    "v1_node_count": null
+   },
+   "cve": {
+    "kb": "CVE",
+    "type": {
+     "vulnerability": 2697
+    },
+    "elements": 2697,
+    "status": {
+     "catalog not received": 2690,
+     "not found": 7
+    },
+    "from": {
+     "crosswalk end": 2697
+    },
+    "with_name": 0,
+    "with_level": 0,
+    "with_replaced_by": 0,
+    "v1_node_count": null
+   },
+   "cwe": {
+    "kb": "CWE",
+    "type": {
+     "vulnerability": 985
+    },
+    "elements": 985,
+    "status": {
+     "current": 956,
+     "deprecated": 28,
+     "not found": 1
+    },
+    "from": {
+     "catalog": 984,
+     "crosswalk end": 1
+    },
+    "with_name": 984,
+    "with_level": 984,
+    "with_replaced_by": 0,
+    "with_Common_Consequences/Consequence/Scope": 954,
+    "v1_node_count": 956
+   },
+   "cwe_group": {
+    "kb": "CWE",
+    "type": {
+     "vulnerability": 431
+    },
+    "elements": 431,
+    "status": {
+     "current": 310,
+     "deprecated": 35,
+     "obsolete": 86
+    },
+    "from": {
+     "catalog": 431
+    },
+    "with_name": 431,
+    "with_level": 0,
+    "with_replaced_by": 0,
+    "v1_node_count": 396
+   },
+   "cwe_tax": {
+    "kb": "CWETAX",
+    "type": {
+     "mitigation": 297,
+     "vulnerability": 640
+    },
+    "elements": 937,
+    "status": {
+     "catalog not received": 937
+    },
+    "from": {
+     "crosswalk end": 937
+    },
+    "with_name": 0,
+    "with_level": 0,
+    "with_replaced_by": 0,
+    "v1_node_count": null
+   },
+   "cwe_view": {
+    "kb": "CWE",
+    "type": {
+     "vulnerability": 62
+    },
+    "elements": 62,
+    "status": {
+     "current": 46,
+     "deprecated": 4,
+     "obsolete": 12
+    },
+    "from": {
+     "catalog": 62
+    },
+    "with_name": 62,
+    "with_level": 0,
+    "with_replaced_by": 0,
+    "v1_node_count": 58
+   },
+   "d3f_agent": {
+    "kb": "D3FEND",
+    "type": {
+     "asset": 12,
+     "threat actor": 11
+    },
+    "elements": 23,
+    "status": {
+     "current": 23
+    },
+    "from": {
+     "catalog": 23
+    },
+    "with_name": 23,
+    "with_level": 0,
+    "with_replaced_by": 0,
+    "v1_node_count": 22
+   },
+   "d3f_art": {
+    "kb": "D3FEND",
+    "type": {
+     "asset": 982
+    },
+    "elements": 982,
+    "status": {
+     "current": 971,
+     "not found": 11
+    },
+    "from": {
+     "catalog": 971,
+     "crosswalk end": 11
+    },
+    "with_name": 971,
+    "with_level": 0,
+    "with_replaced_by": 0,
+    "v1_node_count": 922
+   },
+   "d3f_core_other": {
+    "kb": "D3FEND",
+    "type": {
+     "mitigation": 2
+    },
+    "elements": 2,
+    "status": {
+     "current": 2
+    },
+    "from": {
+     "catalog (D3FEND entry used by a link)": 2
+    },
+    "with_name": 2,
+    "with_level": 0,
+    "with_replaced_by": 0,
+    "v1_node_count": null
+   },
+   "d3f_event": {
+    "kb": "D3FEND",
+    "type": {
+     "asset": 305
+    },
+    "elements": 305,
+    "status": {
+     "current": 305
+    },
+    "from": {
+     "catalog": 305
+    },
+    "with_name": 305,
+    "with_level": 0,
+    "with_replaced_by": 0,
+    "v1_node_count": 305
+   },
+   "d3f_kb": {
+    "kb": "D3FEND",
+    "type": {
+     "mitigation": 409
+    },
+    "elements": 409,
+    "status": {
+     "current": 409
+    },
+    "from": {
+     "catalog": 409
+    },
+    "with_name": 408,
+    "with_level": 0,
+    "with_replaced_by": 0,
+    "v1_node_count": 12
+   },
+   "d3f_tactic": {
+    "kb": "D3FEND",
+    "type": {
+     "mitigation": 8
+    },
+    "elements": 8,
+    "status": {
+     "current": 8
+    },
+    "from": {
+     "catalog": 8
+    },
+    "with_name": 8,
+    "with_level": 0,
+    "with_replaced_by": 0,
+    "v1_node_count": 8
+   },
+   "d3f_tech": {
+    "kb": "D3FEND",
+    "type": {
+     "mitigation": 276
+    },
+    "elements": 276,
+    "status": {
+     "current": 273,
+     "not found": 3
+    },
+    "from": {
+     "catalog": 273,
+     "crosswalk end": 3
+    },
+    "with_name": 273,
+    "with_level": 0,
+    "with_replaced_by": 0,
+    "v1_node_count": 273
+   },
+   "emb_mit": {
+    "kb": "EMB3D",
+    "type": {
+     "mitigation": 89
+    },
+    "elements": 89,
+    "status": {
+     "current": 89
+    },
+    "from": {
+     "catalog": 89
+    },
+    "with_name": 89,
+    "with_level": 0,
+    "with_replaced_by": 0,
+    "v1_node_count": 89
+   },
+   "emb_prop": {
+    "kb": "EMB3D",
+    "type": {
+     "asset": 59
+    },
+    "elements": 59,
+    "status": {
+     "current": 59
+    },
+    "from": {
+     "catalog": 59
+    },
+    "with_name": 59,
+    "with_level": 59,
+    "with_replaced_by": 0,
+    "v1_node_count": 59
+   },
+   "emb_thr": {
+    "kb": "EMB3D",
+    "type": {
+     "vulnerability": 84
+    },
+    "elements": 84,
+    "status": {
+     "current": 81,
+     "not found": 3
+    },
+    "from": {
+     "catalog": 81,
+     "crosswalk end": 3
+    },
+    "with_name": 81,
+    "with_level": 0,
+    "with_replaced_by": 0,
+    "v1_node_count": 81
+   },
+   "estm_tactic": {
+    "kb": "ESTM",
+    "type": {
+     "TTP": 13
+    },
+    "elements": 13,
+    "status": {
+     "current": 13
+    },
+    "from": {
+     "catalog": 13
+    },
+    "with_name": 13,
+    "with_level": 0,
+    "with_replaced_by": 0,
+    "v1_node_count": null
+   },
+   "estm_tech": {
+    "kb": "ESTM",
+    "type": {
+     "TTP": 218
+    },
+    "elements": 218,
+    "status": {
+     "current": 213,
+     "deprecated": 5
+    },
+    "from": {
+     "catalog": 218
+    },
+    "with_name": 218,
+    "with_level": 0,
+    "with_replaced_by": 0,
+    "with_kill_chain_phases": 218,
+    "v1_node_count": null
+   },
+   "gnd_area": {
+    "kb": "AEROGND",
+    "type": {
+     "asset": 6
+    },
+    "elements": 6,
+    "status": {
+     "not stated": 6
+    },
+    "from": {
+     "catalog": 6
+    },
+    "with_name": 6,
+    "with_level": 0,
+    "with_replaced_by": 0,
+    "v1_node_count": 6
+   },
+   "gnd_did": {
+    "kb": "AEROGND",
+    "type": {
+     "mitigation": 78
+    },
+    "elements": 78,
+    "status": {
+     "not stated": 78
+    },
+    "from": {
+     "catalog": 78
+    },
+    "with_name": 78,
+    "with_level": 0,
+    "with_replaced_by": 0,
+    "v1_node_count": 78
+   },
+   "gnd_fg": {
+    "kb": "AEROGND",
+    "type": {
+     "asset": 30
+    },
+    "elements": 30,
+    "status": {
+     "not stated": 30
+    },
+    "from": {
+     "catalog": 30
+    },
+    "with_name": 30,
+    "with_level": 0,
+    "with_replaced_by": 0,
+    "v1_node_count": 30
+   },
+   "gnd_func": {
+    "kb": "AEROGND",
+    "type": {
+     "asset": 84
+    },
+    "elements": 84,
+    "status": {
+     "not stated": 84
+    },
+    "from": {
+     "catalog": 84
+    },
+    "with_name": 84,
+    "with_level": 0,
+    "with_replaced_by": 0,
+    "v1_node_count": 84
+   },
+   "iec62443": {
+    "kb": "IEC62443",
+    "type": {
+     "mitigation": 77
+    },
+    "elements": 77,
+    "status": {
+     "catalog not received": 77
+    },
+    "from": {
+     "crosswalk end": 77
+    },
+    "with_name": 0,
+    "with_level": 0,
+    "with_replaced_by": 0,
+    "v1_node_count": null
+   },
+   "iso27001": {
+    "kb": "ISO27001",
+    "type": {
+     "mitigation": 121
+    },
+    "elements": 121,
+    "status": {
+     "catalog not received": 121
+    },
+    "from": {
+     "crosswalk end": 121
+    },
+    "with_name": 0,
+    "with_level": 0,
+    "with_replaced_by": 0,
+    "v1_node_count": null
+   },
+   "nasa_bpg": {
+    "kb": "NASABPG",
+    "type": {
+     "mitigation": 14
+    },
+    "elements": 14,
+    "status": {
+     "catalog not received": 14
+    },
+    "from": {
+     "crosswalk end": 14
+    },
+    "with_name": 0,
+    "with_level": 0,
+    "with_replaced_by": 0,
+    "v1_node_count": null
+   },
+   "nist160_v1": {
+    "kb": "NIST160",
+    "type": {
+     "mitigation": 18
+    },
+    "elements": 18,
+    "status": {
+     "catalog not received": 18
+    },
+    "from": {
+     "crosswalk end": 18
+    },
+    "with_name": 0,
+    "with_level": 0,
+    "with_replaced_by": 0,
+    "v1_node_count": null
+   },
+   "nist160_v2": {
+    "kb": "NIST160",
+    "type": {
+     "mitigation": 25
+    },
+    "elements": 25,
+    "status": {
+     "catalog not received": 25
+    },
+    "from": {
+     "crosswalk end": 25
+    },
+    "with_name": 0,
+    "with_level": 0,
+    "with_replaced_by": 0,
+    "v1_node_count": null
+   },
+   "nist53": {
+    "kb": "NIST53",
+    "type": {
+     "mitigation": 836
+    },
+    "elements": 836,
+    "status": {
+     "catalog not received": 832,
+     "not found": 4
+    },
+    "from": {
+     "crosswalk end": 836
+    },
+    "with_name": 0,
+    "with_level": 0,
+    "with_replaced_by": 0,
+    "v1_node_count": null
+   },
+   "nist_mtc": {
+    "kb": "NISTMTC",
+    "type": {
+     "TTP": 73
+    },
+    "elements": 73,
+    "status": {
+     "catalog not received": 73
+    },
+    "from": {
+     "crosswalk end": 73
+    },
+    "with_name": 0,
+    "with_level": 0,
+    "with_replaced_by": 0,
+    "v1_node_count": null
+   },
+   "og0067_mitigation": {
+    "kb": "MITRE-OG0067",
+    "type": {
+     "mitigation": 10
+    },
+    "elements": 10,
+    "status": {
+     "current": 10
+    },
+    "from": {
+     "catalog": 10
+    },
+    "with_name": 10,
+    "with_level": 10,
+    "with_replaced_by": 0,
+    "v1_node_count": null
+   },
+   "sparta_baseline": {
+    "kb": "SPARTA",
+    "type": {
+     "mitigation": 2
+    },
+    "elements": 2,
+    "status": {
+     "not stated": 2
+    },
+    "from": {
+     "catalog": 2
+    },
+    "with_name": 2,
+    "with_level": 0,
+    "with_replaced_by": 0,
+    "v1_node_count": 2
+   },
+   "sparta_cm": {
+    "kb": "SPARTA",
+    "type": {
+     "mitigation": 90
+    },
+    "elements": 90,
+    "status": {
+     "current": 90
+    },
+    "from": {
+     "catalog": 90
+    },
+    "with_name": 90,
+    "with_level": 0,
+    "with_replaced_by": 0,
+    "v1_node_count": 90
+   },
+   "sparta_iob": {
+    "kb": "SPARTA",
+    "type": {
+     "mitigation": 191
+    },
+    "elements": 191,
+    "status": {
+     "current": 191
+    },
+    "from": {
+     "catalog": 191
+    },
+    "with_name": 191,
+    "with_level": 0,
+    "with_replaced_by": 0,
+    "v1_node_count": 191
+   },
+   "sparta_question": {
+    "kb": "SPARTA",
+    "type": {
+     "mitigation": 40
+    },
+    "elements": 40,
+    "status": {
+     "not stated": 40
+    },
+    "from": {
+     "catalog": 40
+    },
+    "with_name": 40,
+    "with_level": 0,
+    "with_replaced_by": 0,
+    "v1_node_count": 40
+   },
+   "sparta_req": {
+    "kb": "SPARTA",
+    "type": {
+     "mitigation": 551
+    },
+    "elements": 551,
+    "status": {
+     "current": 501,
+     "deprecated": 50
+    },
+    "from": {
+     "catalog": 551
+    },
+    "with_name": 551,
+    "with_level": 0,
+    "with_replaced_by": 0,
+    "v1_node_count": 551
+   },
+   "sparta_riskcat": {
+    "kb": "SPARTA",
+    "type": {
+     "mitigation": 8
+    },
+    "elements": 8,
+    "status": {
+     "not stated": 8
+    },
+    "from": {
+     "catalog": 8
+    },
+    "with_name": 8,
+    "with_level": 0,
+    "with_replaced_by": 0,
+    "v1_node_count": 8
+   },
+   "sparta_subsys": {
+    "kb": "SPARTA",
+    "type": {
+     "asset": 185
+    },
+    "elements": 185,
+    "status": {
+     "not stated": 185
+    },
+    "from": {
+     "catalog": 185
+    },
+    "with_name": 185,
+    "with_level": 0,
+    "with_replaced_by": 0,
+    "v1_node_count": 185
+   },
+   "sparta_tactic": {
+    "kb": "SPARTA",
+    "type": {
+     "TTP": 9
+    },
+    "elements": 9,
+    "status": {
+     "not stated": 9
+    },
+    "from": {
+     "catalog": 9
+    },
+    "with_name": 9,
+    "with_level": 0,
+    "with_replaced_by": 0,
+    "v1_node_count": 9
+   },
+   "sparta_tech": {
+    "kb": "SPARTA",
+    "type": {
+     "TTP": 226
+    },
+    "elements": 226,
+    "status": {
+     "current": 220,
+     "deprecated": 6
+    },
+    "from": {
+     "catalog": 226
+    },
+    "with_name": 226,
+    "with_level": 226,
+    "with_replaced_by": 0,
+    "with_kill_chain_phases": 226,
+    "v1_node_count": 226
+   },
+   "ss_mit": {
+    "kb": "SPACESHIELD",
+    "type": {
+     "mitigation": 86
+    },
+    "elements": 86,
+    "status": {
+     "current": 86
+    },
+    "from": {
+     "catalog": 86
+    },
+    "with_name": 86,
+    "with_level": 0,
+    "with_replaced_by": 0,
+    "v1_node_count": 86
+   },
+   "ss_tactic": {
+    "kb": "SPACESHIELD",
+    "type": {
+     "TTP": 14
+    },
+    "elements": 14,
+    "status": {
+     "current": 14
+    },
+    "from": {
+     "catalog": 14
+    },
+    "with_name": 14,
+    "with_level": 0,
+    "with_replaced_by": 0,
+    "v1_node_count": 14
+   },
+   "ss_tech": {
+    "kb": "SPACESHIELD",
+    "type": {
+     "TTP": 170
+    },
+    "elements": 170,
+    "status": {
+     "current": 168,
+     "not found": 2
+    },
+    "from": {
+     "catalog": 168,
+     "crosswalk end": 2
+    },
+    "with_name": 168,
+    "with_level": 168,
+    "with_replaced_by": 0,
+    "with_kill_chain_phases": 168,
+    "v1_node_count": 168
+   },
+   "uam_safeguard": {
+    "kb": "NASA-UAM",
+    "type": {
+     "mitigation": 4
+    },
+    "elements": 4,
+    "status": {
+     "current": 4
+    },
+    "from": {
+     "catalog": 4
+    },
+    "with_name": 4,
+    "with_level": 4,
+    "with_replaced_by": 0,
+    "v1_node_count": null
+   },
+   "uam_threat": {
+    "kb": "NASA-UAM",
+    "type": {
+     "TTP": 4
+    },
+    "elements": 4,
+    "status": {
+     "current": 4
+    },
+    "from": {
+     "catalog": 4
+    },
+    "with_name": 4,
+    "with_level": 4,
+    "with_replaced_by": 0,
+    "v1_node_count": null
+   }
+  }
+ },
+ "sha256": {
+  "element.tsv": "4ab8ec2fe6da5e3a936afdd5e9b3c23dbf24d205320b76b7fca4b898158261c8",
+  "element_value.tsv": "f24317f4f8b2dc7ac90b66f006ca297f80def6e4986fc4005d0f6e8397abd61b",
+  "link.tsv": "5fa00f0ae7f83bbad4449aef4891dc1ee0c0c038dbe825aaf6f646ed0af12023"
+ }
+}
