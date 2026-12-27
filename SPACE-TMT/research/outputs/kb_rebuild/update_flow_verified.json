@@ -2,7 +2,7 @@
   "role": "P.mission_operations_center.contact_conflict_resolution",
   "combined": {
     "previous": "base",
-    "revision": "514f3d5adaa899dfc2d33bafcd101182de5779c594cf7148d2ba9f1ae74e7113",
+    "revision": "61d2b4e2301f12d51218b186725e878f6189c21acd3ccfc35b230d7f35359c31",
     "installed": true,
     "difference": {
       "stencils": {
@@ -66,8 +66,8 @@
     },
     "counts": {
       "stencils": 212,
-      "threats": 320,
-      "branches": 1009
+      "threats": 327,
+      "branches": 1011
     }
   },
   "interrupted_install_rolled_back": true,
@@ -76,8 +76,8 @@
     "AUDIT#1: action and definition disagree (d3f:modifies)"
   ],
   "withdraw_action": {
-    "previous": "514f3d5adaa899dfc2d33bafcd101182de5779c594cf7148d2ba9f1ae74e7113",
-    "revision": "69b752ac85bf04a264bff2f3dea7e3a997320cd312b138f49409f0ea3b17b7ed",
+    "previous": "61d2b4e2301f12d51218b186725e878f6189c21acd3ccfc35b230d7f35359c31",
+    "revision": "93845b8dbb8a0da24dc0a66cb19477f9ae1b079ea5f38cbbe12a15b29d23d594",
     "installed": true,
     "difference": {
       "stencils": {
@@ -115,13 +115,13 @@
     },
     "counts": {
       "stencils": 212,
-      "threats": 320,
-      "branches": 1008
+      "threats": 327,
+      "branches": 1010
     }
   },
   "restore_revision": {
-    "previous": "69b752ac85bf04a264bff2f3dea7e3a997320cd312b138f49409f0ea3b17b7ed",
-    "revision": "514f3d5adaa899dfc2d33bafcd101182de5779c594cf7148d2ba9f1ae74e7113",
+    "previous": "93845b8dbb8a0da24dc0a66cb19477f9ae1b079ea5f38cbbe12a15b29d23d594",
+    "revision": "61d2b4e2301f12d51218b186725e878f6189c21acd3ccfc35b230d7f35359c31",
     "installed": true,
     "difference": {
       "stencils": {
@@ -159,13 +159,13 @@
     },
     "counts": {
       "stencils": 212,
-      "threats": 320,
-      "branches": 1009
+      "threats": 327,
+      "branches": 1011
     }
   },
   "retire_and_unlink": {
-    "previous": "514f3d5adaa899dfc2d33bafcd101182de5779c594cf7148d2ba9f1ae74e7113",
-    "revision": "f7d8b0cf167b6a17dd0e83f2c8e26e1f478f4a64e56ccd26b6fb3fecfd391e39",
+    "previous": "61d2b4e2301f12d51218b186725e878f6189c21acd3ccfc35b230d7f35359c31",
+    "revision": "4bd28360be62d9cb43773fbeeb3729626474788564b6891eeecacac7e145c49c",
     "installed": true,
     "difference": {
       "stencils": {
@@ -229,12 +229,12 @@
     "aliases": {},
     "counts": {
       "stencils": 210,
-      "threats": 320,
-      "branches": 1007
+      "threats": 327,
+      "branches": 1009
     }
   },
   "restore_base": {
-    "previous": "f7d8b0cf167b6a17dd0e83f2c8e26e1f478f4a64e56ccd26b6fb3fecfd391e39",
+    "previous": "4bd28360be62d9cb43773fbeeb3729626474788564b6891eeecacac7e145c49c",
     "revision": "base",
     "installed": true,
     "difference": {
@@ -271,8 +271,8 @@
     "aliases": {},
     "counts": {
       "stencils": 210,
-      "threats": 320,
-      "branches": 1008
+      "threats": 327,
+      "branches": 1010
     }
   },
   "byte_identical_restore": true,
@@ -281,9 +281,9 @@
     "web/object_name_index.json": "123bc5bca78585e75d230eda58e7ce9f32ca96441bea9579f44ebbdcf9fbb75f",
     "resources/model_skeleton.xml": "aebf309c3e85dd294c72c7e371a9629b3dcab9e611a4f8f39e675edf4b28f440",
     "web/SPACE_CURRENT.tb7": "d2f07286a5de8ce6030c7d91e679a82298f2906e78f4a61f84a5b26b17a08070",
-    "web/kb/threat_catalog.json": "fba274a10a1e997a12890817cb583f8fd81c43d8693950861ff4070970ed8343",
+    "web/kb/threat_catalog.json": "aa680491b673331fd263420d3dfea60163518ea7830b89e34321cc4767c85657",
     "web/kb/catalog.json": "cb00a56afcafc5cb6ad4c2e9cba54d906c8d8304b2946a064420d236d2191644",
-    "web/kb/object_map.json": "060963ce5fa0aee6c9f2497cf6d05a8a0fd426b9e86395ea4a3d796be49eec85",
-    "build.json": "e0580b17a430726732ee28fdaba16f09a337e24c835d6f255102a7bc1523ad2e"
+    "web/kb/object_map.json": "622d0d5473ce13fb93fd39c87a47da14f0d486f322fe1aeaaf6829378721168f",
+    "build.json": "e928d3a4e2dd682ab390f1ac284302c6b6bfbc234f30f6518e9f9f671e916a0d"
   }
 }

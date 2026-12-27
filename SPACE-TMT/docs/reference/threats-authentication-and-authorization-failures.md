@@ -188,6 +188,8 @@ An attacker may use the functions of API credential and token management without
 
 **Paths from its system, for flows that enter from outside** · [Unauthorized use of ground station service](threats-authentication-and-authorization-failures.md#unauthorized-use-of-ground-station-service)
 
+**Paths from the software that it runs, for attacks that arrive in the input** · [Unauthorized use of application execution](threats-authentication-and-authorization-failures.md#unauthorized-use-of-application-execution)
+
 <a id="unauthorized-use-of-access-enforcement"></a>
 
 ### Unauthorized use of access enforcement
@@ -204,6 +206,8 @@ An attacker may use the functions of access enforcement without the required per
 
 **Paths from its system, for flows that enter from outside** · [Unauthorized use of launch integration &amp; operations](threats-authentication-and-authorization-failures.md#unauthorized-use-of-launch-integration-operations), [Unauthorized use of mission operations center](threats-authentication-and-authorization-failures.md#unauthorized-use-of-mission-operations-center)
 
+**Paths from the software that it runs, for attacks that arrive in the input** · [Unauthorized use of application execution](threats-authentication-and-authorization-failures.md#unauthorized-use-of-application-execution)
+
 <a id="unauthorized-use-of-access-management"></a>
 
 ### Unauthorized use of access management
@@ -214,6 +218,8 @@ An attacker may use the functions of access management without the required perm
 
 
 **Paths from its functions or kinds** · [Unauthorized use of authorization](threats-authentication-and-authorization-failures.md#unauthorized-use-of-authorization), [Unauthorized use of privilege management](threats-authentication-and-authorization-failures.md#unauthorized-use-of-privilege-management), [Unauthorized use of access enforcement](threats-authentication-and-authorization-failures.md#unauthorized-use-of-access-enforcement), [Unauthorized use of authentication](threats-authentication-and-authorization-failures.md#unauthorized-use-of-authentication)
+
+**Paths from the parts that it contains** · [Unauthorized use of computing](threats-authentication-and-authorization-failures.md#unauthorized-use-of-computing), [Unauthorized use of application execution](threats-authentication-and-authorization-failures.md#unauthorized-use-of-application-execution), [Unauthorized use of operating system services](threats-authentication-and-authorization-failures.md#unauthorized-use-of-operating-system-services), [Unauthorized use of operator interface](threats-authentication-and-authorization-failures.md#unauthorized-use-of-operator-interface), [Unauthorized use of timekeeping](threats-authentication-and-authorization-failures.md#unauthorized-use-of-timekeeping), [Unauthorized use of networking](threats-authentication-and-authorization-failures.md#unauthorized-use-of-networking)
 
 <a id="unauthorized-use-of-antenna-coupling"></a>
 
@@ -252,6 +258,8 @@ An attacker may use the functions of application execution without the required 
 
 **Paths from its system, for flows that enter from outside** · [Unauthorized use of computing](threats-authentication-and-authorization-failures.md#unauthorized-use-of-computing)
 
+**Also applies to** · [Active Defense Execution](stencils-process.md#p-ground-security-operations-center-active-defense-execution), [Adversary Deception Techniques](stencils-process.md#p-ground-security-operations-center-adversary-deception-techniques), [Anomaly Detection and Trend Analysis](stencils-process.md#p-mission-operations-center-anomaly-detection-and-trend-analysis), [Approach guidance](stencils-process.md#p-docking-approach-guidance), [Asset Resource Modeling](stencils-process.md#p-mission-operations-center-asset-resource-modeling), [Asset and Threat Telemetry Aggregation](stencils-process.md#p-ground-security-operations-center-asset-and-threat-telemetry-aggregation), [Asset inventory](stencils-process.md#p-computing-asset-inventory), [Attitude control](stencils-process.md#p-attitude-determination-and-control-attitude-control), [Attitude determination](stencils-process.md#p-attitude-determination-and-control-attitude-determination), [Audit Logging &amp; Centralized Log Management](stencils-process.md#p-mission-operations-center-audit-logging-centralized-log-management), [Auto-tracking](stencils-process.md#p-ground-station-auto-tracking), [Autonomous Recovery](stencils-process.md#p-command-and-data-handling-autonomous-recovery), [Boot loading](stencils-process.md#p-computing-boot-loading), [Bootstrapping protocols](stencils-process.md#p-networking-bootstrapping-protocols), [Command &amp; Telemetry Dictionary Management](stencils-process.md#p-mission-operations-center-command-telemetry-dictionary-management), [Command Execution](stencils-process.md#p-command-and-data-handling-command-execution), [Command History Logging and Playback](stencils-process.md#p-mission-operations-center-command-history-logging-and-playback), [Command Sequencing](stencils-process.md#p-mission-operations-center-command-sequencing), [Command Uplink Gateway](stencils-process.md#p-ground-station-as-a-service-command-uplink-gateway), [Control law execution](stencils-process.md#p-industrial-control-control-logic), [Cybersecurity Operations](stencils-process.md#p-launch-integration-operations-cybersecurity-operations), [DHCP Service](stencils-process.md#p-computing-dhcp-service), [Data Analysis](stencils-process.md#p-launch-integration-operations-data-analysis), [Data Distribution Services](stencils-process.md#p-mission-operations-center-data-distribution-services), [Data Mux / Demux](stencils-process.md#p-ground-station-data-mux-demux), [Data acquisition](stencils-process.md#p-sensors-and-actuators-data-acquisition), [Database Service](stencils-process.md#p-computing-database-service), [Diagnostic Algorithms](stencils-process.md#p-command-and-data-handling-diagnostic-algorithms), [Directory Service](stencils-process.md#p-computing-directory-service), [Encryption and decryption](stencils-process.md#p-cryptographic-processing-encryption), [Ephemeris Management](stencils-process.md#p-mission-operations-center-ephemeris-management), [Error Handling](stencils-process.md#p-command-and-data-handling-error-handling), [Event Logging](stencils-process.md#p-command-and-data-handling-event-logging), [File Share Service](stencils-process.md#p-computing-file-share-service), [Flight System Safety](stencils-process.md#p-launch-integration-operations-flight-system-safety), [Flight software execution](stencils-process.md#p-computing-flight-software-execution), [Ground payload commanding](stencils-process.md#p-mission-operations-center-payload-command-and-control), [Infrastructure as Code / Platform as Code](stencils-process.md#p-mission-operations-center-infrastructure-as-code-platform-as-code), [Integrity Check](stencils-process.md#p-cryptographic-processing-integrity-check), [Interactive commanding](stencils-process.md#p-mission-operations-center-real-time-commanding-interface), [Intrusion detection](stencils-process.md#p-shared-intrusion-detection), [Launch Visualization](stencils-process.md#p-launch-integration-operations-launch-visualization), [Launch control](stencils-process.md#p-launch-integration-operations-launch-control), [Mail Service](stencils-process.md#p-computing-mail-service), [Mail relay](stencils-process.md#p-networking-mail-relay), [Malware and Artifact Analysis](stencils-process.md#p-ground-security-operations-center-malware-and-artifact-analysis), [Maneuver execution](stencils-process.md#p-propulsion-maneuver-execution), [Mission Data Processing](stencils-process.md#p-mission-operations-center-mission-data-processing), [Network reporting](stencils-process.md#p-networking-network-reporting), [Onboard data processing](stencils-process.md#p-command-and-data-handling-data-processing), [One-way forwarding](stencils-process.md#p-networking-one-way-forwarding), [Operator Console Management](stencils-process.md#p-mission-operations-center-operator-console-management), [Orbit Determination](stencils-process.md#p-mission-operations-center-orbit-determination), [Orbit Propagation/Pass Predictions](stencils-process.md#p-mission-operations-center-orbit-propagation-pass-predictions), [Payload data handling](stencils-process.md#p-payload-payload-data-handling), [Payload telemetry and command link](stencils-process.md#p-payload-payload-telemetry-tracking-and-command), [Perimeter enforcement](stencils-process.md#p-networking-perimeter-enforcement), [Planning](stencils-process.md#p-mission-operations-center-planning), [Position Determination](stencils-process.md#p-attitude-determination-and-control-position-determination), [Power management](stencils-process.md#p-electrical-power-power-management), [Power monitoring](stencils-process.md#p-electrical-power-power-monitoring), [Protocol handling](stencils-process.md#p-command-and-data-handling-protocol-handling), [Protocol stack management](stencils-process.md#p-networking-protocol-stack-management), [Ranging / Doppler Measure](stencils-process.md#p-ground-station-ranging-doppler-measure), [Rate Checkers](stencils-process.md#p-mission-operations-center-rate-checkers), [Redundancy Analysis](stencils-process.md#p-command-and-data-handling-redundancy-analysis), [Resource Estimation/Modeling and Allocation](stencils-process.md#p-mission-operations-center-resource-estimation-modeling-and-allocation), [Routing and traffic integrity](stencils-process.md#p-networking-routing-and-traffic-integrity), [Scheduling](stencils-process.md#p-mission-operations-center-scheduling), [Secure Boot and Firmware Verification](stencils-process.md#p-cryptographic-processing-secure-boot-and-firmware-verification), [Secure Configuration Management](stencils-process.md#p-mission-operations-center-secure-configuration-management), [Secure Key Exchange/Key Management](stencils-process.md#p-cryptographic-processing-secure-key-exchange-key-management), [Security event collection](stencils-process.md#p-computing-security-monitoring), [Sensor Data Analytics](stencils-process.md#p-command-and-data-handling-sensor-data-analytics), [Sensor Fusion](stencils-process.md#p-attitude-determination-and-control-sensor-fusion), [Software Monitoring](stencils-process.md#p-command-and-data-handling-software-monitoring), [Spacecraft Performance Monitoring](stencils-process.md#p-mission-operations-center-spacecraft-performance-monitoring), [Task scheduling](stencils-process.md#p-computing-task-scheduling), [Telemetry Downlink Gateway](stencils-process.md#p-ground-station-as-a-service-telemetry-downlink-gateway), [Telemetry Ingestion and Decoding](stencils-process.md#p-mission-operations-center-telemetry-ingestion-and-decoding), [Telemetry Trending and Visualization](stencils-process.md#p-mission-operations-center-telemetry-trending-and-visualization), [Telemetry and Commanding Relay](stencils-process.md#p-launch-integration-operations-telemetry-and-commanding-relay), [Telemetry collection](stencils-process.md#p-shared-telemetry-collection), [Test Management](stencils-process.md#p-launch-integration-operations-test-management), [Threat Intelligence Correlation](stencils-process.md#p-ground-security-operations-center-threat-intelligence-correlation), [Time Synchronization Services](stencils-process.md#p-mission-operations-center-time-synchronization-services), [Time distribution management](stencils-process.md#p-networking-time-distribution-management), [Vehicle health monitoring](stencils-process.md#p-command-and-data-handling-health-monitoring-health-and-safety), [Vulnerability Risk Management](stencils-process.md#p-ground-security-operations-center-vulnerability-risk-management)
+
 <a id="unauthorized-use-of-authentication"></a>
 
 ### Unauthorized use of authentication
@@ -268,7 +276,7 @@ An attacker may use the functions of authentication without the required permiss
 | target | Any instance | <code>attempt_limiting</code> | <code>ATTACK:T1110</code> → <code>D3FEND:AuthenticationService</code> (source text)<br><code>ATTACK:T1110.004</code> → <code>D3FEND:AuthenticationService</code> (source text)<br><code>CAPEC:CAPEC-112</code> → <code>D3FEND:AuthenticationService</code> (source text)<br><code>CAPEC:CAPEC-21</code> → <code>D3FEND:AuthenticationService</code> (source text)<br><code>CAPEC:CAPEC-49</code> → <code>D3FEND:AuthenticationService</code> (source text)<br><code>CAPEC:CAPEC-560</code> → <code>D3FEND:AuthenticationService</code> (source text)<br><code>CAPEC:CAPEC-561</code> → <code>D3FEND:AuthenticationService</code> (common object)<br><code>CAPEC:CAPEC-565</code> → <code>D3FEND:AuthenticationService</code> (source text)<br><code>CAPEC:CAPEC-600</code> → <code>D3FEND:AuthenticationService</code> (source text)<br><code>CAPEC:CAPEC-653</code> → <code>D3FEND:AuthenticationService</code> (source text)<br><code>CAPEC:CAPEC-70</code> → <code>D3FEND:AuthenticationService</code> (source text)<br><code>ESTM:EST000108</code> → <code>D3FEND:AuthenticationService</code> (source text)<br><code>SPACESHIELD:T2038.001</code> → <code>D3FEND:AuthenticationService</code> (source text) |
 | target | Any instance | — | <code>AERO:SV-AC-1</code> → <code>D3FEND:AuthenticationService</code> (source text)<br><code>ATTACK:T0859</code> → <code>D3FEND:AuthenticationService</code> (source text)<br><code>ATTACK:T1078</code> → <code>D3FEND:AuthenticationService</code> (source text)<br><code>ATTACK:T1078.001</code> → <code>D3FEND:AuthenticationService</code> (source text)<br><code>ATTACK:T1078.002</code> → <code>D3FEND:AuthenticationService</code> (source text)<br><code>ATTACK:T1078.003</code> → <code>D3FEND:AuthenticationService</code> (source text)<br><code>ATTACK:T1078.004</code> → <code>D3FEND:AuthenticationService</code> (source text)<br><code>ATTACK:T1461</code> → <code>D3FEND:AuthenticationService</code> (source text)<br><code>ATTACK:T1550</code> → <code>D3FEND:AuthenticationService</code> (published relation)<br><code>ATTACK:T1550.001</code> → <code>D3FEND:AuthenticationService</code> (source text)<br><code>ATTACK:T1550.002</code> → <code>D3FEND:AuthenticationService</code> (common object)<br><code>ATTACK:T1550.003</code> → <code>D3FEND:AuthenticationService</code> (source text)<br><code>ATTACK:T1550.004</code> → <code>D3FEND:AuthenticationService</code> (published relation)<br><code>ATTACK:T1676</code> → <code>D3FEND:AuthenticationService</code> (source text)<br><code>ATTACK:T1694.002</code> → <code>D3FEND:AuthenticationService</code> (source text)<br><code>ATTACK:T1696</code> → <code>D3FEND:AuthenticationService</code> (source text)<br><code>ATTACK:T1696.001</code> → <code>D3FEND:AuthenticationService</code> (common object)<br><code>ATTACK:T1696.002</code> → <code>D3FEND:AuthenticationService</code> (common object)<br><code>CAPEC:CAPEC-114</code> → <code>D3FEND:AuthenticationService</code> (source text)<br><code>CAPEC:CAPEC-115</code> → <code>D3FEND:AuthenticationService</code> (source text)<br><code>CAPEC:CAPEC-16</code> → <code>D3FEND:AuthenticationService</code> (source text)<br><code>CAPEC:CAPEC-390</code> → <code>D3FEND:AuthenticationService</code> (source text)<br><code>CAPEC:CAPEC-391</code> → <code>D3FEND:AuthenticationService</code> (common object)<br><code>CAPEC:CAPEC-395</code> → <code>D3FEND:AuthenticationService</code> (common object)<br><code>CAPEC:CAPEC-50</code> → <code>D3FEND:AuthenticationService</code> (source text)<br><code>CAPEC:CAPEC-555</code> → <code>D3FEND:AuthenticationService</code> (source text)<br><code>CAPEC:CAPEC-60</code> → <code>D3FEND:AuthenticationService</code> (source text)<br><code>CAPEC:CAPEC-644</code> → <code>D3FEND:AuthenticationService</code> (common object)<br><code>CAPEC:CAPEC-652</code> → <code>D3FEND:AuthenticationService</code> (source text)<br><code>CAPEC:CAPEC-90</code> → <code>D3FEND:AuthenticationService</code> (common object)<br><code>ESTM:EST000006</code> → <code>D3FEND:AuthenticationService</code> (source text)<br><code>ESTM:EST000054</code> → <code>D3FEND:AuthenticationService</code> (source text)<br><code>ESTM:EST000139</code> → <code>D3FEND:AuthenticationService</code> (source text)<br><code>SPACESHIELD:T2009</code> → <code>D3FEND:AuthenticationService</code> (source text)<br><code>SPACESHIELD:T2038</code> → <code>D3FEND:AuthenticationService</code> (source text)<br><code>SPARTA:DE-0011</code> → <code>D3FEND:AuthenticationService</code> (source text)<br><code>SPARTA:LM-0007</code> → <code>D3FEND:AuthenticationService</code> (source text)<br><code>SPARTA:PER-0005</code> → <code>D3FEND:AuthenticationService</code> (source text) |
 
-**Also applies to** · [Cryptographic processing](stencils-process.md#p-cryptographic-processing)
+**Paths from the software that it runs, for attacks that arrive in the input** · [Unauthorized use of application execution](threats-authentication-and-authorization-failures.md#unauthorized-use-of-application-execution)
 
 <a id="unauthorized-use-of-authorization"></a>
 
@@ -281,6 +289,8 @@ An attacker may use the functions of authorization without the required permissi
 | Affected role | Conditions | Protections | Source TTP → affected asset |
 |---|---|---|---|
 | target | Any instance | — | <code>ATTACK:T1671</code> → <code>D3FEND:AuthorizationService</code> (source text) |
+
+**Paths from the software that it runs, for attacks that arrive in the input** · [Unauthorized use of application execution](threats-authentication-and-authorization-failures.md#unauthorized-use-of-application-execution)
 
 <a id="unauthorized-use-of-autonomous-command-processing"></a>
 
@@ -295,6 +305,8 @@ An attacker may use the functions of autonomous command processing without the r
 | target | satellite element | — | <code>AERO:SV-IT-5</code> → <code>SPARTA:SD-0.0_1.0_1.0_10.0</code> (source text) |
 
 **Paths from its system, for flows that enter from outside** · [Unauthorized use of command and data handling](threats-authentication-and-authorization-failures.md#unauthorized-use-of-command-and-data-handling)
+
+**Paths from the software that it runs, for attacks that arrive in the input** · [Unauthorized use of application execution](threats-authentication-and-authorization-failures.md#unauthorized-use-of-application-execution)
 
 <a id="unauthorized-use-of-capture-and-latching"></a>
 
@@ -326,6 +338,8 @@ An attacker may use the functions of command acceptance without the required per
 
 **Paths from its system, for flows that enter from outside** · [Unauthorized use of command and data handling](threats-authentication-and-authorization-failures.md#unauthorized-use-of-command-and-data-handling), [Unauthorized use of payload](threats-authentication-and-authorization-failures.md#unauthorized-use-of-payload)
 
+**Paths from the software that it runs, for attacks that arrive in the input** · [Unauthorized use of application execution](threats-authentication-and-authorization-failures.md#unauthorized-use-of-application-execution)
+
 <a id="unauthorized-use-of-command-and-data-handling"></a>
 
 ### Unauthorized use of command and data handling
@@ -341,6 +355,8 @@ An attacker may use the functions of command and data handling without the requi
 
 **Paths from its functions or kinds** · [Unauthorized use of command acceptance](threats-authentication-and-authorization-failures.md#unauthorized-use-of-command-acceptance), [Unauthorized use of safe mode](threats-authentication-and-authorization-failures.md#unauthorized-use-of-safe-mode), [Unauthorized use of secure Over-the-Air update](threats-authentication-and-authorization-failures.md#unauthorized-use-of-secure-over-the-air-update), [Unauthorized use of autonomous command processing](threats-authentication-and-authorization-failures.md#unauthorized-use-of-autonomous-command-processing), [Unauthorized use of fault detection and recovery](threats-authentication-and-authorization-failures.md#unauthorized-use-of-fault-detection-and-recovery), [Unauthorized use of timekeeping](threats-authentication-and-authorization-failures.md#unauthorized-use-of-timekeeping)
 
+**Paths from the parts that it contains** · [Unauthorized use of computing](threats-authentication-and-authorization-failures.md#unauthorized-use-of-computing), [Unauthorized use of application execution](threats-authentication-and-authorization-failures.md#unauthorized-use-of-application-execution), [Unauthorized use of operating system services](threats-authentication-and-authorization-failures.md#unauthorized-use-of-operating-system-services), [Unauthorized use of operator interface](threats-authentication-and-authorization-failures.md#unauthorized-use-of-operator-interface), [Unauthorized use of antenna coupling](threats-authentication-and-authorization-failures.md#unauthorized-use-of-antenna-coupling), [Unauthorized use of transmission and reception](threats-authentication-and-authorization-failures.md#unauthorized-use-of-transmission-and-reception), [Unauthorized use of networking](threats-authentication-and-authorization-failures.md#unauthorized-use-of-networking), [Unauthorized use of authorization](threats-authentication-and-authorization-failures.md#unauthorized-use-of-authorization), [Unauthorized use of privilege management](threats-authentication-and-authorization-failures.md#unauthorized-use-of-privilege-management), [Unauthorized use of access enforcement](threats-authentication-and-authorization-failures.md#unauthorized-use-of-access-enforcement), [Unauthorized use of authentication](threats-authentication-and-authorization-failures.md#unauthorized-use-of-authentication)
+
 **Also applies to** · [Autonomous Recovery](stencils-process.md#p-command-and-data-handling-autonomous-recovery), [Command Execution](stencils-process.md#p-command-and-data-handling-command-execution), [Diagnostic Algorithms](stencils-process.md#p-command-and-data-handling-diagnostic-algorithms), [Error Handling](stencils-process.md#p-command-and-data-handling-error-handling), [Event Logging](stencils-process.md#p-command-and-data-handling-event-logging), [Intrusion detection](stencils-process.md#p-shared-intrusion-detection), [Onboard data processing](stencils-process.md#p-command-and-data-handling-data-processing), [Protocol handling](stencils-process.md#p-command-and-data-handling-protocol-handling), [Redundancy Analysis](stencils-process.md#p-command-and-data-handling-redundancy-analysis), [Sensor Data Analytics](stencils-process.md#p-command-and-data-handling-sensor-data-analytics), [Software Monitoring](stencils-process.md#p-command-and-data-handling-software-monitoring), [Telemetry collection](stencils-process.md#p-shared-telemetry-collection), [Vehicle health monitoring](stencils-process.md#p-command-and-data-handling-health-monitoring-health-and-safety)
 
 <a id="unauthorized-use-of-communications"></a>
@@ -353,6 +369,8 @@ An attacker may use the functions of communications without the required permiss
 
 
 **Paths from its functions or kinds** · [Unauthorized use of antenna coupling](threats-authentication-and-authorization-failures.md#unauthorized-use-of-antenna-coupling), [Unauthorized use of transmission and reception](threats-authentication-and-authorization-failures.md#unauthorized-use-of-transmission-and-reception)
+
+**Paths from the parts that it contains** · [Unauthorized use of computing](threats-authentication-and-authorization-failures.md#unauthorized-use-of-computing), [Unauthorized use of application execution](threats-authentication-and-authorization-failures.md#unauthorized-use-of-application-execution), [Unauthorized use of operating system services](threats-authentication-and-authorization-failures.md#unauthorized-use-of-operating-system-services), [Unauthorized use of operator interface](threats-authentication-and-authorization-failures.md#unauthorized-use-of-operator-interface), [Unauthorized use of timekeeping](threats-authentication-and-authorization-failures.md#unauthorized-use-of-timekeeping), [Unauthorized use of networking](threats-authentication-and-authorization-failures.md#unauthorized-use-of-networking), [Unauthorized use of authentication](threats-authentication-and-authorization-failures.md#unauthorized-use-of-authentication), [Unauthorized use of command acceptance](threats-authentication-and-authorization-failures.md#unauthorized-use-of-command-acceptance)
 
 <a id="unauthorized-use-of-computing"></a>
 
@@ -376,6 +394,7 @@ An attacker may use the functions of computing without the required permission.
 | target | <code>compute_role = workstation</code><br><code>boundary = True</code><br><code>crossing = in</code> | — | <code>ATTACK:T0883</code> → <code>ATTACK:A0001</code> (published relation) |
 | target | <code>compute_role = workstation</code> | <code>privilege_enforcement</code> | <code>ATTACK:T0860</code> → <code>ATTACK:A0001</code> (published relation)<br><code>ATTACK:T1701</code> → <code>ATTACK:A0001</code> (published relation)<br><code>ATTACK:T1701.001</code> → <code>ATTACK:A0001</code> (published relation)<br><code>ATTACK:T1701.002</code> → <code>ATTACK:A0001</code> (published relation)<br><code>ATTACK:T1701.003</code> → <code>ATTACK:A0001</code> (published relation)<br><code>ATTACK:T1701.005</code> → <code>ATTACK:A0001</code> (published relation) |
 | target | <code>compute_role = workstation</code> | — | <code>ATTACK:T0884</code> → <code>ATTACK:A0001</code> (published relation)<br><code>ATTACK:T1694</code> → <code>ATTACK:A0001</code> (published relation)<br><code>ATTACK:T1694.001</code> → <code>ATTACK:A0001</code> (published relation)<br><code>ATTACK:T1701.004</code> → <code>ATTACK:A0001</code> (published relation)<br><code>ATTACK:T1701.006</code> → <code>ATTACK:A0001</code> (published relation)<br><code>ESTM:EST000012</code> → <code>ATTACK:A0001</code> (source text) |
+| target | <code>deployment = vehicle</code><br>satellite element | <code>privilege_enforcement</code> | <code>SPARTA:IA-0006</code> → <code>SPARTA:SD-0.0_1.0_1.0_1.0</code> (source text) |
 | target | <code>form_factor = mobile_phone</code> | — | <code>ATTACK:T1616</code> → <code>D3FEND:MobilePhone</code> (source text)<br><code>NISTMTC:APP-41</code> → <code>D3FEND:MobilePhone</code> (common object)<br><code>NISTMTC:CEL-18</code> → <code>D3FEND:MobilePhone</code> (common object)<br><code>NISTMTC:CEL-36</code> → <code>D3FEND:MobilePhone</code> (common object)<br><code>NISTMTC:CEL-42</code> → <code>D3FEND:MobilePhone</code> (common object) |
 | target | <code>boundary = True</code><br><code>crossing = in</code> | — | <code>ESTM:EST000013</code> → <code>D3FEND:ComputerPlatform</code> (source text) |
 | target | Any instance | <code>privilege_enforcement</code> | <code>CAPEC:CAPEC-681</code> → <code>D3FEND:HardwareDevice</code> (source text)<br><code>CAPEC:CAPEC-702</code> → <code>D3FEND:HardwareDevice</code> (source text) |
@@ -383,7 +402,22 @@ An attacker may use the functions of computing without the required permission.
 
 **Paths from its functions or kinds** · [Unauthorized use of application execution](threats-authentication-and-authorization-failures.md#unauthorized-use-of-application-execution), [Unauthorized use of operating system services](threats-authentication-and-authorization-failures.md#unauthorized-use-of-operating-system-services), [Unauthorized use of operator interface](threats-authentication-and-authorization-failures.md#unauthorized-use-of-operator-interface), [Unauthorized use of timekeeping](threats-authentication-and-authorization-failures.md#unauthorized-use-of-timekeeping)
 
+**Paths from the parts that it contains** · [Unauthorized use of networking](threats-authentication-and-authorization-failures.md#unauthorized-use-of-networking), [Unauthorized use of authorization](threats-authentication-and-authorization-failures.md#unauthorized-use-of-authorization), [Unauthorized use of privilege management](threats-authentication-and-authorization-failures.md#unauthorized-use-of-privilege-management), [Unauthorized use of access enforcement](threats-authentication-and-authorization-failures.md#unauthorized-use-of-access-enforcement), [Unauthorized use of authentication](threats-authentication-and-authorization-failures.md#unauthorized-use-of-authentication)
+
 **Also applies to** · [Asset inventory](stencils-process.md#p-computing-asset-inventory), [Boot loading](stencils-process.md#p-computing-boot-loading), [DHCP Service](stencils-process.md#p-computing-dhcp-service), [Database Service](stencils-process.md#p-computing-database-service), [Directory Service](stencils-process.md#p-computing-directory-service), [File Share Service](stencils-process.md#p-computing-file-share-service), [Flight software execution](stencils-process.md#p-computing-flight-software-execution), [Intrusion detection](stencils-process.md#p-shared-intrusion-detection), [Mail Service](stencils-process.md#p-computing-mail-service), [Security event collection](stencils-process.md#p-computing-security-monitoring), [Task scheduling](stencils-process.md#p-computing-task-scheduling)
+
+<a id="unauthorized-use-of-cryptographic-processing"></a>
+
+### Unauthorized use of cryptographic processing
+
+An attacker may use the functions of cryptographic processing without the required permission.
+
+**Stencil** · [Cryptographic processing](stencils-process.md#p-cryptographic-processing)
+
+
+**Paths from its functions or kinds** · [Unauthorized use of authentication](threats-authentication-and-authorization-failures.md#unauthorized-use-of-authentication)
+
+**Paths from the parts that it contains** · [Unauthorized use of computing](threats-authentication-and-authorization-failures.md#unauthorized-use-of-computing), [Unauthorized use of application execution](threats-authentication-and-authorization-failures.md#unauthorized-use-of-application-execution), [Unauthorized use of operating system services](threats-authentication-and-authorization-failures.md#unauthorized-use-of-operating-system-services), [Unauthorized use of operator interface](threats-authentication-and-authorization-failures.md#unauthorized-use-of-operator-interface), [Unauthorized use of timekeeping](threats-authentication-and-authorization-failures.md#unauthorized-use-of-timekeeping)
 
 <a id="unauthorized-use-of-docking"></a>
 
@@ -415,6 +449,8 @@ An attacker may use the functions of enterprise it integration without the requi
 
 **Paths from its system, for flows that enter from outside** · [Unauthorized use of networking](threats-authentication-and-authorization-failures.md#unauthorized-use-of-networking)
 
+**Paths from the software that it runs, for attacks that arrive in the input** · [Unauthorized use of application execution](threats-authentication-and-authorization-failures.md#unauthorized-use-of-application-execution)
+
 <a id="unauthorized-use-of-fault-detection-and-recovery"></a>
 
 ### Unauthorized use of fault detection and recovery
@@ -428,6 +464,8 @@ An attacker may use the functions of fault detection and recovery without the re
 | target | <code>deployment = vehicle</code> if stated<br>satellite element | — | <code>AERO:SV-AV-5</code> → <code>SPARTA:SD-0.0_1.0_1.0_7.0</code> (source text) |
 
 **Paths from its system, for flows that enter from outside** · [Unauthorized use of command and data handling](threats-authentication-and-authorization-failures.md#unauthorized-use-of-command-and-data-handling)
+
+**Paths from the software that it runs, for attacks that arrive in the input** · [Unauthorized use of application execution](threats-authentication-and-authorization-failures.md#unauthorized-use-of-application-execution)
 
 **Also applies to** · [Electrical power](stencils-process.md#p-electrical-power)
 
@@ -457,6 +495,8 @@ An attacker may use the functions of gateway without the required permission.
 
 **Paths from its system, for flows that enter from outside** · [Unauthorized use of networking](threats-authentication-and-authorization-failures.md#unauthorized-use-of-networking)
 
+**Paths from the software that it runs, for attacks that arrive in the input** · [Unauthorized use of application execution](threats-authentication-and-authorization-failures.md#unauthorized-use-of-application-execution)
+
 <a id="unauthorized-use-of-ground-security-operations-center"></a>
 
 ### Unauthorized use of ground security operations center
@@ -470,6 +510,8 @@ An attacker may use the functions of ground security operations center without t
 | target | <code>deployment = ground</code> | — | <code>ATTACK:T1078</code> → <code>AEROGND:GA:Ground Security Operations Center</code> (published list)<br><code>ATTACK:T1204</code> → <code>AEROGND:GA:Ground Security Operations Center</code> (published list)<br><code>ATTACK:T1204.001</code> → <code>AEROGND:GA:Ground Security Operations Center</code> (common object)<br><code>ATTACK:T1204.003</code> → <code>AEROGND:GA:Ground Security Operations Center</code> (common object)<br><code>ATTACK:T1204.004</code> → <code>AEROGND:GA:Ground Security Operations Center</code> (common object)<br><code>ATTACK:T1204.005</code> → <code>AEROGND:GA:Ground Security Operations Center</code> (common object)<br><code>ATTACK:T1205</code> → <code>AEROGND:GA:Ground Security Operations Center</code> (published list)<br><code>ATTACK:T1205.002</code> → <code>AEROGND:GA:Ground Security Operations Center</code> (common object)<br><code>ATTACK:T1219</code> → <code>AEROGND:GA:Ground Security Operations Center</code> (published list)<br><code>ATTACK:T1219.001</code> → <code>AEROGND:GA:Ground Security Operations Center</code> (common object)<br><code>ATTACK:T1219.002</code> → <code>AEROGND:GA:Ground Security Operations Center</code> (common object)<br><code>ATTACK:T1219.003</code> → <code>AEROGND:GA:Ground Security Operations Center</code> (common object)<br><code>ATTACK:T1550</code> → <code>AEROGND:GA:Ground Security Operations Center</code> (published list)<br><code>ATTACK:T1550.002</code> → <code>AEROGND:GA:Ground Security Operations Center</code> (common object) |
 
 **Paths from its functions or kinds** · [Unauthorized use of SOC automation &amp; orchestration](threats-authentication-and-authorization-failures.md#unauthorized-use-of-soc-automation-orchestration)
+
+**Paths from the parts that it contains** · [Unauthorized use of computing](threats-authentication-and-authorization-failures.md#unauthorized-use-of-computing), [Unauthorized use of application execution](threats-authentication-and-authorization-failures.md#unauthorized-use-of-application-execution), [Unauthorized use of operating system services](threats-authentication-and-authorization-failures.md#unauthorized-use-of-operating-system-services), [Unauthorized use of operator interface](threats-authentication-and-authorization-failures.md#unauthorized-use-of-operator-interface), [Unauthorized use of timekeeping](threats-authentication-and-authorization-failures.md#unauthorized-use-of-timekeeping), [Unauthorized use of networking](threats-authentication-and-authorization-failures.md#unauthorized-use-of-networking), [Unauthorized use of authentication](threats-authentication-and-authorization-failures.md#unauthorized-use-of-authentication), [Unauthorized use of authorization](threats-authentication-and-authorization-failures.md#unauthorized-use-of-authorization), [Unauthorized use of access enforcement](threats-authentication-and-authorization-failures.md#unauthorized-use-of-access-enforcement)
 
 **Also applies to** · [Active Defense Execution](stencils-process.md#p-ground-security-operations-center-active-defense-execution), [Adversary Deception Techniques](stencils-process.md#p-ground-security-operations-center-adversary-deception-techniques), [Asset and Threat Telemetry Aggregation](stencils-process.md#p-ground-security-operations-center-asset-and-threat-telemetry-aggregation), [Cyber Incident Coordination](stencils-process.md#p-ground-security-operations-center-cyber-incident-coordination), [Intrusion detection](stencils-process.md#p-shared-intrusion-detection), [Malware and Artifact Analysis](stencils-process.md#p-ground-security-operations-center-malware-and-artifact-analysis), [Red Team Integration &amp; Adversary Emulation](stencils-process.md#p-ground-security-operations-center-red-team-integration-adversary-emulation), [Threat Intelligence Correlation](stencils-process.md#p-ground-security-operations-center-threat-intelligence-correlation), [Vulnerability Risk Management](stencils-process.md#p-ground-security-operations-center-vulnerability-risk-management)
 
@@ -486,6 +528,8 @@ An attacker may use the functions of ground station without the required permiss
 | target | <code>deployment = ground</code><br><code>boundary = True</code><br><code>crossing = in</code> | — | <code>SPARTA:RD-0002.02</code> → <code>AEROGND:GA:Ground Station</code> (source text) |
 | target | <code>deployment = ground</code> | — | <code>AERO:SV-MA-7</code> → <code>AEROGND:GA:Ground Station</code> (source text)<br><code>ATTACK:T1059</code> → <code>AEROGND:GA:Ground Station</code> (published list)<br><code>ATTACK:T1059.001</code> → <code>AEROGND:GA:Ground Station</code> (common object)<br><code>ATTACK:T1059.002</code> → <code>AEROGND:GA:Ground Station</code> (common object)<br><code>ATTACK:T1059.003</code> → <code>AEROGND:GA:Ground Station</code> (common object)<br><code>ATTACK:T1059.004</code> → <code>AEROGND:GA:Ground Station</code> (common object)<br><code>ATTACK:T1059.005</code> → <code>AEROGND:GA:Ground Station</code> (common object)<br><code>ATTACK:T1059.006</code> → <code>AEROGND:GA:Ground Station</code> (common object)<br><code>ATTACK:T1059.007</code> → <code>AEROGND:GA:Ground Station</code> (common object)<br><code>ATTACK:T1059.008</code> → <code>AEROGND:GA:Ground Station</code> (common object)<br><code>ATTACK:T1059.009</code> → <code>AEROGND:GA:Ground Station</code> (common object)<br><code>ATTACK:T1059.010</code> → <code>AEROGND:GA:Ground Station</code> (common object)<br><code>ATTACK:T1059.011</code> → <code>AEROGND:GA:Ground Station</code> (common object)<br><code>ATTACK:T1059.012</code> → <code>AEROGND:GA:Ground Station</code> (common object)<br><code>ATTACK:T1059.013</code> → <code>AEROGND:GA:Ground Station</code> (common object)<br><code>SPACESHIELD:T1584</code> → <code>AEROGND:GA:Ground Station</code> (source text)<br><code>SPACESHIELD:T1584.001</code> → <code>AEROGND:GA:Ground Station</code> (source text)<br><code>SPACESHIELD:T2030</code> → <code>AEROGND:GA:Ground Station</code> (source text)<br><code>SPACESHIELD:T2030.001</code> → <code>AEROGND:GA:Ground Station</code> (source text)<br><code>SPACESHIELD:T2030.002</code> → <code>AEROGND:GA:Ground Station</code> (source text)<br><code>SPARTA:IA-0004.01</code> → <code>AEROGND:GA:Ground Station</code> (source text)<br><code>SPARTA:IA-0007</code> → <code>AEROGND:GA:Ground Station</code> (source text)<br><code>SPARTA:IA-0007.02</code> → <code>AEROGND:GA:Ground Station</code> (source text)<br><code>SPARTA:PER-0003</code> → <code>AEROGND:GA:Ground Station</code> (source text)<br><code>SPARTA:RD-0002</code> → <code>AEROGND:GA:Ground Station</code> (source text)<br><code>SPARTA:RD-0002.01</code> → <code>AEROGND:GA:Ground Station</code> (source text) |
 
+**Paths from the parts that it contains** · [Unauthorized use of computing](threats-authentication-and-authorization-failures.md#unauthorized-use-of-computing), [Unauthorized use of application execution](threats-authentication-and-authorization-failures.md#unauthorized-use-of-application-execution), [Unauthorized use of operating system services](threats-authentication-and-authorization-failures.md#unauthorized-use-of-operating-system-services), [Unauthorized use of operator interface](threats-authentication-and-authorization-failures.md#unauthorized-use-of-operator-interface), [Unauthorized use of timekeeping](threats-authentication-and-authorization-failures.md#unauthorized-use-of-timekeeping), [Unauthorized use of networking](threats-authentication-and-authorization-failures.md#unauthorized-use-of-networking), [Unauthorized use of authentication](threats-authentication-and-authorization-failures.md#unauthorized-use-of-authentication), [Unauthorized use of authorization](threats-authentication-and-authorization-failures.md#unauthorized-use-of-authorization), [Unauthorized use of access enforcement](threats-authentication-and-authorization-failures.md#unauthorized-use-of-access-enforcement)
+
 **Also applies to** · [Air to Cable](stencils-process.md#p-ground-station-air-to-cable), [Amplification](stencils-process.md#p-ground-station-amplification), [Antenna position feedback](stencils-process.md#p-ground-station-antenna-position-feedback), [Anti-jamming Systems](stencils-process.md#p-ground-station-anti-jamming-systems), [Auto-tracking](stencils-process.md#p-ground-station-auto-tracking), [Beam Pattern Calibration](stencils-process.md#p-ground-station-beam-pattern-calibration), [Data Mux / Demux](stencils-process.md#p-ground-station-data-mux-demux), [Frequency Conversion](stencils-process.md#p-ground-station-frequency-conversion), [Polarization Handling](stencils-process.md#p-ground-station-polarization-handling), [Ranging / Doppler Measure](stencils-process.md#p-ground-station-ranging-doppler-measure), [Servo-driving](stencils-process.md#p-ground-station-servo-driving), [Signal Processing &amp; Analog to Digital Conversion](stencils-process.md#p-ground-station-signal-processing-analog-to-digital-conversion)
 
 <a id="unauthorized-use-of-ground-control"></a>
@@ -499,6 +543,8 @@ An attacker may use the functions of ground control without the required permiss
 | Affected role | Conditions | Protections | Source TTP → affected asset |
 |---|---|---|---|
 | target | <code>deployment = ground</code> | — | <code>A38:GCS-RA</code> → <code>A38:4.2.3</code> (published relation) |
+
+**Paths from the parts that it contains** · [Unauthorized use of computing](threats-authentication-and-authorization-failures.md#unauthorized-use-of-computing), [Unauthorized use of application execution](threats-authentication-and-authorization-failures.md#unauthorized-use-of-application-execution), [Unauthorized use of operating system services](threats-authentication-and-authorization-failures.md#unauthorized-use-of-operating-system-services), [Unauthorized use of operator interface](threats-authentication-and-authorization-failures.md#unauthorized-use-of-operator-interface), [Unauthorized use of timekeeping](threats-authentication-and-authorization-failures.md#unauthorized-use-of-timekeeping), [Unauthorized use of networking](threats-authentication-and-authorization-failures.md#unauthorized-use-of-networking), [Unauthorized use of authentication](threats-authentication-and-authorization-failures.md#unauthorized-use-of-authentication), [Unauthorized use of authorization](threats-authentication-and-authorization-failures.md#unauthorized-use-of-authorization), [Unauthorized use of access enforcement](threats-authentication-and-authorization-failures.md#unauthorized-use-of-access-enforcement)
 
 **Also applies to** · [Interactive commanding](stencils-process.md#p-mission-operations-center-real-time-commanding-interface)
 
@@ -516,6 +562,8 @@ An attacker may use the functions of ground station service without the required
 
 **Paths from its functions or kinds** · [Unauthorized use of API credential and token management](threats-authentication-and-authorization-failures.md#unauthorized-use-of-api-credential-and-token-management), [Unauthorized use of scheduling API access](threats-authentication-and-authorization-failures.md#unauthorized-use-of-scheduling-api-access)
 
+**Paths from the parts that it contains** · [Unauthorized use of computing](threats-authentication-and-authorization-failures.md#unauthorized-use-of-computing), [Unauthorized use of application execution](threats-authentication-and-authorization-failures.md#unauthorized-use-of-application-execution), [Unauthorized use of operating system services](threats-authentication-and-authorization-failures.md#unauthorized-use-of-operating-system-services), [Unauthorized use of operator interface](threats-authentication-and-authorization-failures.md#unauthorized-use-of-operator-interface), [Unauthorized use of timekeeping](threats-authentication-and-authorization-failures.md#unauthorized-use-of-timekeeping), [Unauthorized use of networking](threats-authentication-and-authorization-failures.md#unauthorized-use-of-networking), [Unauthorized use of authentication](threats-authentication-and-authorization-failures.md#unauthorized-use-of-authentication), [Unauthorized use of authorization](threats-authentication-and-authorization-failures.md#unauthorized-use-of-authorization), [Unauthorized use of access enforcement](threats-authentication-and-authorization-failures.md#unauthorized-use-of-access-enforcement)
+
 **Also applies to** · [Command Uplink Gateway](stencils-process.md#p-ground-station-as-a-service-command-uplink-gateway), [Encryption and decryption](stencils-process.md#p-cryptographic-processing-encryption), [Telemetry Downlink Gateway](stencils-process.md#p-ground-station-as-a-service-telemetry-downlink-gateway)
 
 <a id="unauthorized-use-of-human-machine-interface"></a>
@@ -529,6 +577,8 @@ An attacker may use the functions of human machine interface without the require
 | Affected role | Conditions | Protections | Source TTP → affected asset |
 |---|---|---|---|
 | target | Any instance | — | <code>ATTACK:T0884</code> → <code>ATTACK:A0002</code> (published relation)<br><code>ATTACK:T1694</code> → <code>ATTACK:A0002</code> (published relation)<br><code>ATTACK:T1694.001</code> → <code>ATTACK:A0002</code> (published relation)<br><code>ATTACK:T1701</code> → <code>ATTACK:A0002</code> (published relation)<br><code>ATTACK:T1701.001</code> → <code>ATTACK:A0002</code> (published relation)<br><code>ATTACK:T1701.002</code> → <code>ATTACK:A0002</code> (published relation)<br><code>ATTACK:T1701.003</code> → <code>ATTACK:A0002</code> (published relation)<br><code>ATTACK:T1701.004</code> → <code>ATTACK:A0002</code> (published relation)<br><code>ATTACK:T1701.005</code> → <code>ATTACK:A0002</code> (published relation)<br><code>ATTACK:T1701.006</code> → <code>ATTACK:A0002</code> (published relation) |
+
+**Paths from the software that it runs, for attacks that arrive in the input** · [Unauthorized use of application execution](threats-authentication-and-authorization-failures.md#unauthorized-use-of-application-execution)
 
 <a id="unauthorized-use-of-ip-address-and-dns-management"></a>
 
@@ -544,6 +594,8 @@ An attacker may use the functions of IP address and DNS management without the r
 
 **Paths from its system, for flows that enter from outside** · [Unauthorized use of networking](threats-authentication-and-authorization-failures.md#unauthorized-use-of-networking)
 
+**Paths from the software that it runs, for attacks that arrive in the input** · [Unauthorized use of application execution](threats-authentication-and-authorization-failures.md#unauthorized-use-of-application-execution)
+
 <a id="unauthorized-use-of-industrial-control"></a>
 
 ### Unauthorized use of industrial control
@@ -554,6 +606,8 @@ An attacker may use the functions of industrial control without the required per
 
 
 **Paths from its functions or kinds** · [Unauthorized use of field input and output](threats-authentication-and-authorization-failures.md#unauthorized-use-of-field-input-and-output), [Unauthorized use of human machine interface](threats-authentication-and-authorization-failures.md#unauthorized-use-of-human-machine-interface), [Unauthorized use of industrial controller operation](threats-authentication-and-authorization-failures.md#unauthorized-use-of-industrial-controller-operation)
+
+**Paths from the parts that it contains** · [Unauthorized use of computing](threats-authentication-and-authorization-failures.md#unauthorized-use-of-computing), [Unauthorized use of application execution](threats-authentication-and-authorization-failures.md#unauthorized-use-of-application-execution), [Unauthorized use of operating system services](threats-authentication-and-authorization-failures.md#unauthorized-use-of-operating-system-services), [Unauthorized use of operator interface](threats-authentication-and-authorization-failures.md#unauthorized-use-of-operator-interface), [Unauthorized use of timekeeping](threats-authentication-and-authorization-failures.md#unauthorized-use-of-timekeeping), [Unauthorized use of networking](threats-authentication-and-authorization-failures.md#unauthorized-use-of-networking)
 
 <a id="unauthorized-use-of-industrial-controller-operation"></a>
 
@@ -572,6 +626,8 @@ An attacker may use the functions of industrial controller operation without the
 | target | <code>controller_type = remote_terminal_unit</code> | — | <code>ATTACK:T0884</code> → <code>ATTACK:A0004</code> (published relation)<br><code>ATTACK:T1694</code> → <code>ATTACK:A0004</code> (published relation)<br><code>ATTACK:T1694.001</code> → <code>ATTACK:A0004</code> (published relation)<br><code>ATTACK:T1701.001</code> → <code>ATTACK:A0004</code> (published relation)<br><code>ATTACK:T1701.002</code> → <code>ATTACK:A0004</code> (published relation)<br><code>ATTACK:T1701.003</code> → <code>ATTACK:A0004</code> (published relation)<br><code>ATTACK:T1701.004</code> → <code>ATTACK:A0004</code> (published relation)<br><code>ATTACK:T1701.005</code> → <code>ATTACK:A0004</code> (published relation)<br><code>ATTACK:T1701.006</code> → <code>ATTACK:A0004</code> (published relation) |
 | target | <code>controller_type = safety_controller</code> | — | <code>ATTACK:T0884</code> → <code>ATTACK:A0010</code> (published relation)<br><code>ATTACK:T1694</code> → <code>ATTACK:A0010</code> (published relation)<br><code>ATTACK:T1694.001</code> → <code>ATTACK:A0010</code> (published relation) |
 
+**Paths from the software that it runs, for attacks that arrive in the input** · [Unauthorized use of application execution](threats-authentication-and-authorization-failures.md#unauthorized-use-of-application-execution)
+
 <a id="unauthorized-use-of-launch-integration-operations"></a>
 
 ### Unauthorized use of launch integration &amp; operations
@@ -586,6 +642,8 @@ An attacker may use the functions of launch integration &amp; operations without
 
 **Paths from its functions or kinds** · [Unauthorized use of access enforcement](threats-authentication-and-authorization-failures.md#unauthorized-use-of-access-enforcement)
 
+**Paths from the parts that it contains** · [Unauthorized use of computing](threats-authentication-and-authorization-failures.md#unauthorized-use-of-computing), [Unauthorized use of application execution](threats-authentication-and-authorization-failures.md#unauthorized-use-of-application-execution), [Unauthorized use of operating system services](threats-authentication-and-authorization-failures.md#unauthorized-use-of-operating-system-services), [Unauthorized use of operator interface](threats-authentication-and-authorization-failures.md#unauthorized-use-of-operator-interface), [Unauthorized use of timekeeping](threats-authentication-and-authorization-failures.md#unauthorized-use-of-timekeeping), [Unauthorized use of networking](threats-authentication-and-authorization-failures.md#unauthorized-use-of-networking), [Unauthorized use of authentication](threats-authentication-and-authorization-failures.md#unauthorized-use-of-authentication), [Unauthorized use of authorization](threats-authentication-and-authorization-failures.md#unauthorized-use-of-authorization)
+
 **Also applies to** · [Cybersecurity Operations](stencils-process.md#p-launch-integration-operations-cybersecurity-operations), [Data Analysis](stencils-process.md#p-launch-integration-operations-data-analysis), [Encryption and decryption](stencils-process.md#p-cryptographic-processing-encryption), [Flight System Safety](stencils-process.md#p-launch-integration-operations-flight-system-safety), [Launch Visualization](stencils-process.md#p-launch-integration-operations-launch-visualization), [Launch control](stencils-process.md#p-launch-integration-operations-launch-control), [Launch equipment control](stencils-process.md#p-launch-integration-operations-launch-equipment-control), [Telemetry and Commanding Relay](stencils-process.md#p-launch-integration-operations-telemetry-and-commanding-relay), [Telemetry collection](stencils-process.md#p-shared-telemetry-collection), [Test Management](stencils-process.md#p-launch-integration-operations-test-management)
 
 <a id="unauthorized-use-of-mission-operations-center"></a>
@@ -598,9 +656,11 @@ An attacker may use the functions of mission operations center without the requi
 
 | Affected role | Conditions | Protections | Source TTP → affected asset |
 |---|---|---|---|
-| target | <code>deployment = ground</code> | — | <code>ATTACK:T1059</code> → <code>AEROGND:GA:Mission Operations Center</code> (published list)<br><code>ATTACK:T1059.001</code> → <code>AEROGND:GA:Mission Operations Center</code> (common object)<br><code>ATTACK:T1059.002</code> → <code>AEROGND:GA:Mission Operations Center</code> (common object)<br><code>ATTACK:T1059.003</code> → <code>AEROGND:GA:Mission Operations Center</code> (common object)<br><code>ATTACK:T1059.004</code> → <code>AEROGND:GA:Mission Operations Center</code> (common object)<br><code>ATTACK:T1059.005</code> → <code>AEROGND:GA:Mission Operations Center</code> (common object)<br><code>ATTACK:T1059.006</code> → <code>AEROGND:GA:Mission Operations Center</code> (common object)<br><code>ATTACK:T1059.007</code> → <code>AEROGND:GA:Mission Operations Center</code> (common object)<br><code>ATTACK:T1059.008</code> → <code>AEROGND:GA:Mission Operations Center</code> (common object)<br><code>ATTACK:T1059.009</code> → <code>AEROGND:GA:Mission Operations Center</code> (common object)<br><code>ATTACK:T1059.010</code> → <code>AEROGND:GA:Mission Operations Center</code> (common object)<br><code>ATTACK:T1059.011</code> → <code>AEROGND:GA:Mission Operations Center</code> (common object)<br><code>ATTACK:T1059.012</code> → <code>AEROGND:GA:Mission Operations Center</code> (common object)<br><code>ATTACK:T1059.013</code> → <code>AEROGND:GA:Mission Operations Center</code> (common object)<br><code>ATTACK:T1071</code> → <code>AEROGND:GA:Mission Operations Center</code> (published list)<br><code>ATTACK:T1071.005</code> → <code>AEROGND:GA:Mission Operations Center</code> (common object)<br><code>ATTACK:T1078</code> → <code>AEROGND:GA:Mission Operations Center</code> (published list)<br><code>ATTACK:T1134</code> → <code>AEROGND:GA:Mission Operations Center</code> (published list)<br><code>ATTACK:T1202</code> → <code>AEROGND:GA:Mission Operations Center</code> (published list)<br><code>ATTACK:T1204</code> → <code>AEROGND:GA:Mission Operations Center</code> (published list)<br><code>ATTACK:T1204.001</code> → <code>AEROGND:GA:Mission Operations Center</code> (common object)<br><code>ATTACK:T1204.003</code> → <code>AEROGND:GA:Mission Operations Center</code> (common object)<br><code>ATTACK:T1204.004</code> → <code>AEROGND:GA:Mission Operations Center</code> (common object)<br><code>ATTACK:T1204.005</code> → <code>AEROGND:GA:Mission Operations Center</code> (common object)<br><code>ATTACK:T1216</code> → <code>AEROGND:GA:Mission Operations Center</code> (published list)<br><code>ATTACK:T1216.001</code> → <code>AEROGND:GA:Mission Operations Center</code> (common object)<br><code>ATTACK:T1216.002</code> → <code>AEROGND:GA:Mission Operations Center</code> (common object)<br><code>ATTACK:T1548</code> → <code>AEROGND:GA:Mission Operations Center</code> (published list)<br><code>ATTACK:T1548.005</code> → <code>AEROGND:GA:Mission Operations Center</code> (common object)<br><code>ATTACK:T1548.006</code> → <code>AEROGND:GA:Mission Operations Center</code> (common object)<br><code>ATTACK:T1550</code> → <code>AEROGND:GA:Mission Operations Center</code> (published list)<br><code>ATTACK:T1550.002</code> → <code>AEROGND:GA:Mission Operations Center</code> (common object)<br><code>SPARTA:RD-0002.01</code> → <code>AEROGND:GA:Mission Operations Center</code> (source text) |
+| target | <code>deployment = ground</code> | — | <code>ATTACK:T1059</code> → <code>AEROGND:GA:Mission Operations Center</code> (published list)<br><code>ATTACK:T1059.001</code> → <code>AEROGND:GA:Mission Operations Center</code> (common object)<br><code>ATTACK:T1059.002</code> → <code>AEROGND:GA:Mission Operations Center</code> (common object)<br><code>ATTACK:T1059.003</code> → <code>AEROGND:GA:Mission Operations Center</code> (common object)<br><code>ATTACK:T1059.004</code> → <code>AEROGND:GA:Mission Operations Center</code> (common object)<br><code>ATTACK:T1059.005</code> → <code>AEROGND:GA:Mission Operations Center</code> (common object)<br><code>ATTACK:T1059.006</code> → <code>AEROGND:GA:Mission Operations Center</code> (common object)<br><code>ATTACK:T1059.007</code> → <code>AEROGND:GA:Mission Operations Center</code> (common object)<br><code>ATTACK:T1059.008</code> → <code>AEROGND:GA:Mission Operations Center</code> (common object)<br><code>ATTACK:T1059.009</code> → <code>AEROGND:GA:Mission Operations Center</code> (common object)<br><code>ATTACK:T1059.010</code> → <code>AEROGND:GA:Mission Operations Center</code> (common object)<br><code>ATTACK:T1059.011</code> → <code>AEROGND:GA:Mission Operations Center</code> (common object)<br><code>ATTACK:T1059.012</code> → <code>AEROGND:GA:Mission Operations Center</code> (common object)<br><code>ATTACK:T1059.013</code> → <code>AEROGND:GA:Mission Operations Center</code> (common object)<br><code>ATTACK:T1071</code> → <code>AEROGND:GA:Mission Operations Center</code> (published list)<br><code>ATTACK:T1071.005</code> → <code>AEROGND:GA:Mission Operations Center</code> (common object)<br><code>ATTACK:T1078</code> → <code>AEROGND:GA:Mission Operations Center</code> (published list)<br><code>ATTACK:T1134</code> → <code>AEROGND:GA:Mission Operations Center</code> (published list)<br><code>ATTACK:T1202</code> → <code>AEROGND:GA:Mission Operations Center</code> (published list)<br><code>ATTACK:T1204</code> → <code>AEROGND:GA:Mission Operations Center</code> (published list)<br><code>ATTACK:T1204.001</code> → <code>AEROGND:GA:Mission Operations Center</code> (common object)<br><code>ATTACK:T1204.003</code> → <code>AEROGND:GA:Mission Operations Center</code> (common object)<br><code>ATTACK:T1204.004</code> → <code>AEROGND:GA:Mission Operations Center</code> (common object)<br><code>ATTACK:T1204.005</code> → <code>AEROGND:GA:Mission Operations Center</code> (common object)<br><code>ATTACK:T1216</code> → <code>AEROGND:GA:Mission Operations Center</code> (published list)<br><code>ATTACK:T1216.001</code> → <code>AEROGND:GA:Mission Operations Center</code> (common object)<br><code>ATTACK:T1216.002</code> → <code>AEROGND:GA:Mission Operations Center</code> (common object)<br><code>ATTACK:T1548</code> → <code>AEROGND:GA:Mission Operations Center</code> (published list)<br><code>ATTACK:T1548.005</code> → <code>AEROGND:GA:Mission Operations Center</code> (common object)<br><code>ATTACK:T1548.006</code> → <code>AEROGND:GA:Mission Operations Center</code> (common object)<br><code>ATTACK:T1550</code> → <code>AEROGND:GA:Mission Operations Center</code> (published list)<br><code>ATTACK:T1550.002</code> → <code>AEROGND:GA:Mission Operations Center</code> (common object)<br><code>SPARTA:IA-0007</code> → <code>AEROGND:GA:Mission Operations Center</code> (source text)<br><code>SPARTA:RD-0002.01</code> → <code>AEROGND:GA:Mission Operations Center</code> (source text) |
 
 **Paths from its functions or kinds** · [Unauthorized use of remote access security &amp; session management](threats-authentication-and-authorization-failures.md#unauthorized-use-of-remote-access-security-session-management), [Unauthorized use of access enforcement](threats-authentication-and-authorization-failures.md#unauthorized-use-of-access-enforcement), [Unauthorized use of patch management](threats-authentication-and-authorization-failures.md#unauthorized-use-of-patch-management)
+
+**Paths from the parts that it contains** · [Unauthorized use of computing](threats-authentication-and-authorization-failures.md#unauthorized-use-of-computing), [Unauthorized use of application execution](threats-authentication-and-authorization-failures.md#unauthorized-use-of-application-execution), [Unauthorized use of operating system services](threats-authentication-and-authorization-failures.md#unauthorized-use-of-operating-system-services), [Unauthorized use of operator interface](threats-authentication-and-authorization-failures.md#unauthorized-use-of-operator-interface), [Unauthorized use of timekeeping](threats-authentication-and-authorization-failures.md#unauthorized-use-of-timekeeping), [Unauthorized use of networking](threats-authentication-and-authorization-failures.md#unauthorized-use-of-networking), [Unauthorized use of authentication](threats-authentication-and-authorization-failures.md#unauthorized-use-of-authentication), [Unauthorized use of authorization](threats-authentication-and-authorization-failures.md#unauthorized-use-of-authorization)
 
 **Also applies to** · [Anomaly Detection and Trend Analysis](stencils-process.md#p-mission-operations-center-anomaly-detection-and-trend-analysis), [Asset Resource Modeling](stencils-process.md#p-mission-operations-center-asset-resource-modeling), [Audit Logging &amp; Centralized Log Management](stencils-process.md#p-mission-operations-center-audit-logging-centralized-log-management), [Command &amp; Telemetry Dictionary Management](stencils-process.md#p-mission-operations-center-command-telemetry-dictionary-management), [Command History Logging and Playback](stencils-process.md#p-mission-operations-center-command-history-logging-and-playback), [Command Sequencing](stencils-process.md#p-mission-operations-center-command-sequencing), [Data Distribution Services](stencils-process.md#p-mission-operations-center-data-distribution-services), [Encryption and decryption](stencils-process.md#p-cryptographic-processing-encryption), [Ephemeris Management](stencils-process.md#p-mission-operations-center-ephemeris-management), [Ground payload commanding](stencils-process.md#p-mission-operations-center-payload-command-and-control), [Infrastructure as Code / Platform as Code](stencils-process.md#p-mission-operations-center-infrastructure-as-code-platform-as-code), [Interactive commanding](stencils-process.md#p-mission-operations-center-real-time-commanding-interface), [Mission Data Processing](stencils-process.md#p-mission-operations-center-mission-data-processing), [Operator Console Management](stencils-process.md#p-mission-operations-center-operator-console-management), [Orbit Determination](stencils-process.md#p-mission-operations-center-orbit-determination), [Orbit Propagation/Pass Predictions](stencils-process.md#p-mission-operations-center-orbit-propagation-pass-predictions), [Planning](stencils-process.md#p-mission-operations-center-planning), [Rate Checkers](stencils-process.md#p-mission-operations-center-rate-checkers), [Resource Estimation/Modeling and Allocation](stencils-process.md#p-mission-operations-center-resource-estimation-modeling-and-allocation), [Scheduling](stencils-process.md#p-mission-operations-center-scheduling), [Secure Configuration Management](stencils-process.md#p-mission-operations-center-secure-configuration-management), [Security event collection](stencils-process.md#p-computing-security-monitoring), [Spacecraft Performance Monitoring](stencils-process.md#p-mission-operations-center-spacecraft-performance-monitoring), [Telemetry Ingestion and Decoding](stencils-process.md#p-mission-operations-center-telemetry-ingestion-and-decoding), [Telemetry Trending and Visualization](stencils-process.md#p-mission-operations-center-telemetry-trending-and-visualization), [Time Synchronization Services](stencils-process.md#p-mission-operations-center-time-synchronization-services)
 
@@ -619,6 +679,8 @@ An attacker may use the functions of mission partner integration without the req
 
 **Paths from its system, for flows that enter from outside** · [Unauthorized use of networking](threats-authentication-and-authorization-failures.md#unauthorized-use-of-networking)
 
+**Paths from the software that it runs, for attacks that arrive in the input** · [Unauthorized use of application execution](threats-authentication-and-authorization-failures.md#unauthorized-use-of-application-execution)
+
 <a id="unauthorized-use-of-networking"></a>
 
 ### Unauthorized use of networking
@@ -629,11 +691,13 @@ An attacker may use the functions of networking without the required permission.
 
 | Affected role | Conditions | Protections | Source TTP → affected asset |
 |---|---|---|---|
-| target | <code>deployment = ground</code><br><code>boundary = True</code><br><code>crossing = in</code> | — | <code>ATTACK:T1133</code> → <code>AEROGND:GA:Ground Networking Services</code> (published list)<br><code>ATTACK:T1199</code> → <code>AEROGND:GA:Ground Networking Services</code> (published list) |
+| target | <code>deployment = ground</code><br><code>boundary = True</code><br><code>crossing = in</code> | — | <code>ATTACK:T1133</code> → <code>AEROGND:GA:Ground Networking Services</code> (published list)<br><code>ATTACK:T1199</code> → <code>AEROGND:GA:Ground Networking Services</code> (published list)<br><code>SPARTA:IA-0009</code> → <code>AEROGND:GA:Ground Networking Services</code> (source text) |
 | target | <code>deployment = ground</code> | — | <code>ATTACK:T0859</code> → <code>AEROGND:GA:Ground Networking Services</code> (published list)<br><code>ATTACK:T1021.004</code> → <code>AEROGND:GA:Ground Networking Services</code> (published list)<br><code>ATTACK:T1071.001</code> → <code>AEROGND:GA:Ground Networking Services</code> (published list)<br><code>ATTACK:T1071.004</code> → <code>AEROGND:GA:Ground Networking Services</code> (published list)<br><code>ATTACK:T1078</code> → <code>AEROGND:GA:Ground Networking Services</code> (published list)<br><code>ATTACK:T1090</code> → <code>AEROGND:GA:Ground Networking Services</code> (published list)<br><code>ATTACK:T1110</code> → <code>AEROGND:GA:Ground Networking Services</code> (published list) |
 | target | Any instance | — | <code>CAPEC:CAPEC-161</code> → <code>D3FEND:NetworkNode</code> (source text) |
 
 **Paths from its functions or kinds** · [Unauthorized use of enterprise it integration](threats-authentication-and-authorization-failures.md#unauthorized-use-of-enterprise-it-integration), [Unauthorized use of gateway](threats-authentication-and-authorization-failures.md#unauthorized-use-of-gateway), [Unauthorized use of IP address and DNS management](threats-authentication-and-authorization-failures.md#unauthorized-use-of-ip-address-and-dns-management), [Unauthorized use of mission partner integration](threats-authentication-and-authorization-failures.md#unauthorized-use-of-mission-partner-integration), [Unauthorized use of out of band access control](threats-authentication-and-authorization-failures.md#unauthorized-use-of-out-of-band-access-control), [Unauthorized use of proxy forwarding](threats-authentication-and-authorization-failures.md#unauthorized-use-of-proxy-forwarding), [Unauthorized use of routing](threats-authentication-and-authorization-failures.md#unauthorized-use-of-routing), [Unauthorized use of switching](threats-authentication-and-authorization-failures.md#unauthorized-use-of-switching), [Unauthorized use of traffic filtering](threats-authentication-and-authorization-failures.md#unauthorized-use-of-traffic-filtering), [Unauthorized use of VPN termination](threats-authentication-and-authorization-failures.md#unauthorized-use-of-vpn-termination), [Unauthorized use of wireless access](threats-authentication-and-authorization-failures.md#unauthorized-use-of-wireless-access)
+
+**Paths from the parts that it contains** · [Unauthorized use of computing](threats-authentication-and-authorization-failures.md#unauthorized-use-of-computing), [Unauthorized use of application execution](threats-authentication-and-authorization-failures.md#unauthorized-use-of-application-execution), [Unauthorized use of operating system services](threats-authentication-and-authorization-failures.md#unauthorized-use-of-operating-system-services), [Unauthorized use of operator interface](threats-authentication-and-authorization-failures.md#unauthorized-use-of-operator-interface), [Unauthorized use of timekeeping](threats-authentication-and-authorization-failures.md#unauthorized-use-of-timekeeping)
 
 **Also applies to** · [Bootstrapping protocols](stencils-process.md#p-networking-bootstrapping-protocols), [Encryption and decryption](stencils-process.md#p-cryptographic-processing-encryption), [Mail relay](stencils-process.md#p-networking-mail-relay), [Network reporting](stencils-process.md#p-networking-network-reporting), [One-way forwarding](stencils-process.md#p-networking-one-way-forwarding), [Perimeter enforcement](stencils-process.md#p-networking-perimeter-enforcement), [Protocol stack management](stencils-process.md#p-networking-protocol-stack-management), [Routing and traffic integrity](stencils-process.md#p-networking-routing-and-traffic-integrity), [Security event collection](stencils-process.md#p-computing-security-monitoring), [Time distribution management](stencils-process.md#p-networking-time-distribution-management)
 
@@ -650,6 +714,8 @@ An attacker may use the functions of onboard payload command processing without 
 | target | satellite element | — | <code>SPARTA:IA-0006</code> → <code>SPARTA:SD-0.0_2.0_6.0</code> (published list) |
 
 **Paths from its system, for flows that enter from outside** · [Unauthorized use of payload](threats-authentication-and-authorization-failures.md#unauthorized-use-of-payload)
+
+**Paths from the software that it runs, for attacks that arrive in the input** · [Unauthorized use of application execution](threats-authentication-and-authorization-failures.md#unauthorized-use-of-application-execution)
 
 <a id="unauthorized-use-of-operating-system-services"></a>
 
@@ -670,6 +736,8 @@ An attacker may use the functions of operating system services without the requi
 
 **Paths from its system, for flows that enter from outside** · [Unauthorized use of computing](threats-authentication-and-authorization-failures.md#unauthorized-use-of-computing)
 
+**Paths from the software that it runs, for attacks that arrive in the input** · [Unauthorized use of application execution](threats-authentication-and-authorization-failures.md#unauthorized-use-of-application-execution)
+
 <a id="unauthorized-use-of-operator-interface"></a>
 
 ### Unauthorized use of operator interface
@@ -685,6 +753,8 @@ An attacker may use the functions of operator interface without the required per
 
 **Paths from its system, for flows that enter from outside** · [Unauthorized use of computing](threats-authentication-and-authorization-failures.md#unauthorized-use-of-computing)
 
+**Paths from the software that it runs, for attacks that arrive in the input** · [Unauthorized use of application execution](threats-authentication-and-authorization-failures.md#unauthorized-use-of-application-execution)
+
 <a id="unauthorized-use-of-out-of-band-access-control"></a>
 
 ### Unauthorized use of out of band access control
@@ -699,6 +769,8 @@ An attacker may use the functions of out of band access control without the requ
 
 **Paths from its system, for flows that enter from outside** · [Unauthorized use of networking](threats-authentication-and-authorization-failures.md#unauthorized-use-of-networking)
 
+**Paths from the software that it runs, for attacks that arrive in the input** · [Unauthorized use of application execution](threats-authentication-and-authorization-failures.md#unauthorized-use-of-application-execution)
+
 <a id="unauthorized-use-of-patch-management"></a>
 
 ### Unauthorized use of patch management
@@ -712,6 +784,8 @@ An attacker may use the functions of patch management without the required permi
 | target | <code>deployment = ground</code><br><code>boundary = True</code><br><code>crossing = in</code> | — | <code>SPARTA:IA-0009.02</code> → <code>AEROGND:GF:Engineering Operations/Patch and Update Management</code> (source text) |
 
 **Paths from its system, for flows that enter from outside** · [Unauthorized use of mission operations center](threats-authentication-and-authorization-failures.md#unauthorized-use-of-mission-operations-center)
+
+**Paths from the software that it runs, for attacks that arrive in the input** · [Unauthorized use of application execution](threats-authentication-and-authorization-failures.md#unauthorized-use-of-application-execution)
 
 <a id="unauthorized-use-of-payload"></a>
 
@@ -728,6 +802,8 @@ An attacker may use the functions of payload without the required permission.
 
 **Paths from its functions or kinds** · [Unauthorized use of command acceptance](threats-authentication-and-authorization-failures.md#unauthorized-use-of-command-acceptance), [Unauthorized use of onboard payload command processing](threats-authentication-and-authorization-failures.md#unauthorized-use-of-onboard-payload-command-processing)
 
+**Paths from the parts that it contains** · [Unauthorized use of computing](threats-authentication-and-authorization-failures.md#unauthorized-use-of-computing), [Unauthorized use of application execution](threats-authentication-and-authorization-failures.md#unauthorized-use-of-application-execution), [Unauthorized use of operating system services](threats-authentication-and-authorization-failures.md#unauthorized-use-of-operating-system-services), [Unauthorized use of operator interface](threats-authentication-and-authorization-failures.md#unauthorized-use-of-operator-interface), [Unauthorized use of timekeeping](threats-authentication-and-authorization-failures.md#unauthorized-use-of-timekeeping), [Unauthorized use of antenna coupling](threats-authentication-and-authorization-failures.md#unauthorized-use-of-antenna-coupling), [Unauthorized use of transmission and reception](threats-authentication-and-authorization-failures.md#unauthorized-use-of-transmission-and-reception)
+
 **Also applies to** · [Mechanism deployment](stencils-process.md#p-vehicle-mechanism-deployment), [Payload data handling](stencils-process.md#p-payload-payload-data-handling), [Payload telemetry and command link](stencils-process.md#p-payload-payload-telemetry-tracking-and-command), [Telemetry collection](stencils-process.md#p-shared-telemetry-collection)
 
 <a id="unauthorized-use-of-privilege-management"></a>
@@ -741,6 +817,8 @@ An attacker may use the functions of privilege management without the required p
 | Affected role | Conditions | Protections | Source TTP → affected asset |
 |---|---|---|---|
 | target | <code>deployment = vehicle</code> if stated<br>satellite element | — | <code>SPARTA:EX-0009.02</code> → <code>SPARTA:SD-0.0_1.0_1.0_14.0_12.0</code> (published list) |
+
+**Paths from the software that it runs, for attacks that arrive in the input** · [Unauthorized use of application execution](threats-authentication-and-authorization-failures.md#unauthorized-use-of-application-execution)
 
 <a id="unauthorized-use-of-proxy-forwarding"></a>
 
@@ -756,6 +834,8 @@ An attacker may use the functions of proxy forwarding without the required permi
 
 **Paths from its system, for flows that enter from outside** · [Unauthorized use of networking](threats-authentication-and-authorization-failures.md#unauthorized-use-of-networking)
 
+**Paths from the software that it runs, for attacks that arrive in the input** · [Unauthorized use of application execution](threats-authentication-and-authorization-failures.md#unauthorized-use-of-application-execution)
+
 <a id="unauthorized-use-of-remote-access-security-session-management"></a>
 
 ### Unauthorized use of remote access security &amp; session management
@@ -769,6 +849,8 @@ An attacker may use the functions of remote access security &amp; session manage
 | target | <code>deployment = ground</code> | — | <code>ATTACK:T1078</code> → <code>AEROGND:GF:MOC Security Services/Remote Access Security &amp; Session Management</code> (published list)<br><code>ATTACK:T1563</code> → <code>AEROGND:GF:MOC Security Services/Remote Access Security &amp; Session Management</code> (published list) |
 
 **Paths from its system, for flows that enter from outside** · [Unauthorized use of mission operations center](threats-authentication-and-authorization-failures.md#unauthorized-use-of-mission-operations-center)
+
+**Paths from the software that it runs, for attacks that arrive in the input** · [Unauthorized use of application execution](threats-authentication-and-authorization-failures.md#unauthorized-use-of-application-execution)
 
 <a id="unauthorized-use-of-routing"></a>
 
@@ -784,6 +866,8 @@ An attacker may use the functions of routing without the required permission.
 
 **Paths from its system, for flows that enter from outside** · [Unauthorized use of networking](threats-authentication-and-authorization-failures.md#unauthorized-use-of-networking)
 
+**Paths from the software that it runs, for attacks that arrive in the input** · [Unauthorized use of application execution](threats-authentication-and-authorization-failures.md#unauthorized-use-of-application-execution)
+
 <a id="unauthorized-use-of-soc-automation-orchestration"></a>
 
 ### Unauthorized use of SOC automation &amp; orchestration
@@ -797,6 +881,8 @@ An attacker may use the functions of SOC automation &amp; orchestration without 
 | target | <code>deployment = ground</code> | — | <code>ATTACK:T1648</code> → <code>AEROGND:GF:Defensive Cyber Ops (DCO)/SOC Automation &amp; Orchestration (SOAR)</code> (published list) |
 
 **Paths from its system, for flows that enter from outside** · [Unauthorized use of ground security operations center](threats-authentication-and-authorization-failures.md#unauthorized-use-of-ground-security-operations-center)
+
+**Paths from the software that it runs, for attacks that arrive in the input** · [Unauthorized use of application execution](threats-authentication-and-authorization-failures.md#unauthorized-use-of-application-execution)
 
 <a id="unauthorized-use-of-safe-mode"></a>
 
@@ -812,6 +898,8 @@ An attacker may use the functions of safe mode without the required permission.
 | target | satellite element | — | <code>AERO:SV-AV-5</code> → <code>SPARTA:SD-0.0_1.0_1.0_7.0_6.0</code> (source text)<br><code>SPACESHIELD:T2008.004</code> → <code>SPARTA:SD-0.0_1.0_1.0_7.0_6.0</code> (source text)<br><code>SPARTA:EX-0011</code> → <code>SPARTA:SD-0.0_1.0_1.0_7.0_6.0</code> (source text)<br><code>SPARTA:IA-0010</code> → <code>SPARTA:SD-0.0_1.0_1.0_7.0_6.0</code> (source text) |
 
 **Paths from its system, for flows that enter from outside** · [Unauthorized use of command and data handling](threats-authentication-and-authorization-failures.md#unauthorized-use-of-command-and-data-handling)
+
+**Paths from the software that it runs, for attacks that arrive in the input** · [Unauthorized use of application execution](threats-authentication-and-authorization-failures.md#unauthorized-use-of-application-execution)
 
 <a id="unauthorized-use-of-scheduling-api-access"></a>
 
@@ -829,6 +917,8 @@ An attacker may use the functions of scheduling API access without the required 
 
 **Paths from its system, for flows that enter from outside** · [Unauthorized use of ground station service](threats-authentication-and-authorization-failures.md#unauthorized-use-of-ground-station-service)
 
+**Paths from the software that it runs, for attacks that arrive in the input** · [Unauthorized use of application execution](threats-authentication-and-authorization-failures.md#unauthorized-use-of-application-execution)
+
 <a id="unauthorized-use-of-secure-over-the-air-update"></a>
 
 ### Unauthorized use of secure Over-the-Air update
@@ -842,6 +932,8 @@ An attacker may use the functions of secure Over-the-Air update without the requ
 | target | <code>boundary = True</code><br><code>crossing = in</code><br>satellite element | — | <code>SPARTA:IA-0009</code> → <code>SPARTA:SD-0.0_1.0_1.0_3.0</code> (published list) |
 
 **Paths from its system, for flows that enter from outside** · [Unauthorized use of command and data handling](threats-authentication-and-authorization-failures.md#unauthorized-use-of-command-and-data-handling)
+
+**Paths from the software that it runs, for attacks that arrive in the input** · [Unauthorized use of application execution](threats-authentication-and-authorization-failures.md#unauthorized-use-of-application-execution)
 
 <a id="unauthorized-use-of-sensing"></a>
 
@@ -873,6 +965,8 @@ An attacker may use the functions of switching without the required permission.
 
 **Paths from its system, for flows that enter from outside** · [Unauthorized use of networking](threats-authentication-and-authorization-failures.md#unauthorized-use-of-networking)
 
+**Paths from the software that it runs, for attacks that arrive in the input** · [Unauthorized use of application execution](threats-authentication-and-authorization-failures.md#unauthorized-use-of-application-execution)
+
 <a id="unauthorized-use-of-timekeeping"></a>
 
 ### Unauthorized use of timekeeping
@@ -887,6 +981,8 @@ An attacker may use the functions of timekeeping without the required permission
 | target | Any instance | — | <code>ATTACK:T1497.003</code> → <code>D3FEND:SystemTimeApplication</code> (published relation) |
 
 **Paths from its system, for flows that enter from outside** · [Unauthorized use of command and data handling](threats-authentication-and-authorization-failures.md#unauthorized-use-of-command-and-data-handling), [Unauthorized use of computing](threats-authentication-and-authorization-failures.md#unauthorized-use-of-computing)
+
+**Paths from the software that it runs, for attacks that arrive in the input** · [Unauthorized use of application execution](threats-authentication-and-authorization-failures.md#unauthorized-use-of-application-execution)
 
 **Also applies to** · [Attitude determination and control](stencils-process.md#p-attitude-determination-and-control)
 
@@ -905,6 +1001,8 @@ An attacker may use the functions of traffic filtering without the required perm
 
 **Paths from its system, for flows that enter from outside** · [Unauthorized use of networking](threats-authentication-and-authorization-failures.md#unauthorized-use-of-networking)
 
+**Paths from the software that it runs, for attacks that arrive in the input** · [Unauthorized use of application execution](threats-authentication-and-authorization-failures.md#unauthorized-use-of-application-execution)
+
 <a id="unauthorized-use-of-transmission-and-reception"></a>
 
 ### Unauthorized use of transmission and reception
@@ -917,6 +1015,8 @@ An attacker may use the functions of transmission and reception without the requ
 |---|---|---|---|
 | target | <code>transceiver_role = receive</code><br><code>deployment = vehicle</code> if stated<br>satellite element | — | <code>SPARTA:IA-0004.02</code> → <code>SPARTA:SD-0.0_1.0_1.0_15.0_5.0</code> (published list) |
 | target | <code>deployment = vehicle</code> if stated<br>satellite element | — | <code>SPARTA:IA-0004.02</code> → <code>D3FEND:Transceiver</code> (source text) |
+
+**Paths from the software that it runs, for attacks that arrive in the input** · [Unauthorized use of application execution](threats-authentication-and-authorization-failures.md#unauthorized-use-of-application-execution)
 
 <a id="unauthorized-use-of-vpn-termination"></a>
 
@@ -933,6 +1033,8 @@ An attacker may use the functions of VPN termination without the required permis
 
 **Paths from its system, for flows that enter from outside** · [Unauthorized use of networking](threats-authentication-and-authorization-failures.md#unauthorized-use-of-networking)
 
+**Paths from the software that it runs, for attacks that arrive in the input** · [Unauthorized use of application execution](threats-authentication-and-authorization-failures.md#unauthorized-use-of-application-execution)
+
 <a id="unauthorized-use-of-vehicle"></a>
 
 ### Unauthorized use of vehicle
@@ -945,6 +1047,8 @@ An attacker may use the functions of vehicle without the required permission.
 |---|---|---|---|
 | target | <code>boundary = True</code><br><code>crossing = in</code><br>satellite element | — | <code>SPARTA:RD-0002.03</code> → <code>D3FEND:Spacecraft</code> (source text) |
 | target | satellite element | — | <code>AERO:SV-AC-5</code> → <code>D3FEND:Spacecraft</code> (source text)<br><code>SPACESHIELD:T1496</code> → <code>D3FEND:Spacecraft</code> (source text)<br><code>SPACESHIELD:T1584.002</code> → <code>D3FEND:Spacecraft</code> (source text)<br><code>SPACESHIELD:T2046</code> → <code>D3FEND:Spacecraft</code> (source text)<br><code>SPARTA:IA-0005</code> → <code>D3FEND:Spacecraft</code> (source text)<br><code>SPARTA:IA-0005.02</code> → <code>D3FEND:Spacecraft</code> (source text)<br><code>SPARTA:IA-0005.03</code> → <code>D3FEND:Spacecraft</code> (source text)<br><code>SPARTA:IA-0013</code> → <code>D3FEND:Spacecraft</code> (source text)<br><code>SPARTA:IMP-0007</code> → <code>D3FEND:Spacecraft</code> (source text)<br><code>SPARTA:LM-0004</code> → <code>D3FEND:Spacecraft</code> (source text)<br><code>SPARTA:LM-0006</code> → <code>D3FEND:Spacecraft</code> (source text) |
+
+**Paths from the parts that it contains** · [Unauthorized use of command and data handling](threats-authentication-and-authorization-failures.md#unauthorized-use-of-command-and-data-handling), [Unauthorized use of command acceptance](threats-authentication-and-authorization-failures.md#unauthorized-use-of-command-acceptance), [Unauthorized use of safe mode](threats-authentication-and-authorization-failures.md#unauthorized-use-of-safe-mode), [Unauthorized use of secure Over-the-Air update](threats-authentication-and-authorization-failures.md#unauthorized-use-of-secure-over-the-air-update), [Unauthorized use of autonomous command processing](threats-authentication-and-authorization-failures.md#unauthorized-use-of-autonomous-command-processing), [Unauthorized use of fault detection and recovery](threats-authentication-and-authorization-failures.md#unauthorized-use-of-fault-detection-and-recovery), [Unauthorized use of timekeeping](threats-authentication-and-authorization-failures.md#unauthorized-use-of-timekeeping), [Unauthorized use of antenna coupling](threats-authentication-and-authorization-failures.md#unauthorized-use-of-antenna-coupling), [Unauthorized use of transmission and reception](threats-authentication-and-authorization-failures.md#unauthorized-use-of-transmission-and-reception), [Unauthorized use of computing](threats-authentication-and-authorization-failures.md#unauthorized-use-of-computing), [Unauthorized use of application execution](threats-authentication-and-authorization-failures.md#unauthorized-use-of-application-execution), [Unauthorized use of operating system services](threats-authentication-and-authorization-failures.md#unauthorized-use-of-operating-system-services), [Unauthorized use of operator interface](threats-authentication-and-authorization-failures.md#unauthorized-use-of-operator-interface), [Unauthorized use of authentication](threats-authentication-and-authorization-failures.md#unauthorized-use-of-authentication), [Unauthorized use of sensing](threats-authentication-and-authorization-failures.md#unauthorized-use-of-sensing), [Unauthorized use of payload](threats-authentication-and-authorization-failures.md#unauthorized-use-of-payload), [Unauthorized use of onboard payload command processing](threats-authentication-and-authorization-failures.md#unauthorized-use-of-onboard-payload-command-processing), [Unauthorized use of docking](threats-authentication-and-authorization-failures.md#unauthorized-use-of-docking), [Unauthorized use of capture and latching](threats-authentication-and-authorization-failures.md#unauthorized-use-of-capture-and-latching)
 
 **Also applies to** · [Flight termination](stencils-process.md#p-vehicle-flight-termination), [Mechanism deployment](stencils-process.md#p-vehicle-mechanism-deployment)
 
@@ -961,3 +1065,5 @@ An attacker may use the functions of wireless access without the required permis
 | target | Any instance | — | <code>ATTACK:T1669</code> → <code>D3FEND:WirelessAccessPoint</code> (source text) |
 
 **Paths from its system, for flows that enter from outside** · [Unauthorized use of networking](threats-authentication-and-authorization-failures.md#unauthorized-use-of-networking)
+
+**Paths from the software that it runs, for attacks that arrive in the input** · [Unauthorized use of application execution](threats-authentication-and-authorization-failures.md#unauthorized-use-of-application-execution)

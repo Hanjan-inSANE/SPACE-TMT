@@ -148,6 +148,8 @@ An attacker may place false records in the file and volume repository.
 | target | <code>stored_content = file_system_metadata</code><br>flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>flow_attrs.operation = ['write', 'create', 'append']</code> | <code>flow.authorization</code> | <code>ATTACK:T1036.002</code> → <code>D3FEND:FileSystemMetadata</code> (published relation)<br><code>ATTACK:T1036.007</code> → <code>D3FEND:FileSystemMetadata</code> (published relation) |
 | target | <code>stored_content = software_package</code><br>flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>flow_attrs.operation = ['write', 'create', 'append']</code> | <code>flow.authorization</code> | <code>CAPEC:CAPEC-206</code> → <code>D3FEND:SoftwarePackage</code> (source text)<br><code>CAPEC:CAPEC-657</code> → <code>D3FEND:SoftwarePackage</code> (source text)<br><code>CAPEC:CAPEC-68</code> → <code>D3FEND:SoftwarePackage</code> (source text)<br><code>CAPEC:CAPEC-690</code> → <code>D3FEND:SoftwarePackage</code> (source text)<br><code>CAPEC:CAPEC-691</code> → <code>D3FEND:SoftwarePackage</code> (source text)<br><code>CAPEC:CAPEC-693</code> → <code>D3FEND:SoftwarePackage</code> (source text) |
 
+**Also applies to** · [API Credential and Token Management](stencils-process.md#p-ground-station-as-a-service-api-credential-and-token-management), [Access enforcement](stencils-process.md#p-shared-access-control), [Active Defense Execution](stencils-process.md#p-ground-security-operations-center-active-defense-execution), [Adversary Deception Techniques](stencils-process.md#p-ground-security-operations-center-adversary-deception-techniques), [Anomaly Detection and Trend Analysis](stencils-process.md#p-mission-operations-center-anomaly-detection-and-trend-analysis), [Approach guidance](stencils-process.md#p-docking-approach-guidance), [Asset Resource Modeling](stencils-process.md#p-mission-operations-center-asset-resource-modeling), [Asset and Threat Telemetry Aggregation](stencils-process.md#p-ground-security-operations-center-asset-and-threat-telemetry-aggregation), [Asset inventory](stencils-process.md#p-computing-asset-inventory), [Attitude control](stencils-process.md#p-attitude-determination-and-control-attitude-control), [Attitude determination](stencils-process.md#p-attitude-determination-and-control-attitude-determination), [Audit Logging &amp; Centralized Log Management](stencils-process.md#p-mission-operations-center-audit-logging-centralized-log-management), [Authorization](stencils-process.md#p-access-management-authorization), [Auto-tracking](stencils-process.md#p-ground-station-auto-tracking), [Autonomous Recovery](stencils-process.md#p-command-and-data-handling-autonomous-recovery), [Autonomous command processing](stencils-process.md#p-shared-autonomous-command-processing), [Boot loading](stencils-process.md#p-computing-boot-loading), [Bootstrapping protocols](stencils-process.md#p-networking-bootstrapping-protocols), [Command &amp; Telemetry Dictionary Management](stencils-process.md#p-mission-operations-center-command-telemetry-dictionary-management), [Command Execution](stencils-process.md#p-command-and-data-handling-command-execution), [Command History Logging and Playback](stencils-process.md#p-mission-operations-center-command-history-logging-and-playback), [Command Sequencing](stencils-process.md#p-mission-operations-center-command-sequencing), [Command Uplink Gateway](stencils-process.md#p-ground-station-as-a-service-command-uplink-gateway), [Control law execution](stencils-process.md#p-industrial-control-control-logic), [Cybersecurity Operations](stencils-process.md#p-launch-integration-operations-cybersecurity-operations), [DHCP Service](stencils-process.md#p-computing-dhcp-service), [Data Analysis](stencils-process.md#p-launch-integration-operations-data-analysis), [Data Distribution Services](stencils-process.md#p-mission-operations-center-data-distribution-services), [Data Mux / Demux](stencils-process.md#p-ground-station-data-mux-demux), [Data acquisition](stencils-process.md#p-sensors-and-actuators-data-acquisition), [Database Service](stencils-process.md#p-computing-database-service), [Diagnostic Algorithms](stencils-process.md#p-command-and-data-handling-diagnostic-algorithms), [Directory Service](stencils-process.md#p-computing-directory-service), [Encryption and decryption](stencils-process.md#p-cryptographic-processing-encryption), [Ephemeris Management](stencils-process.md#p-mission-operations-center-ephemeris-management), [Error Handling](stencils-process.md#p-command-and-data-handling-error-handling), [Event Logging](stencils-process.md#p-command-and-data-handling-event-logging), [Fault detection and recovery](stencils-process.md#p-shared-fault-detection-and-recovery), [File Share Service](stencils-process.md#p-computing-file-share-service), [Flight System Safety](stencils-process.md#p-launch-integration-operations-flight-system-safety), [Flight software execution](stencils-process.md#p-computing-flight-software-execution), [Ground payload commanding](stencils-process.md#p-mission-operations-center-payload-command-and-control), [Infrastructure as Code / Platform as Code](stencils-process.md#p-mission-operations-center-infrastructure-as-code-platform-as-code), [Interactive commanding](stencils-process.md#p-mission-operations-center-real-time-commanding-interface), [Launch Visualization](stencils-process.md#p-launch-integration-operations-launch-visualization), [Launch control](stencils-process.md#p-launch-integration-operations-launch-control), [Mail Service](stencils-process.md#p-computing-mail-service), [Mail relay](stencils-process.md#p-networking-mail-relay), [Maneuver execution](stencils-process.md#p-propulsion-maneuver-execution), [Mission Data Processing](stencils-process.md#p-mission-operations-center-mission-data-processing), [Mission partner integration](stencils-process.md#p-networking-mission-partner-integration), [Network reporting](stencils-process.md#p-networking-network-reporting), [Onboard data processing](stencils-process.md#p-command-and-data-handling-data-processing), [Onboard payload command processing](stencils-process.md#p-payload-payload-command-processing), [One-way forwarding](stencils-process.md#p-networking-one-way-forwarding), [Operating system services](stencils-process.md#p-computing-operating-system-services), [Orbit Determination](stencils-process.md#p-mission-operations-center-orbit-determination), [Orbit Propagation/Pass Predictions](stencils-process.md#p-mission-operations-center-orbit-propagation-pass-predictions), [Out of band access control](stencils-process.md#p-networking-out-of-band-access-control), [Payload data handling](stencils-process.md#p-payload-payload-data-handling), [Payload telemetry and command link](stencils-process.md#p-payload-payload-telemetry-tracking-and-command), [Perimeter enforcement](stencils-process.md#p-networking-perimeter-enforcement), [Planning](stencils-process.md#p-mission-operations-center-planning), [Position Determination](stencils-process.md#p-attitude-determination-and-control-position-determination), [Power management](stencils-process.md#p-electrical-power-power-management), [Power monitoring](stencils-process.md#p-electrical-power-power-monitoring), [Privilege Management](stencils-process.md#p-access-management-privilege-management), [Protocol handling](stencils-process.md#p-command-and-data-handling-protocol-handling), [Protocol stack management](stencils-process.md#p-networking-protocol-stack-management), [Proxy forwarding](stencils-process.md#p-networking-proxy-forwarding), [Ranging / Doppler Measure](stencils-process.md#p-ground-station-ranging-doppler-measure), [Rate Checkers](stencils-process.md#p-mission-operations-center-rate-checkers), [Redundancy Analysis](stencils-process.md#p-command-and-data-handling-redundancy-analysis), [Remote Access Security &amp; Session Management](stencils-process.md#p-mission-operations-center-remote-access-security-session-management), [Resource Estimation/Modeling and Allocation](stencils-process.md#p-mission-operations-center-resource-estimation-modeling-and-allocation), [Routing and traffic integrity](stencils-process.md#p-networking-routing-and-traffic-integrity), [SOC Automation &amp; Orchestration](stencils-process.md#p-ground-security-operations-center-soc-automation-orchestration), [Safe Mode](stencils-process.md#p-command-and-data-handling-safe-mode), [Scheduling](stencils-process.md#p-mission-operations-center-scheduling), [Scheduling API Access](stencils-process.md#p-ground-station-as-a-service-scheduling-api-access), [Secure Boot and Firmware Verification](stencils-process.md#p-cryptographic-processing-secure-boot-and-firmware-verification), [Secure Configuration Management](stencils-process.md#p-mission-operations-center-secure-configuration-management), [Secure Key Exchange/Key Management](stencils-process.md#p-cryptographic-processing-secure-key-exchange-key-management), [Secure Over-the-Air Update](stencils-process.md#p-command-and-data-handling-secure-over-the-air-update), [Sensor Data Analytics](stencils-process.md#p-command-and-data-handling-sensor-data-analytics), [Sensor Fusion](stencils-process.md#p-attitude-determination-and-control-sensor-fusion), [Software Monitoring](stencils-process.md#p-command-and-data-handling-software-monitoring), [Spacecraft Performance Monitoring](stencils-process.md#p-mission-operations-center-spacecraft-performance-monitoring), [Task scheduling](stencils-process.md#p-computing-task-scheduling), [Telemetry Downlink Gateway](stencils-process.md#p-ground-station-as-a-service-telemetry-downlink-gateway), [Telemetry Ingestion and Decoding](stencils-process.md#p-mission-operations-center-telemetry-ingestion-and-decoding), [Telemetry and Commanding Relay](stencils-process.md#p-launch-integration-operations-telemetry-and-commanding-relay), [Test Management](stencils-process.md#p-launch-integration-operations-test-management), [Threat Intelligence Correlation](stencils-process.md#p-ground-security-operations-center-threat-intelligence-correlation), [Time Synchronization Services](stencils-process.md#p-mission-operations-center-time-synchronization-services), [Time distribution management](stencils-process.md#p-networking-time-distribution-management), [Vulnerability Risk Management](stencils-process.md#p-ground-security-operations-center-vulnerability-risk-management)
+
 <a id="forged-records-in-data-store"></a>
 
 ### Forged records in data store
@@ -200,6 +202,19 @@ An attacker may deceive service provider by posing as a trusted party.
 
 ## Process
 
+<a id="deception-of-access-management"></a>
+
+### Deception of access management
+
+Access management may accept input from an attacker who poses as a legitimate source.
+
+**Stencil** · [Access management](stencils-process.md#p-access-management)
+
+
+**Paths from its functions or kinds** · [Deception of authentication](threats-deception-and-impersonation.md#deception-of-authentication)
+
+**Paths from the parts that it contains** · [Deception of computing](threats-deception-and-impersonation.md#deception-of-computing), [Deception of application execution](threats-deception-and-impersonation.md#deception-of-application-execution), [Deception of operator interface](threats-deception-and-impersonation.md#deception-of-operator-interface), [Deception of security event collection](threats-deception-and-impersonation.md#deception-of-security-event-collection), [Deception of intrusion detection](threats-deception-and-impersonation.md#deception-of-intrusion-detection), [Deception of timekeeping](threats-deception-and-impersonation.md#deception-of-timekeeping), [Deception of networking](threats-deception-and-impersonation.md#deception-of-networking)
+
 <a id="deception-of-actuator-drive"></a>
 
 ### Deception of actuator drive
@@ -227,6 +242,8 @@ Application execution may accept input from an attacker who poses as a legitimat
 
 **Paths from its system, for flows that enter from outside** · [Deception of computing](threats-deception-and-impersonation.md#deception-of-computing)
 
+**Paths from the stores that it opens, for a path or a command in the input** · [Forged records in file and volume repository](threats-deception-and-impersonation.md#forged-records-in-file-and-volume-repository)
+
 <a id="deception-of-attitude-determination-and-control"></a>
 
 ### Deception of attitude determination and control
@@ -250,7 +267,7 @@ Authentication may accept input from an attacker who poses as a legitimate sourc
 |---|---|---|---|
 | target | Any instance | <code>flow.source_authentication</code> | <code>AERO:SV-AC-4</code> → <code>D3FEND:AuthenticationService</code> (source text)<br><code>ATTACK:T1558</code> → <code>D3FEND:AuthenticationService</code> (source text)<br><code>ATTACK:T1558.001</code> → <code>D3FEND:AuthenticationService</code> (published relation)<br><code>ATTACK:T1558.002</code> → <code>D3FEND:AuthenticationService</code> (source text)<br><code>ATTACK:T1606</code> → <code>D3FEND:AuthenticationService</code> (published relation)<br><code>ATTACK:T1606.001</code> → <code>D3FEND:AuthenticationService</code> (published relation)<br><code>ATTACK:T1606.002</code> → <code>D3FEND:AuthenticationService</code> (common object)<br><code>ATTACK:T1649</code> → <code>D3FEND:AuthenticationService</code> (published relation)<br><code>CAPEC:CAPEC-102</code> → <code>D3FEND:AuthenticationService</code> (source text)<br><code>CAPEC:CAPEC-196</code> → <code>D3FEND:AuthenticationService</code> (source text)<br><code>CAPEC:CAPEC-202</code> → <code>D3FEND:AuthenticationService</code> (common object)<br><code>CAPEC:CAPEC-207</code> → <code>D3FEND:AuthenticationService</code> (common object)<br><code>CAPEC:CAPEC-22</code> → <code>D3FEND:AuthenticationService</code> (source text)<br><code>CAPEC:CAPEC-226</code> → <code>D3FEND:AuthenticationService</code> (common object)<br><code>CAPEC:CAPEC-39</code> → <code>D3FEND:AuthenticationService</code> (common object)<br><code>CAPEC:CAPEC-397</code> → <code>D3FEND:AuthenticationService</code> (source text)<br><code>CAPEC:CAPEC-398</code> → <code>D3FEND:AuthenticationService</code> (source text)<br><code>CAPEC:CAPEC-399</code> → <code>D3FEND:AuthenticationService</code> (source text)<br><code>CAPEC:CAPEC-459</code> → <code>D3FEND:AuthenticationService</code> (source text)<br><code>CAPEC:CAPEC-59</code> → <code>D3FEND:AuthenticationService</code> (common object)<br><code>CAPEC:CAPEC-633</code> → <code>D3FEND:AuthenticationService</code> (source text)<br><code>CAPEC:CAPEC-645</code> → <code>D3FEND:AuthenticationService</code> (source text)<br><code>CAPEC:CAPEC-654</code> → <code>D3FEND:AuthenticationService</code> (source text)<br><code>ESTM:EST000133</code> → <code>D3FEND:AuthenticationService</code> (source text)<br><code>SPACESHIELD:T1557.002</code> → <code>D3FEND:AuthenticationService</code> (source text)<br><code>SPACESHIELD:T2009.002</code> → <code>D3FEND:AuthenticationService</code> (source text) |
 
-**Also applies to** · [Access management](stencils-process.md#p-access-management)
+**Paths from the stores that it opens, for a path or a command in the input** · [Forged records in file and volume repository](threats-deception-and-impersonation.md#forged-records-in-file-and-volume-repository)
 
 <a id="deception-of-command-acceptance"></a>
 
@@ -269,6 +286,8 @@ Command acceptance may accept input from an attacker who poses as a legitimate s
 
 **Paths from its system, for flows that enter from outside** · [Deception of command and data handling](threats-deception-and-impersonation.md#deception-of-command-and-data-handling)
 
+**Paths from the stores that it opens, for a path or a command in the input** · [Forged records in file and volume repository](threats-deception-and-impersonation.md#forged-records-in-file-and-volume-repository)
+
 <a id="deception-of-command-and-data-handling"></a>
 
 ### Deception of command and data handling
@@ -283,6 +302,8 @@ Command and data handling may accept input from an attacker who poses as a legit
 
 **Paths from its functions or kinds** · [Deception of vehicle health monitoring](threats-deception-and-impersonation.md#deception-of-vehicle-health-monitoring), [Deception of command acceptance](threats-deception-and-impersonation.md#deception-of-command-acceptance), [Deception of intrusion detection](threats-deception-and-impersonation.md#deception-of-intrusion-detection), [Deception of telemetry collection](threats-deception-and-impersonation.md#deception-of-telemetry-collection), [Deception of timekeeping](threats-deception-and-impersonation.md#deception-of-timekeeping)
 
+**Paths from the parts that it contains** · [Deception of computing](threats-deception-and-impersonation.md#deception-of-computing), [Deception of application execution](threats-deception-and-impersonation.md#deception-of-application-execution), [Deception of operator interface](threats-deception-and-impersonation.md#deception-of-operator-interface), [Deception of identification broadcast processing](threats-deception-and-impersonation.md#deception-of-identification-broadcast-processing), [Deception of transmission and reception](threats-deception-and-impersonation.md#deception-of-transmission-and-reception), [Deception of networking](threats-deception-and-impersonation.md#deception-of-networking), [Deception of authentication](threats-deception-and-impersonation.md#deception-of-authentication)
+
 **Also applies to** · [Autonomous Recovery](stencils-process.md#p-command-and-data-handling-autonomous-recovery), [Autonomous command processing](stencils-process.md#p-shared-autonomous-command-processing), [Command Execution](stencils-process.md#p-command-and-data-handling-command-execution), [Diagnostic Algorithms](stencils-process.md#p-command-and-data-handling-diagnostic-algorithms), [Error Handling](stencils-process.md#p-command-and-data-handling-error-handling), [Event Logging](stencils-process.md#p-command-and-data-handling-event-logging), [Fault detection and recovery](stencils-process.md#p-shared-fault-detection-and-recovery), [Onboard data processing](stencils-process.md#p-command-and-data-handling-data-processing), [Protocol handling](stencils-process.md#p-command-and-data-handling-protocol-handling), [Redundancy Analysis](stencils-process.md#p-command-and-data-handling-redundancy-analysis), [Safe Mode](stencils-process.md#p-command-and-data-handling-safe-mode), [Secure Over-the-Air Update](stencils-process.md#p-command-and-data-handling-secure-over-the-air-update), [Sensor Data Analytics](stencils-process.md#p-command-and-data-handling-sensor-data-analytics), [Software Monitoring](stencils-process.md#p-command-and-data-handling-software-monitoring)
 
 <a id="deception-of-communications"></a>
@@ -296,6 +317,8 @@ Communications may accept input from an attacker who poses as a legitimate sourc
 
 **Paths from its functions or kinds** · [Deception of identification broadcast processing](threats-deception-and-impersonation.md#deception-of-identification-broadcast-processing), [Deception of transmission and reception](threats-deception-and-impersonation.md#deception-of-transmission-and-reception)
 
+**Paths from the parts that it contains** · [Deception of computing](threats-deception-and-impersonation.md#deception-of-computing), [Deception of application execution](threats-deception-and-impersonation.md#deception-of-application-execution), [Deception of operator interface](threats-deception-and-impersonation.md#deception-of-operator-interface), [Deception of security event collection](threats-deception-and-impersonation.md#deception-of-security-event-collection), [Deception of intrusion detection](threats-deception-and-impersonation.md#deception-of-intrusion-detection), [Deception of timekeeping](threats-deception-and-impersonation.md#deception-of-timekeeping), [Deception of networking](threats-deception-and-impersonation.md#deception-of-networking), [Deception of integrity check](threats-deception-and-impersonation.md#deception-of-integrity-check), [Deception of authentication](threats-deception-and-impersonation.md#deception-of-authentication), [Deception of command acceptance](threats-deception-and-impersonation.md#deception-of-command-acceptance)
+
 <a id="deception-of-computing"></a>
 
 ### Deception of computing
@@ -306,6 +329,7 @@ Computing may accept input from an attacker who poses as a legitimate source.
 
 | Affected role | Conditions | Protections | Source TTP → affected asset |
 |---|---|---|---|
+| target | <code>client_type = client</code> | <code>flow.source_authentication</code> | <code>ATTACK:T1566</code> → <code>D3FEND:ClientComputer</code> (source text)<br><code>ATTACK:T1566.001</code> → <code>D3FEND:ClientComputer</code> (source text)<br><code>ATTACK:T1566.002</code> → <code>D3FEND:ClientComputer</code> (source text)<br><code>ATTACK:T1566.003</code> → <code>D3FEND:ClientComputer</code> (source text)<br><code>ATTACK:T1566.004</code> → <code>D3FEND:ClientComputer</code> (common object) |
 | target | <code>compute_role = host</code><br><code>workload = jump</code> | <code>flow.source_authentication</code> | <code>ATTACK:T0830</code> → <code>ATTACK:A0012</code> (published relation)<br><code>ATTACK:T0849</code> → <code>ATTACK:A0012</code> (published relation) |
 | target | <code>compute_role = server</code><br><code>server_role = application</code> | <code>flow.source_authentication</code> | <code>ATTACK:T0830</code> → <code>ATTACK:A0008</code> (published relation)<br><code>ATTACK:T0849</code> → <code>ATTACK:A0008</code> (published relation) |
 | target | <code>compute_role = server</code><br><code>server_role = control</code> | <code>flow.source_authentication</code> | <code>ATTACK:T0830</code> → <code>ATTACK:A0007</code> (published relation)<br><code>ATTACK:T0848</code> → <code>ATTACK:A0007</code> (published relation)<br><code>ATTACK:T0848</code> → <code>D3FEND:ControlServer</code> (published relation)<br><code>ATTACK:T0849</code> → <code>ATTACK:A0007</code> (published relation)<br><code>ATTACK:T1692</code> → <code>ATTACK:A0007</code> (published relation)<br><code>ATTACK:T1692.001</code> → <code>ATTACK:A0007</code> (published relation)<br><code>ATTACK:T1692.002</code> → <code>ATTACK:A0007</code> (published relation) |
@@ -313,6 +337,8 @@ Computing may accept input from an attacker who poses as a legitimate source.
 | target | Any instance | <code>flow.source_authentication</code> | <code>ESTM:EST000205</code> → <code>D3FEND:ComputerPlatform</code> (source text) |
 
 **Paths from its functions or kinds** · [Deception of application execution](threats-deception-and-impersonation.md#deception-of-application-execution), [Deception of operator interface](threats-deception-and-impersonation.md#deception-of-operator-interface), [Deception of security event collection](threats-deception-and-impersonation.md#deception-of-security-event-collection), [Deception of intrusion detection](threats-deception-and-impersonation.md#deception-of-intrusion-detection), [Deception of timekeeping](threats-deception-and-impersonation.md#deception-of-timekeeping)
+
+**Paths from the parts that it contains** · [Deception of networking](threats-deception-and-impersonation.md#deception-of-networking), [Deception of authentication](threats-deception-and-impersonation.md#deception-of-authentication)
 
 **Also applies to** · [Asset inventory](stencils-process.md#p-computing-asset-inventory), [Boot loading](stencils-process.md#p-computing-boot-loading), [DHCP Service](stencils-process.md#p-computing-dhcp-service), [Database Service](stencils-process.md#p-computing-database-service), [Directory Service](stencils-process.md#p-computing-directory-service), [File Share Service](stencils-process.md#p-computing-file-share-service), [Flight software execution](stencils-process.md#p-computing-flight-software-execution), [Mail Service](stencils-process.md#p-computing-mail-service), [Operating system services](stencils-process.md#p-computing-operating-system-services), [Task scheduling](stencils-process.md#p-computing-task-scheduling)
 
@@ -327,6 +353,8 @@ Cryptographic processing may accept input from an attacker who poses as a legiti
 
 **Paths from its functions or kinds** · [Deception of integrity check](threats-deception-and-impersonation.md#deception-of-integrity-check), [Deception of authentication](threats-deception-and-impersonation.md#deception-of-authentication)
 
+**Paths from the parts that it contains** · [Deception of computing](threats-deception-and-impersonation.md#deception-of-computing), [Deception of application execution](threats-deception-and-impersonation.md#deception-of-application-execution), [Deception of operator interface](threats-deception-and-impersonation.md#deception-of-operator-interface), [Deception of security event collection](threats-deception-and-impersonation.md#deception-of-security-event-collection), [Deception of intrusion detection](threats-deception-and-impersonation.md#deception-of-intrusion-detection), [Deception of timekeeping](threats-deception-and-impersonation.md#deception-of-timekeeping)
+
 <a id="deception-of-enterprise-it-integration"></a>
 
 ### Deception of enterprise it integration
@@ -340,6 +368,8 @@ Enterprise it integration may accept input from an attacker who poses as a legit
 | target | <code>deployment = ground</code> | <code>flow.source_authentication</code> | <code>ATTACK:T1566</code> → <code>AEROGND:GF:External Connectivity Services/Enterprise IT Integration</code> (published list)<br><code>ATTACK:T1566.004</code> → <code>AEROGND:GF:External Connectivity Services/Enterprise IT Integration</code> (common object) |
 
 **Paths from its system, for flows that enter from outside** · [Deception of networking](threats-deception-and-impersonation.md#deception-of-networking)
+
+**Paths from the stores that it opens, for a path or a command in the input** · [Forged records in file and volume repository](threats-deception-and-impersonation.md#forged-records-in-file-and-volume-repository)
 
 <a id="deception-of-field-input-and-output"></a>
 
@@ -379,6 +409,8 @@ Gateway may accept input from an attacker who poses as a legitimate source.
 
 **Paths from its system, for flows that enter from outside** · [Deception of networking](threats-deception-and-impersonation.md#deception-of-networking)
 
+**Paths from the stores that it opens, for a path or a command in the input** · [Forged records in file and volume repository](threats-deception-and-impersonation.md#forged-records-in-file-and-volume-repository)
+
 <a id="deception-of-ground-security-operations-center"></a>
 
 ### Deception of ground security operations center
@@ -392,6 +424,8 @@ Ground security operations center may accept input from an attacker who poses as
 | target | <code>deployment = ground</code> | <code>flow.source_authentication</code> | <code>ATTACK:T1036</code> → <code>AEROGND:GA:Ground Security Operations Center</code> (published list)<br><code>ATTACK:T1036.008</code> → <code>AEROGND:GA:Ground Security Operations Center</code> (common object)<br><code>ATTACK:T1557</code> → <code>AEROGND:GA:Ground Security Operations Center</code> (published list)<br><code>ATTACK:T1557.004</code> → <code>AEROGND:GA:Ground Security Operations Center</code> (common object) |
 
 **Paths from its functions or kinds** · [Deception of malware and artifact analysis](threats-deception-and-impersonation.md#deception-of-malware-and-artifact-analysis), [Deception of intrusion detection](threats-deception-and-impersonation.md#deception-of-intrusion-detection)
+
+**Paths from the parts that it contains** · [Deception of computing](threats-deception-and-impersonation.md#deception-of-computing), [Deception of application execution](threats-deception-and-impersonation.md#deception-of-application-execution), [Deception of operator interface](threats-deception-and-impersonation.md#deception-of-operator-interface), [Deception of security event collection](threats-deception-and-impersonation.md#deception-of-security-event-collection), [Deception of networking](threats-deception-and-impersonation.md#deception-of-networking), [Deception of authentication](threats-deception-and-impersonation.md#deception-of-authentication)
 
 **Also applies to** · [Active Defense Execution](stencils-process.md#p-ground-security-operations-center-active-defense-execution), [Adversary Deception Techniques](stencils-process.md#p-ground-security-operations-center-adversary-deception-techniques), [Asset and Threat Telemetry Aggregation](stencils-process.md#p-ground-security-operations-center-asset-and-threat-telemetry-aggregation), [Cyber Incident Coordination](stencils-process.md#p-ground-security-operations-center-cyber-incident-coordination), [Red Team Integration &amp; Adversary Emulation](stencils-process.md#p-ground-security-operations-center-red-team-integration-adversary-emulation), [SOC Automation &amp; Orchestration](stencils-process.md#p-ground-security-operations-center-soc-automation-orchestration), [Threat Intelligence Correlation](stencils-process.md#p-ground-security-operations-center-threat-intelligence-correlation), [Vulnerability Risk Management](stencils-process.md#p-ground-security-operations-center-vulnerability-risk-management)
 
@@ -407,7 +441,20 @@ Ground station may accept input from an attacker who poses as a legitimate sourc
 |---|---|---|---|
 | target | <code>deployment = ground</code> | <code>flow.source_authentication</code> | <code>ATTACK:T1036</code> → <code>AEROGND:GA:Ground Station</code> (published list)<br><code>ATTACK:T1036.008</code> → <code>AEROGND:GA:Ground Station</code> (common object)<br><code>ATTACK:T1557</code> → <code>AEROGND:GA:Ground Station</code> (published list)<br><code>ATTACK:T1557.004</code> → <code>AEROGND:GA:Ground Station</code> (common object) |
 
+**Paths from the parts that it contains** · [Deception of computing](threats-deception-and-impersonation.md#deception-of-computing), [Deception of application execution](threats-deception-and-impersonation.md#deception-of-application-execution), [Deception of operator interface](threats-deception-and-impersonation.md#deception-of-operator-interface), [Deception of security event collection](threats-deception-and-impersonation.md#deception-of-security-event-collection), [Deception of intrusion detection](threats-deception-and-impersonation.md#deception-of-intrusion-detection), [Deception of networking](threats-deception-and-impersonation.md#deception-of-networking), [Deception of authentication](threats-deception-and-impersonation.md#deception-of-authentication), [Deception of transmission and reception](threats-deception-and-impersonation.md#deception-of-transmission-and-reception)
+
 **Also applies to** · [Air to Cable](stencils-process.md#p-ground-station-air-to-cable), [Amplification](stencils-process.md#p-ground-station-amplification), [Antenna position feedback](stencils-process.md#p-ground-station-antenna-position-feedback), [Anti-jamming Systems](stencils-process.md#p-ground-station-anti-jamming-systems), [Auto-tracking](stencils-process.md#p-ground-station-auto-tracking), [Beam Pattern Calibration](stencils-process.md#p-ground-station-beam-pattern-calibration), [Data Mux / Demux](stencils-process.md#p-ground-station-data-mux-demux), [Frequency Conversion](stencils-process.md#p-ground-station-frequency-conversion), [Polarization Handling](stencils-process.md#p-ground-station-polarization-handling), [Ranging / Doppler Measure](stencils-process.md#p-ground-station-ranging-doppler-measure), [Servo-driving](stencils-process.md#p-ground-station-servo-driving), [Signal Processing &amp; Analog to Digital Conversion](stencils-process.md#p-ground-station-signal-processing-analog-to-digital-conversion)
+
+<a id="deception-of-ground-control"></a>
+
+### Deception of ground control
+
+Ground control may accept input from an attacker who poses as a legitimate source.
+
+**Stencil** · [Ground control](stencils-process.md#p-ground-control)
+
+
+**Paths from the parts that it contains** · [Deception of computing](threats-deception-and-impersonation.md#deception-of-computing), [Deception of application execution](threats-deception-and-impersonation.md#deception-of-application-execution), [Deception of operator interface](threats-deception-and-impersonation.md#deception-of-operator-interface), [Deception of security event collection](threats-deception-and-impersonation.md#deception-of-security-event-collection), [Deception of intrusion detection](threats-deception-and-impersonation.md#deception-of-intrusion-detection), [Deception of networking](threats-deception-and-impersonation.md#deception-of-networking), [Deception of authentication](threats-deception-and-impersonation.md#deception-of-authentication), [Deception of transmission and reception](threats-deception-and-impersonation.md#deception-of-transmission-and-reception)
 
 <a id="deception-of-ground-station-service"></a>
 
@@ -420,6 +467,8 @@ Ground station service may accept input from an attacker who poses as a legitima
 | Affected role | Conditions | Protections | Source TTP → affected asset |
 |---|---|---|---|
 | target | <code>deployment = ground</code> | <code>flow.source_authentication</code> | <code>ATTACK:T1557</code> → <code>AEROGND:GA:Ground Station as a Service (GaaS)</code> (published list)<br><code>ATTACK:T1557.004</code> → <code>AEROGND:GA:Ground Station as a Service (GaaS)</code> (common object) |
+
+**Paths from the parts that it contains** · [Deception of computing](threats-deception-and-impersonation.md#deception-of-computing), [Deception of application execution](threats-deception-and-impersonation.md#deception-of-application-execution), [Deception of operator interface](threats-deception-and-impersonation.md#deception-of-operator-interface), [Deception of security event collection](threats-deception-and-impersonation.md#deception-of-security-event-collection), [Deception of intrusion detection](threats-deception-and-impersonation.md#deception-of-intrusion-detection), [Deception of networking](threats-deception-and-impersonation.md#deception-of-networking), [Deception of authentication](threats-deception-and-impersonation.md#deception-of-authentication), [Deception of transmission and reception](threats-deception-and-impersonation.md#deception-of-transmission-and-reception)
 
 **Also applies to** · [API Credential and Token Management](stencils-process.md#p-ground-station-as-a-service-api-credential-and-token-management), [Command Uplink Gateway](stencils-process.md#p-ground-station-as-a-service-command-uplink-gateway), [Encryption and decryption](stencils-process.md#p-cryptographic-processing-encryption), [Scheduling API Access](stencils-process.md#p-ground-station-as-a-service-scheduling-api-access), [Telemetry Downlink Gateway](stencils-process.md#p-ground-station-as-a-service-telemetry-downlink-gateway)
 
@@ -436,6 +485,8 @@ Human machine interface may accept input from an attacker who poses as a legitim
 | target | <code>flow.industrial_operation = alarm or diagnostics or process_data</code> if stated<br>flow = [Industrial message](stencils-data-flow.md#f-exchange-industrial-message) if stated | <code>flow.source_authentication</code> | <code>ATTACK:T1692.002</code> → <code>ATTACK:A0002</code> (published relation)<br><code>ATTACK:T1692.002</code> → <code>D3FEND:HMIApplication</code> (published relation)<br><code>ATTACK:T1692.002</code> → <code>D3FEND:HMIApplicationProcess</code> (published relation)<br><code>ATTACK:T1692.002</code> → <code>D3FEND:OTHumanMachineInterface</code> (published relation)<br><code>ESTM:EST000104</code> → <code>ATTACK:A0002</code> (published relation)<br><code>ESTM:EST000104</code> → <code>D3FEND:HMIApplication</code> (published relation)<br><code>ESTM:EST000104</code> → <code>D3FEND:HMIApplicationProcess</code> (published relation)<br><code>ESTM:EST000104</code> → <code>D3FEND:OTHumanMachineInterface</code> (published relation)<br><code>ESTM:EST000214</code> → <code>ATTACK:A0002</code> (published relation)<br><code>ESTM:EST000214</code> → <code>D3FEND:HMIApplication</code> (published relation)<br><code>ESTM:EST000214</code> → <code>D3FEND:HMIApplicationProcess</code> (published relation)<br><code>ESTM:EST000214</code> → <code>D3FEND:OTHumanMachineInterface</code> (published relation) |
 | target | Any instance | <code>flow.source_authentication</code> | <code>ATTACK:T0830</code> → <code>ATTACK:A0002</code> (published relation)<br><code>ATTACK:T0832</code> → <code>ATTACK:A0002</code> (source text)<br><code>ATTACK:T0848</code> → <code>ATTACK:A0002</code> (published relation)<br><code>ATTACK:T0849</code> → <code>ATTACK:A0002</code> (published relation)<br><code>ATTACK:T1692</code> → <code>ATTACK:A0002</code> (published relation)<br><code>ATTACK:T1692.001</code> → <code>ATTACK:A0002</code> (published relation) |
 
+**Paths from the stores that it opens, for a path or a command in the input** · [Forged records in file and volume repository](threats-deception-and-impersonation.md#forged-records-in-file-and-volume-repository)
+
 <a id="deception-of-ip-address-and-dns-management"></a>
 
 ### Deception of IP address and DNS management
@@ -449,6 +500,8 @@ IP address and DNS management may accept input from an attacker who poses as a l
 | target | <code>deployment = ground</code> | <code>flow.source_authentication</code> | <code>ATTACK:T1557.001</code> → <code>AEROGND:GF:IP Address &amp; Name Services/IPs and DNS</code> (published list) |
 
 **Paths from its system, for flows that enter from outside** · [Deception of networking](threats-deception-and-impersonation.md#deception-of-networking)
+
+**Paths from the stores that it opens, for a path or a command in the input** · [Forged records in file and volume repository](threats-deception-and-impersonation.md#forged-records-in-file-and-volume-repository)
 
 <a id="deception-of-identification-broadcast-processing"></a>
 
@@ -472,6 +525,8 @@ Industrial control may accept input from an attacker who poses as a legitimate s
 
 
 **Paths from its functions or kinds** · [Deception of field input and output](threats-deception-and-impersonation.md#deception-of-field-input-and-output), [Deception of human machine interface](threats-deception-and-impersonation.md#deception-of-human-machine-interface), [Deception of industrial controller operation](threats-deception-and-impersonation.md#deception-of-industrial-controller-operation)
+
+**Paths from the parts that it contains** · [Deception of computing](threats-deception-and-impersonation.md#deception-of-computing), [Deception of application execution](threats-deception-and-impersonation.md#deception-of-application-execution), [Deception of operator interface](threats-deception-and-impersonation.md#deception-of-operator-interface), [Deception of security event collection](threats-deception-and-impersonation.md#deception-of-security-event-collection), [Deception of intrusion detection](threats-deception-and-impersonation.md#deception-of-intrusion-detection), [Deception of timekeeping](threats-deception-and-impersonation.md#deception-of-timekeeping), [Deception of networking](threats-deception-and-impersonation.md#deception-of-networking)
 
 <a id="deception-of-industrial-controller-operation"></a>
 
@@ -497,6 +552,8 @@ Industrial controller operation may accept input from an attacker who poses as a
 | target | <code>controller_type = safety_controller</code> | <code>flow.authorization</code> | <code>ATTACK:T1692.001</code> → <code>ATTACK:A0010</code> (published relation) |
 | target | <code>controller_type = safety_controller</code> | <code>flow.source_authentication</code> | <code>ATTACK:T0830</code> → <code>ATTACK:A0010</code> (published relation)<br><code>ATTACK:T0848</code> → <code>ATTACK:A0010</code> (published relation)<br><code>ATTACK:T1692</code> → <code>ATTACK:A0010</code> (published relation)<br><code>ATTACK:T1692.002</code> → <code>ATTACK:A0010</code> (published relation) |
 
+**Paths from the stores that it opens, for a path or a command in the input** · [Forged records in file and volume repository](threats-deception-and-impersonation.md#forged-records-in-file-and-volume-repository)
+
 <a id="deception-of-integrity-check"></a>
 
 ### Deception of integrity check
@@ -508,6 +565,8 @@ Integrity check may accept input from an attacker who poses as a legitimate sour
 | Affected role | Conditions | Protections | Source TTP → affected asset |
 |---|---|---|---|
 | target | <code>deployment = vehicle</code> if stated<br>satellite element | <code>flow.message_freshness</code> | <code>SPARTA:EX-0001.01</code> → <code>SPARTA:SD-0.0_1.0_2.0_3.0</code> (published list) |
+
+**Paths from the stores that it opens, for a path or a command in the input** · [Forged records in file and volume repository](threats-deception-and-impersonation.md#forged-records-in-file-and-volume-repository)
 
 <a id="deception-of-intrusion-detection"></a>
 
@@ -523,6 +582,8 @@ Intrusion detection may accept input from an attacker who poses as a legitimate 
 
 **Paths from its system, for flows that enter from outside** · [Deception of command and data handling](threats-deception-and-impersonation.md#deception-of-command-and-data-handling), [Deception of computing](threats-deception-and-impersonation.md#deception-of-computing), [Deception of ground security operations center](threats-deception-and-impersonation.md#deception-of-ground-security-operations-center)
 
+**Paths from the stores that it opens, for a path or a command in the input** · [Forged records in file and volume repository](threats-deception-and-impersonation.md#forged-records-in-file-and-volume-repository)
+
 <a id="deception-of-launch-integration-operations"></a>
 
 ### Deception of launch integration &amp; operations
@@ -536,6 +597,8 @@ Launch integration &amp; operations may accept input from an attacker who poses 
 | target | <code>deployment = ground</code> | <code>flow.source_authentication</code> | <code>ATTACK:T0832</code> → <code>AEROGND:GA:Launch Integration &amp; Operations</code> (published list)<br><code>ATTACK:T1036</code> → <code>AEROGND:GA:Launch Integration &amp; Operations</code> (published list)<br><code>ATTACK:T1036.008</code> → <code>AEROGND:GA:Launch Integration &amp; Operations</code> (common object)<br><code>ATTACK:T1557</code> → <code>AEROGND:GA:Launch Integration &amp; Operations</code> (published list)<br><code>ATTACK:T1557.004</code> → <code>AEROGND:GA:Launch Integration &amp; Operations</code> (common object) |
 
 **Paths from its functions or kinds** · [Deception of telemetry collection](threats-deception-and-impersonation.md#deception-of-telemetry-collection)
+
+**Paths from the parts that it contains** · [Deception of computing](threats-deception-and-impersonation.md#deception-of-computing), [Deception of application execution](threats-deception-and-impersonation.md#deception-of-application-execution), [Deception of operator interface](threats-deception-and-impersonation.md#deception-of-operator-interface), [Deception of security event collection](threats-deception-and-impersonation.md#deception-of-security-event-collection), [Deception of intrusion detection](threats-deception-and-impersonation.md#deception-of-intrusion-detection), [Deception of networking](threats-deception-and-impersonation.md#deception-of-networking), [Deception of authentication](threats-deception-and-impersonation.md#deception-of-authentication)
 
 **Also applies to** · [Access enforcement](stencils-process.md#p-shared-access-control), [Cybersecurity Operations](stencils-process.md#p-launch-integration-operations-cybersecurity-operations), [Data Analysis](stencils-process.md#p-launch-integration-operations-data-analysis), [Encryption and decryption](stencils-process.md#p-cryptographic-processing-encryption), [Flight System Safety](stencils-process.md#p-launch-integration-operations-flight-system-safety), [Launch Visualization](stencils-process.md#p-launch-integration-operations-launch-visualization), [Launch control](stencils-process.md#p-launch-integration-operations-launch-control), [Launch equipment control](stencils-process.md#p-launch-integration-operations-launch-equipment-control), [Telemetry and Commanding Relay](stencils-process.md#p-launch-integration-operations-telemetry-and-commanding-relay), [Test Management](stencils-process.md#p-launch-integration-operations-test-management)
 
@@ -553,6 +616,8 @@ Malware and artifact analysis may accept input from an attacker who poses as a l
 
 **Paths from its system, for flows that enter from outside** · [Deception of ground security operations center](threats-deception-and-impersonation.md#deception-of-ground-security-operations-center)
 
+**Paths from the stores that it opens, for a path or a command in the input** · [Forged records in file and volume repository](threats-deception-and-impersonation.md#forged-records-in-file-and-volume-repository)
+
 <a id="deception-of-mission-operations-center"></a>
 
 ### Deception of mission operations center
@@ -566,6 +631,8 @@ Mission operations center may accept input from an attacker who poses as a legit
 | target | <code>deployment = ground</code> | <code>flow.source_authentication</code> | <code>ATTACK:T0830</code> → <code>AEROGND:GA:Mission Operations Center</code> (published list)<br><code>ATTACK:T1036</code> → <code>AEROGND:GA:Mission Operations Center</code> (published list)<br><code>ATTACK:T1036.008</code> → <code>AEROGND:GA:Mission Operations Center</code> (common object)<br><code>ATTACK:T1557</code> → <code>AEROGND:GA:Mission Operations Center</code> (published list)<br><code>ATTACK:T1557.004</code> → <code>AEROGND:GA:Mission Operations Center</code> (common object) |
 
 **Paths from its functions or kinds** · [Deception of security event collection](threats-deception-and-impersonation.md#deception-of-security-event-collection), [Deception of operator console management](threats-deception-and-impersonation.md#deception-of-operator-console-management), [Deception of telemetry trending and visualization](threats-deception-and-impersonation.md#deception-of-telemetry-trending-and-visualization), [Deception of patch management](threats-deception-and-impersonation.md#deception-of-patch-management)
+
+**Paths from the parts that it contains** · [Deception of computing](threats-deception-and-impersonation.md#deception-of-computing), [Deception of application execution](threats-deception-and-impersonation.md#deception-of-application-execution), [Deception of operator interface](threats-deception-and-impersonation.md#deception-of-operator-interface), [Deception of intrusion detection](threats-deception-and-impersonation.md#deception-of-intrusion-detection), [Deception of networking](threats-deception-and-impersonation.md#deception-of-networking), [Deception of authentication](threats-deception-and-impersonation.md#deception-of-authentication)
 
 **Also applies to** · [Access enforcement](stencils-process.md#p-shared-access-control), [Anomaly Detection and Trend Analysis](stencils-process.md#p-mission-operations-center-anomaly-detection-and-trend-analysis), [Asset Resource Modeling](stencils-process.md#p-mission-operations-center-asset-resource-modeling), [Audit Logging &amp; Centralized Log Management](stencils-process.md#p-mission-operations-center-audit-logging-centralized-log-management), [Command &amp; Telemetry Dictionary Management](stencils-process.md#p-mission-operations-center-command-telemetry-dictionary-management), [Command History Logging and Playback](stencils-process.md#p-mission-operations-center-command-history-logging-and-playback), [Command Sequencing](stencils-process.md#p-mission-operations-center-command-sequencing), [Data Distribution Services](stencils-process.md#p-mission-operations-center-data-distribution-services), [Encryption and decryption](stencils-process.md#p-cryptographic-processing-encryption), [Ephemeris Management](stencils-process.md#p-mission-operations-center-ephemeris-management), [Ground payload commanding](stencils-process.md#p-mission-operations-center-payload-command-and-control), [Infrastructure as Code / Platform as Code](stencils-process.md#p-mission-operations-center-infrastructure-as-code-platform-as-code), [Interactive commanding](stencils-process.md#p-mission-operations-center-real-time-commanding-interface), [Mission Data Processing](stencils-process.md#p-mission-operations-center-mission-data-processing), [Orbit Determination](stencils-process.md#p-mission-operations-center-orbit-determination), [Orbit Propagation/Pass Predictions](stencils-process.md#p-mission-operations-center-orbit-propagation-pass-predictions), [Planning](stencils-process.md#p-mission-operations-center-planning), [Rate Checkers](stencils-process.md#p-mission-operations-center-rate-checkers), [Remote Access Security &amp; Session Management](stencils-process.md#p-mission-operations-center-remote-access-security-session-management), [Resource Estimation/Modeling and Allocation](stencils-process.md#p-mission-operations-center-resource-estimation-modeling-and-allocation), [Scheduling](stencils-process.md#p-mission-operations-center-scheduling), [Secure Configuration Management](stencils-process.md#p-mission-operations-center-secure-configuration-management), [Spacecraft Performance Monitoring](stencils-process.md#p-mission-operations-center-spacecraft-performance-monitoring), [Telemetry Ingestion and Decoding](stencils-process.md#p-mission-operations-center-telemetry-ingestion-and-decoding), [Time Synchronization Services](stencils-process.md#p-mission-operations-center-time-synchronization-services)
 
@@ -585,6 +652,8 @@ Networking may accept input from an attacker who poses as a legitimate source.
 
 **Paths from its functions or kinds** · [Deception of security event collection](threats-deception-and-impersonation.md#deception-of-security-event-collection), [Deception of enterprise it integration](threats-deception-and-impersonation.md#deception-of-enterprise-it-integration), [Deception of gateway](threats-deception-and-impersonation.md#deception-of-gateway), [Deception of IP address and DNS management](threats-deception-and-impersonation.md#deception-of-ip-address-and-dns-management), [Deception of routing](threats-deception-and-impersonation.md#deception-of-routing), [Deception of switching](threats-deception-and-impersonation.md#deception-of-switching), [Deception of traffic filtering](threats-deception-and-impersonation.md#deception-of-traffic-filtering), [Deception of VPN termination](threats-deception-and-impersonation.md#deception-of-vpn-termination), [Deception of wireless access](threats-deception-and-impersonation.md#deception-of-wireless-access)
 
+**Paths from the parts that it contains** · [Deception of computing](threats-deception-and-impersonation.md#deception-of-computing), [Deception of application execution](threats-deception-and-impersonation.md#deception-of-application-execution), [Deception of operator interface](threats-deception-and-impersonation.md#deception-of-operator-interface), [Deception of intrusion detection](threats-deception-and-impersonation.md#deception-of-intrusion-detection), [Deception of timekeeping](threats-deception-and-impersonation.md#deception-of-timekeeping)
+
 **Also applies to** · [Bootstrapping protocols](stencils-process.md#p-networking-bootstrapping-protocols), [Encryption and decryption](stencils-process.md#p-cryptographic-processing-encryption), [Mail relay](stencils-process.md#p-networking-mail-relay), [Mission partner integration](stencils-process.md#p-networking-mission-partner-integration), [Network reporting](stencils-process.md#p-networking-network-reporting), [One-way forwarding](stencils-process.md#p-networking-one-way-forwarding), [Out of band access control](stencils-process.md#p-networking-out-of-band-access-control), [Perimeter enforcement](stencils-process.md#p-networking-perimeter-enforcement), [Protocol stack management](stencils-process.md#p-networking-protocol-stack-management), [Proxy forwarding](stencils-process.md#p-networking-proxy-forwarding), [Routing and traffic integrity](stencils-process.md#p-networking-routing-and-traffic-integrity), [Time distribution management](stencils-process.md#p-networking-time-distribution-management)
 
 <a id="deception-of-operator-console-management"></a>
@@ -601,6 +670,8 @@ Operator console management may accept input from an attacker who poses as a leg
 
 **Paths from its system, for flows that enter from outside** · [Deception of mission operations center](threats-deception-and-impersonation.md#deception-of-mission-operations-center)
 
+**Paths from the stores that it opens, for a path or a command in the input** · [Forged records in file and volume repository](threats-deception-and-impersonation.md#forged-records-in-file-and-volume-repository)
+
 <a id="deception-of-operator-interface"></a>
 
 ### Deception of operator interface
@@ -614,6 +685,8 @@ Operator interface may accept input from an attacker who poses as a legitimate s
 | target | <code>interface_type = graphical_user_interface</code> | <code>flow.source_authentication</code> | <code>ATTACK:T1685.003</code> → <code>D3FEND:GraphicalUserInterface</code> (source text)<br><code>CAPEC:CAPEC-103</code> → <code>D3FEND:GraphicalUserInterface</code> (common object)<br><code>CAPEC:CAPEC-173</code> → <code>D3FEND:GraphicalUserInterface</code> (source text)<br><code>CAPEC:CAPEC-181</code> → <code>D3FEND:GraphicalUserInterface</code> (source text)<br><code>CAPEC:CAPEC-222</code> → <code>D3FEND:GraphicalUserInterface</code> (source text)<br><code>CAPEC:CAPEC-501</code> → <code>D3FEND:GraphicalUserInterface</code> (common object)<br><code>CAPEC:CAPEC-506</code> → <code>D3FEND:GraphicalUserInterface</code> (common object) |
 
 **Paths from its system, for flows that enter from outside** · [Deception of computing](threats-deception-and-impersonation.md#deception-of-computing)
+
+**Paths from the stores that it opens, for a path or a command in the input** · [Forged records in file and volume repository](threats-deception-and-impersonation.md#forged-records-in-file-and-volume-repository)
 
 <a id="deception-of-patch-management"></a>
 
@@ -629,6 +702,8 @@ Patch management may accept input from an attacker who poses as a legitimate sou
 
 **Paths from its system, for flows that enter from outside** · [Deception of mission operations center](threats-deception-and-impersonation.md#deception-of-mission-operations-center)
 
+**Paths from the stores that it opens, for a path or a command in the input** · [Forged records in file and volume repository](threats-deception-and-impersonation.md#forged-records-in-file-and-volume-repository)
+
 <a id="deception-of-payload"></a>
 
 ### Deception of payload
@@ -639,6 +714,8 @@ Payload may accept input from an attacker who poses as a legitimate source.
 
 
 **Paths from its functions or kinds** · [Deception of command acceptance](threats-deception-and-impersonation.md#deception-of-command-acceptance), [Deception of telemetry collection](threats-deception-and-impersonation.md#deception-of-telemetry-collection)
+
+**Paths from the parts that it contains** · [Deception of computing](threats-deception-and-impersonation.md#deception-of-computing), [Deception of application execution](threats-deception-and-impersonation.md#deception-of-application-execution), [Deception of operator interface](threats-deception-and-impersonation.md#deception-of-operator-interface), [Deception of timekeeping](threats-deception-and-impersonation.md#deception-of-timekeeping), [Deception of identification broadcast processing](threats-deception-and-impersonation.md#deception-of-identification-broadcast-processing), [Deception of transmission and reception](threats-deception-and-impersonation.md#deception-of-transmission-and-reception)
 
 <a id="deception-of-routing"></a>
 
@@ -657,6 +734,8 @@ Routing may accept input from an attacker who poses as a legitimate source.
 
 **Paths from its system, for flows that enter from outside** · [Deception of networking](threats-deception-and-impersonation.md#deception-of-networking)
 
+**Paths from the stores that it opens, for a path or a command in the input** · [Forged records in file and volume repository](threats-deception-and-impersonation.md#forged-records-in-file-and-volume-repository)
+
 <a id="deception-of-security-event-collection"></a>
 
 ### Deception of security event collection
@@ -670,6 +749,8 @@ Security event collection may accept input from an attacker who poses as a legit
 | target | <code>deployment = ground</code><br><code>monitoring_target = host</code> | <code>flow.source_authentication</code> | <code>ATTACK:T1036</code> → <code>AEROGND:GF:MOC Security Services/Host Monitoring</code> (published list)<br><code>ATTACK:T1036.008</code> → <code>AEROGND:GF:MOC Security Services/Host Monitoring</code> (common object) |
 
 **Paths from its system, for flows that enter from outside** · [Deception of computing](threats-deception-and-impersonation.md#deception-of-computing), [Deception of mission operations center](threats-deception-and-impersonation.md#deception-of-mission-operations-center), [Deception of networking](threats-deception-and-impersonation.md#deception-of-networking)
+
+**Paths from the stores that it opens, for a path or a command in the input** · [Forged records in file and volume repository](threats-deception-and-impersonation.md#forged-records-in-file-and-volume-repository)
 
 <a id="deception-of-sensing"></a>
 
@@ -713,6 +794,8 @@ Switching may accept input from an attacker who poses as a legitimate source.
 
 **Paths from its system, for flows that enter from outside** · [Deception of networking](threats-deception-and-impersonation.md#deception-of-networking)
 
+**Paths from the stores that it opens, for a path or a command in the input** · [Forged records in file and volume repository](threats-deception-and-impersonation.md#forged-records-in-file-and-volume-repository)
+
 <a id="deception-of-telemetry-trending-and-visualization"></a>
 
 ### Deception of telemetry trending and visualization
@@ -727,6 +810,8 @@ Telemetry trending and visualization may accept input from an attacker who poses
 
 **Paths from its system, for flows that enter from outside** · [Deception of mission operations center](threats-deception-and-impersonation.md#deception-of-mission-operations-center)
 
+**Paths from the stores that it opens, for a path or a command in the input** · [Forged records in file and volume repository](threats-deception-and-impersonation.md#forged-records-in-file-and-volume-repository)
+
 <a id="deception-of-telemetry-collection"></a>
 
 ### Deception of telemetry collection
@@ -740,6 +825,8 @@ Telemetry collection may accept input from an attacker who poses as a legitimate
 | target | UAV element | <code>flow.source_authentication</code> | <code>A38:HW-S</code> → <code>SPARTA:SD-0.0_2.0_7.0_1.0</code> (source text) |
 
 **Paths from its system, for flows that enter from outside** · [Deception of command and data handling](threats-deception-and-impersonation.md#deception-of-command-and-data-handling), [Deception of launch integration &amp; operations](threats-deception-and-impersonation.md#deception-of-launch-integration-operations)
+
+**Paths from the stores that it opens, for a path or a command in the input** · [Forged records in file and volume repository](threats-deception-and-impersonation.md#forged-records-in-file-and-volume-repository)
 
 <a id="deception-of-timekeeping"></a>
 
@@ -756,6 +843,8 @@ Timekeeping may accept input from an attacker who poses as a legitimate source.
 
 **Paths from its system, for flows that enter from outside** · [Deception of command and data handling](threats-deception-and-impersonation.md#deception-of-command-and-data-handling), [Deception of computing](threats-deception-and-impersonation.md#deception-of-computing)
 
+**Paths from the stores that it opens, for a path or a command in the input** · [Forged records in file and volume repository](threats-deception-and-impersonation.md#forged-records-in-file-and-volume-repository)
+
 <a id="deception-of-traffic-filtering"></a>
 
 ### Deception of traffic filtering
@@ -770,6 +859,8 @@ Traffic filtering may accept input from an attacker who poses as a legitimate so
 
 **Paths from its system, for flows that enter from outside** · [Deception of networking](threats-deception-and-impersonation.md#deception-of-networking)
 
+**Paths from the stores that it opens, for a path or a command in the input** · [Forged records in file and volume repository](threats-deception-and-impersonation.md#forged-records-in-file-and-volume-repository)
+
 <a id="deception-of-transmission-and-reception"></a>
 
 ### Deception of transmission and reception
@@ -781,6 +872,8 @@ Transmission and reception may accept input from an attacker who poses as a legi
 | Affected role | Conditions | Protections | Source TTP → affected asset |
 |---|---|---|---|
 | target | Any instance | <code>flow.source_authentication</code> | <code>CAPEC:CAPEC-617</code> → <code>D3FEND:Transceiver</code> (source text) |
+
+**Paths from the stores that it opens, for a path or a command in the input** · [Forged records in file and volume repository](threats-deception-and-impersonation.md#forged-records-in-file-and-volume-repository)
 
 <a id="deception-of-vpn-termination"></a>
 
@@ -796,6 +889,8 @@ VPN termination may accept input from an attacker who poses as a legitimate sour
 
 **Paths from its system, for flows that enter from outside** · [Deception of networking](threats-deception-and-impersonation.md#deception-of-networking)
 
+**Paths from the stores that it opens, for a path or a command in the input** · [Forged records in file and volume repository](threats-deception-and-impersonation.md#forged-records-in-file-and-volume-repository)
+
 <a id="deception-of-vehicle"></a>
 
 ### Deception of vehicle
@@ -808,6 +903,8 @@ Vehicle may accept input from an attacker who poses as a legitimate source.
 |---|---|---|---|
 | target | UAV element | <code>flow.source_authentication</code> | <code>A38:HW-S/ADSB-ID</code> → <code>A38:4.2.1</code> (published relation)<br><code>A38:HW-S/ADSB-ID#2</code> → <code>A38:4.2.1</code> (published relation)<br><code>A38:HW-S/OS</code> → <code>A38:4.2.1</code> (published relation) |
 | target | satellite element | <code>flow.source_authentication</code> | <code>SPARTA:DE-0009.01</code> → <code>D3FEND:Spacecraft</code> (source text)<br><code>SPARTA:DE-0009.02</code> → <code>D3FEND:Spacecraft</code> (source text) |
+
+**Paths from the parts that it contains** · [Deception of command and data handling](threats-deception-and-impersonation.md#deception-of-command-and-data-handling), [Deception of vehicle health monitoring](threats-deception-and-impersonation.md#deception-of-vehicle-health-monitoring), [Deception of command acceptance](threats-deception-and-impersonation.md#deception-of-command-acceptance), [Deception of telemetry collection](threats-deception-and-impersonation.md#deception-of-telemetry-collection), [Deception of timekeeping](threats-deception-and-impersonation.md#deception-of-timekeeping), [Deception of identification broadcast processing](threats-deception-and-impersonation.md#deception-of-identification-broadcast-processing), [Deception of transmission and reception](threats-deception-and-impersonation.md#deception-of-transmission-and-reception), [Deception of computing](threats-deception-and-impersonation.md#deception-of-computing), [Deception of application execution](threats-deception-and-impersonation.md#deception-of-application-execution), [Deception of operator interface](threats-deception-and-impersonation.md#deception-of-operator-interface), [Deception of integrity check](threats-deception-and-impersonation.md#deception-of-integrity-check), [Deception of authentication](threats-deception-and-impersonation.md#deception-of-authentication), [Deception of sensing](threats-deception-and-impersonation.md#deception-of-sensing), [Deception of actuator drive](threats-deception-and-impersonation.md#deception-of-actuator-drive), [Deception of GNSS reception](threats-deception-and-impersonation.md#deception-of-gnss-reception)
 
 **Also applies to** · [Flight termination](stencils-process.md#p-vehicle-flight-termination), [Mechanism deployment](stencils-process.md#p-vehicle-mechanism-deployment)
 
@@ -825,6 +922,8 @@ Vehicle health monitoring may accept input from an attacker who poses as a legit
 
 **Paths from its system, for flows that enter from outside** · [Deception of command and data handling](threats-deception-and-impersonation.md#deception-of-command-and-data-handling)
 
+**Paths from the stores that it opens, for a path or a command in the input** · [Forged records in file and volume repository](threats-deception-and-impersonation.md#forged-records-in-file-and-volume-repository)
+
 <a id="deception-of-wireless-access"></a>
 
 ### Deception of wireless access
@@ -838,3 +937,5 @@ Wireless access may accept input from an attacker who poses as a legitimate sour
 | target | Any instance | <code>flow.source_authentication</code> | <code>CAPEC:CAPEC-615</code> → <code>D3FEND:WirelessAccessPoint</code> (source text) |
 
 **Paths from its system, for flows that enter from outside** · [Deception of networking](threats-deception-and-impersonation.md#deception-of-networking)
+
+**Paths from the stores that it opens, for a path or a command in the input** · [Forged records in file and volume repository](threats-deception-and-impersonation.md#forged-records-in-file-and-volume-repository)

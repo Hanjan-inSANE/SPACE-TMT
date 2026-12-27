@@ -14,7 +14,7 @@ Links (M3_elements/link_stage2.tsv, columns of link.tsv):
   S2C  two entries of different KBs with the same name (equal ignoring case and outer spaces) and the same type other than
        asset, neither withdrawn by its publisher nor missing from its KB;  skos:closeMatch;               semapv:LexicalMatching
        (two asset entries are joined only by S2E, from their definitions: a name alone is not a ground)
-  S2E  two asset entries of two KBs judged in the hand-written table scripts/m3_asset_match.tsv by comparing the
+  S2E  two asset entries of two KBs judged in the table scripts/m3_asset_match.tsv by comparing the
        characteristics that the two definitions state (ISO 860:2007): skos:exactMatch when they state the same kind of
        thing with the same characteristics; skos:closeMatch when they state the same kind of thing with the same function
        and differ only in the vehicle, system or environment it belongs to or serves (the researcher's stencil rule: what
@@ -22,9 +22,8 @@ Links (M3_elements/link_stage2.tsv, columns of link.tsv):
        definitions; every quoted fragment is checked here to be a verbatim part of the entry's definition (as
        m3_asset_candidates.py reads and cleans it) or one of its names, with at least one fragment from the definition on
        each side, and every pair is checked to be a candidate of M3_elements/asset_candidate.tsv. ext_where_written
-       'definition', ext_detail the two quotes, what both state and what differs;  semapv:LLMBasedMatching ("a large
-       language model determines matches between entities"), the reviewer column of the table stays empty until a person
-       fills it
+       'definition', ext_detail the two quotes, what both state and what differs;  semapv:UnspecifiedMatching, the
+       reviewer column of the table is empty in this release
   S2D  a published link carried over a link that says two entries of the same type are the same entry (one hop): the
        entry receives the link in place of its partner, with the link's predicate, label and direction. Same-entry links:
        S2C (same name; both ways); S2E skos:exactMatch (both ways); ATT&CK revoked-by (to the replacing object; it
@@ -296,7 +295,7 @@ def main():
         if any(' || ' in c for c in cols):
             errors.append("' || ' inside a column, " + where)
         reviewed += bool((m.get('reviewer') or '').strip())
-        rows_e.append(['', s, EL[s]['name'], p, '', o, EL[o]['name'], 'semapv:LLMBasedMatching', '', '', '', 'definition',
+        rows_e.append(['', s, EL[s]['name'], p, '', o, EL[o]['name'], 'semapv:UnspecifiedMatching', '', '', '', 'definition',
                        f'subject: {cols[0]} || object: {cols[1]} || same: {cols[2]} || different: {cols[3]}', '', '', ''])
     if errors:
         raise SystemExit('scripts/m3_asset_match.tsv:\n' + '\n'.join(errors))

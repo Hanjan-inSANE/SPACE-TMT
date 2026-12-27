@@ -35,7 +35,7 @@ def check_library():
     threats = {t["threat_id"]: t for t in records}
     sources = {s["source_object"]: s for s in catalog["sources"]}
     sources.update(read("object_name_index.json"))
-    counts = build.get("counts", {"stencils": 210, "threats": 320, "branches": 1008})
+    counts = build.get("counts", {"stencils": 210, "threats": 327, "branches": 1010})
     assert len(stencils) == len(catalog["stencils"]) == counts["stencils"] > 0
     assert len(threats) == len(records) == len({t["name"] for t in records}) == counts["threats"] > 0
     assert sum(len(t["conditions"]) for t in records) == counts["branches"] > 0
@@ -52,11 +52,13 @@ def check_library():
         assert threat["conditions"] or threat.get("from"), key
         for source in threat.get("from", []):
             other = threats[source["threat"]]
-            assert source["via"] in ("kind", "part", "system") and other["conditions"], key
-            assert other["action"] == threat["action"] and other["dfd_kind"] == threat["dfd_kind"], key
+            assert source["via"] in ("kind", "part", "component", "system", "software", "access") and other["conditions"], key
+            kind = "DATA STORE" if source["via"] == "access" else threat["dfd_kind"]
+            assert other["action"] == threat["action"] and other["dfd_kind"] == kind, key
         for cover in threat.get("covers", []):
-            assert cover["via"] in ("kind", "part", "system") and cover["stencil"] != sid, key
-            assert stencils[cover["stencil"]]["dfd_type"] == threat["dfd_kind"], key
+            assert cover["via"] in ("kind", "part", "system", "software", "access") and cover["stencil"] != sid, key
+            kind = ("DATA STORE", "PROCESS") if cover["via"] == "access" else (threat["dfd_kind"],) * 2
+            assert (threat["dfd_kind"], stencils[cover["stencil"]]["dfd_type"]) == kind, key
             covered.add((threat["action"], cover["stencil"]))
         for path in threat["conditions"]:
             assert path["stencil_id"] == sid and path["evidence"], key

@@ -14,7 +14,7 @@ const folder = '../web/kb/';
 const read = n => JSON.parse(readFileSync(new URL(folder + n + '.json', import.meta.url)));
 const raw = read('catalog');
 const rows = Object.fromEntries(raw.stencils.map(s => [s.stencil_id, s]));
-const T = expandThreats(read('threat_catalog').threats, rows);
+const T = expandThreats(read('threat_catalog'), rows);
 const prior = Object.entries(raw.conversions).map(([stencil_id, r]) => ({
   stencil_id,
   name: r.name,

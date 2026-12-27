@@ -13,7 +13,7 @@ import {
 const folder = '../web/kb/';
 const read = n => JSON.parse(readFileSync(new URL(folder + n + '.json', import.meta.url)));
 const S = Object.fromEntries(read('catalog').stencils.map(s => [s.stencil_id, s]));
-const T = expandThreats(read('threat_catalog').threats, S);
+const T = expandThreats(read('threat_catalog'), S);
 const first = a => Object.fromEntries(Object.entries(a || {}).map(([k, v]) => [k, [].concat(v)[0]]));
 const node = (id, stencilId, attrs = {}, x = 0) => ({
   id,
@@ -375,7 +375,9 @@ test([a, z], [edge(u.stencilId, {
   path: 'uplink',
   operation: 'other'
 })], 'SPARTA:EX-0012.07', null);
-test([a, z, node('c', 'P.vehicle', {
+// A vehicle contains the propulsion system. The thermal control system does not.
+for (const [other, expected] of [['P.thermal_control', null], ['P.vehicle', 'check']])
+test([a, z, node('c', other, {
   ...sat
 })], [{
   ...u,
@@ -387,7 +389,7 @@ test([a, z, node('c', 'P.vehicle', {
     operation: 'other'
   }),
   id: 'e2'
-}], 'SPARTA:EX-0012.07', null);
+}], 'SPARTA:EX-0012.07', expected);
 test([a, node('b', 'P.propulsion.thrust_actuation', {
   ...sat
 })], [u], 'SPARTA:EX-0012.07', 'check');

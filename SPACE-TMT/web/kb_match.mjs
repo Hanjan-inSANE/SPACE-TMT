@@ -1,7 +1,7 @@
 /** Use the very same validity checks for the editor and the rule evaluator. */
 const allowedGraphKeys = new Set(['flow', 'flow_attrs', 'source_deployment', 'target_deployment',
   'source_kind', 'target_kind', 'source_role', 'target_role', 'source_attrs', 'target_attrs',
-  'boundary', 'crossing', 'party', 'receiver', 'interface'
+  'boundary', 'crossing', 'party', 'receiver', 'interface', 'domain'
 ]);
 const branchKeys = new Set(['anchor_role','stencil_id','attributes','graph','before','after',
   'scope','expects','guards','evidence','owner','via','part','assumes']);
@@ -195,24 +195,34 @@ export function diagramIssues(model, rows) {
 // The paths of a threat on a stencil that is related to its own:
 //   kind    a narrower flow keeps the paths of the general exchange that fit it
 //   part    a system keeps the paths of its functions
+//   software  a function that runs as software keeps the paths that arrive with its input
+//   access  a function that opens a store keeps the paths that a file name or a command in its input opens
 //   system  a function keeps the paths of its system for flows that enter from outside
-function relatedPaths(source, target, {via, guards: known = {}}) {
+function relatedPaths(source, target, {via, domain, guards: known = {}}, borne, opened) {
   const paths = [];
   const offers = (k, v) => target.attributes[k]?.split('|').includes(v);
   for (const c of source.conditions) {
     const own = Object.entries(c.attributes), kept = own.filter(([k, v]) => offers(k, v));
-    if (via !== 'part' && kept.length < own.length) continue;
+    const holds = via === 'part' || via === 'component' || via === 'software';
+    if (!holds && via !== 'access' && kept.length < own.length) continue;
     // A fixed attribute of the receiving stencil can rule out a path of the related one.
     if (target.fixed.some(k => c.expects?.anchor?.[k] && !c.expects.anchor[k].includes(target.attributes[k]))) continue;
+    if (via === 'access') {
+      const evidence = c.evidence.filter(e => opened(e[0]));
+      if (evidence.length && !c.before && !c.after) paths.push(accessPath(c, evidence, source, target));
+      continue;
+    }
+    if ((via === 'component' || via === 'software') && target.fixed.some(k => c.attributes[k] && c.attributes[k] !== target.attributes[k])) continue;
     const path = {...c, stencil_id: target.stencil_id, owner: source.threat_id, via,
-      ...(via === 'part' ? {part: c.stencil_id} : {}),
+      ...(holds ? {part: c.stencil_id} : {}),
       // The broader stencil cannot state these preconditions, so the path stays one to check.
       ...(kept.length < own.length ? {assumes: Object.fromEntries(own.filter(([k, v]) => !offers(k, v)))} : {}),
       attributes: Object.fromEntries(kept),
       guards: c.guards.filter(g => g.on === 'flow' || offers(g.key, g.weak)),
-      graph: via === 'system' ? {...c.graph, interface: true} : c.graph};
+      graph: via === 'system' ? {...c.graph, interface: true} : domain && c.graph.crossing === 'in' ? {...c.graph, domain: true} : c.graph};
     const groups = new Map();
     for (const e of c.evidence) {
+      if (via === 'software' && !borne(e[0])) continue;
       // Protections that only the narrower flow can state.
       const guards = !path.guards.length && known[e[0]] || path.guards, key = JSON.stringify(guards);
       if (!groups.has(key)) groups.set(key, {...path, guards, evidence: []});
@@ -223,15 +233,25 @@ function relatedPaths(source, target, {via, guards: known = {}}) {
   return paths;
 }
 
+// A path on a store, seen from the function at the other end of the same flow.
+function accessPath(c, evidence, source, target) {
+  const side = c.anchor_role;
+  return {...c, stencil_id: target.stencil_id, owner: source.threat_id, via: 'access', evidence, attributes: {},
+    anchor_role: side === 'target' ? 'source' : 'target', guards: c.guards.filter(g => g.on === 'flow'),
+    graph: {...c.graph, [side + '_role']: c.stencil_id, [side + '_attrs']: {...c.graph[side + '_attrs'], ...c.attributes}}};
+}
+
 // The catalog stores each path once. A threat adds the paths of the threats in 'from',
 // and it applies to every stencil in 'covers', which has no threat of the same action.
-export function expandThreats(records, rows) {
+export function expandThreats({threats: records, methods}, rows) {
+  const uses = kinds => id => !!methods.techniques[id]?.some(k => methods[kinds].includes(k));
+  const borne = uses('input_borne'), opened = uses('access_borne');
   const byId = new Map(records.map(t => [t.threat_id, t]));
   return records.map(t => {
     const target = rows[t.target_stencil_ids[0]];
     const conditions = t.conditions.map(c => ({...c, owner: t.threat_id}));
-    for (const link of t.from || []) conditions.push(...relatedPaths(byId.get(link.threat), target, link));
-    for (const link of t.covers || []) conditions.push(...relatedPaths(t, rows[link.stencil], link));
+    for (const link of t.from || []) conditions.push(...relatedPaths(byId.get(link.threat), target, link, borne, opened));
+    for (const link of t.covers || []) conditions.push(...relatedPaths(t, rows[link.stencil], link, borne, opened));
     const list = n => [...new Set(conditions.flatMap(c => c.evidence.map(e => e[n])))].sort();
     return {...t, conditions, source_ttp_ids: list(0), target_asset_ids: list(1)};
   });
@@ -300,6 +320,13 @@ export function kbMatches(model, rows, threats) {
     if (!map.has(id)) map.set(id, []);
     map.get(id).push(e);
   }
+  // Flows that enter a trust domain, for the elements that share its network.
+  const entries = new Map();
+  for (const e of valid) for (const c of trust.crossings(e) || []) if (c.direction === 'in') {
+    if (!entries.has(c.id)) entries.set(c.id, []);
+    entries.get(c.id).push(e);
+  }
+  const entering = n => trust.ambiguous.has(n.id) ? [] : [...trust.membership.get(n.id) || []].flatMap(id => entries.get(id) || []);
   // Techniques of a spacecraft or UAV knowledge base need an element on that vehicle.
   function inScope(platform, instance, flow) {
     if (!platform) return true;
@@ -344,6 +371,7 @@ export function kbMatches(model, rows, threats) {
       for (const instance of placed.get(branch.stencil_id)) {
         if ((kind(instance) === 'DATA FLOW') !== (role === 'flow') || !attrs(instance, branch.attributes)) continue;
         const flows = role === 'node' ? [null] : role === 'flow' ? [instance] :
+          g.domain ? [...new Set([...incoming.get(instance.id) || [], ...entering(instance)])] :
           (role === 'source' ? outgoing : incoming).get(instance.id) || [];
         const paths = [];
         for (const e of flows) {
@@ -544,4 +572,10 @@ export function compareDecomposition(model, parentId, detail, rows) {
     if (reason) issues.push(e.name + ' · ' + reason);
   }
   return issues;
+}
+
+/** How an attacker can carry out a matched threat, from the techniques of its matched paths. */
+export function attackMethods(threat, conditions, methods) {
+  const found = new Set(conditions.flatMap(c => c.evidence).flatMap(e => methods.techniques[e[0]] || []));
+  return Object.keys(methods.texts).filter(k => found.has(k) && (methods.actions[k]?.includes(threat.action) ?? true));
 }

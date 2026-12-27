@@ -1,0 +1,57 @@
+system	part	reach	basis	reason
+P.mission_operations_center	P.computing	all	SPARTA:IA-0007|SPARTA:EXF-0007	Ground systems encompass workstations, mission control software, front-end processors and modems, key-loading tools and HSMs, data gateways and identity providers.
+P.mission_operations_center	P.networking	domain	SPARTA:IA-0007|SPARTA:EXF-0007	Ground systems encompass workstations, mission control software, front-end processors and modems, key-loading tools and HSMs, data gateways and identity providers.
+P.mission_operations_center	P.cryptographic_processing	all	SPARTA:IA-0007|SPARTA:EXF-0007	Ground systems encompass workstations, mission control software, front-end processors and modems, key-loading tools and HSMs, data gateways and identity providers.
+P.mission_operations_center	P.access_management	all	SPARTA:IA-0007|SPARTA:EXF-0007	Ground systems encompass workstations, mission control software, front-end processors and modems, key-loading tools and HSMs, data gateways and identity providers.
+P.ground_station	P.computing	all	SPARTA:IA-0007|SPARTA:EXF-0007	Ground systems encompass workstations, mission control software, front-end processors and modems, key-loading tools and HSMs, data gateways and identity providers.
+P.ground_station	P.networking	domain	SPARTA:IA-0007|SPARTA:EXF-0007	Ground systems encompass workstations, mission control software, front-end processors and modems, key-loading tools and HSMs, data gateways and identity providers.
+P.ground_station	P.cryptographic_processing	all	SPARTA:IA-0007|SPARTA:EXF-0007	Ground systems encompass workstations, mission control software, front-end processors and modems, key-loading tools and HSMs, data gateways and identity providers.
+P.ground_station	P.access_management	all	SPARTA:IA-0007|SPARTA:EXF-0007	Ground systems encompass workstations, mission control software, front-end processors and modems, key-loading tools and HSMs, data gateways and identity providers.
+P.ground_station	P.communications	all	SPARTA:IA-0007|SPARTA:EXF-0007	Ground systems encompass workstations, mission control software, front-end processors and modems, key-loading tools and HSMs, data gateways and identity providers.
+P.ground_station_as_a_service	P.computing	all	SPARTA:IA-0007|SPARTA:EXF-0007	Ground systems encompass workstations, mission control software, front-end processors and modems, key-loading tools and HSMs, data gateways and identity providers.
+P.ground_station_as_a_service	P.networking	domain	SPARTA:IA-0007|SPARTA:EXF-0007	Ground systems encompass workstations, mission control software, front-end processors and modems, key-loading tools and HSMs, data gateways and identity providers.
+P.ground_station_as_a_service	P.cryptographic_processing	all	SPARTA:IA-0007|SPARTA:EXF-0007	Ground systems encompass workstations, mission control software, front-end processors and modems, key-loading tools and HSMs, data gateways and identity providers.
+P.ground_station_as_a_service	P.access_management	all	SPARTA:IA-0007|SPARTA:EXF-0007	Ground systems encompass workstations, mission control software, front-end processors and modems, key-loading tools and HSMs, data gateways and identity providers.
+P.ground_station_as_a_service	P.communications	all	SPARTA:IA-0007|SPARTA:EXF-0007	Ground systems encompass workstations, mission control software, front-end processors and modems, key-loading tools and HSMs, data gateways and identity providers.
+P.ground_security_operations_center	P.computing	all	SPARTA:IA-0007|SPARTA:EXF-0007	Ground systems encompass workstations, mission control software, front-end processors and modems, key-loading tools and HSMs, data gateways and identity providers.
+P.ground_security_operations_center	P.networking	domain	SPARTA:IA-0007|SPARTA:EXF-0007	Ground systems encompass workstations, mission control software, front-end processors and modems, key-loading tools and HSMs, data gateways and identity providers.
+P.ground_security_operations_center	P.cryptographic_processing	all	SPARTA:IA-0007|SPARTA:EXF-0007	Ground systems encompass workstations, mission control software, front-end processors and modems, key-loading tools and HSMs, data gateways and identity providers.
+P.ground_security_operations_center	P.access_management	all	SPARTA:IA-0007|SPARTA:EXF-0007	Ground systems encompass workstations, mission control software, front-end processors and modems, key-loading tools and HSMs, data gateways and identity providers.
+P.launch_integration_operations	P.computing	all	SPARTA:IA-0007|SPARTA:EXF-0007	Ground systems encompass workstations, mission control software, front-end processors and modems, key-loading tools and HSMs, data gateways and identity providers.
+P.launch_integration_operations	P.networking	domain	SPARTA:IA-0007|SPARTA:EXF-0007	Ground systems encompass workstations, mission control software, front-end processors and modems, key-loading tools and HSMs, data gateways and identity providers.
+P.launch_integration_operations	P.cryptographic_processing	all	SPARTA:IA-0007|SPARTA:EXF-0007	Ground systems encompass workstations, mission control software, front-end processors and modems, key-loading tools and HSMs, data gateways and identity providers.
+P.launch_integration_operations	P.access_management	all	SPARTA:IA-0007|SPARTA:EXF-0007	Ground systems encompass workstations, mission control software, front-end processors and modems, key-loading tools and HSMs, data gateways and identity providers.
+P.ground_control	P.computing	all	A38:4.2.3|SPARTA:IA-0007|SPARTA:EXF-0007	The station consists of the hardware and software of the remote site and controller. Ground systems encompass workstations, mission control software, front-end processors and modems, key-loading tools and HSMs, data gateways and identity providers.
+P.ground_control	P.networking	domain	A38:4.2.3|SPARTA:IA-0007|SPARTA:EXF-0007	The station consists of the hardware and software of the remote site and controller. Ground systems encompass workstations, mission control software, front-end processors and modems, key-loading tools and HSMs, data gateways and identity providers.
+P.ground_control	P.cryptographic_processing	all	A38:4.2.3|SPARTA:IA-0007|SPARTA:EXF-0007	The station consists of the hardware and software of the remote site and controller. Ground systems encompass workstations, mission control software, front-end processors and modems, key-loading tools and HSMs, data gateways and identity providers.
+P.ground_control	P.access_management	all	A38:4.2.3|SPARTA:IA-0007|SPARTA:EXF-0007	The station consists of the hardware and software of the remote site and controller. Ground systems encompass workstations, mission control software, front-end processors and modems, key-loading tools and HSMs, data gateways and identity providers.
+P.ground_control	P.communications	all	A38:4.2.3|SPARTA:IA-0007|SPARTA:EXF-0007	The station consists of the hardware and software of the remote site and controller. Ground systems encompass workstations, mission control software, front-end processors and modems, key-loading tools and HSMs, data gateways and identity providers.
+P.command_and_data_handling	P.computing	all	SPARTA:SD-0.0_1.0_1.0_1.0|SPARTA:SD-0.0_1.0_1.0_2.0|SPARTA:SD-0.0_1.0_1.0_14.0	The on-board computer, the flight software and the operating system are parts of the subsystem.
+P.command_and_data_handling	P.communications	all	SPARTA:SD-0.0_1.0_1.0_15.0	Communication equipment is part of the subsystem.
+P.command_and_data_handling	P.networking	domain	SPARTA:SD-0.0_1.0_1.0_14.0_10.0	The operating system of the subsystem holds the network stack.
+P.command_and_data_handling	P.access_management	all	SPARTA:SD-0.0_1.0_1.0_14.0_9.0|SPARTA:SD-0.0_1.0_1.0_14.0_12.0	Access control and privilege management are parts of the operating system of the subsystem.
+P.communications	P.computing	all	D3FEND:Modem|D3FEND:ComputerNetworkNode|D3FEND:ComputerPlatform	A modem is a computer network node, which runs on a computer platform.
+P.communications	P.networking	domain	D3FEND:Modem|D3FEND:ComputerNetworkNode|D3FEND:NetworkNode	A modem is a computer network node.
+P.communications	P.cryptographic_processing	all	SPARTA:SD-0.0_1.0_2.0	The cryptography module secures the communication between the spacecraft and the ground stations.
+P.communications	P.command_and_data_handling.receiving_commands	itself	SPARTA:SD-0.0_1.0_1.0_15.0|SPARTA:SD-0.0_2.0_7.0_4.0	Communication equipment establishes the link that receives the commands.
+P.computing	P.networking	domain	D3FEND:Host|D3FEND:ComputerNetworkNode|D3FEND:NetworkNode	A host is a computer network node.
+P.computing	P.access_management	all	SPARTA:SD-0.0_1.0_1.0_14.0_9.0|SPARTA:SD-0.0_1.0_1.0_14.0_12.0	Access control and privilege management are parts of the operating system.
+P.networking	P.computing	all	D3FEND:Router|D3FEND:Firewall|D3FEND:Switch|D3FEND:ComputerNetworkNode|D3FEND:ComputerPlatform	Routers, firewalls and switches are computer network nodes, which run on a computer platform.
+P.access_management	P.computing	all	D3FEND:AuthenticationService|D3FEND:ServiceApplicationProcess	An authentication service is a process of a service application.
+P.access_management	P.networking	domain	D3FEND:RemoteAuthenticationService|D3FEND:NetworkServiceApplicationProcess	A remote authentication service is a process of a network service.
+P.cryptographic_processing	P.computing	all	SPARTA:SD-0.0_1.0_2.0	The cryptography module is a hardware or software component.
+P.industrial_control	P.computing	all	D3FEND:OTController|D3FEND:OTEmbeddedComputer	An OT controller is an embedded computer.
+P.industrial_control	P.networking	domain	D3FEND:OTController|D3FEND:Host|D3FEND:NetworkNode	An OT controller is a host, and a host is a network node.
+P.payload	P.computing	all	SPARTA:SD-0.0_2.0_2.0|A38:4.2.2	A payload handles its own data and can hold application programs.
+P.payload	P.communications	all	SPARTA:SD-0.0_2.0_3.0	Communication equipment is part of the payload.
+P.vehicle	P.command_and_data_handling	all	SPARTA:SD-0.0_1.0_1.0	The vehicle contains the subsystem.
+P.vehicle	P.communications	all	SPARTA:SD-0.0_1.0_1.0_15.0|SPARTA:SD-0.0_2.0_3.0	The vehicle contains the subsystem.
+P.vehicle	P.computing	all	SPARTA:SD-0.0_1.0_1.0_1.0|A38:4.2.1|A38:4.2.2	The vehicle contains the subsystem.
+P.vehicle	P.cryptographic_processing	all	SPARTA:SD-0.0_1.0_2.0	The vehicle contains the subsystem.
+P.vehicle	P.electrical_power	all	SPARTA:SD-0.0_1.0_4.0	The vehicle contains the subsystem.
+P.vehicle	P.propulsion	all	SPARTA:SD-0.0_1.0_5.0	The vehicle contains the subsystem.
+P.vehicle	P.thermal_control	all	SPARTA:SD-0.0_1.0_8.0	The vehicle contains the subsystem.
+P.vehicle	P.attitude_determination_and_control	all	SPARTA:SD-0.0_1.0_9.0	The vehicle contains the subsystem.
+P.vehicle	P.payload	all	SPARTA:SD-0.0_2.0	The vehicle contains the subsystem.
+P.vehicle	P.docking	all	SPARTA:SD-0.0_3.0	The vehicle contains the subsystem.
+P.vehicle	P.sensors_and_actuators	all	A38:4.2.1	The vehicle contains the subsystem.

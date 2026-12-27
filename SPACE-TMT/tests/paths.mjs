@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 import {kbMatches,expandThreats,trustIndex,diagramIssues} from '../web/kb_match.mjs';
 const read = key => JSON.parse(readFileSync(new URL('../web/kb/'+key+'.json',import.meta.url)));
 const rows = Object.fromEntries(read('catalog').stencils.map(r=>[r.stencil_id,r]));
-const threats = expandThreats(read('threat_catalog').threats,rows);
+const threats = expandThreats(read('threat_catalog'),rows);
 const box=(id,x,w=350)=>({id,stencilId:'B.trust_domain',name:id,x,y:0,w,h:300,attrs:{}});
 const node=(id,stencilId,x,attrs={},y=60)=>({id,stencilId,name:id,x,y,w:60,h:40,attrs});
 const arc=(a,b,attrs={},stencilId='F.exchange')=>({id:a+'-'+b,source:a,target:b,name:a+' to '+b,stencilId,attrs});

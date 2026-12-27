@@ -28,6 +28,7 @@ const {
 } = await import('./kb_upgrade.mjs');
 const {
   kbMatches,
+  attackMethods,
   expandThreats,
   diagramIssues,
   compareDecomposition
@@ -68,7 +69,7 @@ if (!objectMapResponse.ok) throw new Error('KB object map unavailable');
 const objectMapDate = objectMapResponse.headers?.get('Last-Modified');
 const objectMap = await objectMapResponse.json();
 const stencils = Object.fromEntries(raw.stencils.map(r => [r.stencil_id, r]));
-const threatList = expandThreats(threatRaw.threats, stencils);
+const threatList = expandThreats(threatRaw, stencils);
 const threats = Object.fromEntries(threatList.map(r => [r.threat_id, r]));
 const tmtToStencil = Object.fromEntries(Object.entries(raw.tmt_ids).map(([id, tmt]) => [tmt, id]));
 for (const id of raw.boundaryAliases || [])
@@ -1112,6 +1113,12 @@ function conditionList(threat) {
   return `<details class="evidence-group"><summary>Identification conditions · ${rows.length}</summary><p class="desc">One matching condition is enough. A protection that is in place closes the condition.</p><ul class="source-list">${rows.map(([text, x])=>`<li>${escapeHtml(text[0].toUpperCase()+text.slice(1))}<small class="object-path">${x.ttps.size} TTP${x.ttps.size===1?'':'s'}${x.guards.size?' · closed by '+escapeHtml([...x.guards].join(', ')):''}</small></li>`).join('')}</ul></details>`
 }
 
+function methodList(threat) {
+  const {texts} = threatRaw.methods, names = attackMethods(threat, threat.conditions, threatRaw.methods);
+  return names.length ?
+    `<details class="evidence-group" open><summary>Attack methods · ${names.length}</summary><ul class="source-list">${names.map(k=>`<li><strong>${escapeHtml(k[0].toUpperCase()+k.slice(1))}</strong><small class="object-path">${escapeHtml(texts[k])}</small></li>`).join('')}</ul></details>` : ''
+}
+
 // Stencils without a threat of the same action share the threat of the related stencil.
 function coveredStencils(threat) {
   const names = [...new Set((threat.covers || []).map(x => stencils[x.stencil].name))].sort((a, b) => a.localeCompare(b, 'en'));
@@ -1181,7 +1188,7 @@ function renderThreatDetail(threat) {
   }
   const byName = ids => [...ids].map(id => kbObjects.byId.get(id)).sort((a, b) => a.name.localeCompare(b.name, 'en'));
   host.innerHTML =
-    `<div class="inspector-scroll">${objectTrail.length?'<button id="object-back" class="finding-back">← Back</button>':''}${match}<div class="badge-row"><span class="badge">${escapeHtml(KIND_LABEL[threat.dfd_kind])}</span><span class="badge">${escapeHtml(threat.family)}</span></div><h2>${escapeHtml(threat.name)}</h2><p class="desc">${escapeHtml(threat.description)}</p><p class="desc">Stencil: ${threat.target_stencil_ids.map(id=>escapeHtml(stencils[id].name)).join(' · ')}</p>${coveredStencils(threat)}${conditionList(threat)}<div class="section-label">SOURCES</div>${objectGroup('TTPs',byName(sources),{links:targets},true)}${group('Mitigations','mitigation',true)||'<p class="desc">Mitigations: the KBs offer none for these TTPs.</p>'}${objectGroup('Affected assets',byName(assets),{links:new Map(byName(assets).map(r=>[r,[r.type]]))})}${objectGroup('Related TTPs',mapped.filter(r=>r.type==='TTP'),scope)}${group('Vulnerabilities','vulnerability')}${group('Threat actors','threat actor')}</div>`;
+    `<div class="inspector-scroll">${objectTrail.length?'<button id="object-back" class="finding-back">← Back</button>':''}${match}<div class="badge-row"><span class="badge">${escapeHtml(KIND_LABEL[threat.dfd_kind])}</span><span class="badge">${escapeHtml(threat.family)}</span></div><h2>${escapeHtml(threat.name)}</h2><p class="desc">${escapeHtml(threat.description)}</p><p class="desc">Stencil: ${threat.target_stencil_ids.map(id=>escapeHtml(stencils[id].name)).join(' · ')}</p>${coveredStencils(threat)}${methodList(threat)}${conditionList(threat)}<div class="section-label">SOURCES</div>${objectGroup('TTPs',byName(sources),{links:targets},true)}${group('Mitigations','mitigation',true)||'<p class="desc">Mitigations: the KBs offer none for these TTPs.</p>'}${objectGroup('Affected assets',byName(assets),{links:new Map(byName(assets).map(r=>[r,[r.type]]))})}${objectGroup('Related TTPs',mapped.filter(r=>r.type==='TTP'),scope)}${group('Vulnerabilities','vulnerability')}${group('Threat actors','threat actor')}</div>`;
   bindObjectGroups();
   if (objectTrail.length) $('object-back').addEventListener('click', goBack);
   $('finding-back')?.addEventListener('click', () => {

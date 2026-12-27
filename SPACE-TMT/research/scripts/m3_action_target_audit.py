@@ -97,7 +97,7 @@ def main():
             raise ValueError("evidence row differs: " + str(key))
         if ev["source_file"] != source_files[key[0]] or ev["incident_reference"]:
             raise ValueError("source file or incident column differs: " + str(key))
-        if link["mapping_justification"] != "semapv:LLMBasedMatching" or ev["reviewer"]:
+        if link["mapping_justification"] != "semapv:UnspecifiedMatching" or ev["reviewer"]:
             raise ValueError("justification or reviewer differs: " + str(key))
         checks[subject["kb"]] += 1
     if selected:

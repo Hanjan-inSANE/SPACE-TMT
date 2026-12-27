@@ -43,6 +43,8 @@ These files hold the classification decisions of this release. After a change, r
 | [readings.tsv](readings.tsv) | Target and action that the definition of an object states |
 | [subsystems.tsv](subsystems.tsv) | Terms that name a spacecraft subsystem. A SPARTA technique applies to a subsystem of its published list when its own text names it. |
 | [group_targets.tsv](group_targets.tsv) | Function of a ground function group that a technique acts on, for the techniques that the publisher lists for the whole group |
+| [system_parts.tsv](system_parts.tsv) | Parts that a system contains, with the KB objects that place them there. The system takes the threats of these parts. |
+| [software_functions.tsv](software_functions.tsv) | Functions that run as software, with the KB objects behind the decision. These functions take the attacks that arrive in their input. |
 | [target_exclusions.tsv](target_exclusions.tsv) | Published pairs of a technique and an asset that the definition of the technique contradicts, with the reason |
 | [onboard_techniques.tsv](onboard_techniques.tsv) | Techniques whose definition acts on the spacecraft itself, with the words that say so. Their paths apply to elements deployed on the vehicle. |
 

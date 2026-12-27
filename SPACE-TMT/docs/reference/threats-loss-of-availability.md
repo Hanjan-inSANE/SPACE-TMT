@@ -236,6 +236,19 @@ An attacker may delete or overwrite records in the mission archive.
 
 ## Process
 
+<a id="disruption-of-access-management"></a>
+
+### Disruption of access management
+
+An attacker may stop, delay or exhaust access management.
+
+**Stencil** · [Access management](stencils-process.md#p-access-management)
+
+
+**Paths from its functions or kinds** · [Disruption of authentication](threats-loss-of-availability.md#disruption-of-authentication)
+
+**Paths from the parts that it contains** · [Disruption of computing](threats-loss-of-availability.md#disruption-of-computing), [Disruption of application execution](threats-loss-of-availability.md#disruption-of-application-execution), [Disruption of flight software execution](threats-loss-of-availability.md#disruption-of-flight-software-execution), [Disruption of operating system services](threats-loss-of-availability.md#disruption-of-operating-system-services), [Disruption of security event collection](threats-loss-of-availability.md#disruption-of-security-event-collection), [Disruption of intrusion detection](threats-loss-of-availability.md#disruption-of-intrusion-detection), [Disruption of timekeeping](threats-loss-of-availability.md#disruption-of-timekeeping), [Disruption of networking](threats-loss-of-availability.md#disruption-of-networking)
+
 <a id="disruption-of-actuator-drive"></a>
 
 ### Disruption of actuator drive
@@ -282,6 +295,8 @@ An attacker may stop, delay or exhaust application execution.
 
 **Paths from its system, for flows that enter from outside** · [Disruption of computing](threats-loss-of-availability.md#disruption-of-computing)
 
+**Also applies to** · [API Credential and Token Management](stencils-process.md#p-ground-station-as-a-service-api-credential-and-token-management), [Access enforcement](stencils-process.md#p-shared-access-control), [Active Defense Execution](stencils-process.md#p-ground-security-operations-center-active-defense-execution), [Adversary Deception Techniques](stencils-process.md#p-ground-security-operations-center-adversary-deception-techniques), [Anomaly Detection and Trend Analysis](stencils-process.md#p-mission-operations-center-anomaly-detection-and-trend-analysis), [Approach guidance](stencils-process.md#p-docking-approach-guidance), [Asset Resource Modeling](stencils-process.md#p-mission-operations-center-asset-resource-modeling), [Asset and Threat Telemetry Aggregation](stencils-process.md#p-ground-security-operations-center-asset-and-threat-telemetry-aggregation), [Asset inventory](stencils-process.md#p-computing-asset-inventory), [Attitude control](stencils-process.md#p-attitude-determination-and-control-attitude-control), [Attitude determination](stencils-process.md#p-attitude-determination-and-control-attitude-determination), [Audit Logging &amp; Centralized Log Management](stencils-process.md#p-mission-operations-center-audit-logging-centralized-log-management), [Authorization](stencils-process.md#p-access-management-authorization), [Auto-tracking](stencils-process.md#p-ground-station-auto-tracking), [Autonomous Recovery](stencils-process.md#p-command-and-data-handling-autonomous-recovery), [Autonomous command processing](stencils-process.md#p-shared-autonomous-command-processing), [Boot loading](stencils-process.md#p-computing-boot-loading), [Bootstrapping protocols](stencils-process.md#p-networking-bootstrapping-protocols), [Command &amp; Telemetry Dictionary Management](stencils-process.md#p-mission-operations-center-command-telemetry-dictionary-management), [Command Execution](stencils-process.md#p-command-and-data-handling-command-execution), [Command History Logging and Playback](stencils-process.md#p-mission-operations-center-command-history-logging-and-playback), [Command Sequencing](stencils-process.md#p-mission-operations-center-command-sequencing), [Command Uplink Gateway](stencils-process.md#p-ground-station-as-a-service-command-uplink-gateway), [Cybersecurity Operations](stencils-process.md#p-launch-integration-operations-cybersecurity-operations), [DHCP Service](stencils-process.md#p-computing-dhcp-service), [Data Analysis](stencils-process.md#p-launch-integration-operations-data-analysis), [Data Mux / Demux](stencils-process.md#p-ground-station-data-mux-demux), [Data acquisition](stencils-process.md#p-sensors-and-actuators-data-acquisition), [Database Service](stencils-process.md#p-computing-database-service), [Diagnostic Algorithms](stencils-process.md#p-command-and-data-handling-diagnostic-algorithms), [Directory Service](stencils-process.md#p-computing-directory-service), [Enterprise it integration](stencils-process.md#p-networking-enterprise-it-integration), [Ephemeris Management](stencils-process.md#p-mission-operations-center-ephemeris-management), [Error Handling](stencils-process.md#p-command-and-data-handling-error-handling), [Event Logging](stencils-process.md#p-command-and-data-handling-event-logging), [File Share Service](stencils-process.md#p-computing-file-share-service), [Flight System Safety](stencils-process.md#p-launch-integration-operations-flight-system-safety), [Ground payload commanding](stencils-process.md#p-mission-operations-center-payload-command-and-control), [Infrastructure as Code / Platform as Code](stencils-process.md#p-mission-operations-center-infrastructure-as-code-platform-as-code), [Integrity Check](stencils-process.md#p-cryptographic-processing-integrity-check), [Interactive commanding](stencils-process.md#p-mission-operations-center-real-time-commanding-interface), [Launch Visualization](stencils-process.md#p-launch-integration-operations-launch-visualization), [Launch control](stencils-process.md#p-launch-integration-operations-launch-control), [Mail Service](stencils-process.md#p-computing-mail-service), [Mail relay](stencils-process.md#p-networking-mail-relay), [Malware and Artifact Analysis](stencils-process.md#p-ground-security-operations-center-malware-and-artifact-analysis), [Maneuver execution](stencils-process.md#p-propulsion-maneuver-execution), [Mission Data Processing](stencils-process.md#p-mission-operations-center-mission-data-processing), [Mission partner integration](stencils-process.md#p-networking-mission-partner-integration), [Network reporting](stencils-process.md#p-networking-network-reporting), [Onboard data processing](stencils-process.md#p-command-and-data-handling-data-processing), [Onboard payload command processing](stencils-process.md#p-payload-payload-command-processing), [One-way forwarding](stencils-process.md#p-networking-one-way-forwarding), [Operator Console Management](stencils-process.md#p-mission-operations-center-operator-console-management), [Operator interface](stencils-process.md#p-computing-operator-interface), [Orbit Determination](stencils-process.md#p-mission-operations-center-orbit-determination), [Orbit Propagation/Pass Predictions](stencils-process.md#p-mission-operations-center-orbit-propagation-pass-predictions), [Out of band access control](stencils-process.md#p-networking-out-of-band-access-control), [Patch management](stencils-process.md#p-shared-patch-management), [Payload telemetry and command link](stencils-process.md#p-payload-payload-telemetry-tracking-and-command), [Perimeter enforcement](stencils-process.md#p-networking-perimeter-enforcement), [Planning](stencils-process.md#p-mission-operations-center-planning), [Position Determination](stencils-process.md#p-attitude-determination-and-control-position-determination), [Power management](stencils-process.md#p-electrical-power-power-management), [Power monitoring](stencils-process.md#p-electrical-power-power-monitoring), [Privilege Management](stencils-process.md#p-access-management-privilege-management), [Protocol handling](stencils-process.md#p-command-and-data-handling-protocol-handling), [Protocol stack management](stencils-process.md#p-networking-protocol-stack-management), [Proxy forwarding](stencils-process.md#p-networking-proxy-forwarding), [Ranging / Doppler Measure](stencils-process.md#p-ground-station-ranging-doppler-measure), [Rate Checkers](stencils-process.md#p-mission-operations-center-rate-checkers), [Redundancy Analysis](stencils-process.md#p-command-and-data-handling-redundancy-analysis), [Remote Access Security &amp; Session Management](stencils-process.md#p-mission-operations-center-remote-access-security-session-management), [Resource Estimation/Modeling and Allocation](stencils-process.md#p-mission-operations-center-resource-estimation-modeling-and-allocation), [Routing and traffic integrity](stencils-process.md#p-networking-routing-and-traffic-integrity), [SOC Automation &amp; Orchestration](stencils-process.md#p-ground-security-operations-center-soc-automation-orchestration), [Safe Mode](stencils-process.md#p-command-and-data-handling-safe-mode), [Scheduling](stencils-process.md#p-mission-operations-center-scheduling), [Secure Boot and Firmware Verification](stencils-process.md#p-cryptographic-processing-secure-boot-and-firmware-verification), [Secure Configuration Management](stencils-process.md#p-mission-operations-center-secure-configuration-management), [Secure Key Exchange/Key Management](stencils-process.md#p-cryptographic-processing-secure-key-exchange-key-management), [Secure Over-the-Air Update](stencils-process.md#p-command-and-data-handling-secure-over-the-air-update), [Sensor Data Analytics](stencils-process.md#p-command-and-data-handling-sensor-data-analytics), [Sensor Fusion](stencils-process.md#p-attitude-determination-and-control-sensor-fusion), [Software Monitoring](stencils-process.md#p-command-and-data-handling-software-monitoring), [Spacecraft Performance Monitoring](stencils-process.md#p-mission-operations-center-spacecraft-performance-monitoring), [Task scheduling](stencils-process.md#p-computing-task-scheduling), [Telemetry Downlink Gateway](stencils-process.md#p-ground-station-as-a-service-telemetry-downlink-gateway), [Telemetry Ingestion and Decoding](stencils-process.md#p-mission-operations-center-telemetry-ingestion-and-decoding), [Telemetry Trending and Visualization](stencils-process.md#p-mission-operations-center-telemetry-trending-and-visualization), [Telemetry and Commanding Relay](stencils-process.md#p-launch-integration-operations-telemetry-and-commanding-relay), [Test Management](stencils-process.md#p-launch-integration-operations-test-management), [Threat Intelligence Correlation](stencils-process.md#p-ground-security-operations-center-threat-intelligence-correlation), [Time Synchronization Services](stencils-process.md#p-mission-operations-center-time-synchronization-services), [Time distribution management](stencils-process.md#p-networking-time-distribution-management), [Vehicle health monitoring](stencils-process.md#p-command-and-data-handling-health-monitoring-health-and-safety), [Vulnerability Risk Management](stencils-process.md#p-ground-security-operations-center-vulnerability-risk-management), [Wireless access](stencils-process.md#p-networking-wireless-access)
+
 <a id="disruption-of-attitude-determination-and-control"></a>
 
 ### Disruption of attitude determination and control
@@ -312,7 +327,7 @@ An attacker may stop, delay or exhaust authentication.
 
 **Paths from its system, for flows that enter from outside** · [Disruption of cryptographic processing](threats-loss-of-availability.md#disruption-of-cryptographic-processing)
 
-**Also applies to** · [Access management](stencils-process.md#p-access-management)
+**Paths from the software that it runs, for attacks that arrive in the input** · [Disruption of application execution](threats-loss-of-availability.md#disruption-of-application-execution)
 
 <a id="disruption-of-command-acceptance"></a>
 
@@ -329,6 +344,8 @@ An attacker may stop, delay or exhaust command acceptance.
 
 **Paths from its system, for flows that enter from outside** · [Disruption of command and data handling](threats-loss-of-availability.md#disruption-of-command-and-data-handling), [Disruption of payload](threats-loss-of-availability.md#disruption-of-payload)
 
+**Paths from the software that it runs, for attacks that arrive in the input** · [Disruption of application execution](threats-loss-of-availability.md#disruption-of-application-execution)
+
 <a id="disruption-of-command-and-data-handling"></a>
 
 ### Disruption of command and data handling
@@ -344,6 +361,8 @@ An attacker may stop, delay or exhaust command and data handling.
 
 **Paths from its functions or kinds** · [Disruption of command acceptance](threats-loss-of-availability.md#disruption-of-command-acceptance), [Disruption of fault detection and recovery](threats-loss-of-availability.md#disruption-of-fault-detection-and-recovery), [Disruption of intrusion detection](threats-loss-of-availability.md#disruption-of-intrusion-detection), [Disruption of telemetry collection](threats-loss-of-availability.md#disruption-of-telemetry-collection), [Disruption of timekeeping](threats-loss-of-availability.md#disruption-of-timekeeping)
 
+**Paths from the parts that it contains** · [Disruption of computing](threats-loss-of-availability.md#disruption-of-computing), [Disruption of application execution](threats-loss-of-availability.md#disruption-of-application-execution), [Disruption of flight software execution](threats-loss-of-availability.md#disruption-of-flight-software-execution), [Disruption of operating system services](threats-loss-of-availability.md#disruption-of-operating-system-services), [Disruption of security event collection](threats-loss-of-availability.md#disruption-of-security-event-collection), [Disruption of antenna coupling](threats-loss-of-availability.md#disruption-of-antenna-coupling), [Disruption of identification broadcast processing](threats-loss-of-availability.md#disruption-of-identification-broadcast-processing), [Disruption of transmission and reception](threats-loss-of-availability.md#disruption-of-transmission-and-reception), [Disruption of networking](threats-loss-of-availability.md#disruption-of-networking), [Disruption of authentication](threats-loss-of-availability.md#disruption-of-authentication)
+
 **Also applies to** · [Autonomous Recovery](stencils-process.md#p-command-and-data-handling-autonomous-recovery), [Autonomous command processing](stencils-process.md#p-shared-autonomous-command-processing), [Command Execution](stencils-process.md#p-command-and-data-handling-command-execution), [Diagnostic Algorithms](stencils-process.md#p-command-and-data-handling-diagnostic-algorithms), [Error Handling](stencils-process.md#p-command-and-data-handling-error-handling), [Event Logging](stencils-process.md#p-command-and-data-handling-event-logging), [Onboard data processing](stencils-process.md#p-command-and-data-handling-data-processing), [Protocol handling](stencils-process.md#p-command-and-data-handling-protocol-handling), [Redundancy Analysis](stencils-process.md#p-command-and-data-handling-redundancy-analysis), [Safe Mode](stencils-process.md#p-command-and-data-handling-safe-mode), [Secure Over-the-Air Update](stencils-process.md#p-command-and-data-handling-secure-over-the-air-update), [Sensor Data Analytics](stencils-process.md#p-command-and-data-handling-sensor-data-analytics), [Software Monitoring](stencils-process.md#p-command-and-data-handling-software-monitoring), [Vehicle health monitoring](stencils-process.md#p-command-and-data-handling-health-monitoring-health-and-safety)
 
 <a id="disruption-of-communications"></a>
@@ -356,6 +375,8 @@ An attacker may stop, delay or exhaust communications.
 
 
 **Paths from its functions or kinds** · [Disruption of antenna coupling](threats-loss-of-availability.md#disruption-of-antenna-coupling), [Disruption of identification broadcast processing](threats-loss-of-availability.md#disruption-of-identification-broadcast-processing), [Disruption of transmission and reception](threats-loss-of-availability.md#disruption-of-transmission-and-reception)
+
+**Paths from the parts that it contains** · [Disruption of computing](threats-loss-of-availability.md#disruption-of-computing), [Disruption of application execution](threats-loss-of-availability.md#disruption-of-application-execution), [Disruption of flight software execution](threats-loss-of-availability.md#disruption-of-flight-software-execution), [Disruption of operating system services](threats-loss-of-availability.md#disruption-of-operating-system-services), [Disruption of security event collection](threats-loss-of-availability.md#disruption-of-security-event-collection), [Disruption of intrusion detection](threats-loss-of-availability.md#disruption-of-intrusion-detection), [Disruption of timekeeping](threats-loss-of-availability.md#disruption-of-timekeeping), [Disruption of networking](threats-loss-of-availability.md#disruption-of-networking), [Disruption of cryptographic processing](threats-loss-of-availability.md#disruption-of-cryptographic-processing), [Disruption of encryption and decryption](threats-loss-of-availability.md#disruption-of-encryption-and-decryption), [Disruption of authentication](threats-loss-of-availability.md#disruption-of-authentication), [Disruption of command acceptance](threats-loss-of-availability.md#disruption-of-command-acceptance)
 
 <a id="disruption-of-computing"></a>
 
@@ -385,6 +406,8 @@ An attacker may stop, delay or exhaust computing.
 
 **Paths from its functions or kinds** · [Disruption of application execution](threats-loss-of-availability.md#disruption-of-application-execution), [Disruption of flight software execution](threats-loss-of-availability.md#disruption-of-flight-software-execution), [Disruption of operating system services](threats-loss-of-availability.md#disruption-of-operating-system-services), [Disruption of security event collection](threats-loss-of-availability.md#disruption-of-security-event-collection), [Disruption of intrusion detection](threats-loss-of-availability.md#disruption-of-intrusion-detection), [Disruption of timekeeping](threats-loss-of-availability.md#disruption-of-timekeeping)
 
+**Paths from the parts that it contains** · [Disruption of networking](threats-loss-of-availability.md#disruption-of-networking), [Disruption of authentication](threats-loss-of-availability.md#disruption-of-authentication)
+
 **Also applies to** · [Asset inventory](stencils-process.md#p-computing-asset-inventory), [Boot loading](stencils-process.md#p-computing-boot-loading), [DHCP Service](stencils-process.md#p-computing-dhcp-service), [Database Service](stencils-process.md#p-computing-database-service), [Directory Service](stencils-process.md#p-computing-directory-service), [File Share Service](stencils-process.md#p-computing-file-share-service), [Mail Service](stencils-process.md#p-computing-mail-service), [Operator interface](stencils-process.md#p-computing-operator-interface), [Task scheduling](stencils-process.md#p-computing-task-scheduling)
 
 <a id="disruption-of-control-law-execution"></a>
@@ -400,6 +423,8 @@ An attacker may stop, delay or exhaust control law execution.
 | target | <code>flow.industrial_operation = control</code> if stated<br>flow = [Industrial message](stencils-data-flow.md#f-exchange-industrial-message) if stated | <code>recovery_path</code><br><code>flow.rate_limiting</code> | <code>ATTACK:T0813</code> → <code>D3FEND:OTControlLogicProcess</code> (published relation) |
 | target | Any instance | <code>flow.rate_limiting</code> | <code>ATTACK:T0814</code> → <code>D3FEND:OTControlLogicProcess</code> (published relation) |
 
+**Paths from the software that it runs, for attacks that arrive in the input** · [Disruption of application execution](threats-loss-of-availability.md#disruption-of-application-execution)
+
 <a id="disruption-of-cryptographic-processing"></a>
 
 ### Disruption of cryptographic processing
@@ -413,6 +438,8 @@ An attacker may stop, delay or exhaust cryptographic processing.
 | target | <code>deployment = vehicle</code> if stated<br>satellite element | — | <code>SPARTA:EX-0006</code> → <code>SPARTA:SD-0.0_1.0_2.0</code> (source text) |
 
 **Paths from its functions or kinds** · [Disruption of encryption and decryption](threats-loss-of-availability.md#disruption-of-encryption-and-decryption), [Disruption of authentication](threats-loss-of-availability.md#disruption-of-authentication)
+
+**Paths from the parts that it contains** · [Disruption of computing](threats-loss-of-availability.md#disruption-of-computing), [Disruption of application execution](threats-loss-of-availability.md#disruption-of-application-execution), [Disruption of flight software execution](threats-loss-of-availability.md#disruption-of-flight-software-execution), [Disruption of operating system services](threats-loss-of-availability.md#disruption-of-operating-system-services), [Disruption of security event collection](threats-loss-of-availability.md#disruption-of-security-event-collection), [Disruption of intrusion detection](threats-loss-of-availability.md#disruption-of-intrusion-detection), [Disruption of timekeeping](threats-loss-of-availability.md#disruption-of-timekeeping)
 
 **Also applies to** · [Integrity Check](stencils-process.md#p-cryptographic-processing-integrity-check), [Secure Boot and Firmware Verification](stencils-process.md#p-cryptographic-processing-secure-boot-and-firmware-verification), [Secure Key Exchange/Key Management](stencils-process.md#p-cryptographic-processing-secure-key-exchange-key-management)
 
@@ -429,6 +456,8 @@ An attacker may stop, delay or exhaust data distribution services.
 | target | <code>deployment = ground</code> | <code>flow.rate_limiting</code> | <code>ATTACK:T1499</code> → <code>AEROGND:GF:Data Processing/Data Distribution Services</code> (published list) |
 
 **Paths from its system, for flows that enter from outside** · [Disruption of mission operations center](threats-loss-of-availability.md#disruption-of-mission-operations-center)
+
+**Paths from the software that it runs, for attacks that arrive in the input** · [Disruption of application execution](threats-loss-of-availability.md#disruption-of-application-execution)
 
 <a id="disruption-of-electrical-power"></a>
 
@@ -463,6 +492,8 @@ An attacker may stop, delay or exhaust encryption and decryption.
 
 **Paths from its system, for flows that enter from outside** · [Disruption of cryptographic processing](threats-loss-of-availability.md#disruption-of-cryptographic-processing), [Disruption of ground station service](threats-loss-of-availability.md#disruption-of-ground-station-service), [Disruption of launch integration &amp; operations](threats-loss-of-availability.md#disruption-of-launch-integration-operations), [Disruption of mission operations center](threats-loss-of-availability.md#disruption-of-mission-operations-center), [Disruption of networking](threats-loss-of-availability.md#disruption-of-networking)
 
+**Paths from the software that it runs, for attacks that arrive in the input** · [Disruption of application execution](threats-loss-of-availability.md#disruption-of-application-execution)
+
 <a id="disruption-of-fault-detection-and-recovery"></a>
 
 ### Disruption of fault detection and recovery
@@ -476,6 +507,8 @@ An attacker may stop, delay or exhaust fault detection and recovery.
 | target | <code>deployment = vehicle</code> if stated<br>satellite element | — | <code>AERO:SV-AV-3</code> → <code>SPARTA:SD-0.0_1.0_1.0_7.0</code> (source text) |
 
 **Paths from its system, for flows that enter from outside** · [Disruption of command and data handling](threats-loss-of-availability.md#disruption-of-command-and-data-handling), [Disruption of electrical power](threats-loss-of-availability.md#disruption-of-electrical-power)
+
+**Paths from the software that it runs, for attacks that arrive in the input** · [Disruption of application execution](threats-loss-of-availability.md#disruption-of-application-execution)
 
 <a id="disruption-of-field-input-and-output"></a>
 
@@ -504,6 +537,8 @@ An attacker may stop, delay or exhaust flight software execution.
 
 **Paths from its system, for flows that enter from outside** · [Disruption of computing](threats-loss-of-availability.md#disruption-of-computing)
 
+**Paths from the software that it runs, for attacks that arrive in the input** · [Disruption of application execution](threats-loss-of-availability.md#disruption-of-application-execution)
+
 <a id="disruption-of-gnss-reception"></a>
 
 ### Disruption of GNSS reception
@@ -530,6 +565,8 @@ An attacker may stop, delay or exhaust gateway.
 
 **Paths from its system, for flows that enter from outside** · [Disruption of networking](threats-loss-of-availability.md#disruption-of-networking)
 
+**Paths from the software that it runs, for attacks that arrive in the input** · [Disruption of application execution](threats-loss-of-availability.md#disruption-of-application-execution)
+
 <a id="disruption-of-ground-security-operations-center"></a>
 
 ### Disruption of ground security operations center
@@ -544,6 +581,8 @@ An attacker may stop, delay or exhaust ground security operations center.
 | target | <code>deployment = ground</code> | — | <code>ATTACK:T1489</code> → <code>AEROGND:GA:Ground Security Operations Center</code> (published list) |
 
 **Paths from its functions or kinds** · [Disruption of intrusion detection](threats-loss-of-availability.md#disruption-of-intrusion-detection)
+
+**Paths from the parts that it contains** · [Disruption of computing](threats-loss-of-availability.md#disruption-of-computing), [Disruption of application execution](threats-loss-of-availability.md#disruption-of-application-execution), [Disruption of flight software execution](threats-loss-of-availability.md#disruption-of-flight-software-execution), [Disruption of operating system services](threats-loss-of-availability.md#disruption-of-operating-system-services), [Disruption of security event collection](threats-loss-of-availability.md#disruption-of-security-event-collection), [Disruption of networking](threats-loss-of-availability.md#disruption-of-networking), [Disruption of encryption and decryption](threats-loss-of-availability.md#disruption-of-encryption-and-decryption), [Disruption of authentication](threats-loss-of-availability.md#disruption-of-authentication)
 
 **Also applies to** · [Active Defense Execution](stencils-process.md#p-ground-security-operations-center-active-defense-execution), [Adversary Deception Techniques](stencils-process.md#p-ground-security-operations-center-adversary-deception-techniques), [Asset and Threat Telemetry Aggregation](stencils-process.md#p-ground-security-operations-center-asset-and-threat-telemetry-aggregation), [Cyber Incident Coordination](stencils-process.md#p-ground-security-operations-center-cyber-incident-coordination), [Malware and Artifact Analysis](stencils-process.md#p-ground-security-operations-center-malware-and-artifact-analysis), [Red Team Integration &amp; Adversary Emulation](stencils-process.md#p-ground-security-operations-center-red-team-integration-adversary-emulation), [SOC Automation &amp; Orchestration](stencils-process.md#p-ground-security-operations-center-soc-automation-orchestration), [Threat Intelligence Correlation](stencils-process.md#p-ground-security-operations-center-threat-intelligence-correlation), [Vulnerability Risk Management](stencils-process.md#p-ground-security-operations-center-vulnerability-risk-management)
 
@@ -560,6 +599,8 @@ An attacker may stop, delay or exhaust ground station.
 | target | <code>deployment = ground</code> | <code>flow.rate_limiting</code> | <code>ATTACK:T1498</code> → <code>AEROGND:GA:Ground Station</code> (published list)<br><code>ATTACK:T1499</code> → <code>AEROGND:GA:Ground Station</code> (published list) |
 | target | <code>deployment = ground</code> | — | <code>ATTACK:T0829</code> → <code>AEROGND:GA:Ground Station</code> (published list)<br><code>ATTACK:T1489</code> → <code>AEROGND:GA:Ground Station</code> (published list)<br><code>SPACESHIELD:T1489.001</code> → <code>AEROGND:GA:Ground Station</code> (source text)<br><code>SPARTA:DE-0002.01</code> → <code>AEROGND:GA:Ground Station</code> (source text)<br><code>SPARTA:DE-0009.05</code> → <code>AEROGND:GA:Ground Station</code> (source text) |
 
+**Paths from the parts that it contains** · [Disruption of computing](threats-loss-of-availability.md#disruption-of-computing), [Disruption of application execution](threats-loss-of-availability.md#disruption-of-application-execution), [Disruption of flight software execution](threats-loss-of-availability.md#disruption-of-flight-software-execution), [Disruption of operating system services](threats-loss-of-availability.md#disruption-of-operating-system-services), [Disruption of security event collection](threats-loss-of-availability.md#disruption-of-security-event-collection), [Disruption of intrusion detection](threats-loss-of-availability.md#disruption-of-intrusion-detection), [Disruption of networking](threats-loss-of-availability.md#disruption-of-networking), [Disruption of encryption and decryption](threats-loss-of-availability.md#disruption-of-encryption-and-decryption), [Disruption of authentication](threats-loss-of-availability.md#disruption-of-authentication), [Disruption of transmission and reception](threats-loss-of-availability.md#disruption-of-transmission-and-reception)
+
 **Also applies to** · [Air to Cable](stencils-process.md#p-ground-station-air-to-cable), [Amplification](stencils-process.md#p-ground-station-amplification), [Antenna position feedback](stencils-process.md#p-ground-station-antenna-position-feedback), [Anti-jamming Systems](stencils-process.md#p-ground-station-anti-jamming-systems), [Auto-tracking](stencils-process.md#p-ground-station-auto-tracking), [Beam Pattern Calibration](stencils-process.md#p-ground-station-beam-pattern-calibration), [Data Mux / Demux](stencils-process.md#p-ground-station-data-mux-demux), [Frequency Conversion](stencils-process.md#p-ground-station-frequency-conversion), [Polarization Handling](stencils-process.md#p-ground-station-polarization-handling), [Ranging / Doppler Measure](stencils-process.md#p-ground-station-ranging-doppler-measure), [Servo-driving](stencils-process.md#p-ground-station-servo-driving), [Signal Processing &amp; Analog to Digital Conversion](stencils-process.md#p-ground-station-signal-processing-analog-to-digital-conversion)
 
 <a id="disruption-of-ground-control"></a>
@@ -573,6 +614,8 @@ An attacker may stop, delay or exhaust ground control.
 | Affected role | Conditions | Protections | Source TTP → affected asset |
 |---|---|---|---|
 | target | <code>deployment = ground</code><br><code>flow.path = uplink</code> if stated<br>flow = [Control command](stencils-data-flow.md#f-exchange-command) if stated | <code>recovery_path</code> | <code>A38:GCS-FQA</code> → <code>A38:4.2.3</code> (published relation) |
+
+**Paths from the parts that it contains** · [Disruption of computing](threats-loss-of-availability.md#disruption-of-computing), [Disruption of application execution](threats-loss-of-availability.md#disruption-of-application-execution), [Disruption of flight software execution](threats-loss-of-availability.md#disruption-of-flight-software-execution), [Disruption of operating system services](threats-loss-of-availability.md#disruption-of-operating-system-services), [Disruption of security event collection](threats-loss-of-availability.md#disruption-of-security-event-collection), [Disruption of intrusion detection](threats-loss-of-availability.md#disruption-of-intrusion-detection), [Disruption of networking](threats-loss-of-availability.md#disruption-of-networking), [Disruption of encryption and decryption](threats-loss-of-availability.md#disruption-of-encryption-and-decryption), [Disruption of authentication](threats-loss-of-availability.md#disruption-of-authentication), [Disruption of transmission and reception](threats-loss-of-availability.md#disruption-of-transmission-and-reception)
 
 **Also applies to** · [Interactive commanding](stencils-process.md#p-mission-operations-center-real-time-commanding-interface)
 
@@ -590,6 +633,8 @@ An attacker may stop, delay or exhaust ground station service.
 
 **Paths from its functions or kinds** · [Disruption of encryption and decryption](threats-loss-of-availability.md#disruption-of-encryption-and-decryption), [Disruption of scheduling API access](threats-loss-of-availability.md#disruption-of-scheduling-api-access)
 
+**Paths from the parts that it contains** · [Disruption of computing](threats-loss-of-availability.md#disruption-of-computing), [Disruption of application execution](threats-loss-of-availability.md#disruption-of-application-execution), [Disruption of flight software execution](threats-loss-of-availability.md#disruption-of-flight-software-execution), [Disruption of operating system services](threats-loss-of-availability.md#disruption-of-operating-system-services), [Disruption of security event collection](threats-loss-of-availability.md#disruption-of-security-event-collection), [Disruption of intrusion detection](threats-loss-of-availability.md#disruption-of-intrusion-detection), [Disruption of networking](threats-loss-of-availability.md#disruption-of-networking), [Disruption of authentication](threats-loss-of-availability.md#disruption-of-authentication), [Disruption of transmission and reception](threats-loss-of-availability.md#disruption-of-transmission-and-reception)
+
 **Also applies to** · [API Credential and Token Management](stencils-process.md#p-ground-station-as-a-service-api-credential-and-token-management), [Command Uplink Gateway](stencils-process.md#p-ground-station-as-a-service-command-uplink-gateway), [Telemetry Downlink Gateway](stencils-process.md#p-ground-station-as-a-service-telemetry-downlink-gateway)
 
 <a id="disruption-of-human-machine-interface"></a>
@@ -604,6 +649,8 @@ An attacker may stop, delay or exhaust human machine interface.
 |---|---|---|---|
 | target | Any instance | — | <code>ATTACK:T0815</code> → <code>ATTACK:A0002</code> (source text)<br><code>ATTACK:T0820</code> → <code>ATTACK:A0002</code> (published relation)<br><code>ATTACK:T0829</code> → <code>ATTACK:A0002</code> (source text)<br><code>ATTACK:T0881</code> → <code>ATTACK:A0002</code> (published relation)<br><code>ATTACK:T1691</code> → <code>ATTACK:A0002</code> (published relation)<br><code>ATTACK:T1691.001</code> → <code>ATTACK:A0002</code> (published relation)<br><code>ATTACK:T1691.002</code> → <code>ATTACK:A0002</code> (published relation)<br><code>ATTACK:T1695</code> → <code>ATTACK:A0002</code> (published relation)<br><code>ATTACK:T1695.001</code> → <code>ATTACK:A0002</code> (published relation)<br><code>ATTACK:T1695.002</code> → <code>ATTACK:A0002</code> (published relation)<br><code>ATTACK:T1695.003</code> → <code>ATTACK:A0002</code> (published relation) |
 
+**Paths from the software that it runs, for attacks that arrive in the input** · [Disruption of application execution](threats-loss-of-availability.md#disruption-of-application-execution)
+
 <a id="disruption-of-ip-address-and-dns-management"></a>
 
 ### Disruption of IP address and DNS management
@@ -617,6 +664,8 @@ An attacker may stop, delay or exhaust IP address and DNS management.
 | target | <code>deployment = ground</code> | <code>flow.rate_limiting</code> | <code>ATTACK:T1498</code> → <code>AEROGND:GF:IP Address &amp; Name Services/IPs and DNS</code> (published list) |
 
 **Paths from its system, for flows that enter from outside** · [Disruption of networking](threats-loss-of-availability.md#disruption-of-networking)
+
+**Paths from the software that it runs, for attacks that arrive in the input** · [Disruption of application execution](threats-loss-of-availability.md#disruption-of-application-execution)
 
 <a id="disruption-of-identification-broadcast-processing"></a>
 
@@ -641,6 +690,8 @@ An attacker may stop, delay or exhaust industrial control.
 
 **Paths from its functions or kinds** · [Disruption of control law execution](threats-loss-of-availability.md#disruption-of-control-law-execution), [Disruption of field input and output](threats-loss-of-availability.md#disruption-of-field-input-and-output), [Disruption of human machine interface](threats-loss-of-availability.md#disruption-of-human-machine-interface), [Disruption of industrial controller operation](threats-loss-of-availability.md#disruption-of-industrial-controller-operation)
 
+**Paths from the parts that it contains** · [Disruption of computing](threats-loss-of-availability.md#disruption-of-computing), [Disruption of application execution](threats-loss-of-availability.md#disruption-of-application-execution), [Disruption of flight software execution](threats-loss-of-availability.md#disruption-of-flight-software-execution), [Disruption of operating system services](threats-loss-of-availability.md#disruption-of-operating-system-services), [Disruption of security event collection](threats-loss-of-availability.md#disruption-of-security-event-collection), [Disruption of intrusion detection](threats-loss-of-availability.md#disruption-of-intrusion-detection), [Disruption of timekeeping](threats-loss-of-availability.md#disruption-of-timekeeping), [Disruption of networking](threats-loss-of-availability.md#disruption-of-networking)
+
 <a id="disruption-of-industrial-controller-operation"></a>
 
 ### Disruption of industrial controller operation
@@ -660,6 +711,8 @@ An attacker may stop, delay or exhaust industrial controller operation.
 | target | <code>controller_type = remote_terminal_unit</code> | — | <code>ATTACK:T0881</code> → <code>ATTACK:A0004</code> (published relation)<br><code>ATTACK:T1691</code> → <code>ATTACK:A0004</code> (published relation)<br><code>ATTACK:T1691.001</code> → <code>ATTACK:A0004</code> (published relation)<br><code>ATTACK:T1691.002</code> → <code>ATTACK:A0004</code> (published relation)<br><code>ATTACK:T1695</code> → <code>ATTACK:A0004</code> (published relation)<br><code>ATTACK:T1695.001</code> → <code>ATTACK:A0004</code> (published relation)<br><code>ATTACK:T1695.002</code> → <code>ATTACK:A0004</code> (published relation)<br><code>ATTACK:T1695.003</code> → <code>ATTACK:A0004</code> (published relation) |
 | target | <code>controller_type = safety_controller</code> | — | <code>ATTACK:T0820</code> → <code>ATTACK:A0010</code> (published relation)<br><code>ATTACK:T0837</code> → <code>ATTACK:A0010</code> (source text)<br><code>ATTACK:T0880</code> → <code>ATTACK:A0010</code> (source text)<br><code>ATTACK:T0881</code> → <code>ATTACK:A0010</code> (published relation)<br><code>ATTACK:T1691</code> → <code>ATTACK:A0010</code> (published relation)<br><code>ATTACK:T1691.001</code> → <code>ATTACK:A0010</code> (published relation)<br><code>ATTACK:T1691.002</code> → <code>ATTACK:A0010</code> (published relation)<br><code>ATTACK:T1695</code> → <code>ATTACK:A0010</code> (published relation)<br><code>ATTACK:T1695.001</code> → <code>ATTACK:A0010</code> (published relation)<br><code>ATTACK:T1695.002</code> → <code>ATTACK:A0010</code> (published relation)<br><code>ATTACK:T1695.003</code> → <code>ATTACK:A0010</code> (published relation) |
 
+**Paths from the software that it runs, for attacks that arrive in the input** · [Disruption of application execution](threats-loss-of-availability.md#disruption-of-application-execution)
+
 <a id="disruption-of-intrusion-detection"></a>
 
 ### Disruption of intrusion detection
@@ -673,6 +726,8 @@ An attacker may stop, delay or exhaust intrusion detection.
 | target | <code>deployment = ground</code> | — | <code>ATTACK:T1211</code> → <code>AEROGND:GF:Defensive Cyber Ops (DCO)/Intrusion Detection / Anomaly Detection</code> (published list) |
 
 **Paths from its system, for flows that enter from outside** · [Disruption of command and data handling](threats-loss-of-availability.md#disruption-of-command-and-data-handling), [Disruption of computing](threats-loss-of-availability.md#disruption-of-computing), [Disruption of ground security operations center](threats-loss-of-availability.md#disruption-of-ground-security-operations-center)
+
+**Paths from the software that it runs, for attacks that arrive in the input** · [Disruption of application execution](threats-loss-of-availability.md#disruption-of-application-execution)
 
 <a id="disruption-of-launch-integration-operations"></a>
 
@@ -688,6 +743,8 @@ An attacker may stop, delay or exhaust launch integration &amp; operations.
 | target | <code>deployment = ground</code> | — | <code>ATTACK:T0826</code> → <code>AEROGND:GA:Launch Integration &amp; Operations</code> (published list)<br><code>ATTACK:T0829</code> → <code>AEROGND:GA:Launch Integration &amp; Operations</code> (published list)<br><code>ATTACK:T1070.004</code> → <code>AEROGND:GA:Launch Integration &amp; Operations</code> (published list)<br><code>ATTACK:T1485</code> → <code>AEROGND:GA:Launch Integration &amp; Operations</code> (published list)<br><code>ATTACK:T1489</code> → <code>AEROGND:GA:Launch Integration &amp; Operations</code> (published list) |
 
 **Paths from its functions or kinds** · [Disruption of encryption and decryption](threats-loss-of-availability.md#disruption-of-encryption-and-decryption), [Disruption of launch equipment control](threats-loss-of-availability.md#disruption-of-launch-equipment-control), [Disruption of telemetry collection](threats-loss-of-availability.md#disruption-of-telemetry-collection)
+
+**Paths from the parts that it contains** · [Disruption of computing](threats-loss-of-availability.md#disruption-of-computing), [Disruption of application execution](threats-loss-of-availability.md#disruption-of-application-execution), [Disruption of flight software execution](threats-loss-of-availability.md#disruption-of-flight-software-execution), [Disruption of operating system services](threats-loss-of-availability.md#disruption-of-operating-system-services), [Disruption of security event collection](threats-loss-of-availability.md#disruption-of-security-event-collection), [Disruption of intrusion detection](threats-loss-of-availability.md#disruption-of-intrusion-detection), [Disruption of networking](threats-loss-of-availability.md#disruption-of-networking), [Disruption of authentication](threats-loss-of-availability.md#disruption-of-authentication)
 
 **Also applies to** · [Access enforcement](stencils-process.md#p-shared-access-control), [Cybersecurity Operations](stencils-process.md#p-launch-integration-operations-cybersecurity-operations), [Data Analysis](stencils-process.md#p-launch-integration-operations-data-analysis), [Flight System Safety](stencils-process.md#p-launch-integration-operations-flight-system-safety), [Launch Visualization](stencils-process.md#p-launch-integration-operations-launch-visualization), [Launch control](stencils-process.md#p-launch-integration-operations-launch-control), [Telemetry and Commanding Relay](stencils-process.md#p-launch-integration-operations-telemetry-and-commanding-relay), [Test Management](stencils-process.md#p-launch-integration-operations-test-management)
 
@@ -721,6 +778,8 @@ An attacker may stop, delay or exhaust mission operations center.
 
 **Paths from its functions or kinds** · [Disruption of security event collection](threats-loss-of-availability.md#disruption-of-security-event-collection), [Disruption of encryption and decryption](threats-loss-of-availability.md#disruption-of-encryption-and-decryption), [Disruption of data distribution services](threats-loss-of-availability.md#disruption-of-data-distribution-services)
 
+**Paths from the parts that it contains** · [Disruption of computing](threats-loss-of-availability.md#disruption-of-computing), [Disruption of application execution](threats-loss-of-availability.md#disruption-of-application-execution), [Disruption of flight software execution](threats-loss-of-availability.md#disruption-of-flight-software-execution), [Disruption of operating system services](threats-loss-of-availability.md#disruption-of-operating-system-services), [Disruption of intrusion detection](threats-loss-of-availability.md#disruption-of-intrusion-detection), [Disruption of networking](threats-loss-of-availability.md#disruption-of-networking), [Disruption of authentication](threats-loss-of-availability.md#disruption-of-authentication)
+
 **Also applies to** · [Access enforcement](stencils-process.md#p-shared-access-control), [Anomaly Detection and Trend Analysis](stencils-process.md#p-mission-operations-center-anomaly-detection-and-trend-analysis), [Asset Resource Modeling](stencils-process.md#p-mission-operations-center-asset-resource-modeling), [Audit Logging &amp; Centralized Log Management](stencils-process.md#p-mission-operations-center-audit-logging-centralized-log-management), [Command &amp; Telemetry Dictionary Management](stencils-process.md#p-mission-operations-center-command-telemetry-dictionary-management), [Command History Logging and Playback](stencils-process.md#p-mission-operations-center-command-history-logging-and-playback), [Command Sequencing](stencils-process.md#p-mission-operations-center-command-sequencing), [Ephemeris Management](stencils-process.md#p-mission-operations-center-ephemeris-management), [Ground payload commanding](stencils-process.md#p-mission-operations-center-payload-command-and-control), [Infrastructure as Code / Platform as Code](stencils-process.md#p-mission-operations-center-infrastructure-as-code-platform-as-code), [Interactive commanding](stencils-process.md#p-mission-operations-center-real-time-commanding-interface), [Mission Data Processing](stencils-process.md#p-mission-operations-center-mission-data-processing), [Operator Console Management](stencils-process.md#p-mission-operations-center-operator-console-management), [Orbit Determination](stencils-process.md#p-mission-operations-center-orbit-determination), [Orbit Propagation/Pass Predictions](stencils-process.md#p-mission-operations-center-orbit-propagation-pass-predictions), [Patch management](stencils-process.md#p-shared-patch-management), [Planning](stencils-process.md#p-mission-operations-center-planning), [Rate Checkers](stencils-process.md#p-mission-operations-center-rate-checkers), [Remote Access Security &amp; Session Management](stencils-process.md#p-mission-operations-center-remote-access-security-session-management), [Resource Estimation/Modeling and Allocation](stencils-process.md#p-mission-operations-center-resource-estimation-modeling-and-allocation), [Scheduling](stencils-process.md#p-mission-operations-center-scheduling), [Secure Configuration Management](stencils-process.md#p-mission-operations-center-secure-configuration-management), [Spacecraft Performance Monitoring](stencils-process.md#p-mission-operations-center-spacecraft-performance-monitoring), [Telemetry Ingestion and Decoding](stencils-process.md#p-mission-operations-center-telemetry-ingestion-and-decoding), [Telemetry Trending and Visualization](stencils-process.md#p-mission-operations-center-telemetry-trending-and-visualization), [Time Synchronization Services](stencils-process.md#p-mission-operations-center-time-synchronization-services)
 
 <a id="disruption-of-networking"></a>
@@ -739,6 +798,8 @@ An attacker may stop, delay or exhaust networking.
 | target | Any instance | — | <code>CAPEC:CAPEC-583</code> → <code>D3FEND:NetworkNode</code> (source text)<br><code>CAPEC:CAPEC-590</code> → <code>D3FEND:NetworkNode</code> (source text) |
 
 **Paths from its functions or kinds** · [Disruption of security event collection](threats-loss-of-availability.md#disruption-of-security-event-collection), [Disruption of encryption and decryption](threats-loss-of-availability.md#disruption-of-encryption-and-decryption), [Disruption of gateway](threats-loss-of-availability.md#disruption-of-gateway), [Disruption of IP address and DNS management](threats-loss-of-availability.md#disruption-of-ip-address-and-dns-management), [Disruption of routing](threats-loss-of-availability.md#disruption-of-routing), [Disruption of switching](threats-loss-of-availability.md#disruption-of-switching), [Disruption of traffic filtering](threats-loss-of-availability.md#disruption-of-traffic-filtering), [Disruption of VPN termination](threats-loss-of-availability.md#disruption-of-vpn-termination)
+
+**Paths from the parts that it contains** · [Disruption of computing](threats-loss-of-availability.md#disruption-of-computing), [Disruption of application execution](threats-loss-of-availability.md#disruption-of-application-execution), [Disruption of flight software execution](threats-loss-of-availability.md#disruption-of-flight-software-execution), [Disruption of operating system services](threats-loss-of-availability.md#disruption-of-operating-system-services), [Disruption of intrusion detection](threats-loss-of-availability.md#disruption-of-intrusion-detection), [Disruption of timekeeping](threats-loss-of-availability.md#disruption-of-timekeeping)
 
 **Also applies to** · [Bootstrapping protocols](stencils-process.md#p-networking-bootstrapping-protocols), [Enterprise it integration](stencils-process.md#p-networking-enterprise-it-integration), [Mail relay](stencils-process.md#p-networking-mail-relay), [Mission partner integration](stencils-process.md#p-networking-mission-partner-integration), [Network reporting](stencils-process.md#p-networking-network-reporting), [One-way forwarding](stencils-process.md#p-networking-one-way-forwarding), [Out of band access control](stencils-process.md#p-networking-out-of-band-access-control), [Perimeter enforcement](stencils-process.md#p-networking-perimeter-enforcement), [Protocol stack management](stencils-process.md#p-networking-protocol-stack-management), [Proxy forwarding](stencils-process.md#p-networking-proxy-forwarding), [Routing and traffic integrity](stencils-process.md#p-networking-routing-and-traffic-integrity), [Time distribution management](stencils-process.md#p-networking-time-distribution-management), [Wireless access](stencils-process.md#p-networking-wireless-access)
 
@@ -760,6 +821,8 @@ An attacker may stop, delay or exhaust operating system services.
 
 **Paths from its system, for flows that enter from outside** · [Disruption of computing](threats-loss-of-availability.md#disruption-of-computing)
 
+**Paths from the software that it runs, for attacks that arrive in the input** · [Disruption of application execution](threats-loss-of-availability.md#disruption-of-application-execution)
+
 <a id="disruption-of-payload"></a>
 
 ### Disruption of payload
@@ -773,6 +836,8 @@ An attacker may stop, delay or exhaust payload.
 | target | satellite element | — | <code>AERO:SV-MA-8</code> → <code>SPARTA:SD-0.0_2.0</code> (source text)<br><code>SPACESHIELD:T1489.002</code> → <code>SPARTA:SD-0.0_2.0</code> (source text) |
 
 **Paths from its functions or kinds** · [Disruption of command acceptance](threats-loss-of-availability.md#disruption-of-command-acceptance), [Disruption of payload data handling](threats-loss-of-availability.md#disruption-of-payload-data-handling), [Disruption of telemetry collection](threats-loss-of-availability.md#disruption-of-telemetry-collection)
+
+**Paths from the parts that it contains** · [Disruption of computing](threats-loss-of-availability.md#disruption-of-computing), [Disruption of application execution](threats-loss-of-availability.md#disruption-of-application-execution), [Disruption of flight software execution](threats-loss-of-availability.md#disruption-of-flight-software-execution), [Disruption of operating system services](threats-loss-of-availability.md#disruption-of-operating-system-services), [Disruption of security event collection](threats-loss-of-availability.md#disruption-of-security-event-collection), [Disruption of timekeeping](threats-loss-of-availability.md#disruption-of-timekeeping), [Disruption of antenna coupling](threats-loss-of-availability.md#disruption-of-antenna-coupling), [Disruption of identification broadcast processing](threats-loss-of-availability.md#disruption-of-identification-broadcast-processing), [Disruption of transmission and reception](threats-loss-of-availability.md#disruption-of-transmission-and-reception)
 
 **Also applies to** · [Mechanism deployment](stencils-process.md#p-vehicle-mechanism-deployment), [Onboard payload command processing](stencils-process.md#p-payload-payload-command-processing), [Payload telemetry and command link](stencils-process.md#p-payload-payload-telemetry-tracking-and-command)
 
@@ -789,6 +854,8 @@ An attacker may stop, delay or exhaust payload data handling.
 | target | satellite element | — | <code>SPARTA:EX-0010.01</code> → <code>SPARTA:SD-0.0_2.0_2.0</code> (published list) |
 
 **Paths from its system, for flows that enter from outside** · [Disruption of payload](threats-loss-of-availability.md#disruption-of-payload)
+
+**Paths from the software that it runs, for attacks that arrive in the input** · [Disruption of application execution](threats-loss-of-availability.md#disruption-of-application-execution)
 
 <a id="disruption-of-propulsion"></a>
 
@@ -819,6 +886,8 @@ An attacker may stop, delay or exhaust routing.
 
 **Paths from its system, for flows that enter from outside** · [Disruption of networking](threats-loss-of-availability.md#disruption-of-networking)
 
+**Paths from the software that it runs, for attacks that arrive in the input** · [Disruption of application execution](threats-loss-of-availability.md#disruption-of-application-execution)
+
 <a id="disruption-of-scheduling-api-access"></a>
 
 ### Disruption of scheduling API access
@@ -832,6 +901,8 @@ An attacker may stop, delay or exhaust scheduling API access.
 | target | <code>deployment = ground</code> | <code>flow.rate_limiting</code> | <code>ATTACK:T1499</code> → <code>AEROGND:GF:Access Scheduling Interface/Scheduling API Access</code> (published list) |
 
 **Paths from its system, for flows that enter from outside** · [Disruption of ground station service](threats-loss-of-availability.md#disruption-of-ground-station-service)
+
+**Paths from the software that it runs, for attacks that arrive in the input** · [Disruption of application execution](threats-loss-of-availability.md#disruption-of-application-execution)
 
 <a id="disruption-of-security-event-collection"></a>
 
@@ -849,6 +920,8 @@ An attacker may stop, delay or exhaust security event collection.
 | target | <code>monitoring_target = endpoint</code> | — | <code>ATTACK:T1629</code> → <code>D3FEND:EndpointSensor</code> (source text)<br><code>ATTACK:T1629.001</code> → <code>D3FEND:EndpointSensor</code> (common object)<br><code>ATTACK:T1629.003</code> → <code>D3FEND:EndpointSensor</code> (common object)<br><code>ATTACK:T1685</code> → <code>D3FEND:EndpointSensor</code> (source text)<br><code>ATTACK:T1685.007</code> → <code>D3FEND:EndpointSensor</code> (common object)<br><code>ATTACK:T1687</code> → <code>D3FEND:EndpointSensor</code> (source text)<br><code>ATTACK:T1688</code> → <code>D3FEND:EndpointSensor</code> (source text)<br><code>CAPEC:CAPEC-571</code> → <code>D3FEND:EndpointSensor</code> (source text)<br><code>CAPEC:CAPEC-578</code> → <code>D3FEND:EndpointSensor</code> (source text)<br><code>ESTM:EST000075</code> → <code>D3FEND:EndpointSensor</code> (source text)<br><code>ESTM:EST000077</code> → <code>D3FEND:EndpointSensor</code> (source text)<br><code>NISTMTC:APP-22</code> → <code>D3FEND:EndpointSensor</code> (common object) |
 
 **Paths from its system, for flows that enter from outside** · [Disruption of computing](threats-loss-of-availability.md#disruption-of-computing), [Disruption of mission operations center](threats-loss-of-availability.md#disruption-of-mission-operations-center), [Disruption of networking](threats-loss-of-availability.md#disruption-of-networking)
+
+**Paths from the software that it runs, for attacks that arrive in the input** · [Disruption of application execution](threats-loss-of-availability.md#disruption-of-application-execution)
 
 <a id="disruption-of-sensing"></a>
 
@@ -891,6 +964,8 @@ An attacker may stop, delay or exhaust switching.
 
 **Paths from its system, for flows that enter from outside** · [Disruption of networking](threats-loss-of-availability.md#disruption-of-networking)
 
+**Paths from the software that it runs, for attacks that arrive in the input** · [Disruption of application execution](threats-loss-of-availability.md#disruption-of-application-execution)
+
 <a id="disruption-of-telemetry-collection"></a>
 
 ### Disruption of telemetry collection
@@ -907,6 +982,8 @@ An attacker may stop, delay or exhaust telemetry collection.
 
 **Paths from its system, for flows that enter from outside** · [Disruption of command and data handling](threats-loss-of-availability.md#disruption-of-command-and-data-handling), [Disruption of launch integration &amp; operations](threats-loss-of-availability.md#disruption-of-launch-integration-operations), [Disruption of payload](threats-loss-of-availability.md#disruption-of-payload)
 
+**Paths from the software that it runs, for attacks that arrive in the input** · [Disruption of application execution](threats-loss-of-availability.md#disruption-of-application-execution)
+
 <a id="disruption-of-timekeeping"></a>
 
 ### Disruption of timekeeping
@@ -921,6 +998,8 @@ An attacker may stop, delay or exhaust timekeeping.
 
 **Paths from its system, for flows that enter from outside** · [Disruption of attitude determination and control](threats-loss-of-availability.md#disruption-of-attitude-determination-and-control), [Disruption of command and data handling](threats-loss-of-availability.md#disruption-of-command-and-data-handling), [Disruption of computing](threats-loss-of-availability.md#disruption-of-computing)
 
+**Paths from the software that it runs, for attacks that arrive in the input** · [Disruption of application execution](threats-loss-of-availability.md#disruption-of-application-execution)
+
 <a id="disruption-of-traffic-filtering"></a>
 
 ### Disruption of traffic filtering
@@ -934,6 +1013,8 @@ An attacker may stop, delay or exhaust traffic filtering.
 | target | Any instance | — | <code>ATTACK:T0820</code> → <code>ATTACK:A0016</code> (published relation)<br><code>ATTACK:T0881</code> → <code>ATTACK:A0016</code> (published relation)<br><code>ATTACK:T1695</code> → <code>ATTACK:A0016</code> (published relation)<br><code>ATTACK:T1695.002</code> → <code>ATTACK:A0016</code> (published relation)<br><code>ATTACK:T1695.003</code> → <code>ATTACK:A0016</code> (published relation)<br><code>CAPEC:CAPEC-24</code> → <code>D3FEND:Firewall</code> (source text) |
 
 **Paths from its system, for flows that enter from outside** · [Disruption of networking](threats-loss-of-availability.md#disruption-of-networking)
+
+**Paths from the software that it runs, for attacks that arrive in the input** · [Disruption of application execution](threats-loss-of-availability.md#disruption-of-application-execution)
 
 <a id="disruption-of-transmission-and-reception"></a>
 
@@ -953,6 +1034,8 @@ An attacker may stop, delay or exhaust transmission and reception.
 | target | <code>deployment = vehicle</code> if stated<br>satellite element | <code>flow.rate_limiting</code> | <code>SPACESHIELD:T2053.001</code> → <code>D3FEND:Transceiver</code> (source text) |
 | target | satellite element | — | <code>SPACESHIELD:(empty in source)</code> → <code>D3FEND:Transceiver</code> (source text) |
 
+**Paths from the software that it runs, for attacks that arrive in the input** · [Disruption of application execution](threats-loss-of-availability.md#disruption-of-application-execution)
+
 <a id="disruption-of-vpn-termination"></a>
 
 ### Disruption of VPN termination
@@ -967,6 +1050,8 @@ An attacker may stop, delay or exhaust VPN termination.
 
 **Paths from its system, for flows that enter from outside** · [Disruption of networking](threats-loss-of-availability.md#disruption-of-networking)
 
+**Paths from the software that it runs, for attacks that arrive in the input** · [Disruption of application execution](threats-loss-of-availability.md#disruption-of-application-execution)
+
 <a id="disruption-of-vehicle"></a>
 
 ### Disruption of vehicle
@@ -980,5 +1065,7 @@ An attacker may stop, delay or exhaust vehicle.
 | target | UAV element | <code>flow.rate_limiting</code> | <code>A38:HW-J/A</code> → <code>A38:4.2.1</code> (published relation) |
 | target | UAV element | — | <code>A38:HW-J/OS</code> → <code>A38:4.2.1</code> (published relation) |
 | target | satellite element | — | <code>AERO:SV-AV-7</code> → <code>D3FEND:Spacecraft</code> (source text)<br><code>AERO:SV-MA-1</code> → <code>D3FEND:Spacecraft</code> (source text)<br><code>AERO:SV-MA-5</code> → <code>D3FEND:Spacecraft</code> (source text)<br><code>SPACESHIELD:T2028</code> → <code>D3FEND:Spacecraft</code> (source text)<br><code>SPACESHIELD:T2028.004</code> → <code>D3FEND:Spacecraft</code> (source text)<br><code>SPACESHIELD:T2028.005</code> → <code>D3FEND:Spacecraft</code> (source text)<br><code>SPACESHIELD:T2028.007</code> → <code>D3FEND:Spacecraft</code> (common object)<br><code>SPACESHIELD:T2028.011</code> → <code>D3FEND:Spacecraft</code> (common object)<br><code>SPACESHIELD:T2028.012</code> → <code>D3FEND:Spacecraft</code> (source text)<br><code>SPARTA:EX-0017</code> → <code>D3FEND:Spacecraft</code> (source text)<br><code>SPARTA:EX-0017.01</code> → <code>D3FEND:Spacecraft</code> (source text)<br><code>SPARTA:EX-0017.02</code> → <code>D3FEND:Spacecraft</code> (source text)<br><code>SPARTA:EX-0018</code> → <code>D3FEND:Spacecraft</code> (source text)<br><code>SPARTA:EX-0018.01</code> → <code>D3FEND:Spacecraft</code> (source text)<br><code>SPARTA:EX-0018.02</code> → <code>D3FEND:Spacecraft</code> (source text)<br><code>SPARTA:EX-0018.03</code> → <code>D3FEND:Spacecraft</code> (source text)<br><code>SPARTA:IA-0008.03</code> → <code>D3FEND:Spacecraft</code> (source text) |
+
+**Paths from the parts that it contains** · [Disruption of command and data handling](threats-loss-of-availability.md#disruption-of-command-and-data-handling), [Disruption of command acceptance](threats-loss-of-availability.md#disruption-of-command-acceptance), [Disruption of fault detection and recovery](threats-loss-of-availability.md#disruption-of-fault-detection-and-recovery), [Disruption of telemetry collection](threats-loss-of-availability.md#disruption-of-telemetry-collection), [Disruption of timekeeping](threats-loss-of-availability.md#disruption-of-timekeeping), [Disruption of antenna coupling](threats-loss-of-availability.md#disruption-of-antenna-coupling), [Disruption of identification broadcast processing](threats-loss-of-availability.md#disruption-of-identification-broadcast-processing), [Disruption of transmission and reception](threats-loss-of-availability.md#disruption-of-transmission-and-reception), [Disruption of computing](threats-loss-of-availability.md#disruption-of-computing), [Disruption of application execution](threats-loss-of-availability.md#disruption-of-application-execution), [Disruption of flight software execution](threats-loss-of-availability.md#disruption-of-flight-software-execution), [Disruption of operating system services](threats-loss-of-availability.md#disruption-of-operating-system-services), [Disruption of security event collection](threats-loss-of-availability.md#disruption-of-security-event-collection), [Disruption of cryptographic processing](threats-loss-of-availability.md#disruption-of-cryptographic-processing), [Disruption of encryption and decryption](threats-loss-of-availability.md#disruption-of-encryption-and-decryption), [Disruption of authentication](threats-loss-of-availability.md#disruption-of-authentication), [Disruption of electrical power](threats-loss-of-availability.md#disruption-of-electrical-power), [Disruption of propulsion](threats-loss-of-availability.md#disruption-of-propulsion), [Disruption of sensing](threats-loss-of-availability.md#disruption-of-sensing), [Disruption of attitude determination and control](threats-loss-of-availability.md#disruption-of-attitude-determination-and-control), [Disruption of actuator drive](threats-loss-of-availability.md#disruption-of-actuator-drive), [Disruption of payload](threats-loss-of-availability.md#disruption-of-payload), [Disruption of payload data handling](threats-loss-of-availability.md#disruption-of-payload-data-handling), [Disruption of GNSS reception](threats-loss-of-availability.md#disruption-of-gnss-reception)
 
 **Also applies to** · [Flight termination](stencils-process.md#p-vehicle-flight-termination), [Mechanism deployment](stencils-process.md#p-vehicle-mechanism-deployment)

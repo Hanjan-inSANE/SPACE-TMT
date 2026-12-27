@@ -64,13 +64,13 @@ A **threat** is one action on one stencil. *Unauthorized modification of flight 
 
 | Family | Action | Threats |
 |---|---|---:|
-| Loss of integrity | `modifies` | 77 |
-| Information disclosure | `discloses` | 64 |
-| Loss of availability | `disrupts` | 62 |
-| Deception and impersonation | `impersonates` | 56 |
-| Authentication and authorization failures | `misuses` | 61 |
+| Loss of integrity | `modifies` | 79 |
+| Information disclosure | `discloses` | 65 |
+| Loss of availability | `disrupts` | 63 |
+| Deception and impersonation | `impersonates` | 58 |
+| Authentication and authorization failures | `misuses` | 62 |
 
-The 320 threats hold 1,008 attack paths from 2,159 TTPs.
+The 327 threats hold 1,010 attack paths from 2,159 TTPs.
 
 ### Action and target
 
@@ -85,6 +85,10 @@ A TTP supports a threat when its definition confirms both the action and the tar
 
 TTPs of several KBs with the same action on the same stencil join one threat, and each stays listed as a source.
 
+### Attack methods
+
+The name of a TTP, or the start of its definition when the name does not say, places it in one or more of 17 attack methods, such as *input*, *injection*, *path*, *flood* or *replay*. A finding lists the methods and the TTPs of the paths that the model satisfies.
+
 ### Identification conditions
 
 Each attack path is a set of conditions that a DFD can show.
@@ -97,7 +101,7 @@ Each attack path is a set of conditions that a DFD can show.
 | Vehicle | A satellite for a TTP of a spacecraft KB, a UAV for a TTP of a UAV KB |
 | Place | `deployment=vehicle` for a TTP whose definition acts on the spacecraft itself, listed in the [onboard techniques](../research/scripts/kb_rebuild/onboard_techniques.tsv) |
 
-A **protection**, such as authorization or encryption, is recorded apart from the conditions. The conditions decide whether a path applies, and the protections decide its status. [threats.py](../research/scripts/kb_rebuild/threats.py) assigns the protections of a path from the action, the stencil and the wording of the TTP. In this release, 589 of the 1,008 paths have a protection.
+A **protection**, such as authorization or encryption, is recorded apart from the conditions. The conditions decide whether a path applies, and the protections decide its status. [threats.py](../research/scripts/kb_rebuild/threats.py) assigns the protections of a path from the action, the stencil and the wording of the TTP. In this release, 591 of the 1,010 paths have a protection.
 
 ### Threats of related stencils
 
@@ -113,6 +117,11 @@ A path is stored once, on the stencil of its asset. Two fields apply it to relat
 | `kind` | A specific flow, such as *Control command*, is a kind of data exchange. |
 | `system` | A function receives the flows that enter its system from outside. |
 | `part` | A system contains its functions, and a generic store stands for its specific kinds. A condition that the broader stencil leaves open is shown as an assumption. |
+| `component` | A system takes the threats of the parts that it contains, such as the computer and the operating system of a modem. The [system parts](../research/scripts/kb_rebuild/system_parts.tsv) list each part with the KB objects that place it there. |
+| `software` | A function that runs as software takes the attacks that arrive in its input, such as an injection or an oversized message. The [software functions](../research/scripts/kb_rebuild/software_functions.tsv) list these functions with the KB objects behind the decision. |
+| `access` | A software function that opens a store takes the attacks that work through a path or a command in its input, such as a path traversal. The diagram must contain the flow between the function and the store. |
+
+The network of a system is that of its trust domain. A network attack that needs an entry from outside therefore reaches every system in the domain that the flow enters.
 
 A stencil that no confirmed TTP reaches has no threat.
 

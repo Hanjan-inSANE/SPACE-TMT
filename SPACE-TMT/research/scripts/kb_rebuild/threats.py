@@ -64,6 +64,35 @@ GUARDS = [
     ('disrupts', r'flood|denial.of.service|\bdos\b|exhaust|saturat|amplif|overwhelm', 'rate_limiting workload_limit'),
     ('disrupts', r'deauth|disassoc|disconnect', 'management_frame_protection'),
 ]
+# How the attacker acts, by the words of the technique. The name decides, then the first sentence.
+METHODS = {
+    'input': (r'overflow|buffer|overread|format string|malformed|crafted|fuzz|pars(er|ing)|oversiz|memory corrupt|input data|serialized|data expansion|exploit(ing|s|ation)?\b(?! (kit|non))|code flaw|software (flaw|vulnerab|bug)',
+              'malformed or oversized input that the software does not check, which corrupts memory, crashes the software or runs code of the attacker'),
+    'injection': (r'inject|cross.site|\bxss\b|command delimiter|code inclusion|eval\b|interpreter',
+                  'commands, scripts or queries placed in input that the software then executes'),
+    'path': (r'travers|absolute path|manipulating.{0,20}(path|file)|symlink|relative path|file (name|path)', 'a file name or path that leads outside the permitted directory'),
+    'flood': (r'flood|exhaust|denial.of.service|\bdos\b|saturat|amplif|overload|excessive|deplet', 'a flood of requests or data that uses up memory, processing time or bandwidth'),
+    'replay': (r'replay|retransmi|re-?send', 'recorded valid messages that are sent again'),
+    'spoofing': (r'spoof|forg|rogue|masquerad|impersonat|counterfeit|fake|false', 'messages or an identity that look like those of a legitimate source'),
+    'interception': (r'sniff|eavesdrop|intercept|wiretap|captur|in.the.middle', 'interception of the communication'),
+    'guessing': (r'brute|guess|spray|stuffing', 'repeated attempts to guess a password or key'),
+    'credentials': (r'credential|password|token|session|cookie|\bkeys?\b|certificate|valid account', 'stolen or leaked credentials, session tokens or keys'),
+    'jamming': (r'jam|interfer|blind|dazzl', 'jamming or interference with the signal'),
+    'malicious code': (r'malware|malicious (code|software|firmware|librar)|backdoor|implant|trojan|rootkit|bootkit|supply|update|firmware|modif', 'malicious code in software, firmware or an update'),
+    'configuration': (r'config|setting|parameter|disabl|registry|policy', 'a changed configuration or a disabled protection'),
+    'permission': (r'privilege|permission|access control|authori[sz]|bypass|elevat|account', 'operations that the attacker is not permitted to perform'),
+    'command': (r'command', 'commands that the operator did not send'),
+    'destruction': (r'wip|delet|destr|eras|encrypt.{0,20}impact|corrupt', 'deletion, encryption or overwriting of data'),
+    'discovery': (r'scan|probe|enumerat|discover|gather|collect|footprint|reconn|quer|harvest|locate|identif', 'scans and queries that reveal services, versions or data'),
+    'physical': (r'side.channel|electromagnetic|timing|fault|glitch|physical|hardware|voltage|laser', 'physical access, induced faults or side channels'),
+}
+# Methods that serve certain actions only.
+METHOD_ACTIONS = {'flood': ['disrupts'], 'jamming': ['disrupts', 'modifies'], 'discovery': ['discloses'], 'interception': ['discloses', 'impersonates', 'modifies'],
+                  'destruction': ['disrupts', 'modifies'], 'replay': ['impersonates', 'misuses', 'modifies'], 'guessing': ['misuses', 'discloses', 'impersonates']}
+# Attacks that reach a function through the data that it processes.
+INPUT_BORNE = {'input', 'injection', 'path', 'flood'}
+# Attacks on stored data that work through the function that opens the store.
+ACCESS_BORNE = {'injection', 'path'}
 STORE = {'modifies': ['write', 'create', 'append'], 'disrupts': ['delete', 'write'], 'discloses': ['read', 'enumerate', 'export'],
          'impersonates': ['write', 'create', 'append'], 'misuses': ['read', 'write']}
 CREDENTIALS = ('S.data_storage.credential_storage', 'S.data_storage.identity_records')
@@ -94,6 +123,12 @@ TEXT = {
 def table(name, **kw):
     with (HERE/name).open(encoding='utf8', newline='') as f:
         return list(csv.DictReader(f, delimiter='\t', **kw))
+
+
+def methods(e):
+    """The attack methods that a technique names."""
+    found = [k for k, (words, _) in METHODS.items() if re.search(words, e['name'], re.I)]
+    return found or [k for k, (words, _) in METHODS.items() if re.search(words, e['definition'][:160], re.I)][:1]
 
 
 def slug(text):
@@ -376,6 +411,42 @@ def derive(base):
                     t = direct.get((act, source))
                     if t and (via != 'part' or s['dfd_type'] != 'DATA FLOW') and any(fits(p, S[target], via) for p in t['conditions']):
                         related[act, target].append((via, t))
+    # A system also holds computers, software, network interfaces and similar parts that have stencils
+    # of their own (system_parts.tsv). It takes the paths of these parts and of their functions.
+    # The network of a system is that of its trust domain, so an entry into the domain reaches the system.
+    domain = set()
+    for r in table('system_parts.tsv'):
+        if unknown := [b for b in r['basis'].split('|') if b not in E]:
+            raise ValueError('Unknown basis in system_parts.tsv: '+', '.join(unknown))
+        system, part = r['system'], r['part']
+        for source in [part]+[x for x, s in sorted(S.items()) if part in s['parents'] and r['reach'] == 'all']:
+            if source == system or system in S[source]['parents']:
+                continue
+            for act in FAMILY:
+                t = direct.get((act, source))
+                if t and not any(x is t for _, x in related[act, system]) and any(fits(p, S[system], 'component') for p in t['conditions']):
+                    related[act, system].append(('component', t))
+                    if r['reach'] == 'domain':
+                        domain.add((act, system, t['threat_id']))
+    # A function that runs as software processes input, so it takes the paths of software that arrive with
+    # the input (software_functions.tsv).
+    borne = {q for q in Q if INPUT_BORNE & set(methods(E[q]))}
+    # It also opens stores on behalf of the input, so a path or a command in the input reaches the stored
+    # data through the function. These paths need a flow between the function and the store.
+    opened = {q for q in Q if ACCESS_BORNE & set(methods(E[q]))}
+    software = {r['part'] for r in table('software_functions.tsv')}
+    for r in table('software_functions.tsv'):
+        software.add(r['function'])
+        if unknown := [b for b in r['basis'].split('|') if b not in E]:
+            raise ValueError('Unknown basis in software_functions.tsv: '+', '.join(unknown))
+        for act in FAMILY:
+            t = direct.get((act, r['part']))
+            if t and any(fits(p, S[r['function']], 'component') and any(e[0] in borne for e in p['evidence']) for p in t['conditions']):
+                related[act, r['function']].append(('software', t))
+    for (act, store), t in sorted(direct.items()):
+        if S[store]['dfd_type'] == 'DATA STORE' and any(e[0] in opened for p in t['conditions'] for e in p['evidence']):
+            for function in sorted(software):
+                related[act, function].append(('access', t))
     def protections(act, stencil, source):
         """The protections of a narrower exchange that the general exchange cannot state."""
         own = collections.defaultdict(list)
@@ -389,9 +460,10 @@ def derive(base):
                 out[q] = [dict(on=o, key=k, weak=WEAK[k]) for o, k in sorted(keys)]
         return dict(guards=out) if out else {}
     def link_to(act, stencil, via, source):
-        return dict(via=via, **(protections(act, stencil, source) if via == 'kind' else {}))
+        return dict(via=via, **(protections(act, stencil, source) if via == 'kind' else {}),
+                    **(dict(domain=True) if via == 'component' and (act, stencil, source['threat_id']) in domain else {}))
     for (act, stencil), found in sorted(related.items()):
-        parts = [t for via, t in found if via == 'part']
+        parts = [t for via, t in found if via in ('part', 'component')]
         # A system whose functions are threatened in several places has one threat that combines them.
         if (act, stencil) in direct or len(parts) > 1:
             t = threats.setdefault((act, stencil), record(act, stencil))
@@ -409,11 +481,17 @@ def fits(path, stencil, via):
     wanted = path.get('expects', {}).get('anchor', {})
     if any(k in wanted and stencil['attributes'][k] not in wanted[k] for k in stencil['fixed']):
         return False
+    if via in ('component', 'software'):
+        return not any(k in path['attributes'] and stencil['attributes'][k] != path['attributes'][k] for k in stencil['fixed'])
     return via == 'part' or all(v in stencil['attributes'].get(k, '').split('|') for k, v in path['attributes'].items())
 
 
-def encode(threats):
-    return (json.dumps(dict(threats=threats), ensure_ascii=False, sort_keys=True, separators=(',', ':'))+'\n').encode()
+def encode(threats, objects):
+    """The threat catalog, with the attack methods that its techniques name."""
+    used = sorted({e[0] for t in threats for p in t['conditions'] for e in p['evidence']})
+    named = {q: m for q in used if (m := methods(objects[q]))}
+    texts = {k: v[1] for k, v in METHODS.items()}
+    return (json.dumps(dict(threats=threats, methods=dict(texts=texts, actions=METHOD_ACTIONS, techniques=named, input_borne=sorted(INPUT_BORNE), access_borne=sorted(ACCESS_BORNE))), ensure_ascii=False, sort_keys=True, separators=(',', ':'))+'\n').encode()
 
 
 if __name__ == '__main__':

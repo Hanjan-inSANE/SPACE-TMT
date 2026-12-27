@@ -57,7 +57,8 @@ for kind in sorted(set(s['dfd_type'] for s in stencils)):
             lines+=['']
     emit(name,lines)
 index+=['## Threats','','A threat is one action on one stencil. Each row below is one attack path. All conditions of a row must hold, and one row is enough to identify the threat. A value marked *if stated* may stay open in the model, but another value rules the path out. A protection that is in place closes the path. Its absence marks the threat as unprotected, and a missing value marks it as one to check.','']
-VIA={'kind':'the general flow','part':'its functions or kinds','system':'its system, for flows that enter from outside'}
+VIA={'kind':'the general flow','part':'its functions or kinds','component':'the parts that it contains','system':'its system, for flows that enter from outside',
+     'software':'the software that it runs, for attacks that arrive in the input','access':'the stores that it opens, for a path or a command in the input'}
 byid={t['threat_id']:t for t in threats}
 def tref(i):return '['+fmt(byid[i]['name'])+'](threats-'+slug(byid[i]['family'])+'.md#'+i+')'
 def expected(c):
@@ -85,7 +86,7 @@ for family in sorted(set(t['family'] for t in threats)):
                 shield=['<code>'+fmt(('flow.' if g['on']=='flow' else '')+g['key'])+'</code>' for g in c['guards']]
                 lines+=['| '+c['anchor_role']+' | '+('<br>'.join(observed) or 'Any instance')+' | '+('<br>'.join(shield) or '—')+' | '+
                         '<br>'.join(codes([q])+' → '+codes([asset])+' ('+fmt(how)+')' for q,asset,how in c['evidence'])+' |']
-            for via in ('kind','part','system'):
+            for via in VIA:
                 extra=[f['threat'] for f in t.get('from',[]) if f['via']==via]
                 if extra:lines+=['','**Paths from '+VIA[via]+'** · '+', '.join(map(tref,extra))]
             if t.get('covers'):lines+=['','**Also applies to** · '+', '.join(ref(i) for i in sorted({c['stencil'] for c in t['covers']},key=lambda i:rows[i]['name']))]

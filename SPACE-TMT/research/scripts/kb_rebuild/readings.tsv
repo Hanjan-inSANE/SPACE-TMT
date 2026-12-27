@@ -685,10 +685,10 @@ ATTACK:T1564.014	D3FEND:FileSystemMetadata	modifies	definition
 ATTACK:T1565	D3FEND:File|D3FEND:NetworkTraffic	modifies	definition
 ATTACK:T1565.002		modifies	definition
 ATTACK:T1565.003		modifies	definition
-ATTACK:T1566	D3FEND:User	impersonates	definition
-ATTACK:T1566.001	D3FEND:User|D3FEND:Email	impersonates	definition
-ATTACK:T1566.002	D3FEND:User|D3FEND:Email	impersonates	definition
-ATTACK:T1566.003	D3FEND:User	impersonates	definition
+ATTACK:T1566	D3FEND:User|D3FEND:ClientComputer	impersonates	definition
+ATTACK:T1566.001	D3FEND:User|D3FEND:Email|D3FEND:ClientComputer	impersonates	definition
+ATTACK:T1566.002	D3FEND:User|D3FEND:Email|D3FEND:ClientComputer	impersonates	definition
+ATTACK:T1566.003	D3FEND:User|D3FEND:ClientComputer	impersonates	definition
 ATTACK:T1566.004		impersonates	definition
 ATTACK:T1567	D3FEND:OutboundInternetWebTraffic	discloses	definition
 ATTACK:T1567.001	D3FEND:OutboundInternetEncryptedRemoteTerminalTraffic|D3FEND:OutboundInternetEncryptedWebTraffic	discloses	definition
@@ -2108,7 +2108,7 @@ SPARTA:EXF-0003.02	SPARTA:SD-0.0_2.0_7.0_2.0	discloses	definition
 SPARTA:EXF-0004	D3FEND:WirelessLink	discloses	definition
 SPARTA:EXF-0005	D3FEND:Spacecraft	discloses	definition
 SPARTA:EXF-0006	D3FEND:Transceiver	modifies	definition
-SPARTA:EXF-0007	AEROGND:GA:Ground Station	discloses	definition
+SPARTA:EXF-0007	AEROGND:GA:Ground Station|AEROGND:GA:Mission Operations Center	discloses	definition
 SPARTA:EXF-0008	D3FEND:CodeRepository	discloses	definition
 SPARTA:EXF-0009	AEROGND:GF:External Connectivity Services/Mission Partner Integration	discloses	definition
 SPARTA:EXF-0010	D3FEND:WirelessLink	discloses	definition
@@ -2124,15 +2124,15 @@ SPARTA:IA-0005	D3FEND:Spacecraft	misuses	definition
 SPARTA:IA-0005.01	D3FEND:Spacecraft	discloses	definition
 SPARTA:IA-0005.02	D3FEND:Spacecraft	misuses	definition
 SPARTA:IA-0005.03	D3FEND:Spacecraft	misuses	definition
-SPARTA:IA-0006	SPARTA:SD-0.0_2.0	misuses	definition
-SPARTA:IA-0007	AEROGND:GA:Ground Station	misuses	definition
+SPARTA:IA-0006	SPARTA:SD-0.0_2.0|SPARTA:SD-0.0_1.0_1.0_1.0	misuses	definition
+SPARTA:IA-0007	AEROGND:GA:Ground Station|AEROGND:GA:Mission Operations Center	misuses	definition
 SPARTA:IA-0007.01	SPARTA:SD-0.0_1.0_1.0_3.0|AEROGND:GF:Engineering Operations/Patch and Update Management	modifies	definition
 SPARTA:IA-0007.02	D3FEND:WirelessCommand|SPARTA:SD-0.0_2.0_7.0_4.0|AEROGND:GA:Ground Station	misuses	definition
 SPARTA:IA-0008	D3FEND:WirelessCommand|SPARTA:SD-0.0_2.0_7.0_4.0	impersonates	definition
 SPARTA:IA-0008.01	D3FEND:WirelessCommand|SPARTA:SD-0.0_2.0_7.0_4.0	impersonates	definition
 SPARTA:IA-0008.02	SPARTA:SD-0.0_2.0_8.0|D3FEND:WirelessCommand	impersonates	definition
 SPARTA:IA-0008.03	D3FEND:Spacecraft	disrupts	definition
-SPARTA:IA-0009	AEROGND:GF:External Connectivity Services/Mission Partner Integration|AEROGND:GF:Access Scheduling Interface/Scheduling API Access	misuses	definition
+SPARTA:IA-0009	AEROGND:GF:External Connectivity Services/Mission Partner Integration|AEROGND:GF:Access Scheduling Interface/Scheduling API Access|AEROGND:GA:Ground Networking Services	misuses	definition
 SPARTA:IA-0009.01	AEROGND:GF:External Connectivity Services/Mission Partner Integration	misuses	definition
 SPARTA:IA-0009.02	AEROGND:GF:External Connectivity Services/Mission Partner Integration|AEROGND:GF:Engineering Operations/Patch and Update Management	misuses	definition
 SPARTA:IA-0009.03	D3FEND:User|SPARTA:SD-0.0_2.0	misuses	definition

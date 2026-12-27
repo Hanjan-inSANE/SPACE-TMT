@@ -264,7 +264,7 @@ for k, m in enumerate(rows_of(ROOT / 'scripts' / 'm3_asset_match.tsv'), 2):
         continue
     detail = ' || '.join([f"subject: {m['subject_quote'].strip()}", f"object: {m['object_quote'].strip()}",
                           f"same: {m['same'].strip()}", f"different: {m['different'].strip()}"])
-    want_e.add((s, p, '', o, 'semapv:LLMBasedMatching', 'definition', detail, '', '', ''))
+    want_e.add((s, p, '', o, 'semapv:UnspecifiedMatching', 'definition', detail, '', '', ''))
 want_links |= want_e
 id_of_def = {(r['subject_id'], r['object_id']): r['link_id'] for r in have if r['ext_where_written'] == 'definition'}
 # carried links: a published link moves to an entry that a same-entry link of the same type joins to one of its ends

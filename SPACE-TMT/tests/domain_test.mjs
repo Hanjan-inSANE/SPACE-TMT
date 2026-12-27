@@ -11,7 +11,7 @@ import {
 } from '../web/kb_match.mjs';
 const read = n => JSON.parse(readFileSync(new URL('../web/kb/' + n + '.json', import.meta.url)));
 const rows = Object.fromEntries(read('catalog').stencils.map(x => [x.stencil_id, x]));
-const threats = expandThreats(read('threat_catalog').threats, rows);
+const threats = expandThreats(read('threat_catalog'), rows);
 const node = (id, stencilId, attrs, x) => ({
   id,
   stencilId,

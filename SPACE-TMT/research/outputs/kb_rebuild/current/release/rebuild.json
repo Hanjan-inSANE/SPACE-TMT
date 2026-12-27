@@ -1,15 +1,15 @@
 {
-  "verified_utc": "2026-12-27T09:16:57.813096+00:00",
+  "verified_utc": "2026-12-27T17:13:58.864967+00:00",
   "mode": "isolated rebuild and replay",
   "build": {
-    "inputs": "27a2e044ad487e3d09ec28632f3e5bb99237b3112c40a70b7955377830eb08af",
-    "method": "e47373be5746f6fd11077a21fc7b8169cbb1402930e2060b469b09bff5e4dbf5",
+    "inputs": "b8a3c3ce648d55ecbe67d87fbf8a680dbe079c3d1571d69da09d405c09db32f1",
+    "method": "f1537bfb92dad9bcb34f55c09c80dc4edfa4dd494c9b8004b8cdba290a63f680",
     "catalogs": {
       "catalog.json": "cb00a56afcafc5cb6ad4c2e9cba54d906c8d8304b2946a064420d236d2191644",
-      "threat_catalog.json": "fba274a10a1e997a12890817cb583f8fd81c43d8693950861ff4070970ed8343"
+      "threat_catalog.json": "aa680491b673331fd263420d3dfea60163518ea7830b89e34321cc4767c85657"
     },
     "maps": {
-      "object_map.json": "060963ce5fa0aee6c9f2497cf6d05a8a0fd426b9e86395ea4a3d796be49eec85"
+      "object_map.json": "622d0d5473ce13fb93fd39c87a47da14f0d486f322fe1aeaaf6829378721168f"
     }
   },
   "tests": [
@@ -42,9 +42,16 @@
     {
       "program": "check.py",
       "output": [
+        "{\"independent_checks\":66}",
+        "All 327 threat detail views rendered with resolved references.",
+        "OK: one model canvas, file imports, flat flow/store menus, migrations, drop, attribute updates, selection and deletion",
+        "Independent path, missing-control, direction and trust-domain fixtures passed.",
+        "{\"migrated_roles\":240,\"migrated_values\":1974,\"semantic_cases\":\"passed\"}",
+        "Paths, protections, vehicle scope and stencil hierarchy passed for 327 threats.",
+        "{\"hierarchy_edges\":202,\"branches\":7964,\"positive\":10648,\"negative\":51228,\"alternatives\":18493,\"balance_cases\":8,\"diagram_checks\":2}",
         "model relationship validation passed",
         "Objects OK: 18634 objects, 18409 on a stencil, 225 without a target",
-        "Library OK: 210 stencils, 863 properties, 2151 values, 320 threats, 3144 source references",
+        "Library OK: 210 stencils, 863 properties, 2151 values, 327 threats, 3144 source references",
         "Local HTTP and MS-TMT XML export OK",
         "All checks passed."
       ]
@@ -52,10 +59,37 @@
     {
       "program": "verify.mjs",
       "output": [
-        "2/502 IR - ICE with BN Ops Log - System [threats, findings] [ 21, 329 ] All 17 authorization transitions verified.",
-        "Without Ops Log [threats, findings] [ 21, 299 ] also without assumed Wi-Fi [ 21, 299 ]",
-        "2/502 IR - ICE with BN Ops Log - Function [threats, findings] [ 27, 473 ] All 17 authorization transitions verified.",
-        "Without Ops Log [threats, findings] [ 23, 441 ] also without assumed Wi-Fi [ 23, 441 ]",
+        "2/502 IR - ICE with BN Ops Log - System [threats, findings] [ 24, 341 ] All 17 authorization transitions verified.",
+        "Without Ops Log [threats, findings] [ 24, 311 ] also without assumed Wi-Fi [ 24, 311 ]",
+        "2/502 IR - ICE with BN Ops Log - Function [threats, findings] [ 31, 502 ] All 17 authorization transitions verified.",
+        "Without Ops Log [threats, findings] [ 26, 467 ] also without assumed Wi-Fi [ 26, 467 ]",
+        "PASS: 11 processes, 28 functions, 14 external roles, 6 stores, 11 trust domains, 61 preserved flows, 20 internal flows, 11 invalid variants rejected"
+      ]
+    },
+    {
+      "program": "check.py",
+      "output": [
+        "{\"independent_checks\":66}",
+        "All 327 threat detail views rendered with resolved references.",
+        "OK: one model canvas, file imports, flat flow/store menus, migrations, drop, attribute updates, selection and deletion",
+        "Independent path, missing-control, direction and trust-domain fixtures passed.",
+        "{\"migrated_roles\":240,\"migrated_values\":1974,\"semantic_cases\":\"passed\"}",
+        "Paths, protections, vehicle scope and stencil hierarchy passed for 327 threats.",
+        "{\"hierarchy_edges\":202,\"branches\":7964,\"positive\":10648,\"negative\":51228,\"alternatives\":18493,\"balance_cases\":8,\"diagram_checks\":2}",
+        "model relationship validation passed",
+        "Objects OK: 18634 objects, 18409 on a stencil, 225 without a target",
+        "Library OK: 210 stencils, 863 properties, 2151 values, 327 threats, 3144 source references",
+        "Local HTTP and MS-TMT XML export OK",
+        "All checks passed."
+      ]
+    },
+    {
+      "program": "verify.mjs",
+      "output": [
+        "2/502 IR - ICE with BN Ops Log - System [threats, findings] [ 24, 341 ] All 17 authorization transitions verified.",
+        "Without Ops Log [threats, findings] [ 24, 311 ] also without assumed Wi-Fi [ 24, 311 ]",
+        "2/502 IR - ICE with BN Ops Log - Function [threats, findings] [ 31, 502 ] All 17 authorization transitions verified.",
+        "Without Ops Log [threats, findings] [ 26, 467 ] also without assumed Wi-Fi [ 26, 467 ]",
         "PASS: 11 processes, 28 functions, 14 external roles, 6 stores, 11 trust domains, 61 preserved flows, 20 internal flows, 11 invalid variants rejected"
       ]
     }
@@ -65,17 +99,17 @@
     "resources/model_prototypes.xml": "11f7d96eed39398c6baea03d4e086227163379908381d09722e996c4ea3b1790",
     "resources/model_skeleton.xml": "aebf309c3e85dd294c72c7e371a9629b3dcab9e611a4f8f39e675edf4b28f440",
     "server.py": "d437d57783b5a9372a004813b48736bca9e4e2c057eb7e556cd30a454cb916db",
-    "tests/check.py": "cc257c9f47ee70dd2cf635a525c89ca0ac70465feed5efb543d32713f0855983",
-    "tests/domain_test.mjs": "9c9c24561175680fb8c588b56698ddeb47550b2eff780bfeb6e41724053c372d",
+    "tests/check.py": "e0b9fa6840343f6a66ab60572975c6f03d3a89e55e2e31ce1bcd843ade4b0016",
+    "tests/domain_test.mjs": "bc89f302122f4ed0227de49319c23f4ac09611afc77bd7b008752e0c7dde479f",
     "tests/editor_test.mjs": "cd40f11ddb951de8dfb9d938b79fcf43fcf9424ed2a037a58c80c37762fccc88",
-    "tests/paths.mjs": "0c12f2f674eb31d06a1091cd22f9d02dbad6b087b00d3534a6ac2772d3bfdc36",
+    "tests/paths.mjs": "11fefe8e7f339cc8042d1cb21753fbaee01cae0a395d9e553848d41943c89676",
     "tests/relationships.py": "2f4d18257986b58247fae1c252bf528d953b2386f1a30dbbc38365dde1ea1659",
-    "tests/taxonomy_test.mjs": "39e1c8c1051b4964fd975d2e4a17262500cc5c5d8d9ad3d4c5a70691b8a96d10",
-    "tests/threats.mjs": "8e35c9e3c56fa94307e3e4b176dd02f298ce8c0f771936956304c47baa0d3db9",
-    "tests/validate.mjs": "62d3aa1927a794f1c12d3ac085eb7b6d216c28db918c64f23b25beb0f21de7b1",
-    "web/app.js": "1cca7da49c1bc5d9092f7e02af788f7507292ab134b3834efb2914ad8ae930fe",
+    "tests/taxonomy_test.mjs": "5f44e6ab2dc77c2305d89635f7a59ef5039c58fab7a3d14fbb84cf7d0c52b3f2",
+    "tests/threats.mjs": "d3ddf16ea54fbae659f57be568b5ecb994e6a83c59326e419f8d93c629a127b1",
+    "tests/validate.mjs": "2cd5a4ad3b7a963be617d4e3cb6f127a77ac703de2db2331752777f1ff672a61",
+    "web/app.js": "a823ca617c2647a61271cb8e636fef6bfedd3ff01034676ca9a3a9558f426b3e",
     "web/index.html": "bfbb02d4277c5fdee4803533a4500d6a9e26c4284117f8ebf3e0f250ddb2c26d",
-    "web/kb_match.mjs": "10f4af3735e26a7b4305e6c472819246e9d8ff0950d7d1fe11579adfe6b399db",
+    "web/kb_match.mjs": "7ea4eebfa72215261ce3bafe2df8d15e31cd461a4f2d0864575d661f95621ed7",
     "web/kb_objects.mjs": "8d0735477be89d352dfa19cfb031560fe0fd00c95ff420ec1d91884367a516d0",
     "web/kb_upgrade.mjs": "e45cd470c493d418c733fdf332b9fe7d958a0efbcd851a8268575729354595d1",
     "web/SPACE_CURRENT.tb7": "d2f07286a5de8ce6030c7d91e679a82298f2906e78f4a61f84a5b26b17a08070",
@@ -84,6 +118,6 @@
   "example": {
     "system.space.json": "3bafcc5dd5c7160d8212de2de556a3eb2ab729b839b733893fb055ce087fbc25",
     "function.space.json": "78b43d93179fec384b980520280b61d91af4e755d4c15dba4e509a073ffdb376",
-    "verify.mjs": "061454e2863935ca6c3d039301d1c89b18513249838261432cbb62872f1621ba"
+    "verify.mjs": "2c1e1929039b31c299f6ddee27100f2ed64f56c3bec1b4c12982797528446f23"
   }
 }

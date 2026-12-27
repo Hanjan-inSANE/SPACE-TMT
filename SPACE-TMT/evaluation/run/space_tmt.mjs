@@ -3,7 +3,7 @@ import {readFileSync, writeFileSync} from 'node:fs'; import {pathToFileURL} from
 const [root, dir, out, ...cases] = process.argv.slice(2);
 const kb = await import(pathToFileURL(root + '/web/kb_match.mjs')), read = p => JSON.parse(readFileSync(p, 'utf8'));
 const roles = Object.fromEntries(read(root + '/web/kb/catalog.json').stencils.map(r => [r.stencil_id, r]));
-const threats = kb.expandThreats(read(root + '/web/kb/threat_catalog.json').threats, roles);
+const threats = kb.expandThreats(read(root + '/web/kb/threat_catalog.json'), roles);
 for (const c of cases) for (const l of ['system', 'function']) {
   const m = read(`${dir}/${c}/${l}.space.json`), map = read(`${dir}/${c}/map.json`)[l];
   const issues = kb.diagramIssues(m, roles).map(i => i.message), hits = kb.kbMatches(m, roles, threats), pairs = {};

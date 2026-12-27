@@ -21,6 +21,8 @@ Open a model in the editor with **Open model** and choose **Identified threats â
 
 ## Results
 
+The results were produced with the library of commit `a115969`.
+
 Published techniques identified at their element:
 
 | Case | Compared | SPACE-TMT, system | SPACE-TMT, function | SecOpsTM | pytm |

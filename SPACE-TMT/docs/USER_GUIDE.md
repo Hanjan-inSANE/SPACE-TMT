@@ -4,7 +4,7 @@ This guide explains how to draw a data flow diagram (DFD) in the SPACE-TMT edito
 
 [Library and rules](LIBRARY.md) · [Evidence guide](EVIDENCE.md) · [Library reference](reference/) · [Examples](../examples/)
 
-The library provides 210 stencils and 320 threats from 24 knowledge bases (KBs). Each threat lists the TTPs (tactics, techniques and procedures) behind it. [Library and rules](LIBRARY.md) explains their meaning and origin. The workflow follows the [Microsoft Threat Modeling Tool (MS-TMT)](https://learn.microsoft.com/en-us/azure/security/develop/threat-modeling-tool).
+The library provides 210 stencils and 327 threats from 24 knowledge bases (KBs). Each threat lists the TTPs (tactics, techniques and procedures) behind it. [Library and rules](LIBRARY.md) explains their meaning and origin. The workflow follows the [Microsoft Threat Modeling Tool (MS-TMT)](https://learn.microsoft.com/en-us/azure/security/develop/threat-modeling-tool).
 
 For a first session, [start the editor](#start-the-editor), [draw a two-way file exchange](#draw-a-two-way-file-exchange) and [save a copy](#save-open-and-exchange-models). To examine a complete model first, [open the paired example](#open-the-paired-example).
 
@@ -114,7 +114,7 @@ A protection that is in place closes the path. Several paths can support one mat
 1. Choose **Entire model** for an overview. The heading shows the number of threats and the number of matches. One threat can match several elements.
 2. Select an element or flow and reopen **Identified threats** to narrow the view. **Selected element** shows the threats of that element. **Selected flow** adds the findings that rely on that exchange.
 3. Open a finding. Check the affected instance and its role, such as **Source of an outgoing flow**. The displayed route leads back to the diagram. **← Identified threats** returns to the list.
-4. Read **TTPs** for the attacks behind the finding and the asset that each one targets, then **Mitigations** for the responses. **Vulnerabilities** and **Threat actors** give background for the review.
+4. Read **Attack methods** for the ways in which an attacker carries out the threat, **TTPs** for the attacks behind the finding and the asset that each one targets, then **Mitigations** for the responses. **Vulnerabilities** and **Threat actors** give background for the review.
 
 Under each mitigation, vulnerability and threat actor, a line names the TTP that links it to the threat. Objects of the TTPs of the threat come first. A group named **through related TTPs** holds the objects of other TTPs with the same action on the same stencil.
 
@@ -139,8 +139,8 @@ The [2/502 IR example](../examples/2-502-ice/) covers brigade and battalion comm
 
 | Model | Canvas elements with boundaries | Flows | Threats | Matches |
 |---|---:|---:|---:|---:|
-| System | 42 | 61 | 21 | 335 |
-| Function | 59 | 81 | 28 | 481 |
+| System | 42 | 61 | 24 | 341 |
+| Function | 59 | 81 | 31 | 502 |
 
 The function diagram refines 11 processes into 28 functions. It keeps the 61 flows of the system diagram and adds 20 internal flows. Both diagrams have 14 external entities, six stores and 11 trust domains.
 

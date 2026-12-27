@@ -20,7 +20,7 @@ Drawing, evaluation and export work offline. **Retrieve CVEs** sends a product s
 ## Inspect a complete diagram
 
 1. Save any work on the canvas with **Download model**. Choose **Open model** and select [system.space.json](examples/2-502-ice/system.space.json).
-2. Choose **Identified threats → Entire model**. The release reports 335 matches of 21 threats. All are marked **Check protection**, because the model leaves its controls open. One threat can match several elements.
+2. Choose **Identified threats → Entire model**. The release reports 341 matches of 24 threats. All are marked **Check protection**, because the model leaves its controls open. One threat can match several elements.
 3. Select **2.0 BN ICE server**, choose **Check DFD → Compare a refinement**, then select [function.space.json](examples/2-502-ice/function.space.json). The comparison checks the external interfaces and trust transitions.
 4. Load the function diagram with **Open model**. The [walkthrough](examples/2-502-ice/) maps the system processes to functions, lists the assumptions and shows how a control changes the results.
 

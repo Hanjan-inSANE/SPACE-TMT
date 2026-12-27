@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 import {kbMatches,expandThreats} from '../web/kb_match.mjs';
 const load=name=>JSON.parse(readFileSync(new URL('../web/kb/'+name+'.json',import.meta.url)));
 const rows=Object.fromEntries(load('catalog').stencils.map(s=>[s.stencil_id,s]));
-const records=load('threat_catalog').threats, threats=expandThreats(records,rows);
+const catalog=load('threat_catalog'), records=catalog.threats, threats=expandThreats(catalog,rows);
 const node=(id,stencilId,attrs={},more={})=>({id,name:id,stencilId,attrs:{...Object.fromEntries(rows[stencilId].fixed.map(k=>[k,rows[stencilId].attributes[k]])),...attrs},x:0,y:0,w:10,h:10,...more});
 const flow=(id,source,target,stencilId,attrs={},more={})=>({id,name:id,source,target,stencilId,attrs,...more});
 const run=(nodes,edges,list=threats)=>kbMatches({nodes,edges},rows,list);
@@ -68,7 +68,21 @@ const parts=[node('outside','P.networking'),node('left','P.command_and_data_hand
   node('right','P.command_and_data_handling.redundancy_analysis',{...sat},{parentNodeId:'system'})];
 const inner=run(parts,[flow('in','outside','left','F.exchange'),flow('between','left','right','F.exchange')]);
 assert(on(inner,'left').length>0);
-assert.deepEqual(on(inner,'right'),[]);
+assert(!inner.some(h=>h.instance.id==='right'&&h.branches.some(b=>b.via==='system')));
+
+// A system takes the threats of the parts that it contains, and a part that it does not contain adds none.
+const has=(hits,id,q)=>names(hits,id).has(q);
+const modem=run([node('ops','P.mission_operations_center'),node('modem','P.communications',{deployment:'user_site'})],[flow('m','ops','modem','F.exchange')]);
+assert(has(modem,'modem','ATTACK:T1529')&&has(modem,'modem','ATTACK:T1059'));
+const heater=run([cdh,node('heater','P.thermal_control',{...sat})],[flow('h','cdh','heater','F.exchange.command',sat)]);
+assert(!has(heater,'heater','ATTACK:T1529'));
+// An entry into a trust domain reaches the systems that share its network, and no system outside it.
+const site={id:'site',name:'site',stencilId:'B.trust_domain',x:200,y:0,w:600,h:300,attrs:{}};
+const at=(id,sid,x,y=50)=>({...node(id,sid,{}),x,y,w:100,h:50});
+const inside=[site,at('partner','E.partner_service',0),at('entry','P.networking',250),at('ops','P.mission_operations_center',400),at('far','P.mission_operations_center',1000)];
+const entered=run(inside,[flow('a','partner','entry','F.exchange'),flow('b','entry','ops','F.exchange'),flow('c','ops','far','F.exchange')]);
+assert(has(entered,'ops','ATTACK:T1199')&&!has(entered,'far','ATTACK:T1199'));
+assert(!has(run(inside,[flow('b','entry','ops','F.exchange')]),'ops','ATTACK:T1199'));
 
 // Several paths on one element are one finding. The status is open when any path is open.
 const rule=(id,attributes,guards,extra={})=>({threat_id:id,target_stencil_ids:['P.computing'],conditions:[
@@ -84,4 +98,14 @@ assert.equal(secret[0].branches.length,1);assert.equal(secret[0].status,'check')
 const mixed=run(peers,[flow('f','p','q','F.exchange',{confidentiality:'encrypted'}),flow('g','p','q','F.exchange',{confidentiality:'plaintext'})],[rule('one',{},weak)]);
 assert.deepEqual([...mixed[0].flowIds],['g']);
 assert.deepEqual(run(peers,[flow('f','p','q','F.exchange',{confidentiality:'encrypted'})],[rule('one',{},weak)]),[]);
+
+// A function that runs as software takes the attacks that arrive in its input, from any flow.
+const vias=(hits,id)=>new Set(hits.filter(h=>h.instance.id===id).flatMap(h=>h.branches.filter(b=>b.evidence.some(e=>e[0]==='CAPEC:CAPEC-126'||e[0]==='CAPEC:CAPEC-242')).map(b=>b.via)));
+const service=node('share','P.computing.file_share_service'), reader=node('reader','P.computing.operator_interface');
+const ask=flow('ask','reader','share','F.exchange'), open=(operation,attrs={})=>flow('open',operation==='read'?'files':'share',operation==='read'?'share':'files','F.exchange.store_access',{operation,...attrs});
+assert(vias(run([reader,service],[ask]),'share').has('software')&&!vias(run([reader,service],[ask]),'share').has('access'));
+// It takes an attack with a file path only when it opens the store, and an enforced authorization closes it.
+assert(has(run([reader,service,files],[ask,open('read')]),'share','CAPEC:CAPEC-126'));
+assert(!has(run([reader,service,files],[ask,open('write')]),'share','CAPEC:CAPEC-126'));
+assert(!has(run([reader,service,files],[ask,open('read',{authorization:'enforced'})]),'share','CAPEC:CAPEC-126'));
 console.log('Paths, protections, vehicle scope and stencil hierarchy passed for '+threats.length+' threats.');

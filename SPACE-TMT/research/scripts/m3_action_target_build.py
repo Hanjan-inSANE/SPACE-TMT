@@ -138,7 +138,7 @@ def main() -> None:
                             ensure_ascii=False, separators=(",", ":"))
         links.append(dict(zip(LINK_COLUMNS, (
             lid, subject, source["name"], predicate, relation_label, target, object_row["name"],
-            "semapv:LLMBasedMatching", "", source["kb_version"], object_row["kb_version"],
+            "semapv:UnspecifiedMatching", "", source["kb_version"], object_row["kb_version"],
             "source description + D3FEND definitions", detail, "", "", ""
         ))))
         evidence.append(dict(zip(EVIDENCE_COLUMNS, (

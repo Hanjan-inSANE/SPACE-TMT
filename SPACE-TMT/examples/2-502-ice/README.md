@@ -17,7 +17,7 @@ The source is the [U.S. Army account of the 2/502 IR exercise at JRTC 24-10, pag
 2. Choose **Open model** and select `system.space.json`.
 3. Select **2.0 BN ICE server**, choose **Check DFD → Compare a refinement** and select `function.space.json`. The expected message is “External interfaces match by role, direction, properties and required trust crossings.”
 4. Choose **Open model** and load `function.space.json`. The boundary **BN server** holds **2.1 Client audio I/O**, **2.2 PTT distribution**, **2.3 Network relay** and **2.4 Channel setup**.
-5. Choose **Identified threats → Entire model**. The system diagram has **21 threats and 335 matches**, and the function diagram **28 threats and 481 matches**.
+5. Choose **Identified threats → Entire model**. The system diagram has **24 threats and 341 matches**, and the function diagram **31 threats and 502 matches**.
 
 The [system TM7](ms-tmt/system.tm7) and [function TM7](ms-tmt/function.tm7) carry the drawings and properties for the Microsoft Threat Modeling Tool. The JSON files also hold the refinement links.
 
@@ -123,26 +123,26 @@ In both diagrams, 30 flows cross one boundary and 19 cross two. **Audio for logg
 
 ## Identified threats
 
-A match is one threat on one element or flow. The function diagram has more matches because a function also takes the threats of its system for the flows that enter from outside.
+A match is one threat on one element or flow. The function diagram has more matches because a function also takes the threats of its system for the flows that enter from outside, and a software function takes the attacks that arrive in its input.
 
 | Family | System matches | Function matches |
 |---|---:|---:|
 | Loss of integrity | 66 | 103 |
-| Information disclosure | 75 | 110 |
-| Loss of availability | 39 | 50 |
+| Information disclosure | 77 | 114 |
+| Loss of availability | 41 | 63 |
 | Deception and impersonation | 80 | 112 |
-| Authentication and authorization failures | 75 | 106 |
-| **Total** | **335** | **481** |
+| Authentication and authorization failures | 77 | 110 |
+| **Total** | **341** | **502** |
 
 The source states no protection, so every match is marked **Check protection**. *Interruption of data exchange* on the four links to the remote radio peers lists radio jamming (CAPEC-601). The eight Wi-Fi flows also list Wi-Fi jamming (CAPEC-604).
 
 ### Change one control
 
 1. Open `function.space.json` and select **Voice file**, the flow from **11.1 Record and transcribe** to **BN voice recordings**.
-2. Set **Authorization** to **not enforced**. The total stays at 481, and three matches change to **Unprotected**. They cover changing, forging and deleting the recordings.
-3. Set **Authorization** to **enforced**. These three matches disappear, which leaves 478. Open the original file to restore the open value.
+2. Set **Authorization** to **not enforced**. The total stays at 502, and five matches change to **Unprotected**. Three cover changing, forging and deleting the recordings. Two cover attacks on **11.1 Record and transcribe** that use a path or a command in its input to write the recordings.
+3. Set **Authorization** to **enforced**. The three matches of the recordings disappear, which leaves 499, and **11.1 Record and transcribe** returns to **Check protection**. Open the original file to restore the open value.
 
-Without the operations log, the system diagram has 305 matches of 21 threats and the function diagram 447 of 23.
+Without the operations log, the system diagram has 311 matches of 24 threats and the function diagram 467 of 26.
 
 ## Verify the example
 

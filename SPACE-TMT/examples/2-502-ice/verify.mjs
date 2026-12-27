@@ -7,7 +7,7 @@ const read = path => JSON.parse(readFileSync(new URL(path, import.meta.url)));
 const catalog = read('../../web/kb/catalog.json');
 const roles = Object.fromEntries(catalog.stencils.map(r => [r.stencil_id, r]));
 const s = read('system.space.json'), f = read('function.space.json');
-const threats=expandThreats(read('../../web/kb/threat_catalog.json').threats,roles);
+const threats=expandThreats(read('../../web/kb/threat_catalog.json'),roles);
 const retiredRadioSource=read('../../build.json').retired?.includes('CAPEC:CAPEC-601');
 // Parent number, ingress and egress, independent of drawing coordinates.
 const zones={

@@ -1,6 +1,6 @@
 {
   "repetitions": 2,
-  "base": "27a2e044ad487e3d09ec28632f3e5bb99237b3112c40a70b7955377830eb08af",
+  "base": "b8a3c3ce648d55ecbe67d87fbf8a680dbe079c3d1571d69da09d405c09db32f1",
   "inputs": {
     "scripts/kb_rebuild/publish.py": "a0f7bc09d2302813af117e90c4661ae5af2bac70df60436131200a58b248f50d",
     "scripts/kb_rebuild/audit_fixtures.json": "2ce50f39493f86d67ad3cba7ff3d0a68932814fe4132d3ab2588915045c16ab4",

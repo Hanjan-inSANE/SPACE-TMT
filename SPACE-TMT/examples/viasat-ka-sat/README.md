@@ -10,8 +10,8 @@ This example models the satellite broadband network behind the KA-SAT incident o
 
 1. In the [SPACE-TMT directory](../../), run `python server.py` and open [the editor](http://127.0.0.1:8765/).
 2. Choose **Open model** and select `system.space.json`.
-3. Choose **Identified threats → Entire model**. The system diagram has **52 threats and 267 matches**.
-4. Choose **Open model** and load `function.space.json`. The function diagram has **80 threats and 427 matches**.
+3. Choose **Identified threats → Entire model**. The system diagram has **52 threats and 268 matches**.
+4. Choose **Open model** and load `function.space.json`. The function diagram has **80 threats and 469 matches**.
 
 ## System diagram
 

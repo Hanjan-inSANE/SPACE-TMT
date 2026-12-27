@@ -1,11 +1,11 @@
 {
-  "inputs": "27a2e044ad487e3d09ec28632f3e5bb99237b3112c40a70b7955377830eb08af",
-  "method": "e47373be5746f6fd11077a21fc7b8169cbb1402930e2060b469b09bff5e4dbf5",
+  "inputs": "b8a3c3ce648d55ecbe67d87fbf8a680dbe079c3d1571d69da09d405c09db32f1",
+  "method": "f1537bfb92dad9bcb34f55c09c80dc4edfa4dd494c9b8004b8cdba290a63f680",
   "catalogs": {
     "catalog.json": "cb00a56afcafc5cb6ad4c2e9cba54d906c8d8304b2946a064420d236d2191644",
-    "threat_catalog.json": "fba274a10a1e997a12890817cb583f8fd81c43d8693950861ff4070970ed8343"
+    "threat_catalog.json": "aa680491b673331fd263420d3dfea60163518ea7830b89e34321cc4767c85657"
   },
   "maps": {
-    "object_map.json": "060963ce5fa0aee6c9f2497cf6d05a8a0fd426b9e86395ea4a3d796be49eec85"
+    "object_map.json": "622d0d5473ce13fb93fd39c87a47da14f0d486f322fe1aeaaf6829378721168f"
   }
 }
