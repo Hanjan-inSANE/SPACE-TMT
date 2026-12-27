@@ -1,0 +1,12 @@
+asset: Command-Module
+type: ground-station
+os: Linux
+os_version: Linux
+software_version: Satellite command and control software
+software:
+- name: Satellite command and control software
+running_services:
+- TCP
+credentials_stored: true
+notes: Ground module that commands the satellite and its payload. Third-party model only; no public description
+  of the KA-SAT satellite control chain was found.

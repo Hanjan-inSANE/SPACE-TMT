@@ -1,0 +1,13 @@
+asset: Experiment-Validation
+type: cicd
+os: Linux
+os_version: Linux
+software_version: Code review and static scanning of experiment apps; NMF SDK simulator
+software:
+- name: Code review and static scanning of experiment apps
+- name: NMF SDK simulator
+running_services:
+- HTTPS
+notes: 'Ground check of experiment apps before upload. Documented controls: mandatory_validation_before_flight=True.
+  The published model places it directly in ''ESOC Ground Network''; the finer boundary is from S1. eoPortal
+  describes the check as basic safety requirements (S2).'

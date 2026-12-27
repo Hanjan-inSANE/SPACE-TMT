@@ -1,0 +1,15 @@
+asset: cFE-Core
+type: onboard-computer
+os: Linux through the OS Abstraction Layer (OSAL)
+os_version: Linux through the OS Abstraction Layer (OSAL)
+software_version: cFE; OSAL; PSP (Linux, modified for NOS Engine time)
+software:
+- name: cFE
+- name: OSAL
+- name: PSP (Linux, modified for NOS Engine time)
+running_services:
+- CCSDS message
+- CCSDS message, CFDP
+- NOS Engine over TCP (port 12000)
+notes: Run-time environment of the flight software. Messages are identified by the CCSDS primary header
+  (application) and secondary header (function code). No authentication between applications is described.

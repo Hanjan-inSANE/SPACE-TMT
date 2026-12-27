@@ -1,0 +1,12 @@
+asset: Command-Ingest
+type: onboard-computer
+software_version: ci; ci_lab
+software:
+- name: ci
+- name: ci_lab
+running_services:
+- CCSDS over UDP
+- UDP (port 5010)
+notes: 'Flight application that receives telecommands from the ground link. Documented controls: sender_authentication=False.
+  The source stores the sender address but does not check it. CI_LAB is described as a non-flight application
+  without a full telecommand stack.'

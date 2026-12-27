@@ -1,0 +1,9 @@
+asset: ADCS-App
+type: onboard-computer
+software_version: generic_adcs
+software:
+- name: generic_adcs
+running_services:
+- CCSDS message
+notes: Integrated algorithm that controls the attitude. Documentation gives only the name and message
+  identifiers; inputs and outputs are not described on the pages read.

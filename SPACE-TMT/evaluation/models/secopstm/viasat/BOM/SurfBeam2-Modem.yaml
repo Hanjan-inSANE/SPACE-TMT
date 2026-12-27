@@ -1,0 +1,26 @@
+asset: SurfBeam2-Modem
+type: iot-gateway
+os: Embedded Linux (kernel 3.10.20-rt14 on the RM4100 unit of S5)
+os_version: Embedded Linux (kernel 3.10.20-rt14 on the RM4100 unit of S5)
+software_version: UT_BOOT boot loader based on U-Boot; ut_mac; ut_app; cwmpclient (Axiros AXACT); bbagent;
+  app_img_dwnid; vsatSb2Ut.so; sw_unwrap.sh; mim / mimIf / lifelineClient
+software:
+- name: UT_BOOT boot loader based on U-Boot
+- name: ut_mac
+- name: ut_app
+- name: cwmpclient (Axiros AXACT)
+- name: bbagent
+- name: app_img_dwnid
+- name: vsatSb2Ut.so
+- name: sw_unwrap.sh
+- name: mim / mimIf / lifelineClient
+hardware: Cavium OCTEON CN5020 SoC (MIPS), 256 MB RAM, 32 MB NOR flash
+running_services:
+- DVB-S2
+- IP multicast
+- IP, HTTP
+- TR-069 (CWMP) over TCP
+notes: 'Customer indoor unit that connects the user to the satellite network. Documented controls: firmware_crc_check=True.
+  Signature enforcement depends on the terminal configuration; without it the image is checked by CRC
+  only (S4). Modems store data in flash and can be restored by factory reset (S1). DHCP on the modem was
+  disabled by a mid-2012 software change (S11).'

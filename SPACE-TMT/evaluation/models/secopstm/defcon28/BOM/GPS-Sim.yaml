@@ -1,0 +1,8 @@
+asset: GPS-Sim
+type: onboard-computer
+software_version: OEM615 simulator
+software:
+- name: OEM615 simulator
+running_services:
+- socket, port 4245
+notes: Simulated NovAtel OEM615 receiver.

@@ -1,0 +1,7 @@
+asset: X-ray-Telescope-Payload
+type: leo-satellite
+hardware: XRT mirror, 2 PSPC, 1 HRI, filter wheels, 2 South Atlantic Anomaly particle detectors
+running_services:
+- Spacecraft-Bus
+notes: 'Main instrument for soft X-ray imaging. Documented controls: detector_safe_mode=True. Detectors
+  must not be exposed to direct sunlight.'

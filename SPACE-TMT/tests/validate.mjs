@@ -4,6 +4,7 @@ import {
 import assert from 'node:assert/strict';
 import {
   attributeIssue,
+  flowIssue,
   kbMatches,
   expandThreats,
   diagramIssues,
@@ -265,8 +266,12 @@ for (const t of T)
       const copy = structuredClone(model);
       delete(b.anchor_role === 'flow' ? copy.edges[0] : copy.nodes.find(n => n.id === (b.anchor_role ===
         'source' ? 'a' : 'b'))).attrs[k];
-      assert.equal(hit(copy), 0, t.name + ' without ' + k);
-      negative++;
+      // An empty property of an element is unknown, so the path stays one to check. A flow needs the stated value.
+      const kept = b.anchor_role !== 'flow' &&
+        copy.edges.every(e => !flowIssue(e, ...[e.source, e.target].map(id => copy.nodes.find(n => n.id === id)), S));
+      assert.deepEqual(kbMatches(copy, S, [{...t, conditions: [b]}]).filter(h => h.instance.id === anchorId)
+        .map(h => h.status), kept ? ['check'] : [], t.name + ' without ' + k);
+      kept ? positive++ : negative++;
     }
     for (const k of Object.keys(g.flow_attrs || {})) {
       vary(model.edges[0], k);

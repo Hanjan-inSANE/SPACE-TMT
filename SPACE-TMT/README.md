@@ -2,7 +2,7 @@
 
 The SPACE-TMT editor draws data flow diagrams (DFDs) of satellite and unmanned aircraft systems, identifies the threats that match a diagram and traces each finding to its knowledge base (KB) records.
 
-[User guide](docs/USER_GUIDE.md) · [Library and rules](docs/LIBRARY.md) · [Evidence guide](docs/EVIDENCE.md) · [Library reference](docs/reference/) · [Examples](examples/) · [Research workspace](research/)
+[User guide](docs/USER_GUIDE.md) · [Library and rules](docs/LIBRARY.md) · [Evidence guide](docs/EVIDENCE.md) · [Library reference](docs/reference/) · [Examples](examples/) · [Evaluation](evaluation/) · [Research workspace](research/)
 
 ## Start the editor
 
@@ -20,7 +20,7 @@ Drawing, evaluation and export work offline. **Retrieve CVEs** sends a product s
 ## Inspect a complete diagram
 
 1. Save any work on the canvas with **Download model**. Choose **Open model** and select [system.space.json](examples/2-502-ice/system.space.json).
-2. Choose **Identified threats → Entire model**. The release reports 329 matches of 21 threats. All are marked **Check protection**, because the model leaves its controls open. One threat can match several elements.
+2. Choose **Identified threats → Entire model**. The release reports 335 matches of 21 threats. All are marked **Check protection**, because the model leaves its controls open. One threat can match several elements.
 3. Select **2.0 BN ICE server**, choose **Check DFD → Compare a refinement**, then select [function.space.json](examples/2-502-ice/function.space.json). The comparison checks the external interfaces and trust transitions.
 4. Load the function diagram with **Open model**. The [walkthrough](examples/2-502-ice/) maps the system processes to functions, lists the assumptions and shows how a control changes the results.
 

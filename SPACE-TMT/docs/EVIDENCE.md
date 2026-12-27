@@ -205,8 +205,8 @@ The first output line is `File and volume repository {'representation': 'file'}`
 |---|---|
 | Rebuild | Two isolated runs reproduce the nine classification files and the published catalogs byte for byte. |
 | Structure | 210 stencils, 202 parent relationships, 863 properties and 2,151 values are consistent. |
-| Rule engine | 3,039 attack paths, with those shared between related stencils, are evaluated. 3,481 matching cases, 25,592 cases without a match and 12,350 alternative values give the recorded result. |
-| Linked diagrams | 11 systems, 28 functions, 61 kept flows, 20 internal flows and 11 trust domains agree. The system diagram has 329 findings of 21 threats and the function diagram 473 of 27. |
+| Rule engine | 3,039 attack paths, with those shared between related stencils, are evaluated. 4,156 matching cases, 24,917 cases without a match and 12,350 alternative values give the recorded result. |
+| Linked diagrams | 11 systems, 28 functions, 61 kept flows, 20 internal flows and 11 trust domains agree. The system diagram has 335 findings of 21 threats and the function diagram 481 of 28. |
 | Added objects | Seven synthetic objects and two links give 212 stencils, 320 threats and 1,009 paths. Two equivalent labels reuse an existing stencil, and two new functions give two stencils that take the threats of their system. |
 | Withdrawn objects | Removing the action link of the test technique removes its path. Revoking the radio jamming technique removes its path. A spoofing technique that loses its published target takes the targets of its broader technique. Every affected threat keeps the paths of its other TTPs. |
 | Restored release | Restoring the release recovers the synchronized files byte for byte. |

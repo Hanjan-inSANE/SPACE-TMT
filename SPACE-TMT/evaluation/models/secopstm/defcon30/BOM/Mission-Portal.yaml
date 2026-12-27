@@ -1,0 +1,12 @@
+asset: Mission-Portal
+type: web-server
+os: Linux
+os_version: Linux
+software_version: Mission data and tasking portal
+software:
+- name: Mission data and tasking portal
+running_services:
+- HTTPS
+credentials_stored: true
+notes: 'Internet-facing web portal for mission data and tasking. Documented controls: internet_facing=True;
+  user_authentication=True.'

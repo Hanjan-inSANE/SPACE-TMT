@@ -1,0 +1,11 @@
+asset: GM.NET
+type: vpn-gateway
+software_version: pfSense; OpenVPN
+software:
+- name: pfSense
+- name: OpenVPN
+hardware: Netgate pfSense appliance
+running_services:
+- OpenVPN
+notes: 'Gateway for remote operators. Documented controls: vpn=True. User accounts, authentication and
+  certificates of the VPN are not described.'

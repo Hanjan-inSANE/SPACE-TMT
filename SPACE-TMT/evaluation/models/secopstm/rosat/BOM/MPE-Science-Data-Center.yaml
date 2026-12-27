@@ -1,0 +1,11 @@
+asset: MPE-Science-Data-Center
+type: app-server
+software_version: SASS; EXSAS; FTP server; WWW server; BROWSE (Telnet)
+software:
+- name: SASS
+- name: EXSAS
+- name: FTP server
+- name: WWW server
+- name: BROWSE (Telnet)
+notes: 'Home of the project scientist: prepares observation requests and processes and distributes data.
+  Documented controls: anonymous_ftp=True.'

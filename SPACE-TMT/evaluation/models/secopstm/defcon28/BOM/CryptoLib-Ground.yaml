@@ -1,0 +1,10 @@
+asset: CryptoLib-Ground
+type: ground-station
+software_version: CryptoLib (CCSDS SDLS-EP)
+software:
+- name: CryptoLib (CCSDS SDLS-EP)
+running_services:
+- UDP (port 8011)
+notes: 'Optional ground part of space data link security between COSMOS and the radio. Documented controls:
+  encryption_enabled_by_default=False; authentication_enabled_by_default=False. Appears in later NOS3
+  versions. Not evidenced for the 2020 talk. Key storage is not documented on the pages read.'

@@ -1,0 +1,59 @@
+system_description: 'Experimental CubeSat with hosted applications. Experimenter-Portal: Internet-facing
+  entry point for submitting apps and downloading experiment data. Data-Relay-Server: Main interface for
+  experimenters to upload software and retrieve mission artefacts. Ground-MO-Proxy: Ground bridge between
+  experimenter tools and their apps on board. LWMCS: Lightweight web-based mission control tool for experimenters.
+  Experiment-Validation: Ground check of experiment apps before upload. Packaging-Pipeline: ESA-side servers
+  that build the installable experiment package. Engineering-Model-FlatSat: Ground copy of the satellite
+  for testing before flight. Mission-Control-System: Mission control system that commands the spacecraft
+  and uploads software. MCS-Data-Proxy: Multiplexer that routes commands and telemetry between the control
+  system, the experimenter services and the spacecraft link. Ground-Station: SMILE ground stations at
+  ESOC and partner sites that hold the radio link. OPS-SAT-TTC: Radio equipment of the spacecraft. CCSDS-Engine:
+  FPGA unit that handles CCSDS framing between the radios, the platform computer and the experimental
+  processor. UHF-Transceiver: Backup radio of the satellite bus. Platform-OBC: Platform on-board computer
+  that controls the satellite bus. Experimental-Processor: Satellite Experimental Processing Platform
+  (SEPP) that runs experimenter apps. Camera-Payload: Optical camera for Earth images. Fine-ADCS: Experimental
+  attitude control unit with precise pointing. SDR-and-Optical-Receiver: Experimental receivers connected
+  to the SEPP.'
+sector: Space systems
+attack_objectives:
+- id: OBJ-SPACECRAFT
+  name: Control of the spacecraft computers
+  description: 'Control of the spacecraft computers: Platform-OBC, Experimental-Processor'
+  target_asset_names:
+  - Platform-OBC
+  - Experimental-Processor
+  mitre_final_tactic: impact
+  business_impact: Safe operation of the spacecraft is lost
+- id: OBJ-PAYLOAD
+  name: Payload operation
+  description: 'Payload operation: Camera-Payload, SDR-and-Optical-Receiver, Fine-ADCS'
+  target_asset_names:
+  - Camera-Payload
+  - SDR-and-Optical-Receiver
+  - Fine-ADCS
+  mitre_final_tactic: impact
+  business_impact: The mission service or the mission data is lost
+- id: OBJ-MISSION-CONTROL
+  name: Mission control
+  description: 'Mission control: Mission-Control-System'
+  target_asset_names:
+  - Mission-Control-System
+  mitre_final_tactic: impact
+  business_impact: Command authority over spacecraft or terminals is lost
+threat_actors:
+- id: TA-REMOTE
+  name: Capable remote attacker
+  sophistication: high
+  entry_preference: internet-facing
+  objectives:
+  - OBJ-SPACECRAFT
+  - OBJ-PAYLOAD
+  - OBJ-MISSION-CONTROL
+  known_ttps:
+  - T1190
+  - T1078
+risk_criteria:
+  acceptable_risk_score: 5.0
+  max_hops: 10
+  max_paths_per_objective: 3
+  gdaf_min_technique_score: 0.8

@@ -1,0 +1,7 @@
+asset: GM.RX
+type: ground-station
+software_version: GNU Radio
+software:
+- name: GNU Radio
+hardware: Great Scott Gadgets HackRF
+notes: Ground receiver.

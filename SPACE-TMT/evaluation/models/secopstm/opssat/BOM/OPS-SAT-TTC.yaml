@@ -1,0 +1,11 @@
+asset: OPS-SAT-TTC
+type: ttc-link
+software_version: S-band TT&C transceiver, X-band payload downlink
+software:
+- name: S-band TT&C transceiver, X-band payload downlink
+hardware: Syrlinks EWC31 S-band transceiver, Syrlinks EWC27 X-band transmitter
+running_services:
+- CAN
+- CCSDS TC, CFDP
+- CCSDS TM
+notes: Radio equipment of the spacecraft.

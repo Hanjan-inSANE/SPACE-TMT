@@ -1,0 +1,260 @@
+{
+ "viasat": {
+  "steps": 24,
+  "space_tmt_system": {
+   "identified": 24,
+   "reports": 3580,
+   "missed": []
+  },
+  "space_tmt_function": {
+   "identified": 20,
+   "reports": 2131,
+   "missed": [
+    "T1562.004",
+    "T1570",
+    "T1016",
+    "T1531"
+   ]
+  },
+  "secopstm": {
+   "identified": 20,
+   "reports": 211,
+   "missed": [
+    "T1595.002",
+    "T1016",
+    "T1070.004",
+    "T1531"
+   ],
+   "model": "published"
+  },
+  "pytm": {
+   "identified": 4,
+   "reports": 232,
+   "missed": [
+    "T1589.001",
+    "T1190",
+    "T1133",
+    "T1078",
+    "T1068",
+    "T1049",
+    "T1082",
+    "T1021",
+    "T1570",
+    "T1016",
+    "T1059",
+    "T1072",
+    "T1195",
+    "T1542.001",
+    "T1529",
+    "T1485",
+    "T1495",
+    "T1561",
+    "T1531",
+    "T1489"
+   ]
+  }
+ },
+ "defcon30": {
+  "steps": 5,
+  "space_tmt_system": {
+   "identified": 4,
+   "reports": 1472,
+   "missed": [
+    "IA-0009"
+   ]
+  },
+  "space_tmt_function": {
+   "identified": 4,
+   "reports": 937,
+   "missed": [
+    "IA-0009"
+   ]
+  },
+  "secopstm": {
+   "identified": 4,
+   "reports": 202,
+   "missed": [
+    "IA-0009"
+   ]
+  },
+  "pytm": {
+   "identified": 1,
+   "reports": 86,
+   "missed": [
+    "IA-0009",
+    "IA-0007.02",
+    "EX-0012.03",
+    "EX-0009.01"
+   ]
+  }
+ },
+ "opssat": {
+  "steps": 10,
+  "space_tmt_system": {
+   "identified": 9,
+   "reports": 4484,
+   "missed": [
+    "IA-0006"
+   ]
+  },
+  "space_tmt_function": {
+   "identified": 9,
+   "reports": 2604,
+   "missed": [
+    "IA-0006"
+   ]
+  },
+  "secopstm": {
+   "identified": 7,
+   "reports": 771,
+   "missed": [
+    "IA-0006",
+    "PER-0002.02",
+    "REC-0005"
+   ]
+  },
+  "pytm": {
+   "identified": 2,
+   "reports": 324,
+   "missed": [
+    "IA-0006",
+    "IA-0001.02",
+    "EX-0009",
+    "LM-0002",
+    "PER-0002.02",
+    "EX-0012.06",
+    "EX-0012.08",
+    "EX-0012.09"
+   ]
+  }
+ },
+ "rosat": {
+  "steps": 11,
+  "space_tmt_system": {
+   "identified": 9,
+   "reports": 5381,
+   "missed": [
+    "T1595",
+    "T1590"
+   ]
+  },
+  "space_tmt_function": {
+   "identified": 8,
+   "reports": 2463,
+   "missed": [
+    "T1595",
+    "T1590",
+    "T1098"
+   ]
+  },
+  "secopstm": {
+   "identified": 8,
+   "reports": 989,
+   "missed": [
+    "T1590",
+    "T1543",
+    "T1098"
+   ]
+  },
+  "pytm": {
+   "identified": 1,
+   "reports": 348,
+   "missed": [
+    "T1598",
+    "T1078",
+    "PER-0003",
+    "T1211",
+    "T1021",
+    "T1590",
+    "T1210",
+    "T1543",
+    "T1098",
+    "EX-0012.08"
+   ]
+  }
+ },
+ "defcon28": {
+  "steps": 6,
+  "space_tmt_system": {
+   "identified": 5,
+   "reports": 3299,
+   "missed": [
+    "EXF-0007"
+   ]
+  },
+  "space_tmt_function": {
+   "identified": 5,
+   "reports": 1736,
+   "missed": [
+    "EXF-0007"
+   ]
+  },
+  "secopstm": {
+   "identified": 5,
+   "reports": 750,
+   "missed": [
+    "EXF-0003"
+   ]
+  },
+  "pytm": {
+   "identified": 1,
+   "reports": 280,
+   "missed": [
+    "IA-0008.01",
+    "IA-0007",
+    "EX-0001.01",
+    "EXF-0003",
+    "EXF-0007"
+   ]
+  }
+ },
+ "satcom_testbed": {
+  "steps": 13,
+  "space_tmt_system": {
+   "identified": 11,
+   "reports": 3664,
+   "missed": [
+    "T1199",
+    "T1199"
+   ]
+  },
+  "space_tmt_function": {
+   "identified": 8,
+   "reports": 2167,
+   "missed": [
+    "T1199",
+    "T1199",
+    "T1566.001",
+    "IA-0007.02",
+    "IA-0008.01"
+   ]
+  },
+  "secopstm": {
+   "identified": 8,
+   "reports": 865,
+   "missed": [
+    "T1199",
+    "T1199",
+    "T1595",
+    "T1592",
+    "T1566.001"
+   ]
+  },
+  "pytm": {
+   "identified": 3,
+   "reports": 310,
+   "missed": [
+    "T1210",
+    "T1199",
+    "T1199",
+    "T1566.001",
+    "EX-0012",
+    "EX-0009.03",
+    "IA-0007.02",
+    "IA-0008.01",
+    "REC-0005.02",
+    "IA-0008.01"
+   ]
+  }
+ }
+}

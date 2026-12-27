@@ -1,0 +1,10 @@
+asset: Telemetry-Output
+type: onboard-computer
+software_version: to; to_lab
+software:
+- name: to
+- name: to_lab
+running_services:
+- CCSDS message
+notes: Flight application that sends telemetry to the ground. On the radio channel, output is off at start
+  and must be enabled by the TO_ENABLE_OUTPUT command.

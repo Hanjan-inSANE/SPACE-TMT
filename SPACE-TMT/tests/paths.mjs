@@ -51,7 +51,6 @@ for(const mutate of [
   m=>{m.nodes[1].x=185},
   m=>{m.nodes[0].x=300},
   m=>{m.nodes[3].attrs.execution_role='service'},
-  m=>{delete m.nodes[3].attrs.execution_role},
   m=>{m.edges[0].attrs.operation='read_value'},
   m=>{m.nodes.push({...writer,id:'other'});m.edges[0].target='other'},
   m=>{m.nodes.push({...prefs,id:'copy'});m.edges[2].source='copy'},
@@ -62,6 +61,10 @@ for(const mutate of [
   mutate(m);
   assert.equal(hits(m,key).length,0,String(mutate));
 }
+// An empty property is unknown, so the path stays one to check.
+const unstated=structuredClone(settings);
+delete unstated.nodes[3].attrs.execution_role;
+assert.equal(hits(unstated,key)[0].status,'check');
 const nested={nodes:[...settings.nodes,box('inner',210,90)],edges:settings.edges};
 assert.deepEqual(trustIndex(nested,rows).crossings(nested.edges[0]).map(c=>c.direction),['in','in']);
 assert.equal(hits(nested,key).length,1);

@@ -1,0 +1,60 @@
+system_description: 'Satellite broadband network. Remote-Access-VPN: VPN appliance that gives remote access
+  to the trusted management segment. Network-Management-Server: Server that manages gateways and user
+  modems, including their configuration and firmware. NOC: Skylogic network operations centre in Turin
+  from which the service is centrally operated. Provisioning-Network: Part of the ground network that
+  activates a new modem. Command-Module: Ground module that commands the satellite and its payload. Ground-Gateway:
+  Ka-band earth station that links spot beams to the terrestrial network and carries user and management
+  traffic. Acceleration-Server: Server in the gateway that speeds up web traffic for terminals. KA-SAT-Ring:
+  Terrestrial high-speed network that links the gateways and points of presence. KA-SAT-Communication-Module:
+  Satellite communication payload that relays traffic between gateways and modems. KA-SAT-CDH-Module:
+  On-board command and data handling of the satellite bus. SurfBeam2-Modem: Customer indoor unit that
+  connects the user to the satellite network. Outdoor-Unit: Dish and radio unit at the customer site.'
+sector: Space systems
+attack_objectives:
+- id: OBJ-SPACECRAFT
+  name: Control of the spacecraft computers
+  description: 'Control of the spacecraft computers: KA-SAT-CDH-Module'
+  target_asset_names:
+  - KA-SAT-CDH-Module
+  mitre_final_tactic: impact
+  business_impact: Safe operation of the spacecraft is lost
+- id: OBJ-PAYLOAD
+  name: Payload operation
+  description: 'Payload operation: KA-SAT-Communication-Module'
+  target_asset_names:
+  - KA-SAT-Communication-Module
+  mitre_final_tactic: impact
+  business_impact: The mission service or the mission data is lost
+- id: OBJ-MISSION-CONTROL
+  name: Mission control
+  description: 'Mission control: Command-Module, Network-Management-Server'
+  target_asset_names:
+  - Command-Module
+  - Network-Management-Server
+  mitre_final_tactic: impact
+  business_impact: Command authority over spacecraft or terminals is lost
+- id: OBJ-TERMINALS
+  name: User terminals
+  description: 'User terminals: SurfBeam2-Modem'
+  target_asset_names:
+  - SurfBeam2-Modem
+  mitre_final_tactic: impact
+  business_impact: Users lose the service
+threat_actors:
+- id: TA-REMOTE
+  name: Capable remote attacker
+  sophistication: high
+  entry_preference: internet-facing
+  objectives:
+  - OBJ-SPACECRAFT
+  - OBJ-PAYLOAD
+  - OBJ-MISSION-CONTROL
+  - OBJ-TERMINALS
+  known_ttps:
+  - T1190
+  - T1078
+risk_criteria:
+  acceptable_risk_score: 5.0
+  max_hops: 10
+  max_paths_per_objective: 3
+  gdaf_min_technique_score: 0.8

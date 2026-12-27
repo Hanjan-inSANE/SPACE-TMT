@@ -1,0 +1,9 @@
+asset: Command-Data-Handling
+type: onboard-computer
+software_version: on-board software, updatable by command
+software:
+- name: on-board software, updatable by command
+hardware: redundant Intel processor system with ROM and 74 kbyte RAM; two tape recorders (one redundant)
+notes: 'Central computer that decodes and distributes commands and collects and stores data. Documented
+  controls: redundancy=True. The handbook prints ''Intel 10-bit'' and ''40 Mbyte ROM'', probably typing
+  errors. The unit that holds the pointing positions is not named (it says ''the system'').'

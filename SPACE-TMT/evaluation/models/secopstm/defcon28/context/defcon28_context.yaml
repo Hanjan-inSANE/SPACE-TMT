@@ -1,0 +1,54 @@
+system_description: 'Simulated spacecraft and ground system. COSMOS-Server: Hub of the ground software
+  that sends commands and receives telemetry. COSMOS-Operator-Tools: Client tools through which the operator
+  works with the server. CryptoLib-Ground: Optional ground part of space data link security between COSMOS
+  and the radio. Radio-Sim: Simulated spacecraft radio that relays packets between ground and flight software.
+  Command-Ingest: Flight application that receives telecommands from the ground link. Telemetry-Output:
+  Flight application that sends telemetry to the ground. cFE-Core: Run-time environment of the flight
+  software. Autonomy-Apps: Table-driven applications for timed and automatic actions. Data-File-Apps:
+  Store telemetry on board and manage and transfer files. Component-Apps: One application per hardware
+  component that commands it and publishes its data. ADCS-App: Integrated algorithm that controls the
+  attitude. EPS-Sim: Simulated power unit. GPS-Sim: Simulated NovAtel OEM615 receiver. ADCS-Hardware-Sims:
+  Simulated attitude hardware. Camera-Sim: Simulated Arducam OV5640 payload camera. NOS-Engine: Message
+  middleware that emulates the hardware buses and distributes time. Dynamics-42: Computes orbit, attitude
+  and environment of the spacecraft.'
+sector: Space systems
+attack_objectives:
+- id: OBJ-SPACECRAFT
+  name: Control of the spacecraft computers
+  description: 'Control of the spacecraft computers: cFE-Core, ADCS-App'
+  target_asset_names:
+  - cFE-Core
+  - ADCS-App
+  mitre_final_tactic: impact
+  business_impact: Safe operation of the spacecraft is lost
+- id: OBJ-PAYLOAD
+  name: Payload operation
+  description: 'Payload operation: Camera-Sim'
+  target_asset_names:
+  - Camera-Sim
+  mitre_final_tactic: impact
+  business_impact: The mission service or the mission data is lost
+- id: OBJ-MISSION-CONTROL
+  name: Mission control
+  description: 'Mission control: COSMOS-Server'
+  target_asset_names:
+  - COSMOS-Server
+  mitre_final_tactic: impact
+  business_impact: Command authority over spacecraft or terminals is lost
+threat_actors:
+- id: TA-REMOTE
+  name: Capable remote attacker
+  sophistication: high
+  entry_preference: internet-facing
+  objectives:
+  - OBJ-SPACECRAFT
+  - OBJ-PAYLOAD
+  - OBJ-MISSION-CONTROL
+  known_ttps:
+  - T1190
+  - T1078
+risk_criteria:
+  acceptable_risk_score: 5.0
+  max_hops: 10
+  max_paths_per_objective: 3
+  gdaf_min_technique_score: 0.8

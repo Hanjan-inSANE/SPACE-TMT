@@ -1,0 +1,12 @@
+asset: Command-Module
+type: ground-station
+os: Linux
+os_version: Linux
+software_version: Mission control software (telecommand builder)
+software:
+- name: Mission control software (telecommand builder)
+running_services:
+- HTTPS
+credentials_stored: true
+notes: 'Mission control server that builds and authorises telecommands. Documented controls: operator_authentication=True;
+  telecommand_authorisation=True.'

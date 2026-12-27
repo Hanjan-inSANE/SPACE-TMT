@@ -1,0 +1,14 @@
+asset: KA-SAT-Communication-Module
+type: leo-satellite
+os: Flight software (RTOS)
+os_version: Flight software (RTOS)
+software_version: Bent-pipe transponder payload
+software:
+- name: Bent-pipe transponder payload
+hardware: Eurostar E3000 GEO satellite, 82 spot beams, four multi-feed antennas
+running_services:
+- RF
+- SurfBeam 2 (DOCSIS derived)
+notes: Satellite communication payload that relays traffic between gateways and modems. Bent-pipe and
+  OS from S0; hardware from S2. The model labels it a LEO satellite type although KA-SAT is geostationary
+  at 9 degrees East.

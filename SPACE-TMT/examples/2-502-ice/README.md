@@ -17,7 +17,7 @@ The source is the [U.S. Army account of the 2/502 IR exercise at JRTC 24-10, pag
 2. Choose **Open model** and select `system.space.json`.
 3. Select **2.0 BN ICE server**, choose **Check DFD → Compare a refinement** and select `function.space.json`. The expected message is “External interfaces match by role, direction, properties and required trust crossings.”
 4. Choose **Open model** and load `function.space.json`. The boundary **BN server** holds **2.1 Client audio I/O**, **2.2 PTT distribution**, **2.3 Network relay** and **2.4 Channel setup**.
-5. Choose **Identified threats → Entire model**. The system diagram has **21 threats and 329 matches**, and the function diagram **27 threats and 473 matches**.
+5. Choose **Identified threats → Entire model**. The system diagram has **21 threats and 335 matches**, and the function diagram **28 threats and 481 matches**.
 
 The [system TM7](ms-tmt/system.tm7) and [function TM7](ms-tmt/function.tm7) carry the drawings and properties for the Microsoft Threat Modeling Tool. The JSON files also hold the refinement links.
 
@@ -128,21 +128,21 @@ A match is one threat on one element or flow. The function diagram has more matc
 | Family | System matches | Function matches |
 |---|---:|---:|
 | Loss of integrity | 66 | 103 |
-| Information disclosure | 73 | 108 |
+| Information disclosure | 75 | 110 |
 | Loss of availability | 39 | 50 |
-| Deception and impersonation | 78 | 110 |
-| Authentication and authorization failures | 73 | 102 |
-| **Total** | **329** | **473** |
+| Deception and impersonation | 80 | 112 |
+| Authentication and authorization failures | 75 | 106 |
+| **Total** | **335** | **481** |
 
 The source states no protection, so every match is marked **Check protection**. *Interruption of data exchange* on the four links to the remote radio peers lists radio jamming (CAPEC-601). The eight Wi-Fi flows also list Wi-Fi jamming (CAPEC-604).
 
 ### Change one control
 
 1. Open `function.space.json` and select **Voice file**, the flow from **11.1 Record and transcribe** to **BN voice recordings**.
-2. Set **Authorization** to **not enforced**. The total stays at 473, and three matches change to **Unprotected**. They cover changing, forging and deleting the recordings.
-3. Set **Authorization** to **enforced**. These three matches disappear, which leaves 470. Open the original file to restore the open value.
+2. Set **Authorization** to **not enforced**. The total stays at 481, and three matches change to **Unprotected**. They cover changing, forging and deleting the recordings.
+3. Set **Authorization** to **enforced**. These three matches disappear, which leaves 478. Open the original file to restore the open value.
 
-Without the operations log, the system diagram has 299 matches of 21 threats and the function diagram 441 of 23.
+Without the operations log, the system diagram has 305 matches of 21 threats and the function diagram 447 of 23.
 
 ## Verify the example
 

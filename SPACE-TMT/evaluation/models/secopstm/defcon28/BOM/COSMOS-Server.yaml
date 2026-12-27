@@ -1,0 +1,14 @@
+asset: COSMOS-Server
+type: ground-station
+os: Ubuntu Linux (NOS3 virtual machine)
+os_version: Ubuntu Linux (NOS3 virtual machine)
+software_version: Ball Aerospace COSMOS 4 (default); OpenC3 COSMOS 5 or YAMCS selectable
+software:
+- name: Ball Aerospace COSMOS 4 (default); OpenC3 COSMOS 5 or YAMCS selectable
+running_services:
+- CCSDS over UDP
+- CCSDS over UDP (port 6011)
+- socket, port 5111
+notes: Hub of the ground software that sends commands and receives telemetry. Talk set-up not documented
+  in detail; this is the documented default NOS3 architecture. A debug interface and a RADIO interface
+  exist for the same spacecraft. No user authentication is described.

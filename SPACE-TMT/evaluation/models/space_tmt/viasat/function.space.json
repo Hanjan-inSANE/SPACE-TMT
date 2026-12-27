@@ -1,0 +1,2800 @@
+{
+ "schema": "sane-dfd-model/2",
+ "templateVersion": "kb-rebuild/5",
+ "name": "Satellite broadband network - Function",
+ "decomposition": {
+  "parentModel": "Satellite broadband network - System",
+  "parentModelFile": "system.space.json",
+  "scope": "all-processes",
+  "parentNodeIds": [
+   "71f0b0e6-1669-5f9b-be07-3515aeed9a74",
+   "5b5872b1-666b-58ea-a5d8-ff0df7efe68e",
+   "269df3d5-c7a3-5675-b58e-e63240dbf8a3",
+   "f286a4cf-3fff-5c2d-bedf-a9de586a3932",
+   "391a38a4-9c35-55d6-af15-49cf9d81e4c1",
+   "71716a6d-d8d3-5155-83d0-f15c09b41756",
+   "94b9bb1f-1a14-51a8-a6af-50f6bb5f722d",
+   "dafe5125-47dd-5936-b0cc-cde45a04a9ca",
+   "4665df0f-3289-58c9-af49-92ea53ba8f50",
+   "72ca9ded-2342-5274-a691-fa9b120f51cd",
+   "a139683a-c8ca-5e02-9d3e-850e690e125f",
+   "a54292d4-4c75-5c9e-b16d-43a9210a8d63",
+   "69d1c7dd-fee0-5d00-8d2e-f460a8861dbc",
+   "d7323046-468d-5a6b-8d08-cb2a65aaee9d",
+   "8818a34e-fea5-5e04-b1e6-94e926e02e70",
+   "3e204373-4318-5f63-9e39-68070b84cea3",
+   "d3ed41e6-782f-5214-b26c-53dffd973d51",
+   "294c9ff7-2a1b-5c99-90f5-ac4ab4265055",
+   "2cb311c9-fd22-5080-bd30-25ad232b4e5b",
+   "5a974191-1769-5d6c-9de7-666d25c5aeac",
+   "d806af96-a138-51b3-b02e-a5961c7aab6b",
+   "7e8f489c-4886-560b-bdb6-d0ddb5ecb8e9",
+   "441c0222-1f78-5728-b722-ec9310c32e9a",
+   "c4c44ec8-d7d1-5709-93d2-f0d50e352589",
+   "23ebe113-1f06-5e89-ad72-1a18f0dbaae1",
+   "c8470d87-077d-5a26-94b6-65fa2e24e716",
+   "62fd5616-1a33-5dfa-804e-f99522f51287"
+  ]
+ },
+ "nodes": [
+  {
+   "id": "dd22e63e-74d6-5a86-890f-6e2f568bcc2d",
+   "name": "Internet",
+   "stencilId": "B.trust_domain",
+   "x": 20,
+   "y": 20,
+   "w": 540,
+   "h": 330,
+   "attrs": {},
+   "refParentNodeId": "dd22e63e-74d6-5a86-890f-6e2f568bcc2d"
+  },
+  {
+   "id": "b73fb153-c331-5a0c-a71a-264a1c9f3276",
+   "name": "Ground Management Network",
+   "stencilId": "B.trust_domain",
+   "x": 640,
+   "y": 20,
+   "w": 1540,
+   "h": 610,
+   "attrs": {},
+   "refParentNodeId": "b73fb153-c331-5a0c-a71a-264a1c9f3276"
+  },
+  {
+   "id": "16c0afd1-f4f6-5a7f-8ca6-ebd28f66dcd7",
+   "name": "Ground Segment",
+   "stencilId": "B.trust_domain",
+   "x": 2260,
+   "y": 20,
+   "w": 1290,
+   "h": 610,
+   "attrs": {},
+   "refParentNodeId": "16c0afd1-f4f6-5a7f-8ca6-ebd28f66dcd7"
+  },
+  {
+   "id": "5f08f2cf-9b85-5265-a9b9-f19c8b7ca065",
+   "name": "Space Segment",
+   "stencilId": "B.trust_domain",
+   "x": 20,
+   "y": 710,
+   "w": 1040,
+   "h": 470,
+   "attrs": {},
+   "refParentNodeId": "5f08f2cf-9b85-5265-a9b9-f19c8b7ca065"
+  },
+  {
+   "id": "4f5afe92-1a14-56cc-83e6-3bebb87d231d",
+   "name": "User Segment",
+   "stencilId": "B.trust_domain",
+   "x": 1140,
+   "y": 710,
+   "w": 1540,
+   "h": 610,
+   "attrs": {},
+   "refParentNodeId": "4f5afe92-1a14-56cc-83e6-3bebb87d231d"
+  },
+  {
+   "id": "ba9c8bb9-ddb6-58f7-b56f-8219503d404f",
+   "name": "Remote Attacker",
+   "stencilId": "E.participant",
+   "refParentNodeId": "ba9c8bb9-ddb6-58f7-b56f-8219503d404f",
+   "x": 60,
+   "y": 70,
+   "w": 184,
+   "h": 78,
+   "attrs": {
+    "platform": "satellite"
+   }
+  },
+  {
+   "id": "fe2a94eb-4aba-5fef-9898-d7ae43b28db3",
+   "name": "Network Operator",
+   "stencilId": "E.participant",
+   "refParentNodeId": "fe2a94eb-4aba-5fef-9898-d7ae43b28db3",
+   "x": 310,
+   "y": 70,
+   "w": 184,
+   "h": 78,
+   "attrs": {
+    "participant_type": "person",
+    "participant_role": "user",
+    "platform": "satellite"
+   }
+  },
+  {
+   "id": "947af197-e0b1-5da5-a8e1-5ba3020928d7",
+   "name": "Internet-Services",
+   "stencilId": "E.service_provider",
+   "refParentNodeId": "947af197-e0b1-5da5-a8e1-5ba3020928d7",
+   "x": 60,
+   "y": 210,
+   "w": 184,
+   "h": 78,
+   "attrs": {
+    "platform": "satellite"
+   }
+  },
+  {
+   "id": "3a5093bb-c751-5100-b151-94b1ae7ac3cf",
+   "name": "Remote VPN session termination",
+   "stencilId": "P.networking.vpn_termination",
+   "parentNodeId": "71f0b0e6-1669-5f9b-be07-3515aeed9a74",
+   "x": 680,
+   "y": 70,
+   "w": 184,
+   "h": 78,
+   "attrs": {
+    "deployment": "ground",
+    "platform": "satellite"
+   }
+  },
+  {
+   "id": "7109b46e-1cce-5c53-99b6-c9f1e0132356",
+   "name": "Remote user authentication",
+   "stencilId": "P.shared.authentication",
+   "parentNodeId": "5b5872b1-666b-58ea-a5d8-ff0df7efe68e",
+   "x": 930,
+   "y": 70,
+   "w": 184,
+   "h": 78,
+   "attrs": {
+    "deployment": "ground",
+    "access_scope": "remote",
+    "platform": "satellite"
+   }
+  },
+  {
+   "id": "48d90d23-7d51-5a0d-bbc5-813466f96e2b",
+   "name": "Admission to the management segment",
+   "stencilId": "P.shared.access_control",
+   "parentNodeId": "5b5872b1-666b-58ea-a5d8-ff0df7efe68e",
+   "x": 1180,
+   "y": 70,
+   "w": 184,
+   "h": 78,
+   "attrs": {
+    "deployment": "ground",
+    "platform": "satellite"
+   }
+  },
+  {
+   "id": "0d8bce68-9078-5b2f-9c11-19ac43e196d2",
+   "name": "SSL VPN service",
+   "stencilId": "P.computing.application_execution",
+   "parentNodeId": "269df3d5-c7a3-5675-b58e-e63240dbf8a3",
+   "x": 1430,
+   "y": 70,
+   "w": 184,
+   "h": 78,
+   "attrs": {
+    "deployment": "ground",
+    "execution_role": "service",
+    "network_service": "present",
+    "platform": "satellite"
+   }
+  },
+  {
+   "id": "3782cc6f-0332-5a91-8537-5ab567d18a91",
+   "name": "Vendor appliance OS",
+   "stencilId": "P.computing.operating_system_services",
+   "parentNodeId": "269df3d5-c7a3-5675-b58e-e63240dbf8a3",
+   "x": 1680,
+   "y": 70,
+   "w": 184,
+   "h": 78,
+   "attrs": {
+    "deployment": "ground",
+    "execution_role": "operating_system",
+    "platform": "satellite"
+   }
+  },
+  {
+   "id": "a79b3471-8a1f-581f-9594-9e733b8be51f",
+   "name": "Gateway and modem management commands",
+   "stencilId": "P.mission_operations_center.real_time_commanding_interface",
+   "parentNodeId": "f286a4cf-3fff-5c2d-bedf-a9de586a3932",
+   "x": 1930,
+   "y": 70,
+   "w": 184,
+   "h": 78,
+   "attrs": {
+    "deployment": "ground",
+    "platform": "satellite"
+   }
+  },
+  {
+   "id": "f1599b25-2940-53e1-9462-1708d08015c7",
+   "name": "Gateway and modem configuration",
+   "stencilId": "P.mission_operations_center.secure_configuration_management",
+   "parentNodeId": "f286a4cf-3fff-5c2d-bedf-a9de586a3932",
+   "x": 680,
+   "y": 210,
+   "w": 184,
+   "h": 78,
+   "attrs": {
+    "deployment": "ground",
+    "platform": "satellite"
+   }
+  },
+  {
+   "id": "1836a4e0-5704-5682-9b87-f5ae02bb105d",
+   "name": "Modem firmware distribution",
+   "stencilId": "P.shared.patch_management",
+   "parentNodeId": "f286a4cf-3fff-5c2d-bedf-a9de586a3932",
+   "x": 930,
+   "y": 210,
+   "w": 184,
+   "h": 78,
+   "attrs": {
+    "deployment": "ground",
+    "platform": "satellite"
+   }
+  },
+  {
+   "id": "590d7e36-e702-5331-834c-f95f664f7a82",
+   "name": "Gateway and modem status collection",
+   "stencilId": "P.mission_operations_center.telemetry_ingestion_and_decoding",
+   "parentNodeId": "f286a4cf-3fff-5c2d-bedf-a9de586a3932",
+   "x": 1180,
+   "y": 210,
+   "w": 184,
+   "h": 78,
+   "attrs": {
+    "deployment": "ground",
+    "platform": "satellite"
+   }
+  },
+  {
+   "id": "08a17de4-13f8-56c4-b42f-ec9435a38e66",
+   "name": "TR-069 terminal management",
+   "stencilId": "P.computing.application_execution",
+   "parentNodeId": "391a38a4-9c35-55d6-af15-49cf9d81e4c1",
+   "x": 1430,
+   "y": 210,
+   "w": 184,
+   "h": 78,
+   "attrs": {
+    "deployment": "ground",
+    "execution_role": "service",
+    "network_service": "present",
+    "os_family": "linux",
+    "platform": "satellite"
+   }
+  },
+  {
+   "id": "00281d8a-27b1-525c-a36c-d1b1a10890e9",
+   "name": "Linux",
+   "stencilId": "P.computing.operating_system_services",
+   "parentNodeId": "391a38a4-9c35-55d6-af15-49cf9d81e4c1",
+   "x": 1680,
+   "y": 210,
+   "w": 184,
+   "h": 78,
+   "attrs": {
+    "deployment": "ground",
+    "execution_role": "operating_system",
+    "platform": "satellite"
+   }
+  },
+  {
+   "id": "40e03732-aadd-59b0-ae9b-68a1dda61e8e",
+   "name": "Remote operator session",
+   "stencilId": "P.computing.operator_interface",
+   "parentNodeId": "391a38a4-9c35-55d6-af15-49cf9d81e4c1",
+   "x": 1930,
+   "y": 210,
+   "w": 184,
+   "h": 78,
+   "attrs": {
+    "deployment": "ground",
+    "interface_type": "command_line_interface",
+    "platform": "satellite"
+   }
+  },
+  {
+   "id": "0a0caff1-0be0-536e-b424-4dbca082b86e",
+   "name": "Subscriber and service provisioning",
+   "stencilId": "P.computing.application_execution",
+   "parentNodeId": "391a38a4-9c35-55d6-af15-49cf9d81e4c1",
+   "x": 680,
+   "y": 350,
+   "w": 184,
+   "h": 78,
+   "attrs": {
+    "deployment": "ground",
+    "os_family": "linux",
+    "platform": "satellite"
+   }
+  },
+  {
+   "id": "7aca9e07-9450-5bf7-b4eb-54f59bfbd20f",
+   "name": "SNMP and MIB collection",
+   "stencilId": "P.mission_operations_center.telemetry_ingestion_and_decoding",
+   "parentNodeId": "71716a6d-d8d3-5155-83d0-f15c09b41756",
+   "x": 930,
+   "y": 350,
+   "w": 184,
+   "h": 78,
+   "attrs": {
+    "deployment": "ground",
+    "platform": "satellite"
+   }
+  },
+  {
+   "id": "f6e48c1f-5674-5a96-87d7-bb0db7f66a4f",
+   "name": "Network monitoring",
+   "stencilId": "P.mission_operations_center.telemetry_trending_and_visualization",
+   "parentNodeId": "71716a6d-d8d3-5155-83d0-f15c09b41756",
+   "x": 1180,
+   "y": 350,
+   "w": 184,
+   "h": 78,
+   "attrs": {
+    "deployment": "ground",
+    "platform": "satellite"
+   }
+  },
+  {
+   "id": "3ba497b6-f84f-5485-b0aa-66fa87dc967b",
+   "name": "Remote gateway and network operation",
+   "stencilId": "P.mission_operations_center.real_time_commanding_interface",
+   "parentNodeId": "71716a6d-d8d3-5155-83d0-f15c09b41756",
+   "x": 1430,
+   "y": 350,
+   "w": 184,
+   "h": 78,
+   "attrs": {
+    "deployment": "ground",
+    "platform": "satellite"
+   }
+  },
+  {
+   "id": "2692219a-442b-5aff-8abb-a543095885b4",
+   "name": "Entry of redirected browsers",
+   "stencilId": "P.networking.gateway",
+   "parentNodeId": "94b9bb1f-1a14-51a8-a6af-50f6bb5f722d",
+   "x": 1680,
+   "y": 350,
+   "w": 184,
+   "h": 78,
+   "attrs": {
+    "deployment": "ground",
+    "platform": "satellite"
+   }
+  },
+  {
+   "id": "e41fdad9-dc51-5058-8a71-aeaa0d811dbd",
+   "name": "Terminal activation and service binding",
+   "stencilId": "P.computing.application_execution",
+   "parentNodeId": "dafe5125-47dd-5936-b0cc-cde45a04a9ca",
+   "x": 1930,
+   "y": 350,
+   "w": 184,
+   "h": 78,
+   "attrs": {
+    "deployment": "ground",
+    "application_interface": "web",
+    "platform": "satellite"
+   }
+  },
+  {
+   "id": "9a5e3624-0c96-518e-aec9-2c4b3e32a2e9",
+   "name": "credentials (Remote-Access-VPN)",
+   "stencilId": "S.data_storage.credential_storage",
+   "refParentNodeId": "9a5e3624-0c96-518e-aec9-2c4b3e32a2e9",
+   "x": 680,
+   "y": 490,
+   "w": 184,
+   "h": 78,
+   "attrs": {
+    "deployment": "ground",
+    "platform": "satellite"
+   }
+  },
+  {
+   "id": "110b90cc-fc6f-51a5-ad57-e1bb301a2082",
+   "name": "credentials (Network-Management-Server)",
+   "stencilId": "S.data_storage.credential_storage",
+   "refParentNodeId": "110b90cc-fc6f-51a5-ad57-e1bb301a2082",
+   "x": 930,
+   "y": 490,
+   "w": 184,
+   "h": 78,
+   "attrs": {
+    "deployment": "ground",
+    "platform": "satellite"
+   }
+  },
+  {
+   "id": "288ee38a-e886-5136-a64b-2571dd19759a",
+   "name": "firmware (Network-Management-Server)",
+   "stencilId": "S.data_storage.firmware",
+   "refParentNodeId": "288ee38a-e886-5136-a64b-2571dd19759a",
+   "x": 1180,
+   "y": 490,
+   "w": 184,
+   "h": 78,
+   "attrs": {
+    "deployment": "ground",
+    "platform": "satellite"
+   }
+  },
+  {
+   "id": "a751366e-a329-5c5d-aca8-3deefc948df6",
+   "name": "Satellite telecommand preparation",
+   "stencilId": "P.mission_operations_center.real_time_commanding_interface",
+   "parentNodeId": "4665df0f-3289-58c9-af49-92ea53ba8f50",
+   "x": 2300,
+   "y": 70,
+   "w": 184,
+   "h": 78,
+   "attrs": {
+    "deployment": "ground",
+    "platform": "satellite"
+   }
+  },
+  {
+   "id": "1cf1f159-04fb-550f-a03b-0416d6f486ee",
+   "name": "Payload telecommand preparation",
+   "stencilId": "P.mission_operations_center.payload_command_and_control",
+   "parentNodeId": "4665df0f-3289-58c9-af49-92ea53ba8f50",
+   "x": 2550,
+   "y": 70,
+   "w": 184,
+   "h": 78,
+   "attrs": {
+    "deployment": "ground",
+    "platform": "satellite"
+   }
+  },
+  {
+   "id": "31eaf42e-6807-5eb0-9f0f-6c7327e49aba",
+   "name": "Operator authentication",
+   "stencilId": "P.shared.authentication",
+   "parentNodeId": "72ca9ded-2342-5274-a691-fa9b120f51cd",
+   "x": 2800,
+   "y": 70,
+   "w": 184,
+   "h": 78,
+   "attrs": {
+    "deployment": "ground",
+    "platform": "satellite"
+   }
+  },
+  {
+   "id": "95c9cc36-2d34-5a7d-80e1-5d0c40b81970",
+   "name": "Satellite command and control software",
+   "stencilId": "P.computing.application_execution",
+   "parentNodeId": "a139683a-c8ca-5e02-9d3e-850e690e125f",
+   "x": 3050,
+   "y": 70,
+   "w": 184,
+   "h": 78,
+   "attrs": {
+    "deployment": "ground",
+    "os_family": "linux",
+    "platform": "satellite"
+   }
+  },
+  {
+   "id": "6a8a7cbd-8f1c-58f4-9931-b158e0803c64",
+   "name": "Linux",
+   "stencilId": "P.computing.operating_system_services",
+   "parentNodeId": "a139683a-c8ca-5e02-9d3e-850e690e125f",
+   "x": 3300,
+   "y": 70,
+   "w": 184,
+   "h": 78,
+   "attrs": {
+    "deployment": "ground",
+    "execution_role": "operating_system",
+    "platform": "satellite"
+   }
+  },
+  {
+   "id": "4f587e6e-b728-5072-871e-653966a5e477",
+   "name": "Satellite modem termination (SMTS)",
+   "stencilId": "P.ground_station.data_mux_demux",
+   "parentNodeId": "a54292d4-4c75-5c9e-b16d-43a9210a8d63",
+   "x": 2300,
+   "y": 210,
+   "w": 184,
+   "h": 78,
+   "attrs": {
+    "deployment": "ground",
+    "platform": "satellite"
+   }
+  },
+  {
+   "id": "33b1bebc-6829-5bba-a2c0-3f2a05b31f9b",
+   "name": "Ka-band transmission and reception",
+   "stencilId": "P.communications.transmission_and_reception",
+   "parentNodeId": "69d1c7dd-fee0-5d00-8d2e-f460a8861dbc",
+   "x": 2550,
+   "y": 210,
+   "w": 184,
+   "h": 78,
+   "attrs": {
+    "deployment": "ground",
+    "carrier": "RF",
+    "transceiver_role": "bidirectional",
+    "platform": "satellite"
+   }
+  },
+  {
+   "id": "3fc48250-8cd0-5274-9c4f-86c41061ed24",
+   "name": "DVB-S2 modulation",
+   "stencilId": "P.communications.modulation",
+   "parentNodeId": "69d1c7dd-fee0-5d00-8d2e-f460a8861dbc",
+   "x": 2800,
+   "y": 210,
+   "w": 184,
+   "h": 78,
+   "attrs": {
+    "deployment": "ground",
+    "platform": "satellite"
+   }
+  },
+  {
+   "id": "feb79161-6762-5fba-bcf3-17ce0f404ebb",
+   "name": "Return link demodulation",
+   "stencilId": "P.communications.demodulation",
+   "parentNodeId": "69d1c7dd-fee0-5d00-8d2e-f460a8861dbc",
+   "x": 3050,
+   "y": 210,
+   "w": 184,
+   "h": 78,
+   "attrs": {
+    "deployment": "ground",
+    "platform": "satellite"
+   }
+  },
+  {
+   "id": "f31f18d2-c718-5817-9252-055711d78a36",
+   "name": "User and management traffic routing",
+   "stencilId": "P.networking.routing",
+   "parentNodeId": "d7323046-468d-5a6b-8d08-cb2a65aaee9d",
+   "x": 3300,
+   "y": 210,
+   "w": 184,
+   "h": 78,
+   "attrs": {
+    "deployment": "ground",
+    "platform": "satellite"
+   }
+  },
+  {
+   "id": "d4c45929-1607-54b1-a5cb-29d542fd5f3c",
+   "name": "Redirection of unprovisioned modems",
+   "stencilId": "P.networking.gateway",
+   "parentNodeId": "d7323046-468d-5a6b-8d08-cb2a65aaee9d",
+   "x": 2300,
+   "y": 350,
+   "w": 184,
+   "h": 78,
+   "attrs": {
+    "deployment": "ground",
+    "platform": "satellite"
+   }
+  },
+  {
+   "id": "38807a01-f5b9-557d-8fcd-274208263f34",
+   "name": "Element management status",
+   "stencilId": "P.networking.network_reporting",
+   "parentNodeId": "d7323046-468d-5a6b-8d08-cb2a65aaee9d",
+   "x": 2550,
+   "y": 350,
+   "w": 184,
+   "h": 78,
+   "attrs": {
+    "deployment": "ground",
+    "platform": "satellite"
+   }
+  },
+  {
+   "id": "05d210a0-c5f6-53f3-a1b0-23049e02fd5a",
+   "name": "Baseband and element management software",
+   "stencilId": "P.computing.application_execution",
+   "parentNodeId": "8818a34e-fea5-5e04-b1e6-94e926e02e70",
+   "x": 2800,
+   "y": 350,
+   "w": 184,
+   "h": 78,
+   "attrs": {
+    "deployment": "ground",
+    "os_family": "linux",
+    "platform": "satellite"
+   }
+  },
+  {
+   "id": "fa407e53-fa49-5e49-8b7d-711b8a7c432f",
+   "name": "Linux",
+   "stencilId": "P.computing.operating_system_services",
+   "parentNodeId": "8818a34e-fea5-5e04-b1e6-94e926e02e70",
+   "x": 3050,
+   "y": 350,
+   "w": 184,
+   "h": 78,
+   "attrs": {
+    "deployment": "ground",
+    "execution_role": "operating_system",
+    "platform": "satellite"
+   }
+  },
+  {
+   "id": "4504d0fe-b6a4-58db-9d93-3aa43b7d4e23",
+   "name": "Web acceleration proxy",
+   "stencilId": "P.networking.proxy_forwarding",
+   "parentNodeId": "3e204373-4318-5f63-9e39-68070b84cea3",
+   "x": 3300,
+   "y": 350,
+   "w": 184,
+   "h": 78,
+   "attrs": {
+    "deployment": "ground",
+    "proxy_type": "proxy_server",
+    "platform": "satellite"
+   }
+  },
+  {
+   "id": "e6e6fdb1-9c7e-5512-a7b8-a694fa2d19b7",
+   "name": "TCP and HTTP acceleration",
+   "stencilId": "P.computing.application_execution",
+   "parentNodeId": "d3ed41e6-782f-5214-b26c-53dffd973d51",
+   "x": 2300,
+   "y": 490,
+   "w": 184,
+   "h": 78,
+   "attrs": {
+    "deployment": "ground",
+    "platform": "satellite"
+   }
+  },
+  {
+   "id": "fc1944ea-9e36-5382-b9fe-19c19513e377",
+   "name": "Routing between gateways and points of presence",
+   "stencilId": "P.networking.routing",
+   "parentNodeId": "294c9ff7-2a1b-5c99-90f5-ac4ab4265055",
+   "x": 2550,
+   "y": 490,
+   "w": 184,
+   "h": 78,
+   "attrs": {
+    "deployment": "ground",
+    "platform": "satellite"
+   }
+  },
+  {
+   "id": "e0204f2a-4faf-5b5a-ab55-27c68265b876",
+   "name": "Interconnection with Internet operators",
+   "stencilId": "P.networking.gateway",
+   "parentNodeId": "294c9ff7-2a1b-5c99-90f5-ac4ab4265055",
+   "x": 2800,
+   "y": 490,
+   "w": 184,
+   "h": 78,
+   "attrs": {
+    "deployment": "ground",
+    "platform": "satellite"
+   }
+  },
+  {
+   "id": "62c72f99-fab8-59db-8d5d-c63418ae2f61",
+   "name": "credentials (Command-Module)",
+   "stencilId": "S.data_storage.credential_storage",
+   "refParentNodeId": "62c72f99-fab8-59db-8d5d-c63418ae2f61",
+   "x": 3050,
+   "y": 490,
+   "w": 184,
+   "h": 78,
+   "attrs": {
+    "deployment": "ground",
+    "platform": "satellite"
+   }
+  },
+  {
+   "id": "1d46ab89-f572-5789-917c-a4f07c2fd33e",
+   "name": "Bent-pipe relay",
+   "stencilId": "P.communications.transmission_and_reception",
+   "parentNodeId": "2cb311c9-fd22-5080-bd30-25ad232b4e5b",
+   "x": 60,
+   "y": 760,
+   "w": 184,
+   "h": 78,
+   "attrs": {
+    "deployment": "vehicle",
+    "carrier": "RF",
+    "transceiver_role": "relay",
+    "platform": "satellite"
+   }
+  },
+  {
+   "id": "4543dcc5-01bd-5cbc-a770-8bd3dfd7e921",
+   "name": "Multi-feed antennas",
+   "stencilId": "P.communications.antenna_coupling",
+   "parentNodeId": "2cb311c9-fd22-5080-bd30-25ad232b4e5b",
+   "x": 310,
+   "y": 760,
+   "w": 184,
+   "h": 78,
+   "attrs": {
+    "deployment": "vehicle",
+    "platform": "satellite"
+   }
+  },
+  {
+   "id": "c5e316fd-e02b-5c17-84cb-527f678bd1cd",
+   "name": "Telecommand recovery",
+   "stencilId": "P.communications.demodulation",
+   "parentNodeId": "2cb311c9-fd22-5080-bd30-25ad232b4e5b",
+   "x": 560,
+   "y": 760,
+   "w": 184,
+   "h": 78,
+   "attrs": {
+    "deployment": "vehicle",
+    "platform": "satellite"
+   }
+  },
+  {
+   "id": "859a97f6-5587-52c3-a0e0-dca7c720de18",
+   "name": "Payload flight software",
+   "stencilId": "P.computing.flight_software_execution",
+   "parentNodeId": "5a974191-1769-5d6c-9de7-666d25c5aeac",
+   "x": 810,
+   "y": 760,
+   "w": 184,
+   "h": 78,
+   "attrs": {
+    "deployment": "vehicle",
+    "platform": "satellite"
+   }
+  },
+  {
+   "id": "8be66de4-df5f-50f3-a53e-96452d51615d",
+   "name": "Real-time operating system",
+   "stencilId": "P.computing.operating_system_services",
+   "parentNodeId": "5a974191-1769-5d6c-9de7-666d25c5aeac",
+   "x": 60,
+   "y": 900,
+   "w": 184,
+   "h": 78,
+   "attrs": {
+    "deployment": "vehicle",
+    "execution_role": "operating_system",
+    "scheduling_class": "real_time",
+    "platform": "satellite"
+   }
+  },
+  {
+   "id": "11d43b9b-c9f9-547a-a77b-10f19a1c8a35",
+   "name": "Telecommand reception",
+   "stencilId": "P.command_and_data_handling.receiving_commands",
+   "parentNodeId": "d806af96-a138-51b3-b02e-a5961c7aab6b",
+   "x": 310,
+   "y": 900,
+   "w": 184,
+   "h": 78,
+   "attrs": {
+    "deployment": "vehicle",
+    "platform": "satellite"
+   }
+  },
+  {
+   "id": "1756ab07-9919-5c37-a62d-1cda51e5f7f2",
+   "name": "Telecommand execution and bus control",
+   "stencilId": "P.command_and_data_handling.command_execution",
+   "parentNodeId": "d806af96-a138-51b3-b02e-a5961c7aab6b",
+   "x": 560,
+   "y": 900,
+   "w": 184,
+   "h": 78,
+   "attrs": {
+    "deployment": "vehicle",
+    "platform": "satellite"
+   }
+  },
+  {
+   "id": "10de0a95-883d-53a0-ad1b-13804dc9a5c2",
+   "name": "Command and data handling software",
+   "stencilId": "P.computing.flight_software_execution",
+   "parentNodeId": "7e8f489c-4886-560b-bdb6-d0ddb5ecb8e9",
+   "x": 810,
+   "y": 900,
+   "w": 184,
+   "h": 78,
+   "attrs": {
+    "deployment": "vehicle",
+    "platform": "satellite"
+   }
+  },
+  {
+   "id": "b6c92672-15da-548d-9244-c80a5244b46d",
+   "name": "Real-time operating system",
+   "stencilId": "P.computing.operating_system_services",
+   "parentNodeId": "7e8f489c-4886-560b-bdb6-d0ddb5ecb8e9",
+   "x": 60,
+   "y": 1040,
+   "w": 184,
+   "h": 78,
+   "attrs": {
+    "deployment": "vehicle",
+    "execution_role": "operating_system",
+    "scheduling_class": "real_time",
+    "platform": "satellite"
+   }
+  },
+  {
+   "id": "8dfcf1e4-86b8-5ce3-8979-0b5e35f11fdc",
+   "name": "Subscriber",
+   "stencilId": "E.participant",
+   "refParentNodeId": "8dfcf1e4-86b8-5ce3-8979-0b5e35f11fdc",
+   "x": 1180,
+   "y": 760,
+   "w": 184,
+   "h": 78,
+   "attrs": {
+    "participant_role": "user",
+    "deployment": "user_site",
+    "platform": "satellite"
+   }
+  },
+  {
+   "id": "b0ca54a6-e608-517f-a549-450f9eca8993",
+   "name": "TR-069 client (cwmpclient)",
+   "stencilId": "P.computing.application_execution",
+   "parentNodeId": "441c0222-1f78-5728-b722-ec9310c32e9a",
+   "x": 1430,
+   "y": 760,
+   "w": 184,
+   "h": 78,
+   "attrs": {
+    "deployment": "user_site",
+    "os_family": "linux",
+    "execution_role": "client",
+    "platform": "satellite"
+   }
+  },
+  {
+   "id": "94987608-d307-53e6-b6d1-2e40f757d25a",
+   "name": "Vendor management operations (ut_app)",
+   "stencilId": "P.computing.application_execution",
+   "parentNodeId": "441c0222-1f78-5728-b722-ec9310c32e9a",
+   "x": 1680,
+   "y": 760,
+   "w": 184,
+   "h": 78,
+   "attrs": {
+    "deployment": "user_site",
+    "os_family": "linux",
+    "platform": "satellite"
+   }
+  },
+  {
+   "id": "50095f08-ed49-5b02-a3aa-bfac774b95bb",
+   "name": "SNMP status agent (vsatSb2Ut.so)",
+   "stencilId": "P.computing.application_execution",
+   "parentNodeId": "441c0222-1f78-5728-b722-ec9310c32e9a",
+   "x": 1930,
+   "y": 760,
+   "w": 184,
+   "h": 78,
+   "attrs": {
+    "deployment": "user_site",
+    "os_family": "linux",
+    "execution_role": "service",
+    "network_service": "present",
+    "platform": "satellite"
+   }
+  },
+  {
+   "id": "9efa1b60-a638-5657-af5b-559bfb5dfc60",
+   "name": "Application image download (app_img_dwnid)",
+   "stencilId": "P.computing.application_execution",
+   "parentNodeId": "441c0222-1f78-5728-b722-ec9310c32e9a",
+   "x": 2180,
+   "y": 760,
+   "w": 184,
+   "h": 78,
+   "attrs": {
+    "deployment": "user_site",
+    "os_family": "linux",
+    "platform": "satellite"
+   }
+  },
+  {
+   "id": "9d496be6-d174-5040-b97a-f77cc717aeee",
+   "name": "Firmware download and installation",
+   "stencilId": "P.computing.application_execution",
+   "parentNodeId": "441c0222-1f78-5728-b722-ec9310c32e9a",
+   "x": 2430,
+   "y": 760,
+   "w": 184,
+   "h": 78,
+   "attrs": {
+    "deployment": "user_site",
+    "os_family": "linux",
+    "application_kind": "application_installer",
+    "platform": "satellite"
+   }
+  },
+  {
+   "id": "8ed6417a-fb1a-5fd9-9872-66561e423b6b",
+   "name": "Package unpacking (sw_unwrap.sh)",
+   "stencilId": "P.computing.application_execution",
+   "parentNodeId": "441c0222-1f78-5728-b722-ec9310c32e9a",
+   "x": 1180,
+   "y": 900,
+   "w": 184,
+   "h": 78,
+   "attrs": {
+    "deployment": "user_site",
+    "os_family": "linux",
+    "execution_format": "script",
+    "platform": "satellite"
+   }
+  },
+  {
+   "id": "870720e6-3b40-5da3-bc52-1a00fc40d96d",
+   "name": "Emergency multicast recovery (mim, lifelineClient)",
+   "stencilId": "P.computing.application_execution",
+   "parentNodeId": "441c0222-1f78-5728-b722-ec9310c32e9a",
+   "x": 1430,
+   "y": 900,
+   "w": 184,
+   "h": 78,
+   "attrs": {
+    "deployment": "user_site",
+    "os_family": "linux",
+    "execution_role": "service",
+    "network_service": "present",
+    "platform": "satellite"
+   }
+  },
+  {
+   "id": "374232d6-028d-5cff-bbb5-579a0818da05",
+   "name": "Optional TCP 8700 service (bbagent)",
+   "stencilId": "P.computing.application_execution",
+   "parentNodeId": "441c0222-1f78-5728-b722-ec9310c32e9a",
+   "x": 1680,
+   "y": 900,
+   "w": 184,
+   "h": 78,
+   "attrs": {
+    "deployment": "user_site",
+    "os_family": "linux",
+    "execution_role": "service",
+    "network_service": "present",
+    "platform": "satellite"
+   }
+  },
+  {
+   "id": "7ce72e35-35b3-5031-be70-40d411ed9111",
+   "name": "Status and installation web page",
+   "stencilId": "P.computing.application_execution",
+   "parentNodeId": "441c0222-1f78-5728-b722-ec9310c32e9a",
+   "x": 1930,
+   "y": 900,
+   "w": 184,
+   "h": 78,
+   "attrs": {
+    "deployment": "user_site",
+    "os_family": "linux",
+    "execution_role": "service",
+    "network_service": "present",
+    "application_interface": "web",
+    "application_kind": "web_server_application",
+    "platform": "satellite"
+   }
+  },
+  {
+   "id": "ba072c3f-13d6-5468-a81f-087b059c2e35",
+   "name": "Boot loader (UT_BOOT)",
+   "stencilId": "P.computing.boot_loading",
+   "parentNodeId": "441c0222-1f78-5728-b722-ec9310c32e9a",
+   "x": 2180,
+   "y": 900,
+   "w": 184,
+   "h": 78,
+   "attrs": {
+    "deployment": "user_site",
+    "platform": "satellite"
+   }
+  },
+  {
+   "id": "d40f8b72-890d-5ce6-8678-4a8f4988cb28",
+   "name": "Embedded Linux",
+   "stencilId": "P.computing.operating_system_services",
+   "parentNodeId": "441c0222-1f78-5728-b722-ec9310c32e9a",
+   "x": 2430,
+   "y": 900,
+   "w": 184,
+   "h": 78,
+   "attrs": {
+    "deployment": "user_site",
+    "execution_role": "operating_system",
+    "os_component": "kernel",
+    "platform": "satellite"
+   }
+  },
+  {
+   "id": "14a0c517-3a74-5f4b-9328-f94b5ec9efb7",
+   "name": "Satellite MAC and gateway link (ut_mac)",
+   "stencilId": "P.communications.transmission_and_reception",
+   "parentNodeId": "c4c44ec8-d7d1-5709-93d2-f0d50e352589",
+   "x": 1180,
+   "y": 1040,
+   "w": 184,
+   "h": 78,
+   "attrs": {
+    "deployment": "user_site",
+    "carrier": "RF",
+    "transceiver_role": "bidirectional",
+    "platform": "satellite"
+   }
+  },
+  {
+   "id": "31c9c187-0469-5165-9f1f-d23e704a5da8",
+   "name": "Ethernet access for the user",
+   "stencilId": "P.networking.gateway",
+   "parentNodeId": "23ebe113-1f06-5e89-ad72-1a18f0dbaae1",
+   "x": 1430,
+   "y": 1040,
+   "w": 184,
+   "h": 78,
+   "attrs": {
+    "deployment": "user_site",
+    "platform": "satellite"
+   }
+  },
+  {
+   "id": "b884cc24-ea20-5c82-b254-e06a781a884b",
+   "name": "Web acceleration client",
+   "stencilId": "P.networking.proxy_forwarding",
+   "parentNodeId": "23ebe113-1f06-5e89-ad72-1a18f0dbaae1",
+   "x": 1680,
+   "y": 1040,
+   "w": 184,
+   "h": 78,
+   "attrs": {
+    "deployment": "user_site",
+    "platform": "satellite"
+   }
+  },
+  {
+   "id": "ca57b833-ce51-5641-87fd-d3223c191040",
+   "name": "Firmware image validation (swValidate)",
+   "stencilId": "P.cryptographic_processing.integrity_check",
+   "parentNodeId": "c8470d87-077d-5a26-94b6-65fa2e24e716",
+   "x": 1930,
+   "y": 1040,
+   "w": 184,
+   "h": 78,
+   "attrs": {
+    "deployment": "user_site",
+    "platform": "satellite"
+   }
+  },
+  {
+   "id": "98e5edbf-0fcd-5cfa-bd33-f135374aed7e",
+   "name": "Ka-band transmit and receive unit",
+   "stencilId": "P.communications.transmission_and_reception",
+   "parentNodeId": "62fd5616-1a33-5dfa-804e-f99522f51287",
+   "x": 2180,
+   "y": 1040,
+   "w": 184,
+   "h": 78,
+   "attrs": {
+    "deployment": "user_site",
+    "carrier": "RF",
+    "transceiver_role": "bidirectional",
+    "platform": "satellite"
+   }
+  },
+  {
+   "id": "ae6481ce-8887-51cf-89e2-465a9cf6a968",
+   "name": "Dish and polarisation switching",
+   "stencilId": "P.communications.antenna_coupling",
+   "parentNodeId": "62fd5616-1a33-5dfa-804e-f99522f51287",
+   "x": 2430,
+   "y": 1040,
+   "w": 184,
+   "h": 78,
+   "attrs": {
+    "deployment": "user_site",
+    "platform": "satellite"
+   }
+  },
+  {
+   "id": "972b8fe4-2a3b-5a6c-8acc-84b38f17ff18",
+   "name": "bootloader (SurfBeam2-Modem)",
+   "stencilId": "S.data_storage.firmware",
+   "refParentNodeId": "972b8fe4-2a3b-5a6c-8acc-84b38f17ff18",
+   "x": 1180,
+   "y": 1180,
+   "w": 184,
+   "h": 78,
+   "attrs": {
+    "deployment": "user_site",
+    "firmware_target": "system",
+    "platform": "satellite"
+   }
+  },
+  {
+   "id": "8f22d1d4-bb0d-5703-b03e-e1b55abc7db4",
+   "name": "firmware (SurfBeam2-Modem)",
+   "stencilId": "S.data_storage.firmware",
+   "refParentNodeId": "8f22d1d4-bb0d-5703-b03e-e1b55abc7db4",
+   "x": 1430,
+   "y": 1180,
+   "w": 184,
+   "h": 78,
+   "attrs": {
+    "deployment": "user_site",
+    "firmware_target": "system",
+    "platform": "satellite"
+   }
+  },
+  {
+   "id": "1d87c8ff-1c14-58b5-8271-39a79851b2e0",
+   "name": "certificates (SurfBeam2-Modem)",
+   "stencilId": "S.data_storage.credential_storage",
+   "refParentNodeId": "1d87c8ff-1c14-58b5-8271-39a79851b2e0",
+   "x": 1680,
+   "y": 1180,
+   "w": 184,
+   "h": 78,
+   "attrs": {
+    "deployment": "user_site",
+    "credential_kind": "certificate",
+    "platform": "satellite"
+   }
+  },
+  {
+   "id": "20ba4e6b-35ac-59e0-ad1c-70ca268210df",
+   "name": "config (SurfBeam2-Modem)",
+   "stencilId": "S.data_storage.repository",
+   "refParentNodeId": "20ba4e6b-35ac-59e0-ad1c-70ca268210df",
+   "x": 1930,
+   "y": 1180,
+   "w": 184,
+   "h": 78,
+   "attrs": {
+    "deployment": "user_site",
+    "storage_medium": "flash_memory",
+    "storage_model": "file_system",
+    "platform": "satellite"
+   }
+  },
+  {
+   "id": "288fa728-a1bf-571d-bcce-8102d43105a1",
+   "name": "cwmp defaults (SurfBeam2-Modem)",
+   "stencilId": "S.data_storage.configuration",
+   "refParentNodeId": "288fa728-a1bf-571d-bcce-8102d43105a1",
+   "x": 2180,
+   "y": 1180,
+   "w": 184,
+   "h": 78,
+   "attrs": {
+    "deployment": "user_site",
+    "configuration_kind": "application_configuration",
+    "representation": "file",
+    "platform": "satellite"
+   }
+  }
+ ],
+ "edges": [
+  {
+   "id": "2fcb3eda-cca9-51f4-a02e-1f6722d49c2f",
+   "name": "Login credentials",
+   "stencilId": "F.exchange.authentication_request",
+   "attrs": {
+    "platform": "satellite"
+   },
+   "source": "3a5093bb-c751-5100-b151-94b1ae7ac3cf",
+   "target": "7109b46e-1cce-5c53-99b6-c9f1e0132356",
+   "refParentFlowId": "2fcb3eda-cca9-51f4-a02e-1f6722d49c2f"
+  },
+  {
+   "id": "2420d9db-fa79-5658-bfe3-5c2f5e078f5b",
+   "name": "Authentication result",
+   "stencilId": "F.exchange",
+   "attrs": {
+    "platform": "satellite"
+   },
+   "source": "7109b46e-1cce-5c53-99b6-c9f1e0132356",
+   "target": "48d90d23-7d51-5a0d-bbc5-813466f96e2b"
+  },
+  {
+   "id": "b98b6354-5c54-59c7-aade-203fb2df0788",
+   "name": "Admission decision",
+   "stencilId": "F.exchange",
+   "attrs": {
+    "platform": "satellite"
+   },
+   "source": "48d90d23-7d51-5a0d-bbc5-813466f96e2b",
+   "target": "3a5093bb-c751-5100-b151-94b1ae7ac3cf",
+   "refParentFlowId": "b98b6354-5c54-59c7-aade-203fb2df0788"
+  },
+  {
+   "id": "a9453562-df28-508f-b5aa-a2ff21624afd",
+   "name": "System calls",
+   "stencilId": "F.exchange",
+   "attrs": {
+    "platform": "satellite"
+   },
+   "source": "0d8bce68-9078-5b2f-9c11-19ac43e196d2",
+   "target": "3782cc6f-0332-5a91-8537-5ab567d18a91"
+  },
+  {
+   "id": "869a6e17-bb5e-53b9-9c49-0a41c9ee45b6",
+   "name": "Operating system responses",
+   "stencilId": "F.exchange",
+   "attrs": {
+    "platform": "satellite"
+   },
+   "source": "3782cc6f-0332-5a91-8537-5ab567d18a91",
+   "target": "0d8bce68-9078-5b2f-9c11-19ac43e196d2"
+  },
+  {
+   "id": "eb40abc2-c863-536f-803e-9e29388d4e94",
+   "name": "Processing request",
+   "stencilId": "F.exchange",
+   "attrs": {
+    "platform": "satellite"
+   },
+   "source": "3a5093bb-c751-5100-b151-94b1ae7ac3cf",
+   "target": "0d8bce68-9078-5b2f-9c11-19ac43e196d2",
+   "refParentFlowId": "eb40abc2-c863-536f-803e-9e29388d4e94"
+  },
+  {
+   "id": "59bd0cab-d898-5c14-a758-d82d56b9a405",
+   "name": "Processing result",
+   "stencilId": "F.exchange",
+   "attrs": {
+    "platform": "satellite"
+   },
+   "source": "0d8bce68-9078-5b2f-9c11-19ac43e196d2",
+   "target": "3a5093bb-c751-5100-b151-94b1ae7ac3cf",
+   "refParentFlowId": "59bd0cab-d898-5c14-a758-d82d56b9a405"
+  },
+  {
+   "id": "2b01b639-e808-573f-9938-63f0f351c776",
+   "name": "System calls",
+   "stencilId": "F.exchange",
+   "attrs": {
+    "platform": "satellite"
+   },
+   "source": "08a17de4-13f8-56c4-b42f-ec9435a38e66",
+   "target": "00281d8a-27b1-525c-a36c-d1b1a10890e9"
+  },
+  {
+   "id": "69d2ed4c-e0c9-5100-8fe3-cf346a997d8d",
+   "name": "Operating system responses",
+   "stencilId": "F.exchange",
+   "attrs": {
+    "platform": "satellite"
+   },
+   "source": "00281d8a-27b1-525c-a36c-d1b1a10890e9",
+   "target": "08a17de4-13f8-56c4-b42f-ec9435a38e66"
+  },
+  {
+   "id": "ae9bed0a-cd07-5758-9e8c-da1c475949bc",
+   "name": "Processing request",
+   "stencilId": "F.exchange",
+   "attrs": {
+    "platform": "satellite"
+   },
+   "source": "a79b3471-8a1f-581f-9594-9e733b8be51f",
+   "target": "08a17de4-13f8-56c4-b42f-ec9435a38e66",
+   "refParentFlowId": "ae9bed0a-cd07-5758-9e8c-da1c475949bc"
+  },
+  {
+   "id": "56963da7-f6d3-5a83-9bf3-190a4e7b7bb9",
+   "name": "Processing result",
+   "stencilId": "F.exchange",
+   "attrs": {
+    "platform": "satellite"
+   },
+   "source": "08a17de4-13f8-56c4-b42f-ec9435a38e66",
+   "target": "a79b3471-8a1f-581f-9594-9e733b8be51f",
+   "refParentFlowId": "56963da7-f6d3-5a83-9bf3-190a4e7b7bb9"
+  },
+  {
+   "id": "a47d2a1e-d1fe-5c32-9b2c-b0757e557697",
+   "name": "Operator commands",
+   "stencilId": "F.exchange",
+   "attrs": {
+    "platform": "satellite"
+   },
+   "source": "40e03732-aadd-59b0-ae9b-68a1dda61e8e",
+   "target": "a79b3471-8a1f-581f-9594-9e733b8be51f",
+   "refParentFlowId": "a47d2a1e-d1fe-5c32-9b2c-b0757e557697"
+  },
+  {
+   "id": "cd4f9a37-8bc7-566b-a259-1e5a8db617b1",
+   "name": "Configuration changes",
+   "stencilId": "F.exchange",
+   "attrs": {
+    "platform": "satellite"
+   },
+   "source": "40e03732-aadd-59b0-ae9b-68a1dda61e8e",
+   "target": "f1599b25-2940-53e1-9462-1708d08015c7",
+   "refParentFlowId": "cd4f9a37-8bc7-566b-a259-1e5a8db617b1"
+  },
+  {
+   "id": "373c5f3a-1f0f-55cd-bde7-4cb18f757a1b",
+   "name": "Update request",
+   "stencilId": "F.exchange",
+   "attrs": {
+    "platform": "satellite"
+   },
+   "source": "40e03732-aadd-59b0-ae9b-68a1dda61e8e",
+   "target": "1836a4e0-5704-5682-9b87-f5ae02bb105d",
+   "refParentFlowId": "373c5f3a-1f0f-55cd-bde7-4cb18f757a1b"
+  },
+  {
+   "id": "af44c5bd-977c-5d92-b21f-9d5d6b36b367",
+   "name": "Modem configuration",
+   "stencilId": "F.exchange",
+   "attrs": {
+    "platform": "satellite"
+   },
+   "source": "f1599b25-2940-53e1-9462-1708d08015c7",
+   "target": "08a17de4-13f8-56c4-b42f-ec9435a38e66",
+   "refParentFlowId": "af44c5bd-977c-5d92-b21f-9d5d6b36b367"
+  },
+  {
+   "id": "ca33c341-2d20-5e0a-9179-a679316c3a0f",
+   "name": "Firmware package",
+   "stencilId": "F.exchange",
+   "attrs": {
+    "platform": "satellite"
+   },
+   "source": "1836a4e0-5704-5682-9b87-f5ae02bb105d",
+   "target": "08a17de4-13f8-56c4-b42f-ec9435a38e66",
+   "refParentFlowId": "ca33c341-2d20-5e0a-9179-a679316c3a0f"
+  },
+  {
+   "id": "bfb8f5b6-626f-5bd7-ac6c-fde9c63027aa",
+   "name": "Terminal status",
+   "stencilId": "F.exchange",
+   "attrs": {
+    "platform": "satellite"
+   },
+   "source": "08a17de4-13f8-56c4-b42f-ec9435a38e66",
+   "target": "590d7e36-e702-5331-834c-f95f664f7a82",
+   "refParentFlowId": "bfb8f5b6-626f-5bd7-ac6c-fde9c63027aa"
+  },
+  {
+   "id": "7226b8a7-5904-5be9-90a6-a472397c623c",
+   "name": "Status view",
+   "stencilId": "F.exchange",
+   "attrs": {
+    "platform": "satellite"
+   },
+   "source": "590d7e36-e702-5331-834c-f95f664f7a82",
+   "target": "40e03732-aadd-59b0-ae9b-68a1dda61e8e",
+   "refParentFlowId": "7226b8a7-5904-5be9-90a6-a472397c623c"
+  },
+  {
+   "id": "1805bc62-b5c1-5c8f-a909-9083167eceb4",
+   "name": "Subscriber changes",
+   "stencilId": "F.exchange",
+   "attrs": {
+    "platform": "satellite"
+   },
+   "source": "40e03732-aadd-59b0-ae9b-68a1dda61e8e",
+   "target": "0a0caff1-0be0-536e-b424-4dbca082b86e"
+  },
+  {
+   "id": "5df527cb-d71a-5503-b275-e34201fdf681",
+   "name": "Service activation",
+   "stencilId": "F.exchange",
+   "attrs": {
+    "platform": "satellite"
+   },
+   "source": "0a0caff1-0be0-536e-b424-4dbca082b86e",
+   "target": "08a17de4-13f8-56c4-b42f-ec9435a38e66"
+  },
+  {
+   "id": "557c421a-0899-5afb-9ed0-9e4a118e54af",
+   "name": "Gateway status",
+   "stencilId": "F.exchange",
+   "attrs": {
+    "platform": "satellite"
+   },
+   "source": "7aca9e07-9450-5bf7-b4eb-54f59bfbd20f",
+   "target": "f6e48c1f-5674-5a96-87d7-bb0db7f66a4f"
+  },
+  {
+   "id": "97b7db82-128e-5dec-8fa1-ecbb583e25c9",
+   "name": "Network state",
+   "stencilId": "F.exchange",
+   "attrs": {
+    "platform": "satellite"
+   },
+   "source": "f6e48c1f-5674-5a96-87d7-bb0db7f66a4f",
+   "target": "3ba497b6-f84f-5485-b0aa-66fa87dc967b"
+  },
+  {
+   "id": "4d03ebab-6ecf-5e9c-ad3d-324b497af3ed",
+   "name": "Activation session",
+   "stencilId": "F.exchange",
+   "attrs": {
+    "platform": "satellite"
+   },
+   "source": "2692219a-442b-5aff-8abb-a543095885b4",
+   "target": "e41fdad9-dc51-5058-8a71-aeaa0d811dbd",
+   "refParentFlowId": "4d03ebab-6ecf-5e9c-ad3d-324b497af3ed"
+  },
+  {
+   "id": "926187a1-c4da-5f23-ac6c-cf3f647985d5",
+   "name": "Activation response",
+   "stencilId": "F.exchange",
+   "attrs": {
+    "platform": "satellite"
+   },
+   "source": "e41fdad9-dc51-5058-8a71-aeaa0d811dbd",
+   "target": "2692219a-442b-5aff-8abb-a543095885b4",
+   "refParentFlowId": "926187a1-c4da-5f23-ac6c-cf3f647985d5"
+  },
+  {
+   "id": "8307d5df-5a5c-5c51-afd8-ca6997c6c099",
+   "name": "Payload request",
+   "stencilId": "F.exchange",
+   "attrs": {
+    "platform": "satellite"
+   },
+   "source": "a751366e-a329-5c5d-aca8-3deefc948df6",
+   "target": "1cf1f159-04fb-550f-a03b-0416d6f486ee"
+  },
+  {
+   "id": "c078eb9c-c876-57d2-9596-7e0ee40c8500",
+   "name": "Payload telecommands",
+   "stencilId": "F.exchange",
+   "attrs": {
+    "platform": "satellite"
+   },
+   "source": "1cf1f159-04fb-550f-a03b-0416d6f486ee",
+   "target": "a751366e-a329-5c5d-aca8-3deefc948df6"
+  },
+  {
+   "id": "2012e419-f07c-5992-ac02-b7c25fd97071",
+   "name": "Login credentials",
+   "stencilId": "F.exchange.authentication_request",
+   "attrs": {
+    "platform": "satellite"
+   },
+   "source": "a751366e-a329-5c5d-aca8-3deefc948df6",
+   "target": "31eaf42e-6807-5eb0-9f0f-6c7327e49aba",
+   "refParentFlowId": "2012e419-f07c-5992-ac02-b7c25fd97071"
+  },
+  {
+   "id": "d776b049-021b-5d3e-bde1-ce35b65eca46",
+   "name": "Authentication result",
+   "stencilId": "F.exchange",
+   "attrs": {
+    "platform": "satellite"
+   },
+   "source": "31eaf42e-6807-5eb0-9f0f-6c7327e49aba",
+   "target": "a751366e-a329-5c5d-aca8-3deefc948df6",
+   "refParentFlowId": "d776b049-021b-5d3e-bde1-ce35b65eca46"
+  },
+  {
+   "id": "343128cf-ce11-560a-bfea-edc276c83467",
+   "name": "System calls",
+   "stencilId": "F.exchange",
+   "attrs": {
+    "platform": "satellite"
+   },
+   "source": "95c9cc36-2d34-5a7d-80e1-5d0c40b81970",
+   "target": "6a8a7cbd-8f1c-58f4-9931-b158e0803c64"
+  },
+  {
+   "id": "237dce2a-dc79-5733-bd56-f35fac4270e3",
+   "name": "Operating system responses",
+   "stencilId": "F.exchange",
+   "attrs": {
+    "platform": "satellite"
+   },
+   "source": "6a8a7cbd-8f1c-58f4-9931-b158e0803c64",
+   "target": "95c9cc36-2d34-5a7d-80e1-5d0c40b81970"
+  },
+  {
+   "id": "22f74609-f2cd-58c4-b6e6-fa4bf2067715",
+   "name": "Processing request",
+   "stencilId": "F.exchange",
+   "attrs": {
+    "platform": "satellite"
+   },
+   "source": "a751366e-a329-5c5d-aca8-3deefc948df6",
+   "target": "95c9cc36-2d34-5a7d-80e1-5d0c40b81970",
+   "refParentFlowId": "22f74609-f2cd-58c4-b6e6-fa4bf2067715"
+  },
+  {
+   "id": "5bbfe88c-98d2-5fb1-a590-bf1e06cf6045",
+   "name": "Processing result",
+   "stencilId": "F.exchange",
+   "attrs": {
+    "platform": "satellite"
+   },
+   "source": "95c9cc36-2d34-5a7d-80e1-5d0c40b81970",
+   "target": "a751366e-a329-5c5d-aca8-3deefc948df6",
+   "refParentFlowId": "5bbfe88c-98d2-5fb1-a590-bf1e06cf6045"
+  },
+  {
+   "id": "f1c5c952-1251-55ba-baf6-5f90f35d0bd0",
+   "name": "System calls",
+   "stencilId": "F.exchange",
+   "attrs": {
+    "platform": "satellite"
+   },
+   "source": "05d210a0-c5f6-53f3-a1b0-23049e02fd5a",
+   "target": "fa407e53-fa49-5e49-8b7d-711b8a7c432f"
+  },
+  {
+   "id": "d955a92d-7e37-5668-8d19-9e20fad3dead",
+   "name": "Operating system responses",
+   "stencilId": "F.exchange",
+   "attrs": {
+    "platform": "satellite"
+   },
+   "source": "fa407e53-fa49-5e49-8b7d-711b8a7c432f",
+   "target": "05d210a0-c5f6-53f3-a1b0-23049e02fd5a"
+  },
+  {
+   "id": "f390633a-dfa9-5e8b-933f-20e1b8cdf569",
+   "name": "Processing request",
+   "stencilId": "F.exchange",
+   "attrs": {
+    "platform": "satellite"
+   },
+   "source": "4f587e6e-b728-5072-871e-653966a5e477",
+   "target": "05d210a0-c5f6-53f3-a1b0-23049e02fd5a",
+   "refParentFlowId": "f390633a-dfa9-5e8b-933f-20e1b8cdf569"
+  },
+  {
+   "id": "81efc110-b42d-5efa-8825-385bc138b81e",
+   "name": "Processing result",
+   "stencilId": "F.exchange",
+   "attrs": {
+    "platform": "satellite"
+   },
+   "source": "05d210a0-c5f6-53f3-a1b0-23049e02fd5a",
+   "target": "4f587e6e-b728-5072-871e-653966a5e477",
+   "refParentFlowId": "81efc110-b42d-5efa-8825-385bc138b81e"
+  },
+  {
+   "id": "aef82a7f-2694-5978-b687-05d312e93cef",
+   "name": "Forward traffic",
+   "stencilId": "F.exchange",
+   "attrs": {
+    "platform": "satellite"
+   },
+   "source": "f31f18d2-c718-5817-9252-055711d78a36",
+   "target": "4f587e6e-b728-5072-871e-653966a5e477",
+   "refParentFlowId": "aef82a7f-2694-5978-b687-05d312e93cef"
+  },
+  {
+   "id": "57e8f7e7-29e9-507c-b0c1-d85eeecc546f",
+   "name": "Forward frames",
+   "stencilId": "F.exchange",
+   "attrs": {
+    "platform": "satellite"
+   },
+   "source": "4f587e6e-b728-5072-871e-653966a5e477",
+   "target": "3fc48250-8cd0-5274-9c4f-86c41061ed24",
+   "refParentFlowId": "57e8f7e7-29e9-507c-b0c1-d85eeecc546f"
+  },
+  {
+   "id": "07e2b17d-6e0e-518a-bfa3-7aa78544a9a3",
+   "name": "Modulated carrier",
+   "stencilId": "F.exchange",
+   "attrs": {
+    "platform": "satellite"
+   },
+   "source": "3fc48250-8cd0-5274-9c4f-86c41061ed24",
+   "target": "33b1bebc-6829-5bba-a2c0-3f2a05b31f9b"
+  },
+  {
+   "id": "e9fb09e4-3ed9-58f5-9f14-44b6d2e7573d",
+   "name": "Received carrier",
+   "stencilId": "F.exchange",
+   "attrs": {
+    "platform": "satellite"
+   },
+   "source": "33b1bebc-6829-5bba-a2c0-3f2a05b31f9b",
+   "target": "feb79161-6762-5fba-bcf3-17ce0f404ebb"
+  },
+  {
+   "id": "b03cde63-1ae3-5382-9eab-ddccfe63deef",
+   "name": "Return frames",
+   "stencilId": "F.exchange",
+   "attrs": {
+    "platform": "satellite"
+   },
+   "source": "feb79161-6762-5fba-bcf3-17ce0f404ebb",
+   "target": "4f587e6e-b728-5072-871e-653966a5e477",
+   "refParentFlowId": "b03cde63-1ae3-5382-9eab-ddccfe63deef"
+  },
+  {
+   "id": "9087112f-7ca0-5b31-90d9-bb6d2be78181",
+   "name": "Return traffic",
+   "stencilId": "F.exchange",
+   "attrs": {
+    "platform": "satellite"
+   },
+   "source": "4f587e6e-b728-5072-871e-653966a5e477",
+   "target": "f31f18d2-c718-5817-9252-055711d78a36",
+   "refParentFlowId": "9087112f-7ca0-5b31-90d9-bb6d2be78181"
+  },
+  {
+   "id": "ec21d3c5-7d68-5830-ae2d-a77e6c134fc8",
+   "name": "Unprovisioned session",
+   "stencilId": "F.exchange",
+   "attrs": {
+    "platform": "satellite"
+   },
+   "source": "f31f18d2-c718-5817-9252-055711d78a36",
+   "target": "d4c45929-1607-54b1-a5cb-29d542fd5f3c"
+  },
+  {
+   "id": "ce602863-5675-57be-8f80-14f08efe6b54",
+   "name": "Equipment status",
+   "stencilId": "F.exchange",
+   "attrs": {
+    "platform": "satellite"
+   },
+   "source": "05d210a0-c5f6-53f3-a1b0-23049e02fd5a",
+   "target": "38807a01-f5b9-557d-8fcd-274208263f34",
+   "refParentFlowId": "ce602863-5675-57be-8f80-14f08efe6b54"
+  },
+  {
+   "id": "4c6e6cb4-fc32-5efe-9840-d2bc5169e916",
+   "name": "Web traffic",
+   "stencilId": "F.exchange",
+   "attrs": {
+    "platform": "satellite"
+   },
+   "source": "4504d0fe-b6a4-58db-9d93-3aa43b7d4e23",
+   "target": "e6e6fdb1-9c7e-5512-a7b8-a694fa2d19b7",
+   "refParentFlowId": "4c6e6cb4-fc32-5efe-9840-d2bc5169e916"
+  },
+  {
+   "id": "5c798e1a-3bbd-59f2-bf01-66ecf0648ac1",
+   "name": "Accelerated traffic",
+   "stencilId": "F.exchange",
+   "attrs": {
+    "platform": "satellite"
+   },
+   "source": "e6e6fdb1-9c7e-5512-a7b8-a694fa2d19b7",
+   "target": "4504d0fe-b6a4-58db-9d93-3aa43b7d4e23",
+   "refParentFlowId": "5c798e1a-3bbd-59f2-bf01-66ecf0648ac1"
+  },
+  {
+   "id": "ca0fa511-9e5f-5279-ab3a-a32ae9818574",
+   "name": "Outbound traffic",
+   "stencilId": "F.exchange",
+   "attrs": {
+    "platform": "satellite"
+   },
+   "source": "fc1944ea-9e36-5382-b9fe-19c19513e377",
+   "target": "e0204f2a-4faf-5b5a-ab55-27c68265b876"
+  },
+  {
+   "id": "3d236bb8-51ee-590b-a93a-b0bb115f39bb",
+   "name": "Inbound traffic",
+   "stencilId": "F.exchange",
+   "attrs": {
+    "platform": "satellite"
+   },
+   "source": "e0204f2a-4faf-5b5a-ab55-27c68265b876",
+   "target": "fc1944ea-9e36-5382-b9fe-19c19513e377"
+  },
+  {
+   "id": "46476d83-d48f-5b39-a9f9-e1fcbb968a4e",
+   "name": "Received signal",
+   "stencilId": "F.exchange",
+   "attrs": {
+    "platform": "satellite"
+   },
+   "source": "4543dcc5-01bd-5cbc-a770-8bd3dfd7e921",
+   "target": "1d46ab89-f572-5789-917c-a4f07c2fd33e"
+  },
+  {
+   "id": "84f56340-96d2-51da-ac51-df80be614f51",
+   "name": "Spot beam signal",
+   "stencilId": "F.exchange",
+   "attrs": {
+    "platform": "satellite"
+   },
+   "source": "1d46ab89-f572-5789-917c-a4f07c2fd33e",
+   "target": "4543dcc5-01bd-5cbc-a770-8bd3dfd7e921"
+  },
+  {
+   "id": "cc6d68ad-ac4c-5cd7-b72b-9dfea7632fc7",
+   "name": "Telecommand carrier",
+   "stencilId": "F.exchange",
+   "attrs": {
+    "platform": "satellite"
+   },
+   "source": "1d46ab89-f572-5789-917c-a4f07c2fd33e",
+   "target": "c5e316fd-e02b-5c17-84cb-527f678bd1cd"
+  },
+  {
+   "id": "dcd8cc33-3a8d-5006-9081-115980b491a7",
+   "name": "System calls",
+   "stencilId": "F.exchange",
+   "attrs": {
+    "platform": "satellite"
+   },
+   "source": "859a97f6-5587-52c3-a0e0-dca7c720de18",
+   "target": "8be66de4-df5f-50f3-a53e-96452d51615d"
+  },
+  {
+   "id": "d0ff47c3-04fc-5a2b-b7d6-3d135b05e939",
+   "name": "Operating system responses",
+   "stencilId": "F.exchange",
+   "attrs": {
+    "platform": "satellite"
+   },
+   "source": "8be66de4-df5f-50f3-a53e-96452d51615d",
+   "target": "859a97f6-5587-52c3-a0e0-dca7c720de18"
+  },
+  {
+   "id": "8a5e8265-e81d-5815-892b-51a391ab955e",
+   "name": "Processing request",
+   "stencilId": "F.exchange",
+   "attrs": {
+    "platform": "satellite"
+   },
+   "source": "1d46ab89-f572-5789-917c-a4f07c2fd33e",
+   "target": "859a97f6-5587-52c3-a0e0-dca7c720de18",
+   "refParentFlowId": "8a5e8265-e81d-5815-892b-51a391ab955e"
+  },
+  {
+   "id": "ed84719e-583f-5e4c-be2b-fc6a0d43e8b7",
+   "name": "Processing result",
+   "stencilId": "F.exchange",
+   "attrs": {
+    "platform": "satellite"
+   },
+   "source": "859a97f6-5587-52c3-a0e0-dca7c720de18",
+   "target": "1d46ab89-f572-5789-917c-a4f07c2fd33e",
+   "refParentFlowId": "ed84719e-583f-5e4c-be2b-fc6a0d43e8b7"
+  },
+  {
+   "id": "18b8d22e-ebfd-503d-a70c-76d710f5a221",
+   "name": "Accepted telecommand",
+   "stencilId": "F.exchange.command",
+   "attrs": {
+    "platform": "satellite"
+   },
+   "source": "11d43b9b-c9f9-547a-a77b-10f19a1c8a35",
+   "target": "1756ab07-9919-5c37-a62d-1cda51e5f7f2"
+  },
+  {
+   "id": "e10dfd57-1712-5fbb-a283-1a5d58af55bb",
+   "name": "System calls",
+   "stencilId": "F.exchange",
+   "attrs": {
+    "platform": "satellite"
+   },
+   "source": "10de0a95-883d-53a0-ad1b-13804dc9a5c2",
+   "target": "b6c92672-15da-548d-9244-c80a5244b46d"
+  },
+  {
+   "id": "957cc65b-d1ea-59a0-9ab8-ab29cc59b0d7",
+   "name": "Operating system responses",
+   "stencilId": "F.exchange",
+   "attrs": {
+    "platform": "satellite"
+   },
+   "source": "b6c92672-15da-548d-9244-c80a5244b46d",
+   "target": "10de0a95-883d-53a0-ad1b-13804dc9a5c2"
+  },
+  {
+   "id": "5ec037af-55b0-505f-999f-15dcd78b2d0f",
+   "name": "Processing request",
+   "stencilId": "F.exchange",
+   "attrs": {
+    "platform": "satellite"
+   },
+   "source": "1756ab07-9919-5c37-a62d-1cda51e5f7f2",
+   "target": "10de0a95-883d-53a0-ad1b-13804dc9a5c2",
+   "refParentFlowId": "5ec037af-55b0-505f-999f-15dcd78b2d0f"
+  },
+  {
+   "id": "d83f51d6-6bda-5dd1-bd12-2be13723170e",
+   "name": "Processing result",
+   "stencilId": "F.exchange",
+   "attrs": {
+    "platform": "satellite"
+   },
+   "source": "10de0a95-883d-53a0-ad1b-13804dc9a5c2",
+   "target": "1756ab07-9919-5c37-a62d-1cda51e5f7f2",
+   "refParentFlowId": "d83f51d6-6bda-5dd1-bd12-2be13723170e"
+  },
+  {
+   "id": "bc9c7f9c-6b4a-5ed6-9ea0-b42cf7244428",
+   "name": "Accelerated web traffic",
+   "stencilId": "F.exchange",
+   "attrs": {
+    "platform": "satellite"
+   },
+   "source": "14a0c517-3a74-5f4b-9328-f94b5ec9efb7",
+   "target": "b884cc24-ea20-5c82-b254-e06a781a884b",
+   "refParentFlowId": "bc9c7f9c-6b4a-5ed6-9ea0-b42cf7244428"
+  },
+  {
+   "id": "5cf00a91-6b53-5813-87f3-21803a811da2",
+   "name": "Web traffic",
+   "stencilId": "F.exchange",
+   "attrs": {
+    "platform": "satellite"
+   },
+   "source": "b884cc24-ea20-5c82-b254-e06a781a884b",
+   "target": "31c9c187-0469-5165-9f1f-d23e704a5da8"
+  },
+  {
+   "id": "e36674f4-7c94-5b92-8dde-8fa049883219",
+   "name": "Web requests",
+   "stencilId": "F.exchange",
+   "attrs": {
+    "platform": "satellite"
+   },
+   "source": "31c9c187-0469-5165-9f1f-d23e704a5da8",
+   "target": "b884cc24-ea20-5c82-b254-e06a781a884b"
+  },
+  {
+   "id": "d29eb51f-8914-5772-b3fd-166bd0f005df",
+   "name": "Web requests",
+   "stencilId": "F.exchange",
+   "attrs": {
+    "platform": "satellite"
+   },
+   "source": "b884cc24-ea20-5c82-b254-e06a781a884b",
+   "target": "14a0c517-3a74-5f4b-9328-f94b5ec9efb7",
+   "refParentFlowId": "d29eb51f-8914-5772-b3fd-166bd0f005df"
+  },
+  {
+   "id": "6dcf0e3d-476c-5e16-b4c8-0c95d4a46e28",
+   "name": "User traffic",
+   "stencilId": "F.exchange",
+   "attrs": {
+    "platform": "satellite"
+   },
+   "source": "31c9c187-0469-5165-9f1f-d23e704a5da8",
+   "target": "14a0c517-3a74-5f4b-9328-f94b5ec9efb7",
+   "refParentFlowId": "6dcf0e3d-476c-5e16-b4c8-0c95d4a46e28"
+  },
+  {
+   "id": "3792b373-5032-59f5-bcd3-717dc6bfdb80",
+   "name": "User traffic",
+   "stencilId": "F.exchange",
+   "attrs": {
+    "platform": "satellite"
+   },
+   "source": "14a0c517-3a74-5f4b-9328-f94b5ec9efb7",
+   "target": "31c9c187-0469-5165-9f1f-d23e704a5da8",
+   "refParentFlowId": "3792b373-5032-59f5-bcd3-717dc6bfdb80"
+  },
+  {
+   "id": "f296c71b-ff1c-54e9-b432-c5fb4dd9efc4",
+   "name": "Management operation",
+   "stencilId": "F.exchange",
+   "attrs": {
+    "platform": "satellite"
+   },
+   "source": "b0ca54a6-e608-517f-a549-450f9eca8993",
+   "target": "94987608-d307-53e6-b6d1-2e40f757d25a"
+  },
+  {
+   "id": "81e3e5e9-18b3-51d4-af43-a779ed3f0f7f",
+   "name": "Operation result",
+   "stencilId": "F.exchange",
+   "attrs": {
+    "platform": "satellite"
+   },
+   "source": "94987608-d307-53e6-b6d1-2e40f757d25a",
+   "target": "b0ca54a6-e608-517f-a549-450f9eca8993"
+  },
+  {
+   "id": "7236eeb9-f069-511b-b45b-a100b9af8074",
+   "name": "Download request",
+   "stencilId": "F.exchange",
+   "attrs": {
+    "platform": "satellite"
+   },
+   "source": "94987608-d307-53e6-b6d1-2e40f757d25a",
+   "target": "9efa1b60-a638-5657-af5b-559bfb5dfc60"
+  },
+  {
+   "id": "78b8d2dd-adfc-5588-9f3e-26689608abd6",
+   "name": "Update request",
+   "stencilId": "F.exchange",
+   "attrs": {
+    "platform": "satellite"
+   },
+   "source": "94987608-d307-53e6-b6d1-2e40f757d25a",
+   "target": "9d496be6-d174-5040-b97a-f77cc717aeee"
+  },
+  {
+   "id": "11fe1468-35b2-5087-a1ee-bd3eedd94b40",
+   "name": "Service activation",
+   "stencilId": "F.exchange",
+   "attrs": {
+    "platform": "satellite"
+   },
+   "source": "94987608-d307-53e6-b6d1-2e40f757d25a",
+   "target": "374232d6-028d-5cff-bbb5-579a0818da05"
+  },
+  {
+   "id": "7d39c6ea-2413-528e-837b-9caaaf949515",
+   "name": "Service result",
+   "stencilId": "F.exchange",
+   "attrs": {
+    "platform": "satellite"
+   },
+   "source": "374232d6-028d-5cff-bbb5-579a0818da05",
+   "target": "94987608-d307-53e6-b6d1-2e40f757d25a"
+  },
+  {
+   "id": "80794f9a-a15f-504e-a807-124658c358e9",
+   "name": "Application image",
+   "stencilId": "F.exchange",
+   "attrs": {
+    "platform": "satellite"
+   },
+   "source": "9efa1b60-a638-5657-af5b-559bfb5dfc60",
+   "target": "8ed6417a-fb1a-5fd9-9872-66561e423b6b"
+  },
+  {
+   "id": "64d2ff35-965d-522a-9523-0cede249f248",
+   "name": "Firmware image",
+   "stencilId": "F.exchange",
+   "attrs": {
+    "platform": "satellite"
+   },
+   "source": "9d496be6-d174-5040-b97a-f77cc717aeee",
+   "target": "ca57b833-ce51-5641-87fd-d3223c191040",
+   "refParentFlowId": "64d2ff35-965d-522a-9523-0cede249f248"
+  },
+  {
+   "id": "bc2b24c2-daf8-5fc3-bd19-161a3236ea5e",
+   "name": "Validation result",
+   "stencilId": "F.exchange",
+   "attrs": {
+    "platform": "satellite"
+   },
+   "source": "ca57b833-ce51-5641-87fd-d3223c191040",
+   "target": "9d496be6-d174-5040-b97a-f77cc717aeee",
+   "refParentFlowId": "bc2b24c2-daf8-5fc3-bd19-161a3236ea5e"
+  },
+  {
+   "id": "912a4a46-0777-5184-80e5-f8d0ccc741c4",
+   "name": "Software package",
+   "stencilId": "F.exchange",
+   "attrs": {
+    "platform": "satellite"
+   },
+   "source": "9d496be6-d174-5040-b97a-f77cc717aeee",
+   "target": "8ed6417a-fb1a-5fd9-9872-66561e423b6b"
+  },
+  {
+   "id": "4637133f-7db4-5fc4-971d-94e41fef3689",
+   "name": "Unpacked files",
+   "stencilId": "F.exchange",
+   "attrs": {
+    "platform": "satellite"
+   },
+   "source": "8ed6417a-fb1a-5fd9-9872-66561e423b6b",
+   "target": "d40f8b72-890d-5ce6-8678-4a8f4988cb28"
+  },
+  {
+   "id": "96f5407d-a079-51b5-a99c-485cca058dbf",
+   "name": "Recovery image",
+   "stencilId": "F.exchange",
+   "attrs": {
+    "platform": "satellite"
+   },
+   "source": "870720e6-3b40-5da3-bc52-1a00fc40d96d",
+   "target": "9d496be6-d174-5040-b97a-f77cc717aeee"
+  },
+  {
+   "id": "bf608e3a-6947-50cf-86d0-60648ad9aaaa",
+   "name": "Device status",
+   "stencilId": "F.exchange",
+   "attrs": {
+    "platform": "satellite"
+   },
+   "source": "d40f8b72-890d-5ce6-8678-4a8f4988cb28",
+   "target": "50095f08-ed49-5b02-a3aa-bfac774b95bb"
+  },
+  {
+   "id": "0702417a-f0fb-588d-a75e-27d5c2fba33c",
+   "name": "MIB values",
+   "stencilId": "F.exchange",
+   "attrs": {
+    "platform": "satellite"
+   },
+   "source": "50095f08-ed49-5b02-a3aa-bfac774b95bb",
+   "target": "94987608-d307-53e6-b6d1-2e40f757d25a"
+  },
+  {
+   "id": "2df5541a-75fc-5122-ad52-3f6b097a5b8e",
+   "name": "Device status",
+   "stencilId": "F.exchange",
+   "attrs": {
+    "platform": "satellite"
+   },
+   "source": "d40f8b72-890d-5ce6-8678-4a8f4988cb28",
+   "target": "7ce72e35-35b3-5031-be70-40d411ed9111"
+  },
+  {
+   "id": "cc0871da-6f9d-516e-8953-e3b9c519e6e9",
+   "name": "Status page request",
+   "stencilId": "F.exchange",
+   "attrs": {
+    "platform": "satellite"
+   },
+   "source": "31c9c187-0469-5165-9f1f-d23e704a5da8",
+   "target": "7ce72e35-35b3-5031-be70-40d411ed9111",
+   "refParentFlowId": "cc0871da-6f9d-516e-8953-e3b9c519e6e9"
+  },
+  {
+   "id": "6e20bfc9-aad9-53bc-8209-40b031fd9cf9",
+   "name": "Status page",
+   "stencilId": "F.exchange",
+   "attrs": {
+    "platform": "satellite"
+   },
+   "source": "7ce72e35-35b3-5031-be70-40d411ed9111",
+   "target": "31c9c187-0469-5165-9f1f-d23e704a5da8",
+   "refParentFlowId": "6e20bfc9-aad9-53bc-8209-40b031fd9cf9"
+  },
+  {
+   "id": "8cded60e-0552-573d-b2f0-09d9da63c7e5",
+   "name": "Kernel start",
+   "stencilId": "F.exchange",
+   "attrs": {
+    "platform": "satellite"
+   },
+   "source": "ba072c3f-13d6-5468-a81f-087b059c2e35",
+   "target": "d40f8b72-890d-5ce6-8678-4a8f4988cb28"
+  },
+  {
+   "id": "2f07638e-9fb1-59ad-8811-75844c96c2ec",
+   "name": "Uplink signal",
+   "stencilId": "F.exchange",
+   "attrs": {
+    "platform": "satellite"
+   },
+   "source": "98e5edbf-0fcd-5cfa-bd33-f135374aed7e",
+   "target": "ae6481ce-8887-51cf-89e2-465a9cf6a968"
+  },
+  {
+   "id": "c6f20634-9e7e-5025-9c65-5ff025f711f8",
+   "name": "Downlink signal",
+   "stencilId": "F.exchange",
+   "attrs": {
+    "platform": "satellite"
+   },
+   "source": "ae6481ce-8887-51cf-89e2-465a9cf6a968",
+   "target": "98e5edbf-0fcd-5cfa-bd33-f135374aed7e"
+  },
+  {
+   "id": "11585adf-55d5-5c07-92a7-e0a7a1c20abd",
+   "name": "Attacker-to-VPN",
+   "stencilId": "F.exchange.session",
+   "attrs": {
+    "delivery": "network",
+    "exposure": "external",
+    "access_scope": "remote",
+    "confidentiality": "encrypted",
+    "source_authentication": "absent",
+    "platform": "satellite"
+   },
+   "source": "ba9c8bb9-ddb6-58f7-b56f-8219503d404f",
+   "target": "3a5093bb-c751-5100-b151-94b1ae7ac3cf",
+   "refParentFlowId": "11585adf-55d5-5c07-92a7-e0a7a1c20abd"
+  },
+  {
+   "id": "6238ce56-0304-5e9c-a0b0-5381ef5ea3d7",
+   "name": "Operator-to-VPN: login",
+   "stencilId": "F.exchange.authentication_request",
+   "attrs": {
+    "delivery": "network",
+    "confidentiality": "encrypted",
+    "source_authentication": "present",
+    "platform": "satellite"
+   },
+   "source": "fe2a94eb-4aba-5fef-9898-d7ae43b28db3",
+   "target": "3a5093bb-c751-5100-b151-94b1ae7ac3cf",
+   "refParentFlowId": "6238ce56-0304-5e9c-a0b0-5381ef5ea3d7"
+  },
+  {
+   "id": "0e98c9ba-35f1-563d-80e2-76827382d40d",
+   "name": "Operator-to-VPN: management session",
+   "stencilId": "F.exchange.session",
+   "attrs": {
+    "delivery": "network",
+    "exposure": "external",
+    "access_scope": "remote",
+    "confidentiality": "encrypted",
+    "source_authentication": "present",
+    "session_kind": "login",
+    "platform": "satellite"
+   },
+   "source": "fe2a94eb-4aba-5fef-9898-d7ae43b28db3",
+   "target": "3a5093bb-c751-5100-b151-94b1ae7ac3cf",
+   "refParentFlowId": "0e98c9ba-35f1-563d-80e2-76827382d40d"
+  },
+  {
+   "id": "eba7a852-350c-5439-bd92-df36348a4851",
+   "name": "VPN-to-NMS",
+   "stencilId": "F.exchange.session",
+   "attrs": {
+    "delivery": "network",
+    "exposure": "internal",
+    "confidentiality": "encrypted",
+    "source_authentication": "present",
+    "protocol": "ssh",
+    "session_kind": "terminal",
+    "access_scope": "remote",
+    "platform": "satellite"
+   },
+   "source": "3a5093bb-c751-5100-b151-94b1ae7ac3cf",
+   "target": "40e03732-aadd-59b0-ae9b-68a1dda61e8e",
+   "refParentFlowId": "eba7a852-350c-5439-bd92-df36348a4851"
+  },
+  {
+   "id": "3a62697a-feba-5381-8cfc-bc3250231313",
+   "name": "NMS-to-Command: management",
+   "stencilId": "F.exchange.management_request",
+   "attrs": {
+    "delivery": "network",
+    "confidentiality": "plaintext",
+    "source_authentication": "present",
+    "platform": "satellite"
+   },
+   "source": "a79b3471-8a1f-581f-9594-9e733b8be51f",
+   "target": "a751366e-a329-5c5d-aca8-3deefc948df6",
+   "refParentFlowId": "3a62697a-feba-5381-8cfc-bc3250231313"
+  },
+  {
+   "id": "9f38d10b-80dc-5278-90c4-534e48122333",
+   "name": "NMS-to-Command: command requests",
+   "stencilId": "F.exchange.command",
+   "attrs": {
+    "delivery": "network",
+    "confidentiality": "plaintext",
+    "source_authentication": "present",
+    "platform": "satellite"
+   },
+   "source": "a79b3471-8a1f-581f-9594-9e733b8be51f",
+   "target": "a751366e-a329-5c5d-aca8-3deefc948df6",
+   "refParentFlowId": "9f38d10b-80dc-5278-90c4-534e48122333"
+  },
+  {
+   "id": "4bc47ccb-64b8-5140-9df9-adac8789049d",
+   "name": "Command-to-Gateway",
+   "stencilId": "F.exchange.command",
+   "attrs": {
+    "delivery": "network",
+    "confidentiality": "plaintext",
+    "source_authentication": "present",
+    "platform": "satellite"
+   },
+   "source": "a751366e-a329-5c5d-aca8-3deefc948df6",
+   "target": "4f587e6e-b728-5072-871e-653966a5e477",
+   "refParentFlowId": "4bc47ccb-64b8-5140-9df9-adac8789049d"
+  },
+  {
+   "id": "89eb7768-69c2-59bc-a30f-f1cc368fe22f",
+   "name": "NMS-to-Gateway: gateway configuration",
+   "stencilId": "F.exchange.parameter_file",
+   "attrs": {
+    "delivery": "network",
+    "confidentiality": "plaintext",
+    "source_authentication": "present",
+    "platform": "satellite"
+   },
+   "source": "f1599b25-2940-53e1-9462-1708d08015c7",
+   "target": "05d210a0-c5f6-53f3-a1b0-23049e02fd5a",
+   "refParentFlowId": "89eb7768-69c2-59bc-a30f-f1cc368fe22f"
+  },
+  {
+   "id": "ec478784-63e4-512b-9489-07bbed79f6b2",
+   "name": "NMS-to-Gateway: modem management traffic",
+   "stencilId": "F.exchange.management_request",
+   "attrs": {
+    "delivery": "network",
+    "confidentiality": "plaintext",
+    "source_authentication": "present",
+    "platform": "satellite"
+   },
+   "source": "08a17de4-13f8-56c4-b42f-ec9435a38e66",
+   "target": "f31f18d2-c718-5817-9252-055711d78a36",
+   "refParentFlowId": "ec478784-63e4-512b-9489-07bbed79f6b2"
+  },
+  {
+   "id": "4c3441c7-0479-50a1-81e4-6a8243fd258d",
+   "name": "Gateway-Uplink: user traffic",
+   "stencilId": "F.exchange",
+   "attrs": {
+    "delivery": "network",
+    "medium": "RF",
+    "link_medium": "wireless",
+    "confidentiality": "plaintext",
+    "source_authentication": "absent",
+    "path": "uplink",
+    "platform": "satellite"
+   },
+   "source": "33b1bebc-6829-5bba-a2c0-3f2a05b31f9b",
+   "target": "1d46ab89-f572-5789-917c-a4f07c2fd33e",
+   "refParentFlowId": "4c3441c7-0479-50a1-81e4-6a8243fd258d"
+  },
+  {
+   "id": "f0ffe07f-bb3d-5bef-9f3a-44de90db19d4",
+   "name": "Gateway-Uplink: management traffic",
+   "stencilId": "F.exchange.management_request",
+   "attrs": {
+    "delivery": "network",
+    "medium": "RF",
+    "link_medium": "wireless",
+    "confidentiality": "plaintext",
+    "source_authentication": "absent",
+    "path": "uplink",
+    "platform": "satellite"
+   },
+   "source": "33b1bebc-6829-5bba-a2c0-3f2a05b31f9b",
+   "target": "1d46ab89-f572-5789-917c-a4f07c2fd33e",
+   "refParentFlowId": "f0ffe07f-bb3d-5bef-9f3a-44de90db19d4"
+  },
+  {
+   "id": "d441fe17-788e-570a-939f-80d6d699da35",
+   "name": "Gateway-Uplink: telecommands",
+   "stencilId": "F.exchange.command",
+   "attrs": {
+    "delivery": "network",
+    "medium": "RF",
+    "link_medium": "wireless",
+    "confidentiality": "plaintext",
+    "source_authentication": "absent",
+    "path": "uplink",
+    "platform": "satellite"
+   },
+   "source": "33b1bebc-6829-5bba-a2c0-3f2a05b31f9b",
+   "target": "1d46ab89-f572-5789-917c-a4f07c2fd33e",
+   "refParentFlowId": "d441fe17-788e-570a-939f-80d6d699da35"
+  },
+  {
+   "id": "3c1826db-03f3-5de3-ae80-3ced910333ec",
+   "name": "Sat-Internal-Bus",
+   "stencilId": "F.exchange.command",
+   "attrs": {
+    "path": "bus_transfer",
+    "link_medium": "wired",
+    "bus_protocol": "spacewire",
+    "medium": "electrical",
+    "confidentiality": "plaintext",
+    "source_authentication": "absent",
+    "platform": "satellite"
+   },
+   "source": "c5e316fd-e02b-5c17-84cb-527f678bd1cd",
+   "target": "11d43b9b-c9f9-547a-a77b-10f19a1c8a35",
+   "refParentFlowId": "3c1826db-03f3-5de3-ae80-3ced910333ec"
+  },
+  {
+   "id": "e7670d04-881f-51d9-93ae-0051694633b2",
+   "name": "Sat-Downlink-to-Modem: user traffic",
+   "stencilId": "F.exchange",
+   "attrs": {
+    "delivery": "network",
+    "medium": "RF",
+    "link_medium": "wireless",
+    "confidentiality": "plaintext",
+    "source_authentication": "absent",
+    "path": "downlink",
+    "platform": "satellite"
+   },
+   "source": "1d46ab89-f572-5789-917c-a4f07c2fd33e",
+   "target": "14a0c517-3a74-5f4b-9328-f94b5ec9efb7",
+   "refParentFlowId": "e7670d04-881f-51d9-93ae-0051694633b2"
+  },
+  {
+   "id": "c1700b80-4e92-518f-836a-2d82512d0c71",
+   "name": "Sat-Downlink-to-Modem: management traffic",
+   "stencilId": "F.exchange.management_request",
+   "attrs": {
+    "delivery": "network",
+    "medium": "RF",
+    "link_medium": "wireless",
+    "confidentiality": "plaintext",
+    "source_authentication": "absent",
+    "path": "downlink",
+    "platform": "satellite"
+   },
+   "source": "1d46ab89-f572-5789-917c-a4f07c2fd33e",
+   "target": "14a0c517-3a74-5f4b-9328-f94b5ec9efb7",
+   "refParentFlowId": "c1700b80-4e92-518f-836a-2d82512d0c71"
+  },
+  {
+   "id": "38be79d7-ef76-54ae-a473-5812e99bd6ff",
+   "name": "Modem-Management: commands",
+   "stencilId": "F.exchange.management_request",
+   "attrs": {
+    "delivery": "network",
+    "confidentiality": "plaintext",
+    "source_authentication": "present",
+    "platform": "satellite"
+   },
+   "source": "08a17de4-13f8-56c4-b42f-ec9435a38e66",
+   "target": "b0ca54a6-e608-517f-a549-450f9eca8993",
+   "refParentFlowId": "38be79d7-ef76-54ae-a473-5812e99bd6ff"
+  },
+  {
+   "id": "17ab7b45-9dc2-5184-811a-c0e2d01e0f92",
+   "name": "Modem-Management: configuration",
+   "stencilId": "F.exchange.parameter_file",
+   "attrs": {
+    "delivery": "network",
+    "confidentiality": "plaintext",
+    "source_authentication": "present",
+    "platform": "satellite"
+   },
+   "source": "08a17de4-13f8-56c4-b42f-ec9435a38e66",
+   "target": "b0ca54a6-e608-517f-a549-450f9eca8993",
+   "refParentFlowId": "17ab7b45-9dc2-5184-811a-c0e2d01e0f92"
+  },
+  {
+   "id": "6626c285-97d9-5259-badc-194fd4e51437",
+   "name": "Modem-Management: firmware",
+   "stencilId": "F.exchange.software_update",
+   "attrs": {
+    "delivery": "network",
+    "confidentiality": "plaintext",
+    "source_authentication": "present",
+    "platform": "satellite"
+   },
+   "source": "08a17de4-13f8-56c4-b42f-ec9435a38e66",
+   "target": "b0ca54a6-e608-517f-a549-450f9eca8993",
+   "refParentFlowId": "6626c285-97d9-5259-badc-194fd4e51437"
+  },
+  {
+   "id": "9fd65012-5d1a-56e9-a991-146e0cc2fcf8",
+   "name": "Modem-Status",
+   "stencilId": "F.exchange",
+   "attrs": {
+    "delivery": "network",
+    "link_abstraction": "logical",
+    "platform": "satellite"
+   },
+   "source": "b0ca54a6-e608-517f-a549-450f9eca8993",
+   "target": "08a17de4-13f8-56c4-b42f-ec9435a38e66",
+   "refParentFlowId": "9fd65012-5d1a-56e9-a991-146e0cc2fcf8"
+  },
+  {
+   "id": "8932893d-1c55-51e6-a251-cf923f933a74",
+   "name": "Emergency-Firmware-Multicast",
+   "stencilId": "F.exchange.software_update",
+   "attrs": {
+    "delivery": "network",
+    "platform": "satellite"
+   },
+   "source": "f31f18d2-c718-5817-9252-055711d78a36",
+   "target": "870720e6-3b40-5da3-bc52-1a00fc40d96d",
+   "refParentFlowId": "8932893d-1c55-51e6-a251-cf923f933a74"
+  },
+  {
+   "id": "57ca6b8c-7450-552b-8332-36c64ead4d67",
+   "name": "Modem-Uplink",
+   "stencilId": "F.exchange",
+   "attrs": {
+    "delivery": "network",
+    "medium": "RF",
+    "link_medium": "wireless",
+    "path": "uplink",
+    "platform": "satellite"
+   },
+   "source": "14a0c517-3a74-5f4b-9328-f94b5ec9efb7",
+   "target": "1d46ab89-f572-5789-917c-a4f07c2fd33e",
+   "refParentFlowId": "57ca6b8c-7450-552b-8332-36c64ead4d67"
+  },
+  {
+   "id": "e2496201-a1c4-56d8-9637-5da988553224",
+   "name": "Sat-Downlink-to-Gateway: user traffic and terminal status",
+   "stencilId": "F.exchange",
+   "attrs": {
+    "delivery": "network",
+    "medium": "RF",
+    "link_medium": "wireless",
+    "path": "downlink",
+    "platform": "satellite"
+   },
+   "source": "1d46ab89-f572-5789-917c-a4f07c2fd33e",
+   "target": "33b1bebc-6829-5bba-a2c0-3f2a05b31f9b",
+   "refParentFlowId": "e2496201-a1c4-56d8-9637-5da988553224"
+  },
+  {
+   "id": "c5c19052-eac9-5b46-a337-7e5b1abe27d6",
+   "name": "Modem-to-ODU: IF signal",
+   "stencilId": "F.exchange",
+   "attrs": {
+    "link_medium": "wired",
+    "medium": "electrical",
+    "platform": "satellite"
+   },
+   "source": "14a0c517-3a74-5f4b-9328-f94b5ec9efb7",
+   "target": "98e5edbf-0fcd-5cfa-bd33-f135374aed7e",
+   "refParentFlowId": "c5c19052-eac9-5b46-a337-7e5b1abe27d6"
+  },
+  {
+   "id": "2606d370-b134-5bfd-a7b6-9a0fbcb022b7",
+   "name": "Modem-to-ODU: control",
+   "stencilId": "F.exchange.command",
+   "attrs": {
+    "link_medium": "wired",
+    "medium": "electrical",
+    "platform": "satellite"
+   },
+   "source": "14a0c517-3a74-5f4b-9328-f94b5ec9efb7",
+   "target": "ae6481ce-8887-51cf-89e2-465a9cf6a968",
+   "refParentFlowId": "2606d370-b134-5bfd-a7b6-9a0fbcb022b7"
+  },
+  {
+   "id": "8c6c2ad0-3e09-513f-956c-882ee922713b",
+   "name": "ODU-to-Modem",
+   "stencilId": "F.exchange",
+   "attrs": {
+    "link_medium": "wired",
+    "medium": "electrical",
+    "platform": "satellite"
+   },
+   "source": "98e5edbf-0fcd-5cfa-bd33-f135374aed7e",
+   "target": "14a0c517-3a74-5f4b-9328-f94b5ec9efb7",
+   "refParentFlowId": "8c6c2ad0-3e09-513f-956c-882ee922713b"
+  },
+  {
+   "id": "bab5a71b-2312-536a-b726-45c82a54e36b",
+   "name": "Subscriber-to-Modem: user traffic",
+   "stencilId": "F.exchange",
+   "attrs": {
+    "delivery": "network",
+    "link_medium": "wired",
+    "platform": "satellite"
+   },
+   "source": "8dfcf1e4-86b8-5ce3-8979-0b5e35f11fdc",
+   "target": "31c9c187-0469-5165-9f1f-d23e704a5da8",
+   "refParentFlowId": "bab5a71b-2312-536a-b726-45c82a54e36b"
+  },
+  {
+   "id": "734c3bcc-d635-542c-b18c-60df9f7b9c9b",
+   "name": "Subscriber-to-Modem: status page access",
+   "stencilId": "F.exchange",
+   "attrs": {
+    "delivery": "network",
+    "link_medium": "wired",
+    "service": "web",
+    "platform": "satellite"
+   },
+   "source": "8dfcf1e4-86b8-5ce3-8979-0b5e35f11fdc",
+   "target": "31c9c187-0469-5165-9f1f-d23e704a5da8",
+   "refParentFlowId": "734c3bcc-d635-542c-b18c-60df9f7b9c9b"
+  },
+  {
+   "id": "3593d294-d079-5f79-9a88-c38498191c42",
+   "name": "Modem-to-Subscriber",
+   "stencilId": "F.exchange",
+   "attrs": {
+    "delivery": "network",
+    "link_medium": "wired",
+    "platform": "satellite"
+   },
+   "source": "31c9c187-0469-5165-9f1f-d23e704a5da8",
+   "target": "8dfcf1e4-86b8-5ce3-8979-0b5e35f11fdc",
+   "refParentFlowId": "3593d294-d079-5f79-9a88-c38498191c42"
+  },
+  {
+   "id": "10579fcd-20fe-559d-b2f4-56c291eb93e9",
+   "name": "Gateway-to-Provisioning",
+   "stencilId": "F.exchange.session",
+   "attrs": {
+    "delivery": "network",
+    "exposure": "internal",
+    "platform": "satellite"
+   },
+   "source": "d4c45929-1607-54b1-a5cb-29d542fd5f3c",
+   "target": "2692219a-442b-5aff-8abb-a543095885b4",
+   "refParentFlowId": "10579fcd-20fe-559d-b2f4-56c291eb93e9"
+  },
+  {
+   "id": "837b380e-1f94-593a-a004-1b6afbd539e2",
+   "name": "Gateway-to-Acceleration",
+   "stencilId": "F.exchange",
+   "attrs": {
+    "delivery": "network",
+    "network_extent": "local_area",
+    "exposure": "internal",
+    "service": "web",
+    "platform": "satellite"
+   },
+   "source": "f31f18d2-c718-5817-9252-055711d78a36",
+   "target": "4504d0fe-b6a4-58db-9d93-3aa43b7d4e23",
+   "refParentFlowId": "837b380e-1f94-593a-a004-1b6afbd539e2"
+  },
+  {
+   "id": "0b4ab0a4-016b-593a-aa30-215c54b9434a",
+   "name": "Gateway-to-Ring",
+   "stencilId": "F.exchange",
+   "attrs": {
+    "delivery": "network",
+    "network_extent": "wide_area",
+    "link_medium": "wired",
+    "medium": "optical",
+    "platform": "satellite"
+   },
+   "source": "f31f18d2-c718-5817-9252-055711d78a36",
+   "target": "fc1944ea-9e36-5382-b9fe-19c19513e377",
+   "refParentFlowId": "0b4ab0a4-016b-593a-aa30-215c54b9434a"
+  },
+  {
+   "id": "fac18776-cd66-574e-bd75-9d38c8e9aaeb",
+   "name": "Ring-to-Gateway",
+   "stencilId": "F.exchange",
+   "attrs": {
+    "delivery": "network",
+    "network_extent": "wide_area",
+    "link_medium": "wired",
+    "medium": "optical",
+    "platform": "satellite"
+   },
+   "source": "fc1944ea-9e36-5382-b9fe-19c19513e377",
+   "target": "f31f18d2-c718-5817-9252-055711d78a36",
+   "refParentFlowId": "fac18776-cd66-574e-bd75-9d38c8e9aaeb"
+  },
+  {
+   "id": "beae967a-a820-50f7-977c-f162b2a038e9",
+   "name": "Ring-to-Internet",
+   "stencilId": "F.exchange",
+   "attrs": {
+    "delivery": "network",
+    "network_extent": "wide_area",
+    "network_scope": "internet",
+    "exposure": "external",
+    "platform": "satellite"
+   },
+   "source": "e0204f2a-4faf-5b5a-ab55-27c68265b876",
+   "target": "947af197-e0b1-5da5-a8e1-5ba3020928d7",
+   "refParentFlowId": "beae967a-a820-50f7-977c-f162b2a038e9"
+  },
+  {
+   "id": "4d09ef84-df42-52b3-8bbf-a05a6a2b2310",
+   "name": "Internet-to-Ring",
+   "stencilId": "F.exchange",
+   "attrs": {
+    "delivery": "network",
+    "network_extent": "wide_area",
+    "network_scope": "internet",
+    "exposure": "external",
+    "platform": "satellite"
+   },
+   "source": "947af197-e0b1-5da5-a8e1-5ba3020928d7",
+   "target": "e0204f2a-4faf-5b5a-ab55-27c68265b876",
+   "refParentFlowId": "4d09ef84-df42-52b3-8bbf-a05a6a2b2310"
+  },
+  {
+   "id": "7b1b4a85-6ad4-5fc2-a7f4-a54429c9e69e",
+   "name": "Gateway-to-NOC: SNMP traps and MIB values",
+   "stencilId": "F.exchange",
+   "attrs": {
+    "delivery": "network",
+    "platform": "satellite"
+   },
+   "source": "38807a01-f5b9-557d-8fcd-274208263f34",
+   "target": "7aca9e07-9450-5bf7-b4eb-54f59bfbd20f",
+   "refParentFlowId": "7b1b4a85-6ad4-5fc2-a7f4-a54429c9e69e"
+  },
+  {
+   "id": "81ca2f2e-59ed-5fd4-9ce6-a085d4fa933d",
+   "name": "Gateway-to-NOC: configuration files",
+   "stencilId": "F.exchange.parameter_file",
+   "attrs": {
+    "delivery": "network",
+    "platform": "satellite"
+   },
+   "source": "38807a01-f5b9-557d-8fcd-274208263f34",
+   "target": "7aca9e07-9450-5bf7-b4eb-54f59bfbd20f",
+   "refParentFlowId": "81ca2f2e-59ed-5fd4-9ce6-a085d4fa933d"
+  },
+  {
+   "id": "cb02f384-7f6a-5b30-930c-be168bafa6cd",
+   "name": "NOC-to-NMS",
+   "stencilId": "F.exchange.management_request",
+   "attrs": {
+    "delivery": "network",
+    "platform": "satellite"
+   },
+   "source": "3ba497b6-f84f-5485-b0aa-66fa87dc967b",
+   "target": "40e03732-aadd-59b0-ae9b-68a1dda61e8e",
+   "refParentFlowId": "cb02f384-7f6a-5b30-930c-be168bafa6cd"
+  },
+  {
+   "id": "6634597e-b341-546e-a77b-e5dbe34e1e1c",
+   "name": "credentials read (Remote user authentication)",
+   "stencilId": "F.exchange.store_access",
+   "attrs": {
+    "operation": "read",
+    "platform": "satellite"
+   },
+   "source": "9a5e3624-0c96-518e-aec9-2c4b3e32a2e9",
+   "target": "7109b46e-1cce-5c53-99b6-c9f1e0132356",
+   "refParentFlowId": "6634597e-b341-546e-a77b-e5dbe34e1e1c"
+  },
+  {
+   "id": "663554c1-4ee4-50d6-a009-23f6161d6c7a",
+   "name": "credentials read (TR-069 terminal management)",
+   "stencilId": "F.exchange.store_access",
+   "attrs": {
+    "operation": "read",
+    "platform": "satellite"
+   },
+   "source": "110b90cc-fc6f-51a5-ad57-e1bb301a2082",
+   "target": "08a17de4-13f8-56c4-b42f-ec9435a38e66",
+   "refParentFlowId": "663554c1-4ee4-50d6-a009-23f6161d6c7a"
+  },
+  {
+   "id": "06543634-a461-5eb6-a4e8-b0701aedbe2b",
+   "name": "firmware read (Modem firmware distribution)",
+   "stencilId": "F.exchange.store_access",
+   "attrs": {
+    "operation": "read",
+    "platform": "satellite"
+   },
+   "source": "288ee38a-e886-5136-a64b-2571dd19759a",
+   "target": "1836a4e0-5704-5682-9b87-f5ae02bb105d",
+   "refParentFlowId": "06543634-a461-5eb6-a4e8-b0701aedbe2b"
+  },
+  {
+   "id": "41287c30-1fc3-57a7-9f87-88a6eb945462",
+   "name": "firmware read (Gateway and modem configuration)",
+   "stencilId": "F.exchange.store_access",
+   "attrs": {
+    "operation": "read",
+    "platform": "satellite"
+   },
+   "source": "288ee38a-e886-5136-a64b-2571dd19759a",
+   "target": "f1599b25-2940-53e1-9462-1708d08015c7",
+   "refParentFlowId": "41287c30-1fc3-57a7-9f87-88a6eb945462"
+  },
+  {
+   "id": "463074f3-f2be-597a-bbe9-f6ab935d3f5f",
+   "name": "firmware write (Gateway and modem configuration)",
+   "stencilId": "F.exchange.store_access",
+   "attrs": {
+    "operation": "write",
+    "platform": "satellite"
+   },
+   "target": "288ee38a-e886-5136-a64b-2571dd19759a",
+   "source": "f1599b25-2940-53e1-9462-1708d08015c7",
+   "refParentFlowId": "463074f3-f2be-597a-bbe9-f6ab935d3f5f"
+  },
+  {
+   "id": "1da79eca-5f0d-5706-b52e-04797d6d2677",
+   "name": "credentials read (Operator authentication)",
+   "stencilId": "F.exchange.store_access",
+   "attrs": {
+    "operation": "read",
+    "platform": "satellite"
+   },
+   "source": "62c72f99-fab8-59db-8d5d-c63418ae2f61",
+   "target": "31eaf42e-6807-5eb0-9f0f-6c7327e49aba",
+   "refParentFlowId": "1da79eca-5f0d-5706-b52e-04797d6d2677"
+  },
+  {
+   "id": "a7445f98-e25d-5623-8cd7-1def256e8c70",
+   "name": "bootloader read (Boot loader (UT_BOOT))",
+   "stencilId": "F.exchange.store_access",
+   "attrs": {
+    "operation": "read",
+    "platform": "satellite"
+   },
+   "source": "972b8fe4-2a3b-5a6c-8acc-84b38f17ff18",
+   "target": "ba072c3f-13d6-5468-a81f-087b059c2e35",
+   "refParentFlowId": "a7445f98-e25d-5623-8cd7-1def256e8c70"
+  },
+  {
+   "id": "e5a08ce6-04bd-57b3-9625-7fe3567d8ec2",
+   "name": "firmware read (Boot loader (UT_BOOT))",
+   "stencilId": "F.exchange.store_access",
+   "attrs": {
+    "operation": "read",
+    "platform": "satellite"
+   },
+   "source": "8f22d1d4-bb0d-5703-b03e-e1b55abc7db4",
+   "target": "ba072c3f-13d6-5468-a81f-087b059c2e35",
+   "refParentFlowId": "e5a08ce6-04bd-57b3-9625-7fe3567d8ec2"
+  },
+  {
+   "id": "b83288a3-0313-551a-b6df-2674210ac43e",
+   "name": "firmware write (Firmware download and installation)",
+   "stencilId": "F.exchange.store_access",
+   "attrs": {
+    "operation": "write",
+    "platform": "satellite"
+   },
+   "target": "8f22d1d4-bb0d-5703-b03e-e1b55abc7db4",
+   "source": "9d496be6-d174-5040-b97a-f77cc717aeee",
+   "refParentFlowId": "b83288a3-0313-551a-b6df-2674210ac43e"
+  },
+  {
+   "id": "b3a1c5f7-f725-514b-b8b1-cff539a07a2a",
+   "name": "certificates read (Firmware image validation (swValidate))",
+   "stencilId": "F.exchange.store_access",
+   "attrs": {
+    "operation": "read",
+    "platform": "satellite"
+   },
+   "source": "1d87c8ff-1c14-58b5-8271-39a79851b2e0",
+   "target": "ca57b833-ce51-5641-87fd-d3223c191040",
+   "refParentFlowId": "b3a1c5f7-f725-514b-b8b1-cff539a07a2a"
+  },
+  {
+   "id": "b3e467e1-d3c6-5d8f-86fc-da38c8e29c3b",
+   "name": "config read (Embedded Linux)",
+   "stencilId": "F.exchange.store_access",
+   "attrs": {
+    "operation": "read",
+    "platform": "satellite"
+   },
+   "source": "20ba4e6b-35ac-59e0-ad1c-70ca268210df",
+   "target": "d40f8b72-890d-5ce6-8678-4a8f4988cb28",
+   "refParentFlowId": "b3e467e1-d3c6-5d8f-86fc-da38c8e29c3b"
+  },
+  {
+   "id": "953c88bb-0936-5775-b28e-de7bf3a961c7",
+   "name": "config write (Embedded Linux)",
+   "stencilId": "F.exchange.store_access",
+   "attrs": {
+    "operation": "write",
+    "platform": "satellite"
+   },
+   "target": "20ba4e6b-35ac-59e0-ad1c-70ca268210df",
+   "source": "d40f8b72-890d-5ce6-8678-4a8f4988cb28",
+   "refParentFlowId": "953c88bb-0936-5775-b28e-de7bf3a961c7"
+  },
+  {
+   "id": "59f3b556-bbe3-560d-b108-f7db7a60313b",
+   "name": "cwmp defaults read (TR-069 client (cwmpclient))",
+   "stencilId": "F.exchange.store_access",
+   "attrs": {
+    "operation": "read",
+    "platform": "satellite"
+   },
+   "source": "288fa728-a1bf-571d-bcce-8102d43105a1",
+   "target": "b0ca54a6-e608-517f-a549-450f9eca8993",
+   "refParentFlowId": "59f3b556-bbe3-560d-b108-f7db7a60313b"
+  }
+ ]
+}

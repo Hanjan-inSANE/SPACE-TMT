@@ -28,4 +28,4 @@ The free-text **Product** field serves the CVE search. The rules use the 863 con
 
 ## Terms
 
-Source excerpts and third-party material keep the terms of their publishers. The MIT License of this repository covers the project software. SPACE-TMT reads and writes MS-TMT files for interoperability and ships its own code.
+Source excerpts and third-party material keep the terms of their publishers. The MIT License of this repository covers the project software. The system descriptions of four cases in [evaluation](evaluation/) use models of the SecOpsTM project under the Apache License 2.0. SPACE-TMT reads and writes MS-TMT files for interoperability and ships its own code.

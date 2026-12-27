@@ -1,0 +1,38 @@
+system_description: 'Spacecraft with VxWorks flight computer. Mission-Portal: Internet-facing web portal
+  for mission data and tasking. Command-Module: Mission control server that builds and authorises telecommands.
+  Ground-Station: Ground station that protects telecommands and exchanges radio frames with the spacecraft.
+  Spacecraft-Communication-Module: Spacecraft transceiver that recovers telecommands and forwards them
+  to the C&DH computer. Spacecraft-CDH-VxWorks: Command and data handling computer that runs the flight
+  software.'
+sector: Space systems
+attack_objectives:
+- id: OBJ-SPACECRAFT
+  name: Control of the spacecraft computers
+  description: 'Control of the spacecraft computers: Spacecraft-CDH-VxWorks'
+  target_asset_names:
+  - Spacecraft-CDH-VxWorks
+  mitre_final_tactic: impact
+  business_impact: Safe operation of the spacecraft is lost
+- id: OBJ-MISSION-CONTROL
+  name: Mission control
+  description: 'Mission control: Command-Module'
+  target_asset_names:
+  - Command-Module
+  mitre_final_tactic: impact
+  business_impact: Command authority over spacecraft or terminals is lost
+threat_actors:
+- id: TA-REMOTE
+  name: Capable remote attacker
+  sophistication: high
+  entry_preference: internet-facing
+  objectives:
+  - OBJ-SPACECRAFT
+  - OBJ-MISSION-CONTROL
+  known_ttps:
+  - T1190
+  - T1078
+risk_criteria:
+  acceptable_risk_score: 5.0
+  max_hops: 10
+  max_paths_per_objective: 3
+  gdaf_min_technique_score: 0.8

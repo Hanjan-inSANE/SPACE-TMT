@@ -37,17 +37,17 @@ This exercise models a program that reads a file, transforms it and writes the r
 5. In **Details**, set **Instance name** to `Input file`, **Operation** to **read** and **Authorization** to **not enforced**. Leave the other values open.
 6. Choose **Store access** again. Click **File processor** first and **Mission files** second. Name this arrow `Processed file`. Set **Operation** to **write** and **Authorization** to **enforced**.
 7. Click **Check DFD** above the canvas. The expected message is “No flow or process connectivity issues found.” If there are issues, the button reads **DFD checks** with a count. Click an issue to select its element or flow.
-8. Open **Inspector → Identified threats → Entire model**. Expect **6 threats · 6 matches**, one of them unprotected. Open **Information disclosure from file and volume repository**. Its affected element is **Mission files**, the source of the read.
+8. Open **Inspector → Identified threats → Entire model**. Expect **7 threats · 7 matches**, one of them unprotected. Open **Information disclosure from file and volume repository**. Its affected element is **Mission files**, the source of the read.
 
 To see the effect of a control, select the **Input file** arrow, change **Authorization** in **Details** and open **Identified threats → Entire model** again.
 
 | Authorization on the read | Information disclosure from the file | All matches | Meaning |
 |---|---|---:|---|
-| **not enforced** | **Unprotected** | 6 | The model states that a reader receives the contents without an authorization check. |
-| **Select value…** | **Check protection** | 6 | The control is unknown. Ask the system owner. |
-| **enforced** | Closed | 5 | The stated control closes the path. Confirm it against the design. |
+| **not enforced** | **Unprotected** | 7 | The model states that a reader receives the contents without an authorization check. |
+| **Select value…** | **Check protection** | 7 | The control is unknown. Ask the system owner. |
+| **enforced** | Closed | 6 | The stated control closes the path. Confirm it against the design. |
 
-The other five matches concern **File processor**. The model leaves its protections open, so they are marked **Check protection**.
+Five of the other matches concern **File processor**, and one concerns the use of **Mission files**. The model leaves their protections or properties open, so they are marked **Check protection**.
 
 ## Choose and connect stencils
 
@@ -107,7 +107,7 @@ A threat is one action on one stencil, such as *Information disclosure from file
 | Status | Meaning |
 |---|---|
 | **Unprotected** | The model meets the conditions of an attack path, and every protection of the path is set as absent. |
-| **Check protection** | The model meets the conditions of an attack path, and the protection is unknown. A value is open, the path has no protection property, or the system stencil has no property for a condition of its function. |
+| **Check protection** | The model meets the conditions of an attack path, and a protection or a property of the element is unknown. A value is open, the path has no protection property, or the system stencil has no property for a condition of its function. |
 
 A protection that is in place closes the path. Several paths can support one match of the same threat and element, and the match lists all of them.
 
@@ -139,8 +139,8 @@ The [2/502 IR example](../examples/2-502-ice/) covers brigade and battalion comm
 
 | Model | Canvas elements with boundaries | Flows | Threats | Matches |
 |---|---:|---:|---:|---:|
-| System | 42 | 61 | 21 | 329 |
-| Function | 59 | 81 | 27 | 473 |
+| System | 42 | 61 | 21 | 335 |
+| Function | 59 | 81 | 28 | 481 |
 
 The function diagram refines 11 processes into 28 functions. It keeps the 61 flows of the system diagram and adds 20 internal flows. Both diagrams have 14 external entities, six stores and 11 trust domains.
 

@@ -1,0 +1,7 @@
+asset: SM.ATCTRL
+type: onboard-computer
+software_version: custom firmware
+software:
+- name: custom firmware
+hardware: RP2040 (ARM Cortex-M0+)
+notes: Carries out attitude and orbit manoeuvres.

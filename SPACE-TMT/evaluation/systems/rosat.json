@@ -1,0 +1,1608 @@
+{
+ "case": "rosat",
+ "title": "ROSAT X-ray observatory and its GSOC / NASA Goddard / MPE ground network, about 1998",
+ "sources": [
+  {
+   "id": "S1",
+   "title": "Published third-party system model of ROSAT (model.md and BOM)",
+   "url": "https://github.com/ellipse2v/SecOpsTM/tree/21c120fb33d78db86faef48335096bf60dcb829a/threatModel_Template/ROSAT_Ground_Intrusion"
+  },
+  {
+   "id": "S2",
+   "title": "ROSAT User's Handbook 1.2.1 Payload overview",
+   "url": "https://heasarc.gsfc.nasa.gov/docs/rosat/ruh/handbook/node8.html"
+  },
+  {
+   "id": "S3",
+   "title": "ROSAT User's Handbook 1.2.2 Command and Data Handling System",
+   "url": "https://heasarc.gsfc.nasa.gov/docs/rosat/ruh/handbook/node9.html"
+  },
+  {
+   "id": "S4",
+   "title": "ROSAT User's Handbook 1.2.3 AMCS",
+   "url": "https://heasarc.gsfc.nasa.gov/docs/rosat/ruh/handbook/node10.html"
+  },
+  {
+   "id": "S5",
+   "title": "ROSAT User's Handbook 1.2.4 In-orbit performance",
+   "url": "https://heasarc.gsfc.nasa.gov/docs/rosat/ruh/handbook/node11.html"
+  },
+  {
+   "id": "S6",
+   "title": "ROSAT User's Handbook 1.2.5 XRT star trackers",
+   "url": "https://heasarc.gsfc.nasa.gov/docs/rosat/ruh/handbook/node12.html"
+  },
+  {
+   "id": "S7",
+   "title": "ROSAT User's Handbook 1.2.6 South Atlantic Anomaly detectors",
+   "url": "https://heasarc.gsfc.nasa.gov/docs/rosat/ruh/handbook/node13.html"
+  },
+  {
+   "id": "S8",
+   "title": "ROSAT User's Handbook 1.2.7 Coarse sun sensor",
+   "url": "https://heasarc.gsfc.nasa.gov/docs/rosat/ruh/handbook/node14.html"
+  },
+  {
+   "id": "S9",
+   "title": "ROSAT User's Handbook 1.2.8 Magnetometer",
+   "url": "https://heasarc.gsfc.nasa.gov/docs/rosat/ruh/handbook/node15.html"
+  },
+  {
+   "id": "S10",
+   "title": "ROSAT User's Handbook 1.2.9 Data storage and transmission",
+   "url": "https://heasarc.gsfc.nasa.gov/docs/rosat/ruh/handbook/node16.html"
+  },
+  {
+   "id": "S11",
+   "title": "ROSAT AO Appendix F 3.5 Data storage and transmission",
+   "url": "https://heasarc.gsfc.nasa.gov/docs/rosat/appf/node15.html"
+  },
+  {
+   "id": "S12",
+   "title": "ROSAT AO Appendix F 8.3 Mission planning and scheduling",
+   "url": "https://heasarc.gsfc.nasa.gov/docs/rosat/appf/node79.html"
+  },
+  {
+   "id": "S13",
+   "title": "ROSAT User's Handbook 1.1 Mission overview",
+   "url": "https://heasarc.gsfc.nasa.gov/docs/rosat/ruh/handbook/node6.html"
+  },
+  {
+   "id": "S14",
+   "title": "DLR ROSAT mission page",
+   "url": "https://www.dlr.de/en/rb/research-operation/missions/earth-observation-science/rosat"
+  },
+  {
+   "id": "S15",
+   "title": "DLR elib: ROSAT attitude operations (Feucht 1995), abstract",
+   "url": "https://elib.dlr.de/24174/"
+  },
+  {
+   "id": "S16",
+   "title": "ROSAT gyro status, newsletter 10",
+   "url": "https://heasarc.gsfc.nasa.gov/docs/rosat/newsletters/gyro10.html"
+  },
+  {
+   "id": "S17",
+   "title": "ROSAT User's Handbook 8.1 SASS purpose",
+   "url": "https://heasarc.gsfc.nasa.gov/docs/rosat/ruh/handbook/node196.html"
+  },
+  {
+   "id": "S18",
+   "title": "ROSAT User's Handbook 8.2 SASS system design",
+   "url": "https://heasarc.gsfc.nasa.gov/docs/rosat/ruh/handbook/node197.html"
+  },
+  {
+   "id": "S19",
+   "title": "ROSAT data processing, newsletter 11",
+   "url": "https://heasarc.gsfc.nasa.gov/docs/rosat/newsletters/processing11.html"
+  },
+  {
+   "id": "S20",
+   "title": "ROSAT User's Handbook E.2 On-line services at GSFC",
+   "url": "https://heasarc.gsfc.nasa.gov/docs/rosat/ruh/handbook/node240.html"
+  },
+  {
+   "id": "S21",
+   "title": "ROSAT User's Handbook E.2.2 The ROSAT anonymous FTP account",
+   "url": "https://heasarc.gsfc.nasa.gov/docs/rosat/ruh/handbook/node242.html"
+  },
+  {
+   "id": "S22",
+   "title": "ROSAT User's Handbook E.2.3 MIPS",
+   "url": "https://heasarc.gsfc.nasa.gov/docs/rosat/ruh/handbook/node243.html"
+  },
+  {
+   "id": "S23",
+   "title": "ROSAT GOF overview",
+   "url": "https://heasarc.gsfc.nasa.gov/docs/rosat/rosgof_ov.html"
+  },
+  {
+   "id": "S24",
+   "title": "ROSAT GOF staff and services, newsletter 11",
+   "url": "https://heasarc.gsfc.nasa.gov/docs/rosat/newsletters/rosat_gof11.html"
+  },
+  {
+   "id": "S25",
+   "title": "ROSAT status report 47 (Remote Proposal Submission)",
+   "url": "https://heasarc.gsfc.nasa.gov/docs/rosat/status/status47.html"
+  },
+  {
+   "id": "S26",
+   "title": "ROSAT status report 8 (aspect solutions, tapes)",
+   "url": "https://heasarc.gsfc.nasa.gov/docs/rosat/status/status8.html"
+  },
+  {
+   "id": "S27",
+   "title": "ROSAT User's Handbook E.1 On-line services at the German RSDC",
+   "url": "https://heasarc.gsfc.nasa.gov/docs/rosat/ruh/handbook/node236.html"
+  },
+  {
+   "id": "S28",
+   "title": "MPE: The ROSAT mission",
+   "url": "https://mpe.mpg.de/ROSAT"
+  },
+  {
+   "id": "S29",
+   "title": "ROSAT mission history (HEASARC)",
+   "url": "https://heasarc.gsfc.nasa.gov/docs/rosat/rosat_history.html"
+  },
+  {
+   "id": "S30",
+   "title": "ROSAT News, autumn 1998 (AMCS configuration)",
+   "url": "https://heasarc.gsfc.nasa.gov/mail_archive/rosnews/msg00112.html"
+  },
+  {
+   "id": "S31",
+   "title": "HEASARC on-line service (captive account)",
+   "url": "https://heasarc.gsfc.nasa.gov/docs/journal/online_service2.html"
+  },
+  {
+   "id": "S32",
+   "title": "Wikipedia: ROSAT (spacecraft and instruments)",
+   "url": "https://en.wikipedia.org/wiki/ROSAT"
+  },
+  {
+   "id": "S33",
+   "title": "ROSAT User's Handbook, chapter 2 XRT",
+   "url": "https://heasarc.gsfc.nasa.gov/docs/rosat/ruh/handbook/node30.html"
+  },
+  {
+   "id": "S34",
+   "title": "ROSAT User's Handbook A.2 Important dates (OBC, patches)",
+   "url": "https://heasarc.gsfc.nasa.gov/docs/rosat/ruh/handbook/node216.html"
+  }
+ ],
+ "boundaries": [
+  {
+   "id": "Internet",
+   "name": "Internet",
+   "src": [
+    "S1"
+   ]
+  },
+  {
+   "id": "Goddard-Campus-Network",
+   "name": "Goddard Campus Network",
+   "src": [
+    "S1"
+   ]
+  },
+  {
+   "id": "Science-Operations-Network",
+   "name": "Science Operations Network",
+   "src": [
+    "S1"
+   ]
+  },
+  {
+   "id": "GSOC-Mission-Control-Network",
+   "name": "GSOC Mission Control Network",
+   "src": [
+    "S1"
+   ]
+  },
+  {
+   "id": "Space-Segment",
+   "name": "Space Segment",
+   "src": [
+    "S1"
+   ]
+  },
+  {
+   "id": "MPE-Garching-Network",
+   "name": "MPE Garching science data centre",
+   "src": [
+    "S17",
+    "S27"
+   ]
+  },
+  {
+   "id": "Radio-Environment",
+   "name": "Open radio environment of the S-band links",
+   "src": [
+    "S3"
+   ]
+  },
+  {
+   "id": "NASA-Contingency-Network",
+   "name": "NASA stations used for additional contacts",
+   "src": [
+    "S15"
+   ]
+  }
+ ],
+ "elements": [
+  {
+   "id": "Remote-Internet-Party",
+   "name": "Remote party on the Internet",
+   "kind": "external",
+   "boundary": "Internet",
+   "role": "Any remote party that can reach the publicly reachable hosts of the campus.",
+   "functions": [
+    "reaches the public login, FTP and web hosts"
+   ],
+   "os": null,
+   "software": [],
+   "hardware": null,
+   "stores": [],
+   "controls": {},
+   "notes": "Same position as the external Internet actor of the published model; renamed neutrally.",
+   "src": [
+    "S1"
+   ]
+  },
+  {
+   "id": "RF-Party",
+   "name": "Radio party within view of the satellite",
+   "kind": "external",
+   "boundary": "Radio-Environment",
+   "role": "Any party with a suitable S-band antenna in view of the satellite.",
+   "functions": [
+    "can receive the S-band downlink",
+    "can radiate towards the satellite receiver"
+   ],
+   "os": null,
+   "software": [],
+   "hardware": null,
+   "stores": [],
+   "controls": {},
+   "notes": "Generic external actor for the open radio links. The link band is documented, the actor is not taken from a source.",
+   "src": [
+    "S3"
+   ]
+  },
+  {
+   "id": "Goddard-Staff",
+   "name": "Goddard staff working remotely",
+   "kind": "external",
+   "boundary": "Internet",
+   "role": "Staff who log in to campus computers from outside.",
+   "functions": [
+    "log in remotely to the campus host"
+   ],
+   "os": null,
+   "software": [],
+   "hardware": null,
+   "stores": [],
+   "controls": {},
+   "notes": "",
+   "src": [
+    "S1"
+   ]
+  },
+  {
+   "id": "Guest-Observer",
+   "name": "Guest observer",
+   "kind": "external",
+   "boundary": "Internet",
+   "role": "Scientist who proposes observations and receives the data.",
+   "functions": [
+    "prepares proposal forms with the RPS software on the home machine",
+    "submits proposals electronically",
+    "downloads software and archive data",
+    "receives processed data products"
+   ],
+   "os": null,
+   "software": [
+    "Remote Proposal Submission (RPS) client for VAX/VMS, DECstation/Ultrix and Sun/UNIX"
+   ],
+   "hardware": null,
+   "stores": [],
+   "controls": {},
+   "notes": "",
+   "src": [
+    "S1",
+    "S25",
+    "S21"
+   ]
+  },
+  {
+   "id": "Flight-Operator",
+   "name": "GSOC flight operator",
+   "kind": "external",
+   "boundary": "GSOC-Mission-Control-Network",
+   "role": "Operates the satellite from the control centre.",
+   "functions": [
+    "runs passes over Weilheim",
+    "checks telemetry",
+    "sends commands and software patches"
+   ],
+   "os": null,
+   "software": [],
+   "hardware": null,
+   "stores": [],
+   "controls": {},
+   "notes": "",
+   "src": [
+    "S1",
+    "S14"
+   ]
+  },
+  {
+   "id": "Campus-Login-Host",
+   "name": "Campus login host",
+   "kind": "system",
+   "boundary": "Goddard-Campus-Network",
+   "role": "Unix host that gives staff remote login to the campus.",
+   "functions": [
+    "accepts remote terminal sessions",
+    "accepts file transfers",
+    "checks user passwords",
+    "gives access to other campus computers"
+   ],
+   "os": "SunOS / Solaris (1990s)",
+   "software": [
+    "telnetd",
+    "ftpd",
+    "rlogind"
+   ],
+   "hardware": null,
+   "stores": [
+    {
+     "id": "Staff-Passwords",
+     "holds": "staff account credentials",
+     "medium": null
+    }
+   ],
+   "controls": {
+    "password_login": true,
+    "encrypted_login": false
+   },
+   "notes": "Host type and services are the published model's description of a typical 1990s campus host.",
+   "src": [
+    "S1"
+   ]
+  },
+  {
+   "id": "Staff-Workstation",
+   "name": "Staff workstation",
+   "kind": "system",
+   "boundary": "Goddard-Campus-Network",
+   "role": "Scientist and engineer workstation used for analysis and mission support.",
+   "functions": [
+    "data analysis",
+    "uses shared home directories",
+    "opens sessions to the science data centre"
+   ],
+   "os": "Unix workstation (1990s)",
+   "software": [
+    "X11",
+    "NFS client",
+    "Telnet/FTP clients",
+    "PROS on IRAF",
+    "SAOIMAGE",
+    "XANADU (XIMAGE, XSPEC, XRONOS)",
+    "IDL"
+   ],
+   "hardware": "Sun workstations",
+   "stores": [
+    {
+     "id": "Workstation-Home-Directories",
+     "holds": "user files and stored credentials",
+     "medium": null
+    }
+   ],
+   "controls": {},
+   "notes": "Sun hardware and analysis software are documented for the Guest Observer Facility.",
+   "src": [
+    "S1",
+    "S23"
+   ]
+  },
+  {
+   "id": "Science-Data-Center",
+   "name": "US ROSAT Science Data Center (Goddard)",
+   "kind": "system",
+   "boundary": "Science-Operations-Network",
+   "role": "Runs the US guest investigator programme and processes, archives and distributes pointed data.",
+   "functions": [
+    "supports proposal preparation",
+    "receives incoming observation data",
+    "runs the SASS pipeline: save input (SAV), telemetry day by day (TEL), observation intervals (OBI), merged sequence products (SEQ)",
+    "reprocesses data when better aspect solutions arrive",
+    "reformats products to RDF/FITS",
+    "distributes data to observers",
+    "keeps observation log and database",
+    "makes tape backups"
+   ],
+   "os": "Unix (1990s) in the published model; SASS ran on DEC VMS, later on DEC Alpha workstations",
+   "software": [
+    "SASS (FORTRAN 77, developed by MPE, HRI part by SAO)",
+    "INGRES relational database",
+    "proposal handling and timeline tools",
+    "FTP data archive"
+   ],
+   "hardware": "VAX, later DEC Alpha",
+   "stores": [
+    {
+     "id": "US-Data-Archive",
+     "holds": "raw and processed observation data",
+     "medium": "optical disk jukebox (1991)"
+    },
+    {
+     "id": "Observation-Database",
+     "holds": "observation log, proposals, timeline information",
+     "medium": "INGRES (SASS)"
+    },
+    {
+     "id": "Data-Tapes",
+     "holds": "incoming observation data",
+     "medium": "8 mm tape"
+    }
+   ],
+   "controls": {},
+   "notes": "The handbook states that SASS ran on VAX and then Alpha without naming the centre.",
+   "src": [
+    "S1",
+    "S17",
+    "S18",
+    "S19",
+    "S23",
+    "S24"
+   ]
+  },
+  {
+   "id": "MIPS-Host",
+   "name": "Mission Information and Planning System",
+   "kind": "system",
+   "boundary": "Goddard-Campus-Network",
+   "role": "On-line information and proposal system for guest observers.",
+   "functions": [
+    "computes target viewing windows",
+    "estimates source count rates and precesses coordinates",
+    "shows mission, proposal and investigator information",
+    "runs a bulletin board",
+    "generates and submits proposals",
+    "gives access to archive data",
+    "offers the RPS package by anonymous FTP"
+   ],
+   "os": null,
+   "software": [
+    "MIPS",
+    "RPS distribution",
+    "ARMS archive access"
+   ],
+   "hardware": "VAX",
+   "stores": [
+    {
+     "id": "Proposal-Files",
+     "holds": "electronic proposal forms",
+     "medium": null
+    },
+    {
+     "id": "Mission-Information",
+     "holds": "schedule, proposal and data shipment information",
+     "medium": null
+    }
+   ],
+   "controls": {
+    "anonymous_ftp": true
+   },
+   "notes": "Host ROSAT.GSFC.NASA.GOV, also on DECnet/SPAN. Placement in the campus network is by its gsfc.nasa.gov address.",
+   "src": [
+    "S20",
+    "S22",
+    "S25"
+   ]
+  },
+  {
+   "id": "HEASARC-Archive-Host",
+   "name": "HEASARC public archive and on-line service",
+   "kind": "system",
+   "boundary": "Goddard-Campus-Network",
+   "role": "Public host that serves ROSAT archive data, timelines and software.",
+   "functions": [
+    "serves files by anonymous FTP",
+    "serves web pages and catalogue search (Browse)",
+    "offers a captive on-line account for database browsing",
+    "decompresses files on transfer"
+   ],
+   "os": "Ultrix (host 'legacy')",
+   "software": [
+    "anonymous FTP server",
+    "WWW server",
+    "BROWSE / W3Browse"
+   ],
+   "hardware": null,
+   "stores": [
+    {
+     "id": "Public-ROSAT-Archive",
+     "holds": "processed data, timelines, calibration data, software, documents",
+     "medium": null
+    }
+   ],
+   "controls": {
+    "anonymous_ftp": true,
+    "captive_account": true
+   },
+   "notes": "The captive account source describes the earlier VAX host NDADSA.",
+   "src": [
+    "S20",
+    "S21",
+    "S31"
+   ]
+  },
+  {
+   "id": "MPE-Science-Data-Center",
+   "name": "German ROSAT Science Data Center (MPE Garching)",
+   "kind": "system",
+   "boundary": "MPE-Garching-Network",
+   "role": "Home of the project scientist: prepares observation requests and processes and distributes data.",
+   "functions": [
+    "converts approved proposals into ROSAT Observation Requests (RORs) with unique sequence numbers",
+    "takes part in mission planning and schedule changes",
+    "develops SASS and releases it to Goddard",
+    "processes survey and pointed data",
+    "sends US data to Goddard",
+    "runs on-line services"
+   ],
+   "os": null,
+   "software": [
+    "SASS",
+    "EXSAS",
+    "FTP server",
+    "WWW server",
+    "BROWSE (Telnet)"
+   ],
+   "hardware": null,
+   "stores": [
+    {
+     "id": "Observation-Requests-Store",
+     "holds": "RORs from approved proposals",
+     "medium": null
+    },
+    {
+     "id": "ROSAT-Data-Archive",
+     "holds": "survey and pointed data",
+     "medium": null
+    }
+   ],
+   "controls": {
+    "anonymous_ftp": true
+   },
+   "notes": "",
+   "src": [
+    "S12",
+    "S17",
+    "S19",
+    "S26",
+    "S27",
+    "S29"
+   ]
+  },
+  {
+   "id": "Mission-Control-System",
+   "name": "GSOC mission control system (Oberpfaffenhofen)",
+   "kind": "system",
+   "boundary": "GSOC-Mission-Control-Network",
+   "role": "Plans the mission, generates commands and processes telemetry.",
+   "functions": [
+    "builds the long term mission timeline for a proposal period",
+    "builds the short term timeline about one week before execution",
+    "generates spacecraft commands automatically from the short term timeline",
+    "prepares the time-tagged command load for one day",
+    "verifies commands",
+    "processes and monitors telemetry",
+    "computes the aspect (attitude) solution, with star tracker thermal correction",
+    "prepares and uplinks on-board software patches"
+   ],
+   "os": "Unix / VMS (1990s)",
+   "software": [
+    "mission planning software",
+    "telecommand generation and telemetry processing",
+    "attitude solution software"
+   ],
+   "hardware": null,
+   "stores": [
+    {
+     "id": "Mission-Timeline",
+     "holds": "long term and short term timelines",
+     "medium": null
+    },
+    {
+     "id": "Command-Load",
+     "holds": "telecommands for one day of operations",
+     "medium": null
+    },
+    {
+     "id": "Received-Telemetry",
+     "holds": "science, attitude and housekeeping data",
+     "medium": null
+    },
+    {
+     "id": "Operator-Credentials",
+     "holds": "operator accounts",
+     "medium": null
+    }
+   ],
+   "controls": {},
+   "notes": "Operating system is the published model's value.",
+   "src": [
+    "S1",
+    "S6",
+    "S10",
+    "S12",
+    "S26",
+    "S34",
+    "S13",
+    "S28"
+   ]
+  },
+  {
+   "id": "GSOC-Simulator",
+   "name": "GSOC spacecraft simulator",
+   "kind": "system",
+   "boundary": "GSOC-Mission-Control-Network",
+   "role": "Ground simulator for testing on-board software changes before uplink.",
+   "functions": [
+    "tests on-board software patches"
+   ],
+   "os": null,
+   "software": [],
+   "hardware": null,
+   "stores": [],
+   "controls": {},
+   "notes": "",
+   "src": [
+    "S16",
+    "S29"
+   ]
+  },
+  {
+   "id": "Ground-Station",
+   "name": "Weilheim ground station",
+   "kind": "system",
+   "boundary": "GSOC-Mission-Control-Network",
+   "role": "Radio contact with the satellite, 5 to 6 consecutive orbits per day of up to about 10 minutes each.",
+   "functions": [
+    "tracks the satellite",
+    "transmits telecommands",
+    "receives dumped and real-time telemetry",
+    "forwards data to mission control"
+   ],
+   "os": null,
+   "software": [
+    "TT&C front end"
+   ],
+   "hardware": "15 m S-band antenna",
+   "stores": [],
+   "controls": {
+    "command_encryption": false
+   },
+   "notes": "Between contact blocks there are 9 to 10 orbits (about 16 h) without contact. Missing encryption is the published model's value. The station is in Weilheim, apart from the control centre in Oberpfaffenhofen; the published model puts both in one boundary.",
+   "src": [
+    "S1",
+    "S14",
+    "S15"
+   ]
+  },
+  {
+   "id": "NASA-Contingency-Stations",
+   "name": "NASA stations for additional contacts",
+   "kind": "system",
+   "boundary": "NASA-Contingency-Network",
+   "role": "Give extra contacts with the satellite in contingencies.",
+   "functions": [
+    "additional telemetry and command contacts"
+   ],
+   "os": null,
+   "software": [],
+   "hardware": null,
+   "stores": [],
+   "controls": {},
+   "notes": "The abstract names the DSN. A search summary of the German DLR page names Wallops; that page was not opened. Interface to GSOC is not documented.",
+   "src": [
+    "S15"
+   ]
+  },
+  {
+   "id": "ROSAT-TTC",
+   "name": "ROSAT telemetry and telecommand radio",
+   "kind": "system",
+   "boundary": "Space-Segment",
+   "role": "S-band transponder and antennas of the satellite.",
+   "functions": [
+    "receives and demodulates telecommands",
+    "transmits the tape dump at about 1 Mbit/s",
+    "transmits housekeeping at 8 kbit/s on a second S-band link"
+   ],
+   "os": null,
+   "software": [
+    "telecommand decoder"
+   ],
+   "hardware": "redundant transponder, S-band bidirectional antenna system",
+   "stores": [],
+   "controls": {
+    "redundancy": true,
+    "command_authentication": false
+   },
+   "notes": "Uplink about 1 kbit/s or 10 commands per second. Missing authentication is the published model's value.",
+   "src": [
+    "S1",
+    "S3"
+   ]
+  },
+  {
+   "id": "Command-Data-Handling",
+   "name": "Command and Data Handling System with on-board computer",
+   "kind": "system",
+   "boundary": "Space-Segment",
+   "role": "Central computer that decodes and distributes commands and collects and stores data.",
+   "functions": [
+    "decodes command addresses and distributes commands to subsystems",
+    "executes time-tagged commands",
+    "stores the pointing positions of the timeline",
+    "collects science, attitude and housekeeping data",
+    "records data on tape and dumps it during contacts",
+    "accepts software updates of subsystems by command",
+    "switches to the redundant processor",
+    "lowers detector high voltage when the particle detectors trigger"
+   ],
+   "os": null,
+   "software": [
+    "on-board software, updatable by command"
+   ],
+   "hardware": "redundant Intel processor system with ROM and 74 kbyte RAM; two tape recorders (one redundant)",
+   "stores": [
+    {
+     "id": "Tape-Recorders",
+     "holds": "science, attitude and housekeeping data",
+     "medium": "magnetic tape, 700 Mbit"
+    },
+    {
+     "id": "Stored-Command-Load",
+     "holds": "time-tagged telecommands for one day; about 30 pointing positions",
+     "medium": null
+    }
+   ],
+   "controls": {
+    "redundancy": true
+   },
+   "notes": "The handbook prints 'Intel 10-bit' and '40 Mbyte ROM', probably typing errors. The unit that holds the pointing positions is not named (it says 'the system').",
+   "src": [
+    "S3",
+    "S7",
+    "S10",
+    "S11",
+    "S34"
+   ]
+  },
+  {
+   "id": "Attitude-Control-Computer",
+   "name": "Attitude Measurement and Control System (AMCS) computer",
+   "kind": "system",
+   "boundary": "Space-Segment",
+   "role": "Determines and controls the pointing of the telescope.",
+   "functions": [
+    "identifies guide star patterns and determines attitude",
+    "closes the control loop with gyros and reaction wheels",
+    "slews to stored targets, 180 degrees in about 15 minutes",
+    "performs the 400 s wobble around a target",
+    "keeps the sun within the allowed angle of about 20 degrees to the sun axis",
+    "unloads reaction wheels with magnetic torquers",
+    "enters safe mode, which switches the instruments off and points the spacecraft at the sun"
+   ],
+   "os": "Flight software (1980s design)",
+   "software": [
+    "attitude measurement and control software, patched in flight several times"
+   ],
+   "hardware": null,
+   "stores": [
+    {
+     "id": "Slew-Targets",
+     "holds": "targets of stored slews",
+     "medium": null
+    },
+    {
+     "id": "AMCS-Parameters",
+     "holds": "gyro scale factors, alignment and control parameters",
+     "medium": null
+    }
+   ],
+   "controls": {
+    "safe_mode": true,
+    "sun_angle_monitoring": true
+   },
+   "notes": "Since August 1998 the control loop used the star tracker of the Wide Field Camera with three reference stars per target.",
+   "src": [
+    "S1",
+    "S4",
+    "S5",
+    "S15",
+    "S16",
+    "S30"
+   ]
+  },
+  {
+   "id": "Attitude-Sensors-Actuators",
+   "name": "Attitude sensors and actuators",
+   "kind": "system",
+   "boundary": "Space-Segment",
+   "role": "Measure attitude and turn the spacecraft.",
+   "functions": [
+    "star position measurement",
+    "angular rate measurement",
+    "coarse and fine sun direction measurement",
+    "magnetic field measurement",
+    "torque by reaction wheels",
+    "wheel unloading by magnetic torquers"
+   ],
+   "os": null,
+   "software": [],
+   "hardware": "2 CCD star trackers on the XRT and 1 on the WFC, 4 gyros (X, Y, Z, skewed S), 3 reaction wheels, coarse and fine sun sensors, 3-axis magnetometer on the antenna boom, magnetic torquers",
+   "stores": [],
+   "controls": {
+    "redundancy": false
+   },
+   "notes": "Status in 1998: Y and Z gyros and both XRT star trackers had failed. The Y gyro is called a non-redundant component.",
+   "src": [
+    "S2",
+    "S4",
+    "S5",
+    "S6",
+    "S8",
+    "S9",
+    "S16"
+   ]
+  },
+  {
+   "id": "X-ray-Telescope-Payload",
+   "name": "X-ray telescope with PSPC and HRI detectors",
+   "kind": "system",
+   "boundary": "Space-Segment",
+   "role": "Main instrument for soft X-ray imaging.",
+   "functions": [
+    "images X-rays with four nested Wolter-I mirrors",
+    "rotates PSPC or HRI into the focus with a carousel",
+    "selects the PSPC boron filter",
+    "controls detector high voltage, with a safe mode in radiation belts",
+    "sends event and housekeeping data"
+   ],
+   "os": null,
+   "software": [],
+   "hardware": "XRT mirror, 2 PSPC, 1 HRI, filter wheels, 2 South Atlantic Anomaly particle detectors",
+   "stores": [],
+   "controls": {
+    "detector_safe_mode": true
+   },
+   "notes": "Detectors must not be exposed to direct sunlight.",
+   "src": [
+    "S1",
+    "S2",
+    "S7",
+    "S32",
+    "S33"
+   ]
+  },
+  {
+   "id": "Wide-Field-Camera",
+   "name": "Wide Field Camera (UK)",
+   "kind": "system",
+   "boundary": "Space-Segment",
+   "role": "Extreme ultraviolet telescope aligned with the main telescope.",
+   "functions": [
+    "images extreme ultraviolet light",
+    "selects one of 8 filters",
+    "closes a sun shutter",
+    "provides its own star tracker"
+   ],
+   "os": null,
+   "software": [],
+   "hardware": "3 nested mirrors, microchannel plate detector, filter carousel, star tracker",
+   "stores": [],
+   "controls": {},
+   "notes": "",
+   "src": [
+    "S2",
+    "S30",
+    "S32"
+   ]
+  },
+  {
+   "id": "Power-Subsystem",
+   "name": "Electrical power subsystem",
+   "kind": "system",
+   "boundary": "Space-Segment",
+   "role": "Supplies the spacecraft with power.",
+   "functions": [
+    "generates 1 kW in sunlight",
+    "supplies power from the battery in shadow, up to 40 minutes per orbit"
+   ],
+   "os": null,
+   "software": [],
+   "hardware": "3 solar panels, rechargeable battery",
+   "stores": [],
+   "controls": {},
+   "notes": "",
+   "src": [
+    "S2"
+   ]
+  }
+ ],
+ "flows": [
+  {
+   "id": "Internet-Party-to-Login",
+   "name": "Internet Party to Login",
+   "from": "Remote-Internet-Party",
+   "to": "Campus-Login-Host",
+   "carries": "remote login session",
+   "protocol": "Telnet",
+   "medium": "internet",
+   "encrypted": false,
+   "authenticated": true,
+   "notes": "Protocol and protection values come from the published model (its author's assumption); no public source confirms them. The login host asks for a password.",
+   "src": [
+    "S1"
+   ]
+  },
+  {
+   "id": "Staff-Remote-Login",
+   "name": "Staff Remote Login",
+   "from": "Goddard-Staff",
+   "to": "Campus-Login-Host",
+   "carries": "remote login session with password",
+   "protocol": "Telnet",
+   "medium": "internet",
+   "encrypted": false,
+   "authenticated": true,
+   "notes": "Protocol and protection values come from the published model (its author's assumption); no public source confirms them.",
+   "src": [
+    "S1"
+   ]
+  },
+  {
+   "id": "Observer-Proposals",
+   "name": "Observer Proposals",
+   "from": "Guest-Observer",
+   "to": "Science-Data-Center",
+   "carries": "observing proposals",
+   "protocol": "FTP",
+   "medium": "internet",
+   "encrypted": false,
+   "authenticated": true,
+   "notes": "Protocol and protection values come from the published model (its author's assumption); no public source confirms them. RPS submission is documented as electronic, its protocol is not.",
+   "src": [
+    "S1",
+    "S25"
+   ]
+  },
+  {
+   "id": "Login-to-Workstation",
+   "name": "Login to Workstation",
+   "from": "Campus-Login-Host",
+   "to": "Staff-Workstation",
+   "carries": "shared home directories and sessions",
+   "protocol": "NFS",
+   "medium": "LAN",
+   "encrypted": false,
+   "authenticated": false,
+   "notes": "Protocol and protection values come from the published model (its author's assumption); no public source confirms them.",
+   "src": [
+    "S1"
+   ]
+  },
+  {
+   "id": "Workstation-to-Science-Center",
+   "name": "Workstation to Science Center",
+   "from": "Staff-Workstation",
+   "to": "Science-Data-Center",
+   "carries": "terminal session, data access",
+   "protocol": "Telnet",
+   "medium": "LAN",
+   "encrypted": false,
+   "authenticated": true,
+   "notes": "Protocol and protection values come from the published model (its author's assumption); no public source confirms them.",
+   "src": [
+    "S1"
+   ]
+  },
+  {
+   "id": "Observation-Requests",
+   "name": "Observation Requests",
+   "from": "Science-Data-Center",
+   "to": "Mission-Control-System",
+   "carries": "observation requests (pointing targets)",
+   "protocol": "FTP",
+   "medium": null,
+   "encrypted": false,
+   "authenticated": true,
+   "notes": "Protocol and protection values come from the published model (its author's assumption); no public source confirms them. Public sources route approved requests through MPE.",
+   "src": [
+    "S1"
+   ]
+  },
+  {
+   "id": "Operator-Console",
+   "name": "Operator Console",
+   "from": "Flight-Operator",
+   "to": "Mission-Control-System",
+   "carries": "operator commands and displays",
+   "protocol": "TCP",
+   "medium": "LAN",
+   "encrypted": false,
+   "authenticated": true,
+   "notes": "Protocol and protection values come from the published model (its author's assumption); no public source confirms them.",
+   "src": [
+    "S1"
+   ]
+  },
+  {
+   "id": "Command-Load",
+   "name": "Command Load",
+   "from": "Mission-Control-System",
+   "to": "Ground-Station",
+   "carries": "telecommands for one day of operations",
+   "protocol": "TCP",
+   "medium": null,
+   "encrypted": false,
+   "authenticated": true,
+   "notes": "Protocol and protection values come from the published model (its author's assumption); no public source confirms them.",
+   "src": [
+    "S1",
+    "S10"
+   ]
+  },
+  {
+   "id": "Uplink",
+   "name": "Uplink",
+   "from": "Ground-Station",
+   "to": "ROSAT-TTC",
+   "carries": "telecommands, software patches",
+   "protocol": "TC (S-band command link)",
+   "medium": "RF",
+   "encrypted": false,
+   "authenticated": false,
+   "notes": "Protocol and protection values come from the published model (its author's assumption); no public source confirms them. S-band and rate are documented.",
+   "src": [
+    "S1",
+    "S3"
+   ]
+  },
+  {
+   "id": "Downlink",
+   "name": "Downlink",
+   "from": "ROSAT-TTC",
+   "to": "Ground-Station",
+   "carries": "tape dump and housekeeping telemetry",
+   "protocol": "TM (S-band)",
+   "medium": "RF",
+   "encrypted": false,
+   "authenticated": false,
+   "notes": "Protocol and protection values come from the published model (its author's assumption); no public source confirms them. S-band and rates are documented.",
+   "src": [
+    "S1",
+    "S3"
+   ]
+  },
+  {
+   "id": "Telemetry-to-Science",
+   "name": "Telemetry to Science",
+   "from": "Mission-Control-System",
+   "to": "Science-Data-Center",
+   "carries": "telemetry and science data",
+   "protocol": "FTP",
+   "medium": null,
+   "encrypted": false,
+   "authenticated": true,
+   "notes": "Protocol and protection values come from the published model (its author's assumption); no public source confirms them. In practice US data reached Goddard on 8 mm tape via MPE.",
+   "src": [
+    "S1",
+    "S17"
+   ]
+  },
+  {
+   "id": "Onboard-Commands",
+   "name": "Onboard Commands",
+   "from": "ROSAT-TTC",
+   "to": "Attitude-Control-Computer",
+   "carries": "slew and attitude commands",
+   "protocol": "Spacecraft-Bus",
+   "medium": "bus (spacecraft)",
+   "encrypted": false,
+   "authenticated": false,
+   "notes": "Protocol and protection values come from the published model (its author's assumption); no public source confirms them. The handbook places the Command and Data Handling System between both.",
+   "src": [
+    "S1"
+   ]
+  },
+  {
+   "id": "Pointing-Control",
+   "name": "Pointing Control",
+   "from": "Attitude-Control-Computer",
+   "to": "X-ray-Telescope-Payload",
+   "carries": "pointing of the telescope",
+   "protocol": "Spacecraft-Bus",
+   "medium": "bus (spacecraft)",
+   "encrypted": false,
+   "authenticated": false,
+   "notes": "Protocol and protection values come from the published model (its author's assumption); no public source confirms them.",
+   "src": [
+    "S1"
+   ]
+  },
+  {
+   "id": "Internet-Party-to-Archive",
+   "name": "Internet Party to Archive",
+   "from": "Remote-Internet-Party",
+   "to": "HEASARC-Archive-Host",
+   "carries": "file requests, catalogue queries",
+   "protocol": "FTP, HTTP",
+   "medium": "internet",
+   "encrypted": null,
+   "authenticated": false,
+   "notes": "Anonymous FTP with e-mail address as password.",
+   "src": [
+    "S20",
+    "S21"
+   ]
+  },
+  {
+   "id": "Internet-Party-to-MIPS",
+   "name": "Internet Party to MIPS",
+   "from": "Remote-Internet-Party",
+   "to": "MIPS-Host",
+   "carries": "anonymous FTP and on-line session",
+   "protocol": "FTP",
+   "medium": "internet",
+   "encrypted": null,
+   "authenticated": null,
+   "notes": "FTP is anonymous; the login of the on-line session is not documented.",
+   "src": [
+    "S20",
+    "S25"
+   ]
+  },
+  {
+   "id": "Observer-to-MIPS",
+   "name": "Observer to MIPS",
+   "from": "Guest-Observer",
+   "to": "MIPS-Host",
+   "carries": "proposal forms, planning queries, RPS download",
+   "protocol": "FTP (download)",
+   "medium": "internet",
+   "encrypted": null,
+   "authenticated": null,
+   "notes": "The submission protocol is not documented.",
+   "src": [
+    "S22",
+    "S25"
+   ]
+  },
+  {
+   "id": "Archive-to-Observer",
+   "name": "Archive to Observer",
+   "from": "HEASARC-Archive-Host",
+   "to": "Guest-Observer",
+   "carries": "archive data, timelines, software",
+   "protocol": "FTP, HTTP",
+   "medium": "internet",
+   "encrypted": null,
+   "authenticated": false,
+   "notes": "",
+   "src": [
+    "S20",
+    "S21"
+   ]
+  },
+  {
+   "id": "MIPS-to-Science-Center",
+   "name": "MIPS to Science Center",
+   "from": "MIPS-Host",
+   "to": "Science-Data-Center",
+   "carries": "electronic proposals and mission information",
+   "protocol": null,
+   "medium": null,
+   "encrypted": null,
+   "authenticated": null,
+   "notes": "Both belong to the US data centre services; the link itself is inferred from these functions, not described.",
+   "src": [
+    "S20",
+    "S22"
+   ]
+  },
+  {
+   "id": "Science-Center-to-Archive",
+   "name": "Science Center to Archive",
+   "from": "Science-Data-Center",
+   "to": "HEASARC-Archive-Host",
+   "carries": "processed data for the public archive",
+   "protocol": null,
+   "medium": null,
+   "encrypted": null,
+   "authenticated": null,
+   "notes": "Data move to the HEASARC archive after the proprietary period; transport not documented.",
+   "src": [
+    "S26"
+   ]
+  },
+  {
+   "id": "Data-to-Observer",
+   "name": "Data to Observer",
+   "from": "Science-Data-Center",
+   "to": "Guest-Observer",
+   "carries": "processed data products",
+   "protocol": null,
+   "medium": "tape by mail",
+   "encrypted": null,
+   "authenticated": null,
+   "notes": "Data packages are shipped with an e-mail notice.",
+   "src": [
+    "S19",
+    "S26"
+   ]
+  },
+  {
+   "id": "Requests-MPE-to-GSOC",
+   "name": "Requests MPE to GSOC",
+   "from": "MPE-Science-Data-Center",
+   "to": "Mission-Control-System",
+   "carries": "ROSAT Observation Requests from approved proposals",
+   "protocol": null,
+   "medium": null,
+   "encrypted": null,
+   "authenticated": null,
+   "notes": "",
+   "src": [
+    "S12"
+   ]
+  },
+  {
+   "id": "Data-GSOC-to-MPE",
+   "name": "Data GSOC to MPE",
+   "from": "Mission-Control-System",
+   "to": "MPE-Science-Data-Center",
+   "carries": "science, attitude and housekeeping data",
+   "protocol": null,
+   "medium": null,
+   "encrypted": null,
+   "authenticated": null,
+   "notes": "",
+   "src": [
+    "S17"
+   ]
+  },
+  {
+   "id": "US-Data-to-Goddard",
+   "name": "US Data to Goddard",
+   "from": "MPE-Science-Data-Center",
+   "to": "Science-Data-Center",
+   "carries": "US observation data",
+   "protocol": null,
+   "medium": "8 mm tape",
+   "encrypted": null,
+   "authenticated": null,
+   "notes": "",
+   "src": [
+    "S19"
+   ]
+  },
+  {
+   "id": "SASS-Releases",
+   "name": "SASS Releases",
+   "from": "MPE-Science-Data-Center",
+   "to": "Science-Data-Center",
+   "carries": "releases of the SASS processing software",
+   "protocol": null,
+   "medium": null,
+   "encrypted": null,
+   "authenticated": null,
+   "notes": "Transport not documented.",
+   "src": [
+    "S19"
+   ]
+  },
+  {
+   "id": "Aspect-Solution",
+   "name": "Aspect Solution",
+   "from": "Mission-Control-System",
+   "to": "Science-Data-Center",
+   "carries": "attitude (aspect) solutions",
+   "protocol": null,
+   "medium": null,
+   "encrypted": null,
+   "authenticated": null,
+   "notes": "",
+   "src": [
+    "S26"
+   ]
+  },
+  {
+   "id": "Patch-Test",
+   "name": "Patch Test",
+   "from": "Mission-Control-System",
+   "to": "GSOC-Simulator",
+   "carries": "on-board software patches under test",
+   "protocol": null,
+   "medium": null,
+   "encrypted": null,
+   "authenticated": null,
+   "notes": "",
+   "src": [
+    "S16",
+    "S29"
+   ]
+  },
+  {
+   "id": "Contingency-Commands",
+   "name": "Contingency Commands",
+   "from": "NASA-Contingency-Stations",
+   "to": "ROSAT-TTC",
+   "carries": "telecommands in extra contacts",
+   "protocol": null,
+   "medium": "RF",
+   "encrypted": null,
+   "authenticated": null,
+   "notes": "",
+   "src": [
+    "S15"
+   ]
+  },
+  {
+   "id": "Contingency-Telemetry",
+   "name": "Contingency Telemetry",
+   "from": "ROSAT-TTC",
+   "to": "NASA-Contingency-Stations",
+   "carries": "telemetry in extra contacts",
+   "protocol": null,
+   "medium": "RF",
+   "encrypted": null,
+   "authenticated": null,
+   "notes": "",
+   "src": [
+    "S15"
+   ]
+  },
+  {
+   "id": "Contingency-Coordination",
+   "name": "Contingency Coordination",
+   "from": "Mission-Control-System",
+   "to": "NASA-Contingency-Stations",
+   "carries": "contact requests and commands",
+   "protocol": null,
+   "medium": null,
+   "encrypted": null,
+   "authenticated": null,
+   "notes": "Interface not documented.",
+   "src": [
+    "S15"
+   ]
+  },
+  {
+   "id": "TTC-to-CDHS",
+   "name": "TTC to CDHS",
+   "from": "ROSAT-TTC",
+   "to": "Command-Data-Handling",
+   "carries": "received telecommands",
+   "protocol": null,
+   "medium": "bus (spacecraft)",
+   "encrypted": null,
+   "authenticated": null,
+   "notes": "",
+   "src": [
+    "S3"
+   ]
+  },
+  {
+   "id": "CDHS-to-TTC",
+   "name": "CDHS to TTC",
+   "from": "Command-Data-Handling",
+   "to": "ROSAT-TTC",
+   "carries": "tape dump, housekeeping telemetry",
+   "protocol": null,
+   "medium": "bus (spacecraft)",
+   "encrypted": null,
+   "authenticated": null,
+   "notes": "",
+   "src": [
+    "S3"
+   ]
+  },
+  {
+   "id": "CDHS-to-AMCS",
+   "name": "CDHS to AMCS",
+   "from": "Command-Data-Handling",
+   "to": "Attitude-Control-Computer",
+   "carries": "slew commands, software patches, parameters",
+   "protocol": null,
+   "medium": "bus (spacecraft)",
+   "encrypted": null,
+   "authenticated": null,
+   "notes": "",
+   "src": [
+    "S3",
+    "S34"
+   ]
+  },
+  {
+   "id": "AMCS-to-CDHS",
+   "name": "AMCS to CDHS",
+   "from": "Attitude-Control-Computer",
+   "to": "Command-Data-Handling",
+   "carries": "attitude data and AMCS telemetry",
+   "protocol": null,
+   "medium": "bus (spacecraft)",
+   "encrypted": null,
+   "authenticated": null,
+   "notes": "",
+   "src": [
+    "S10",
+    "S34"
+   ]
+  },
+  {
+   "id": "Sensors-to-AMCS",
+   "name": "Sensors to AMCS",
+   "from": "Attitude-Sensors-Actuators",
+   "to": "Attitude-Control-Computer",
+   "carries": "star positions, rates, sun angle, magnetic field",
+   "protocol": null,
+   "medium": "bus (spacecraft)",
+   "encrypted": null,
+   "authenticated": null,
+   "notes": "",
+   "src": [
+    "S4",
+    "S16"
+   ]
+  },
+  {
+   "id": "AMCS-to-Actuators",
+   "name": "AMCS to Actuators",
+   "from": "Attitude-Control-Computer",
+   "to": "Attitude-Sensors-Actuators",
+   "carries": "wheel torque and torquer commands",
+   "protocol": null,
+   "medium": "bus (spacecraft)",
+   "encrypted": null,
+   "authenticated": null,
+   "notes": "",
+   "src": [
+    "S4",
+    "S16"
+   ]
+  },
+  {
+   "id": "CDHS-to-XRT",
+   "name": "CDHS to XRT",
+   "from": "Command-Data-Handling",
+   "to": "X-ray-Telescope-Payload",
+   "carries": "detector, high voltage and filter commands",
+   "protocol": null,
+   "medium": "bus (spacecraft)",
+   "encrypted": null,
+   "authenticated": null,
+   "notes": "",
+   "src": [
+    "S3",
+    "S7"
+   ]
+  },
+  {
+   "id": "XRT-to-CDHS",
+   "name": "XRT to CDHS",
+   "from": "X-ray-Telescope-Payload",
+   "to": "Command-Data-Handling",
+   "carries": "event data, housekeeping, particle detector signal",
+   "protocol": null,
+   "medium": "bus (spacecraft)",
+   "encrypted": null,
+   "authenticated": null,
+   "notes": "",
+   "src": [
+    "S7",
+    "S10"
+   ]
+  },
+  {
+   "id": "CDHS-to-WFC",
+   "name": "CDHS to WFC",
+   "from": "Command-Data-Handling",
+   "to": "Wide-Field-Camera",
+   "carries": "instrument commands",
+   "protocol": null,
+   "medium": "bus (spacecraft)",
+   "encrypted": null,
+   "authenticated": null,
+   "notes": "",
+   "src": [
+    "S3"
+   ]
+  },
+  {
+   "id": "WFC-to-CDHS",
+   "name": "WFC to CDHS",
+   "from": "Wide-Field-Camera",
+   "to": "Command-Data-Handling",
+   "carries": "science and housekeeping data",
+   "protocol": null,
+   "medium": "bus (spacecraft)",
+   "encrypted": null,
+   "authenticated": null,
+   "notes": "",
+   "src": [
+    "S10"
+   ]
+  },
+  {
+   "id": "WFC-Star-Data",
+   "name": "WFC Star Data",
+   "from": "Wide-Field-Camera",
+   "to": "Attitude-Control-Computer",
+   "carries": "star positions of the WFC star tracker (from August 1998)",
+   "protocol": null,
+   "medium": "bus (spacecraft)",
+   "encrypted": null,
+   "authenticated": null,
+   "notes": "",
+   "src": [
+    "S30"
+   ]
+  },
+  {
+   "id": "Power-Supply",
+   "name": "Power Supply",
+   "from": "Power-Subsystem",
+   "to": "Command-Data-Handling",
+   "carries": "electrical power",
+   "protocol": null,
+   "medium": "power line",
+   "encrypted": null,
+   "authenticated": null,
+   "notes": "Supplies all units; drawn to one unit only.",
+   "src": [
+    "S2"
+   ]
+  },
+  {
+   "id": "RF-Party-to-Uplink",
+   "name": "RF Party to Uplink",
+   "from": "RF-Party",
+   "to": "ROSAT-TTC",
+   "carries": "radio signals in the uplink band",
+   "protocol": null,
+   "medium": "RF",
+   "encrypted": null,
+   "authenticated": null,
+   "notes": "Physical reachability of an open radio link.",
+   "src": [
+    "S3"
+   ]
+  },
+  {
+   "id": "Downlink-to-RF-Party",
+   "name": "Downlink to RF Party",
+   "from": "ROSAT-TTC",
+   "to": "RF-Party",
+   "carries": "downlink signal as received by any station in view",
+   "protocol": null,
+   "medium": "RF",
+   "encrypted": null,
+   "authenticated": null,
+   "notes": "Physical reachability of an open radio link.",
+   "src": [
+    "S3"
+   ]
+  }
+ ]
+}

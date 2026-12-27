@@ -1,0 +1,193 @@
+"""pytm model of the system description defcon28.json.
+
+Call tm.resolve() directly: tm.check() and tm.process() of pytm 1.4.0 overwrite the protocol,
+encryption and destination controls of every flow with the defaults of its sink and source.
+"""
+from pytm import (TM, Actor, Boundary, Classification, Data, Dataflow, Datastore, DatastoreType,
+                  ExternalEntity, Lifetime, Process, Server)
+
+TM.reset()
+tm = TM('Simulated spacecraft and ground system')
+tm.description = 'Simulated spacecraft and ground system. Elements, stores and flows as documented in the system description.'
+
+# Boundaries
+b_ground_system = Boundary('Ground-System', description='Ground system (COSMOS)')
+b_simulated_rf_link = Boundary('Simulated-RF-Link', description='UDP link that stands in for the space link')
+b_spacecraft_fsw = Boundary('Spacecraft-FSW', description='Simulated spacecraft: flight software (one cFS process)')
+b_spacecraft_hardware_sims = Boundary('Spacecraft-Hardware-Sims', description='Simulated spacecraft: hardware component simulators')
+b_simulation_infrastructure = Boundary('Simulation-Infrastructure', description='Simulation infrastructure')
+
+# Data
+d_commands_and_scripts = Data('commands and scripts', classification=Classification.SECRET)
+d_telemetry_values_limits_events = Data('telemetry values, limits, events', classification=Classification.RESTRICTED)
+d_command_requests = Data('command requests', classification=Classification.SECRET)
+d_telemetry_event_log = Data('telemetry, event log', classification=Classification.RESTRICTED)
+d_ccsds_telecommand_packets = Data('CCSDS telecommand packets', classification=Classification.SECRET)
+d_ccsds_telemetry_packets = Data('CCSDS telemetry packets', classification=Classification.RESTRICTED)
+d_telecommand_frames = Data('telecommand frames', classification=Classification.SECRET)
+d_telemetry_frames = Data('telemetry frames', classification=Classification.RESTRICTED)
+d_packets_on_the_uplink_channel = Data('packets on the uplink channel', classification=Classification.PUBLIC)
+d_telemetry_as_received_by_any_station_in_view = Data('telemetry as received by any station in view', classification=Classification.RESTRICTED)
+d_radio_configuration_and_housekeeping_requests = Data('radio configuration and housekeeping requests', classification=Classification.SECRET)
+d_radio_housekeeping_with_command_counter = Data('radio housekeeping with command counter', classification=Classification.RESTRICTED)
+d_telecommands = Data('telecommands', classification=Classification.SECRET)
+d_telemetry_packets_and_output_commands = Data('telemetry packets and output commands', classification=Classification.SECRET)
+d_component_commands_scheduler_requests = Data('component commands, scheduler requests', classification=Classification.SECRET)
+d_component_telemetry_counters_events = Data('component telemetry, counters, events', classification=Classification.RESTRICTED)
+d_telemetry_to_watch_commands = Data('telemetry to watch, commands', classification=Classification.SECRET)
+d_stored_and_scheduled_commands = Data('stored and scheduled commands', classification=Classification.SECRET)
+d_packets_to_store_file_commands = Data('packets to store, file commands', classification=Classification.SECRET)
+d_file_transfer_data_listings = Data('file transfer data, listings', classification=Classification.RESTRICTED)
+d_sensor_data_and_mode_commands = Data('sensor data and mode commands', classification=Classification.SECRET)
+d_actuator_commands_attitude_telemetry = Data('actuator commands, attitude telemetry', classification=Classification.SECRET)
+d_device_commands = Data('device commands', classification=Classification.SECRET)
+d_device_data = Data('device data', classification=Classification.RESTRICTED)
+d_switch_and_telemetry_requests = Data('switch and telemetry requests', classification=Classification.SECRET)
+d_power_telemetry = Data('power telemetry', classification=Classification.RESTRICTED)
+d_position_and_time_messages = Data('position and time messages', classification=Classification.RESTRICTED)
+d_sensor_requests_actuator_commands = Data('sensor requests, actuator commands', classification=Classification.SECRET)
+d_sensor_data = Data('sensor data', classification=Classification.RESTRICTED)
+d_camera_commands = Data('camera commands', classification=Classification.SECRET)
+d_image_data = Data('image data', classification=Classification.RESTRICTED)
+d_simulation_time_ticks = Data('simulation time ticks', classification=Classification.RESTRICTED)
+d_position_and_time = Data('position and time', classification=Classification.RESTRICTED)
+d_attitude_rates_sun_vector_magnetic_field = Data('attitude, rates, sun vector, magnetic field', classification=Classification.RESTRICTED)
+d_wheel_torquer_and_thruster_commands = Data('wheel, torquer and thruster commands', classification=Classification.SECRET)
+d_sun_and_orbit_data = Data('sun and orbit data', classification=Classification.RESTRICTED)
+d_simulation_truth_data_for_display = Data('simulation truth data for display', classification=Classification.RESTRICTED)
+d_sent_commands_received_telemetry_events = Data('sent commands, received telemetry, events', classification=Classification.RESTRICTED, isStored=True)
+d_packet_definitions_for_each_target = Data('packet definitions for each target', classification=Classification.RESTRICTED, isStored=True)
+d_ruby_operations_scripts = Data('Ruby operations scripts', classification=Classification.SECRET, isStored=True)
+d_packets_selected_for_downlink = Data('packets selected for downlink', classification=Classification.RESTRICTED, isStored=True)
+d_application_configuration_tables = Data('application configuration tables', classification=Classification.RESTRICTED, isStored=True)
+d_executive_and_event_logs = Data('executive and event logs', classification=Classification.RESTRICTED, isStored=True)
+d_relative_time_command_sequences = Data('relative time command sequences', classification=Classification.SECRET, isStored=True)
+d_watch_points_and_action_points = Data('watch points and action points', classification=Classification.RESTRICTED, isStored=True)
+d_stored_telemetry_and_other_files = Data('stored telemetry and other files', classification=Classification.RESTRICTED, isStored=True)
+d_file_and_filter_tables = Data('file and filter tables', classification=Classification.RESTRICTED, isStored=True)
+d_state_of_the_8_switches = Data('state of the 8 switches', classification=Classification.RESTRICTED, isStored=True)
+d_spacecraft_and_orbit_configuration = Data('spacecraft and orbit configuration', classification=Classification.RESTRICTED, isStored=True)
+
+# External parties
+a_operator = Actor('Operator', inBoundary=b_ground_system, description='Person who commands the simulated spacecraft and watches telemetry. Functions: sends commands; runs scripts; monitors telemetry', isAdmin=True)
+a_rf_party = Actor('RF-Party', inBoundary=b_simulated_rf_link, description='Any party that can exchange signals with the spacecraft or ground radio over the simulated space link. Functions: can reach the UDP ports that stand in for the radio link')
+
+# System elements and their stores
+e_cosmos_server = Server('COSMOS-Server', inBoundary=b_ground_system, OS='Ubuntu Linux (NOS3 virtual machine)', description='Hub of the ground software that sends commands and receives telemetry. Functions: builds CCSDS command packets from the command definitions; sends commands to a target interface; receives and decodes telemetry packets; checks telemetry limits; logs commands, telemetry and events; keeps byte counts per interface. Software: Ball Aerospace COSMOS 4 (default); OpenC3 COSMOS 5 or YAMCS selectable')
+s_command_telemetry_logs = Datastore('Command-Telemetry-Logs', inBoundary=b_ground_system, storesLogData=True, description='Data store of COSMOS-Server. Holds: sent commands, received telemetry, events')
+s_command_telemetry_definitions = Datastore('Command-Telemetry-Definitions', inBoundary=b_ground_system, type=DatastoreType.FILE_SYSTEM, isSQL=False, description='Data store of COSMOS-Server. Holds: packet definitions for each target. Medium: text files')
+e_cosmos_operator_tools = Server('COSMOS-Operator-Tools', inBoundary=b_ground_system, OS='Ubuntu Linux (NOS3 virtual machine)', description='Client tools through which the operator works with the server. Functions: Command Sender for single commands; Script Runner for Ruby procedures; Test Runner for automated tests; Packet Viewer, Data Viewer and Telemetry Grapher for telemetry. Software: COSMOS client tools')
+s_procedures = Datastore('Procedures', inBoundary=b_ground_system, type=DatastoreType.FILE_SYSTEM, isSQL=False, storesSensitiveData=True, description='Data store of COSMOS-Operator-Tools. Holds: Ruby operations scripts. Medium: text files')
+e_cryptolib_ground = Server('CryptoLib-Ground', inBoundary=b_ground_system, description='Optional ground part of space data link security between COSMOS and the radio. Functions: wraps commands and unwraps telemetry with CCSDS SDLS when enabled; passes data in clear mode by default. Software: CryptoLib (CCSDS SDLS-EP). Documented controls: encryption_enabled_by_default=False; authentication_enabled_by_default=False')
+e_radio_sim = Process('Radio-Sim', inBoundary=b_spacecraft_hardware_sims, description='Simulated spacecraft radio that relays packets between ground and flight software. Functions: relays ground commands to flight software; relays telemetry to ground; accepts radio configuration and housekeeping requests; relays proximity link data; counts received device commands. Software: generic_radio_sim')
+e_command_ingest = Process('Command-Ingest', inBoundary=b_spacecraft_fsw, description='Flight application that receives telecommands from the ground link. Functions: listens on a UDP port; decodes incoming CCSDS command packets; forwards decoded packets to the software bus; counts ingested packets and ingest errors; reports command counters in housekeeping. Software: ci; ci_lab. Documented controls: sender_authentication=False')
+e_telemetry_output = Process('Telemetry-Output', inBoundary=b_spacecraft_fsw, description='Flight application that sends telemetry to the ground. Functions: subscribes to telemetry packets listed in a table; sends the packets over UDP; starts or stops output by command, which also gives the destination address. Software: to; to_lab')
+s_telemetry_filter_table = Datastore('Telemetry-Filter-Table', inBoundary=b_spacecraft_fsw, type=DatastoreType.FILE_SYSTEM, isSQL=False, description='Data store of Telemetry-Output. Holds: packets selected for downlink. Medium: cFS table')
+e_cfe_core = Process('cFE-Core', inBoundary=b_spacecraft_fsw, OS='Linux through the OS Abstraction Layer (OSAL)', description='Run-time environment of the flight software. Functions: software bus: publishes and subscribes CCSDS messages between applications; executive services: start, restart, reload and stop applications, processor reset; event services: event messages with filters; table services: load, validate, update and dump tables; time services: spacecraft time; file services: file headers. Software: cFE; OSAL; PSP (Linux, modified for NOS Engine time)')
+s_tables = Datastore('Tables', inBoundary=b_spacecraft_fsw, type=DatastoreType.FILE_SYSTEM, isSQL=False, description='Data store of cFE-Core. Holds: application configuration tables. Medium: files and memory')
+s_system_log = Datastore('System-Log', inBoundary=b_spacecraft_fsw, type=DatastoreType.FILE_SYSTEM, isSQL=False, storesLogData=True, description='Data store of cFE-Core. Holds: executive and event logs. Medium: memory')
+e_autonomy_apps = Process('Autonomy-Apps', inBoundary=b_spacecraft_fsw, description='Table-driven applications for timed and automatic actions. Functions: scheduler: sends periodic messages; stored commands: runs relative time sequences started by a ground command or by the limit checker; limit checker: watches telemetry limits and starts actions; housekeeping: combines housekeeping packets. Software: sch; sc; lc; hk')
+s_stored_command_tables = Datastore('Stored-Command-Tables', inBoundary=b_spacecraft_fsw, type=DatastoreType.FILE_SYSTEM, isSQL=False, storesSensitiveData=True, description='Data store of Autonomy-Apps. Holds: relative time command sequences. Medium: cFS table')
+s_limit_tables = Datastore('Limit-Tables', inBoundary=b_spacecraft_fsw, type=DatastoreType.FILE_SYSTEM, isSQL=False, description='Data store of Autonomy-Apps. Holds: watch points and action points. Medium: cFS table')
+e_data_file_apps = Process('Data-File-Apps', inBoundary=b_spacecraft_fsw, description='Store telemetry on board and manage and transfer files. Functions: data storage: writes selected packets to files; file manager: copies, moves, deletes and lists files; CFDP: transfers files between ground and spacecraft. Software: ds; fm; cf')
+s_onboard_files = Datastore('Onboard-Files', inBoundary=b_spacecraft_fsw, type=DatastoreType.FILE_SYSTEM, isSQL=False, description='Data store of Data-File-Apps. Holds: stored telemetry and other files. Medium: file system')
+s_storage_filter_tables = Datastore('Storage-Filter-Tables', inBoundary=b_spacecraft_fsw, type=DatastoreType.FILE_SYSTEM, isSQL=False, description='Data store of Data-File-Apps. Holds: file and filter tables. Medium: cFS table')
+e_component_apps = Process('Component-Apps', inBoundary=b_spacecraft_fsw, description='One application per hardware component that commands it and publishes its data. Functions: sends device commands on ground or application request; reads device data and publishes telemetry; accepts no-op and reset-counters commands; reports command and error counters. Software: applications for EPS, GPS, IMU, magnetometer, sun sensors, star tracker, reaction wheels, torquers, thruster, camera, radio; HWLIB hardware library')
+e_adcs_app = Process('ADCS-App', inBoundary=b_spacecraft_fsw, description='Integrated algorithm that controls the attitude. Functions: attitude determination; attitude control. Software: generic_adcs')
+e_eps_sim = Process('EPS-Sim', inBoundary=b_spacecraft_hardware_sims, description='Simulated power unit. Functions: switches 8 power outlets on and off; reports battery, rail, solar array and switch data at 1 Hz; power-cycles the spacecraft on a reset command. Software: generic_eps_sim')
+s_switch_states = Datastore('Switch-States', inBoundary=b_spacecraft_hardware_sims, type=DatastoreType.FILE_SYSTEM, isSQL=False, description='Data store of EPS-Sim. Holds: state of the 8 switches. Medium: memory')
+e_gps_sim = Process('GPS-Sim', inBoundary=b_spacecraft_hardware_sims, description='Simulated NovAtel OEM615 receiver. Functions: outputs position and time data derived from the dynamics simulator. Software: OEM615 simulator')
+e_adcs_hardware_sims = Process('ADCS-Hardware-Sims', inBoundary=b_spacecraft_hardware_sims, description='Simulated attitude hardware. Functions: sensors: IMU, magnetometer, coarse and fine sun sensors, star tracker; actuators: three reaction wheels, magnetic torquers, thruster. Software: generic IMU, MAG, CSS, FSS, star tracker, reaction wheel, torquer and thruster simulators')
+e_camera_sim = Process('Camera-Sim', inBoundary=b_spacecraft_hardware_sims, description='Simulated Arducam OV5640 payload camera. Functions: takes and returns images on command. Software: camsim')
+e_nos_engine = Server('NOS-Engine', inBoundary=b_simulation_infrastructure, OS='Ubuntu Linux (NOS3 virtual machine or Docker container)', description='Message middleware that emulates the hardware buses and distributes time. Functions: emulates UART, I2C, SPI, CAN and discrete I/O buses; connects flight software and simulators as bus nodes; distributes simulation time; offers a command bus for out-of-band control of simulators; supports data manipulation and fault injection for tests. Software: NOS Engine; time driver; SimTerminal (console and UDP port 5556)')
+e_dynamics_42 = Server('Dynamics-42', inBoundary=b_simulation_infrastructure, description='Computes orbit, attitude and environment of the spacecraft. Functions: propagates orbit and attitude; computes sun vector and magnetic field; takes actuator commands and returns sensor truth data. Software: 42')
+s_simulation_configuration = Datastore('Simulation-Configuration', inBoundary=b_simulation_infrastructure, type=DatastoreType.FILE_SYSTEM, isSQL=False, description='Data store of Dynamics-42. Holds: spacecraft and orbit configuration. Medium: files')
+
+# Dataflows
+f_operator_input = Dataflow(a_operator, e_cosmos_operator_tools, 'Operator-Input', protocol='', data=d_commands_and_scripts, description='Operator Input. Carries: commands and scripts. Medium: local user interface')
+f_telemetry_display = Dataflow(e_cosmos_operator_tools, a_operator, 'Telemetry-Display', protocol='', data=d_telemetry_values_limits_events, description='Telemetry Display. Carries: telemetry values, limits, events. Medium: local user interface')
+f_tools_to_server = Dataflow(e_cosmos_operator_tools, e_cosmos_server, 'Tools-to-Server', protocol='', data=d_command_requests, description='Tools to Server. Carries: command requests')
+f_server_to_tools = Dataflow(e_cosmos_server, e_cosmos_operator_tools, 'Server-to-Tools', protocol='', data=d_telemetry_event_log, description='Server to Tools. Carries: telemetry, event log')
+f_debug_command_link = Dataflow(e_cosmos_server, e_command_ingest, 'Debug-Command-Link', protocol='CCSDS over UDP', data=d_ccsds_telecommand_packets, description='Debug Command Link. Carries: CCSDS telecommand packets. Medium: LAN (virtual), direct connection')
+f_debug_command_link.controls.isEncrypted = False
+f_debug_command_link.controls.authenticatesSource = False
+f_debug_command_link.controls.implementsAuthenticationScheme = False
+f_debug_telemetry_link = Dataflow(e_telemetry_output, e_cosmos_server, 'Debug-Telemetry-Link', protocol='CCSDS over UDP', data=d_ccsds_telemetry_packets, description='Debug Telemetry Link. Carries: CCSDS telemetry packets. Medium: LAN (virtual), direct connection')
+f_debug_telemetry_link.controls.isEncrypted = False
+f_radio_uplink = Dataflow(e_cosmos_server, e_radio_sim, 'Radio-Uplink', protocol='CCSDS over UDP (port 6010)', data=d_ccsds_telecommand_packets, dstPort=6010, description='Radio Uplink. Carries: CCSDS telecommand packets. Medium: RF, simulated by UDP')
+f_radio_uplink.controls.isEncrypted = False
+f_radio_uplink.controls.authenticatesSource = False
+f_radio_uplink.controls.implementsAuthenticationScheme = False
+f_radio_downlink = Dataflow(e_radio_sim, e_cosmos_server, 'Radio-Downlink', protocol='CCSDS over UDP (port 6011)', data=d_ccsds_telemetry_packets, dstPort=6011, description='Radio Downlink. Carries: CCSDS telemetry packets. Medium: RF, simulated by UDP')
+f_radio_downlink.controls.isEncrypted = False
+f_server_to_cryptolib = Dataflow(e_cosmos_server, e_cryptolib_ground, 'Server-to-CryptoLib', protocol='', data=d_ccsds_telecommand_packets, description='Server to CryptoLib. Carries: CCSDS telecommand packets')
+f_cryptolib_to_server = Dataflow(e_cryptolib_ground, e_cosmos_server, 'CryptoLib-to-Server', protocol='', data=d_ccsds_telemetry_packets, description='CryptoLib to Server. Carries: CCSDS telemetry packets')
+f_cryptolib_to_radio = Dataflow(e_cryptolib_ground, e_radio_sim, 'CryptoLib-to-Radio', protocol='UDP (port 8010)', data=d_telecommand_frames, dstPort=8010, description='CryptoLib to Radio. Carries: telecommand frames. Medium: RF, simulated by UDP')
+f_radio_to_cryptolib = Dataflow(e_radio_sim, e_cryptolib_ground, 'Radio-to-CryptoLib', protocol='UDP (port 8011)', data=d_telemetry_frames, dstPort=8011, description='Radio to CryptoLib. Carries: telemetry frames. Medium: RF, simulated by UDP')
+f_rf_party_to_radio = Dataflow(a_rf_party, e_radio_sim, 'RF-Party-to-Radio', protocol='UDP (stands in for RF)', data=d_packets_on_the_uplink_channel, description='RF Party to Radio. Carries: packets on the uplink channel. Medium: RF, simulated by UDP')
+f_downlink_to_rf_party = Dataflow(e_radio_sim, a_rf_party, 'Downlink-to-RF-Party', protocol='UDP (stands in for RF)', data=d_telemetry_as_received_by_any_station_in_view, description='Downlink to RF Party. Carries: telemetry as received by any station in view. Medium: RF, simulated by UDP')
+f_radio_to_ci = Dataflow(e_radio_sim, e_command_ingest, 'Radio-to-CI', protocol='UDP (port 5010)', data=d_ccsds_telecommand_packets, dstPort=5010, description='Radio to CI. Carries: CCSDS telecommand packets. Medium: LAN (virtual)')
+f_radio_to_ci.controls.isEncrypted = False
+f_radio_to_ci.controls.authenticatesSource = False
+f_radio_to_ci.controls.implementsAuthenticationScheme = False
+f_to_to_radio = Dataflow(e_telemetry_output, e_radio_sim, 'TO-to-Radio', protocol='UDP (port 5011)', data=d_ccsds_telemetry_packets, dstPort=5011, description='TO to Radio. Carries: CCSDS telemetry packets. Medium: LAN (virtual)')
+f_to_to_radio.controls.isEncrypted = False
+f_component_apps_to_radio = Dataflow(e_component_apps, e_radio_sim, 'Component-Apps-to-Radio', protocol='UDP (port 5014)', data=d_radio_configuration_and_housekeeping_requests, dstPort=5014, description='Component Apps to Radio. Carries: radio configuration and housekeeping requests. Medium: LAN (virtual)')
+f_radio_to_component_apps = Dataflow(e_radio_sim, e_component_apps, 'Radio-to-Component-Apps', protocol='UDP (port 5015)', data=d_radio_housekeeping_with_command_counter, dstPort=5015, description='Radio to Component Apps. Carries: radio housekeeping with command counter. Medium: LAN (virtual)')
+f_ci_to_bus = Dataflow(e_command_ingest, e_cfe_core, 'CI-to-Bus', protocol='CCSDS message', data=d_telecommands, description='CI to Bus. Carries: telecommands. Medium: cFE Software Bus')
+f_ci_to_bus.controls.isEncrypted = False
+f_ci_to_bus.controls.authenticatesSource = False
+f_ci_to_bus.controls.implementsAuthenticationScheme = False
+f_bus_to_to = Dataflow(e_cfe_core, e_telemetry_output, 'Bus-to-TO', protocol='CCSDS message', data=d_telemetry_packets_and_output_commands, description='Bus to TO. Carries: telemetry packets and output commands. Medium: cFE Software Bus')
+f_bus_to_component_apps = Dataflow(e_cfe_core, e_component_apps, 'Bus-to-Component-Apps', protocol='CCSDS message', data=d_component_commands_scheduler_requests, description='Bus to Component Apps. Carries: component commands, scheduler requests. Medium: cFE Software Bus')
+f_component_apps_to_bus = Dataflow(e_component_apps, e_cfe_core, 'Component-Apps-to-Bus', protocol='CCSDS message', data=d_component_telemetry_counters_events, description='Component Apps to Bus. Carries: component telemetry, counters, events. Medium: cFE Software Bus')
+f_bus_to_autonomy = Dataflow(e_cfe_core, e_autonomy_apps, 'Bus-to-Autonomy', protocol='CCSDS message', data=d_telemetry_to_watch_commands, description='Bus to Autonomy. Carries: telemetry to watch, commands. Medium: cFE Software Bus')
+f_autonomy_to_bus = Dataflow(e_autonomy_apps, e_cfe_core, 'Autonomy-to-Bus', protocol='CCSDS message', data=d_stored_and_scheduled_commands, description='Autonomy to Bus. Carries: stored and scheduled commands. Medium: cFE Software Bus')
+f_bus_to_data_apps = Dataflow(e_cfe_core, e_data_file_apps, 'Bus-to-Data-Apps', protocol='CCSDS message', data=d_packets_to_store_file_commands, description='Bus to Data Apps. Carries: packets to store, file commands. Medium: cFE Software Bus')
+f_data_apps_to_bus = Dataflow(e_data_file_apps, e_cfe_core, 'Data-Apps-to-Bus', protocol='CCSDS message, CFDP', data=d_file_transfer_data_listings, description='Data Apps to Bus. Carries: file transfer data, listings. Medium: cFE Software Bus')
+f_bus_to_adcs = Dataflow(e_cfe_core, e_adcs_app, 'Bus-to-ADCS', protocol='CCSDS message', data=d_sensor_data_and_mode_commands, description='Bus to ADCS. Carries: sensor data and mode commands. Medium: cFE Software Bus')
+f_adcs_to_bus = Dataflow(e_adcs_app, e_cfe_core, 'ADCS-to-Bus', protocol='CCSDS message', data=d_actuator_commands_attitude_telemetry, description='ADCS to Bus. Carries: actuator commands, attitude telemetry. Medium: cFE Software Bus')
+f_apps_to_nos_engine = Dataflow(e_component_apps, e_nos_engine, 'Apps-to-NOS-Engine', protocol='NOS Engine over TCP', data=d_device_commands, description='Apps to NOS Engine. Carries: device commands. Medium: bus (emulated UART, I2C, SPI, CAN)')
+f_nos_engine_to_apps = Dataflow(e_nos_engine, e_component_apps, 'NOS-Engine-to-Apps', protocol='NOS Engine over TCP', data=d_device_data, description='NOS Engine to Apps. Carries: device data. Medium: bus (emulated UART, I2C, SPI, CAN)')
+f_nos_engine_to_eps = Dataflow(e_nos_engine, e_eps_sim, 'NOS-Engine-to-EPS', protocol='I2C (address 0x2B)', data=d_switch_and_telemetry_requests, description='NOS Engine to EPS. Carries: switch and telemetry requests. Medium: bus (emulated I2C)')
+f_eps_to_nos_engine = Dataflow(e_eps_sim, e_nos_engine, 'EPS-to-NOS-Engine', protocol='I2C (address 0x2B)', data=d_power_telemetry, description='EPS to NOS Engine. Carries: power telemetry. Medium: bus (emulated I2C)')
+f_gps_to_nos_engine = Dataflow(e_gps_sim, e_nos_engine, 'GPS-to-NOS-Engine', protocol='UART', data=d_position_and_time_messages, description='GPS to NOS Engine. Carries: position and time messages. Medium: bus (emulated UART)')
+f_nos_engine_to_adcs_hardware = Dataflow(e_nos_engine, e_adcs_hardware_sims, 'NOS-Engine-to-ADCS-Hardware', protocol='UART, I2C, SPI, CAN', data=d_sensor_requests_actuator_commands, description='NOS Engine to ADCS Hardware. Carries: sensor requests, actuator commands. Medium: bus (emulated)')
+f_adcs_hardware_to_nos_engine = Dataflow(e_adcs_hardware_sims, e_nos_engine, 'ADCS-Hardware-to-NOS-Engine', protocol='UART, I2C, SPI, CAN', data=d_sensor_data, description='ADCS Hardware to NOS Engine. Carries: sensor data. Medium: bus (emulated)')
+f_nos_engine_to_camera = Dataflow(e_nos_engine, e_camera_sim, 'NOS-Engine-to-Camera', protocol='I2C, SPI', data=d_camera_commands, description='NOS Engine to Camera. Carries: camera commands. Medium: bus (emulated)')
+f_camera_to_nos_engine = Dataflow(e_camera_sim, e_nos_engine, 'Camera-to-NOS-Engine', protocol='I2C, SPI', data=d_image_data, description='Camera to NOS Engine. Carries: image data. Medium: bus (emulated)')
+f_time_ticks = Dataflow(e_nos_engine, e_cfe_core, 'Time-Ticks', protocol='NOS Engine over TCP (port 12000)', data=d_simulation_time_ticks, dstPort=12000, description='Time Ticks. Carries: simulation time ticks. Medium: LAN (virtual)')
+f_truth_to_gps = Dataflow(e_dynamics_42, e_gps_sim, 'Truth-to-GPS', protocol='socket, port 4245', data=d_position_and_time, dstPort=4245, description='Truth to GPS. Carries: position and time. Medium: LAN (virtual)')
+f_truth_to_adcs_hardware = Dataflow(e_dynamics_42, e_adcs_hardware_sims, 'Truth-to-ADCS-Hardware', protocol='socket, ports 4227 to 4284', data=d_attitude_rates_sun_vector_magnetic_field, description='Truth to ADCS Hardware. Carries: attitude, rates, sun vector, magnetic field. Medium: LAN (virtual)')
+f_actuation_to_42 = Dataflow(e_adcs_hardware_sims, e_dynamics_42, 'Actuation-to-42', protocol='socket, ports 4278 to 4280', data=d_wheel_torquer_and_thruster_commands, description='Actuation to 42. Carries: wheel, torquer and thruster commands. Medium: LAN (virtual)')
+f_truth_to_eps = Dataflow(e_dynamics_42, e_eps_sim, 'Truth-to-EPS', protocol='socket, port 4283', data=d_sun_and_orbit_data, dstPort=4283, description='Truth to EPS. Carries: sun and orbit data. Medium: LAN (virtual)')
+f_truth_to_cosmos = Dataflow(e_dynamics_42, e_cosmos_server, 'Truth-to-COSMOS', protocol='socket, port 5111', data=d_simulation_truth_data_for_display, dstPort=5111, description='Truth to COSMOS. Carries: simulation truth data for display. Medium: LAN (virtual)')
+f_command_telemetry_logs_write = Dataflow(e_cosmos_server, s_command_telemetry_logs, 'Command-Telemetry-Logs.write', protocol='', data=d_sent_commands_received_telemetry_events, description='COSMOS-Server writes its own store Command-Telemetry-Logs')
+f_command_telemetry_logs_read = Dataflow(s_command_telemetry_logs, e_cosmos_server, 'Command-Telemetry-Logs.read', protocol='', data=d_sent_commands_received_telemetry_events, description='COSMOS-Server reads its own store Command-Telemetry-Logs')
+f_command_telemetry_definitions_write = Dataflow(e_cosmos_server, s_command_telemetry_definitions, 'Command-Telemetry-Definitions.write', protocol='', data=d_packet_definitions_for_each_target, description='COSMOS-Server writes its own store Command-Telemetry-Definitions')
+f_command_telemetry_definitions_read = Dataflow(s_command_telemetry_definitions, e_cosmos_server, 'Command-Telemetry-Definitions.read', protocol='', data=d_packet_definitions_for_each_target, description='COSMOS-Server reads its own store Command-Telemetry-Definitions')
+f_procedures_write = Dataflow(e_cosmos_operator_tools, s_procedures, 'Procedures.write', protocol='', data=d_ruby_operations_scripts, description='COSMOS-Operator-Tools writes its own store Procedures')
+f_procedures_read = Dataflow(s_procedures, e_cosmos_operator_tools, 'Procedures.read', protocol='', data=d_ruby_operations_scripts, description='COSMOS-Operator-Tools reads its own store Procedures')
+f_telemetry_filter_table_write = Dataflow(e_telemetry_output, s_telemetry_filter_table, 'Telemetry-Filter-Table.write', protocol='', data=d_packets_selected_for_downlink, description='Telemetry-Output writes its own store Telemetry-Filter-Table')
+f_telemetry_filter_table_read = Dataflow(s_telemetry_filter_table, e_telemetry_output, 'Telemetry-Filter-Table.read', protocol='', data=d_packets_selected_for_downlink, description='Telemetry-Output reads its own store Telemetry-Filter-Table')
+f_tables_write = Dataflow(e_cfe_core, s_tables, 'Tables.write', protocol='', data=d_application_configuration_tables, description='cFE-Core writes its own store Tables')
+f_tables_read = Dataflow(s_tables, e_cfe_core, 'Tables.read', protocol='', data=d_application_configuration_tables, description='cFE-Core reads its own store Tables')
+f_system_log_write = Dataflow(e_cfe_core, s_system_log, 'System-Log.write', protocol='', data=d_executive_and_event_logs, description='cFE-Core writes its own store System-Log')
+f_system_log_read = Dataflow(s_system_log, e_cfe_core, 'System-Log.read', protocol='', data=d_executive_and_event_logs, description='cFE-Core reads its own store System-Log')
+f_stored_command_tables_write = Dataflow(e_autonomy_apps, s_stored_command_tables, 'Stored-Command-Tables.write', protocol='', data=d_relative_time_command_sequences, description='Autonomy-Apps writes its own store Stored-Command-Tables')
+f_stored_command_tables_read = Dataflow(s_stored_command_tables, e_autonomy_apps, 'Stored-Command-Tables.read', protocol='', data=d_relative_time_command_sequences, description='Autonomy-Apps reads its own store Stored-Command-Tables')
+f_limit_tables_write = Dataflow(e_autonomy_apps, s_limit_tables, 'Limit-Tables.write', protocol='', data=d_watch_points_and_action_points, description='Autonomy-Apps writes its own store Limit-Tables')
+f_limit_tables_read = Dataflow(s_limit_tables, e_autonomy_apps, 'Limit-Tables.read', protocol='', data=d_watch_points_and_action_points, description='Autonomy-Apps reads its own store Limit-Tables')
+f_onboard_files_write = Dataflow(e_data_file_apps, s_onboard_files, 'Onboard-Files.write', protocol='', data=d_stored_telemetry_and_other_files, description='Data-File-Apps writes its own store Onboard-Files')
+f_onboard_files_read = Dataflow(s_onboard_files, e_data_file_apps, 'Onboard-Files.read', protocol='', data=d_stored_telemetry_and_other_files, description='Data-File-Apps reads its own store Onboard-Files')
+f_storage_filter_tables_write = Dataflow(e_data_file_apps, s_storage_filter_tables, 'Storage-Filter-Tables.write', protocol='', data=d_file_and_filter_tables, description='Data-File-Apps writes its own store Storage-Filter-Tables')
+f_storage_filter_tables_read = Dataflow(s_storage_filter_tables, e_data_file_apps, 'Storage-Filter-Tables.read', protocol='', data=d_file_and_filter_tables, description='Data-File-Apps reads its own store Storage-Filter-Tables')
+f_switch_states_write = Dataflow(e_eps_sim, s_switch_states, 'Switch-States.write', protocol='', data=d_state_of_the_8_switches, description='EPS-Sim writes its own store Switch-States')
+f_switch_states_read = Dataflow(s_switch_states, e_eps_sim, 'Switch-States.read', protocol='', data=d_state_of_the_8_switches, description='EPS-Sim reads its own store Switch-States')
+f_simulation_configuration_write = Dataflow(e_dynamics_42, s_simulation_configuration, 'Simulation-Configuration.write', protocol='', data=d_spacecraft_and_orbit_configuration, description='Dynamics-42 writes its own store Simulation-Configuration')
+f_simulation_configuration_read = Dataflow(s_simulation_configuration, e_dynamics_42, 'Simulation-Configuration.read', protocol='', data=d_spacecraft_and_orbit_configuration, description='Dynamics-42 reads its own store Simulation-Configuration')
+
+# Relations that pytm normally derives in check()
+for _f in (f_operator_input, f_telemetry_display, f_tools_to_server, f_server_to_tools, f_debug_command_link, f_debug_telemetry_link, f_radio_uplink, f_radio_downlink, f_server_to_cryptolib, f_cryptolib_to_server, f_cryptolib_to_radio, f_radio_to_cryptolib, f_rf_party_to_radio, f_downlink_to_rf_party, f_radio_to_ci, f_to_to_radio, f_component_apps_to_radio, f_radio_to_component_apps, f_ci_to_bus, f_bus_to_to, f_bus_to_component_apps, f_component_apps_to_bus, f_bus_to_autonomy, f_autonomy_to_bus, f_bus_to_data_apps, f_data_apps_to_bus, f_bus_to_adcs, f_adcs_to_bus, f_apps_to_nos_engine, f_nos_engine_to_apps, f_nos_engine_to_eps, f_eps_to_nos_engine, f_gps_to_nos_engine, f_nos_engine_to_adcs_hardware, f_adcs_hardware_to_nos_engine, f_nos_engine_to_camera, f_camera_to_nos_engine, f_time_ticks, f_truth_to_gps, f_truth_to_adcs_hardware, f_actuation_to_42, f_truth_to_eps, f_truth_to_cosmos, f_command_telemetry_logs_write, f_command_telemetry_logs_read, f_command_telemetry_definitions_write, f_command_telemetry_definitions_read, f_procedures_write, f_procedures_read, f_telemetry_filter_table_write, f_telemetry_filter_table_read, f_tables_write, f_tables_read, f_system_log_write, f_system_log_read, f_stored_command_tables_write, f_stored_command_tables_read, f_limit_tables_write, f_limit_tables_read, f_onboard_files_write, f_onboard_files_read, f_storage_filter_tables_write, f_storage_filter_tables_read, f_switch_states_write, f_switch_states_read, f_simulation_configuration_write, f_simulation_configuration_read):
+    _f.sink.inputs = [*_f.sink.inputs, _f]
+    _f.source.outputs = [*_f.source.outputs, _f]

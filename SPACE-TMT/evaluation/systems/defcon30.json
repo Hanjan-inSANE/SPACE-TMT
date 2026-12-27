@@ -1,0 +1,425 @@
+{
+ "case": "defcon30",
+ "title": "Spacecraft and ground set-up of the DEF CON 30 digital twin talk",
+ "conventions": "src S0 = taken from the published third-party model (not independently confirmed unless another source id is also listed). null = not documented. Functions of S0-only items are those stated or inherent in the role the model gives.",
+ "sources": [
+  {
+   "id": "S0",
+   "title": "Published third-party system model of the DEF CON 30 spacecraft set-up (model.md and BOM)",
+   "url": "https://github.com/ellipse2v/SecOpsTM/tree/21c120fb33d78db86faef48335096bf60dcb829a/threatModel_Template/Spacecraft_Flight_Software"
+  },
+  {
+   "id": "S1",
+   "title": "DEF CON 30 talk 'Hunting for Spacecraft Zero Days using Digital Twins', abstract",
+   "url": "https://forum.defcon.org/node/242911",
+   "notes": "Page could not be opened; abstract used only as summarised in search results."
+  },
+  {
+   "id": "S2",
+   "title": "NASA JSTAR software digital twins",
+   "url": "https://www.nasa.gov/jstar-digital-twins",
+   "notes": "Generic description of a spacecraft digital twin, not of this talk."
+  },
+  {
+   "id": "S3",
+   "title": "Wikipedia, VxWorks",
+   "url": "https://en.wikipedia.org/wiki/VxWorks",
+   "notes": "Generic properties of the operating system, not of this set-up."
+  },
+  {
+   "id": "S4",
+   "title": "CCSDS 355.0-B-1 / ISO 21324:2016, Space Data Link Security Protocol (public preview)",
+   "url": "https://cdn.standards.iteh.ai/samples/70546/7cf2ab396287491ca4a3d84463dd97ee/ISO-21324-2016.pdf",
+   "notes": "Generic protocol standard named by the model; first pages only."
+  }
+ ],
+ "boundaries": [
+  {
+   "id": "Internet",
+   "name": "Internet",
+   "src": [
+    "S0"
+   ]
+  },
+  {
+   "id": "Mission Ground Network",
+   "name": "Mission Ground Network",
+   "src": [
+    "S0"
+   ]
+  },
+  {
+   "id": "Space Segment",
+   "name": "Space Segment",
+   "src": [
+    "S0"
+   ]
+  },
+  {
+   "id": "Research Environment",
+   "name": "Research Environment",
+   "src": [
+    "S1"
+   ],
+   "notes": "Where the digital twin runs. Not part of the operational mission."
+  }
+ ],
+ "elements": [
+  {
+   "id": "Remote Attacker",
+   "name": "Remote Attacker",
+   "kind": "external",
+   "boundary": "Internet",
+   "role": "External untrusted party on the Internet, as contained in the published model.",
+   "functions": [],
+   "os": null,
+   "software": [],
+   "hardware": null,
+   "stores": [],
+   "controls": {},
+   "notes": null,
+   "src": [
+    "S0"
+   ]
+  },
+  {
+   "id": "Mission Operator",
+   "name": "Mission Operator",
+   "kind": "external",
+   "boundary": "Mission Ground Network",
+   "role": "Operator who commands the spacecraft from the mission ground system.",
+   "functions": [
+    "prepare and release telecommands",
+    "review telemetry"
+   ],
+   "os": null,
+   "software": [],
+   "hardware": null,
+   "stores": [],
+   "controls": {},
+   "notes": null,
+   "src": [
+    "S0"
+   ]
+  },
+  {
+   "id": "Mission Data User",
+   "name": "Mission Data User",
+   "kind": "external",
+   "boundary": "Internet",
+   "role": "User of the mission's data.",
+   "functions": [
+    "log in to the portal",
+    "request tasking and fetch mission data"
+   ],
+   "os": null,
+   "software": [],
+   "hardware": null,
+   "stores": [],
+   "controls": {},
+   "notes": null,
+   "src": [
+    "S0"
+   ]
+  },
+  {
+   "id": "Mission-Portal",
+   "name": "Mission-Portal",
+   "kind": "system",
+   "boundary": "Mission Ground Network",
+   "role": "Internet-facing web portal for mission data and tasking.",
+   "functions": [
+    "authenticate data users",
+    "deliver mission data",
+    "accept tasking requests and forward them to the command module"
+   ],
+   "os": "Linux",
+   "software": [
+    "Mission data and tasking portal"
+   ],
+   "hardware": null,
+   "stores": [
+    {
+     "id": "Mission-Portal.credentials",
+     "holds": "user credentials",
+     "medium": null
+    }
+   ],
+   "controls": {
+    "internet_facing": true,
+    "user_authentication": true
+   },
+   "notes": null,
+   "src": [
+    "S0"
+   ]
+  },
+  {
+   "id": "Command-Module",
+   "name": "Command-Module",
+   "kind": "system",
+   "boundary": "Mission Ground Network",
+   "role": "Mission control server that builds and authorises telecommands.",
+   "functions": [
+    "authenticate operators",
+    "build command packets, including memory load and memory dump commands",
+    "authorise telecommands",
+    "send telecommands to the ground station"
+   ],
+   "os": "Linux",
+   "software": [
+    "Mission control software (telecommand builder)"
+   ],
+   "hardware": null,
+   "stores": [
+    {
+     "id": "Command-Module.credentials",
+     "holds": "operator credentials",
+     "medium": null
+    }
+   ],
+   "controls": {
+    "operator_authentication": true,
+    "telecommand_authorisation": true
+   },
+   "notes": null,
+   "src": [
+    "S0"
+   ]
+  },
+  {
+   "id": "Ground-Station",
+   "name": "Ground-Station",
+   "kind": "system",
+   "boundary": "Mission Ground Network",
+   "role": "Ground station that protects telecommands and exchanges radio frames with the spacecraft.",
+   "functions": [
+    "encrypt and authenticate telecommands before uplink (SDLS)",
+    "build CCSDS transfer frames with security header and trailer",
+    "transmit the uplink",
+    "receive the downlink and recover telemetry"
+   ],
+   "os": "Linux",
+   "software": [
+    "TT&C front end (CCSDS, SDLS)"
+   ],
+   "hardware": null,
+   "stores": [],
+   "controls": {
+    "telecommand_encryption": true,
+    "telecommand_authentication": true
+   },
+   "notes": "Where the link keys are stored is not documented.",
+   "src": [
+    "S0",
+    "S4"
+   ]
+  },
+  {
+   "id": "Spacecraft-Communication-Module",
+   "name": "Spacecraft-Communication-Module",
+   "kind": "system",
+   "boundary": "Space Segment",
+   "role": "Spacecraft transceiver that recovers telecommands and forwards them to the C&DH computer.",
+   "functions": [
+    "receive and demodulate the uplink",
+    "decode CCSDS telecommand frames",
+    "verify and decrypt telecommands (receiving end of SDLS)",
+    "forward accepted telecommands over the bus",
+    "transmit protected telemetry"
+   ],
+   "os": "Radio firmware",
+   "software": [
+    "CCSDS telecommand decoder with SDLS"
+   ],
+   "hardware": null,
+   "stores": [],
+   "controls": {
+    "telecommand_decryption": true,
+    "telecommand_authentication": true
+   },
+   "notes": "In the model the link protection covers the radio link; the bus flow is marked as neither encrypted nor authenticated.",
+   "src": [
+    "S0",
+    "S4"
+   ]
+  },
+  {
+   "id": "Spacecraft-CDH-VxWorks",
+   "name": "Spacecraft-CDH-VxWorks",
+   "kind": "system",
+   "boundary": "Space Segment",
+   "role": "Command and data handling computer that runs the flight software.",
+   "functions": [
+    "receive telecommands from the bus",
+    "interpret and dispatch command packets",
+    "execute memory load and memory dump services",
+    "schedule flight software tasks (VxWorks kernel)",
+    "produce telemetry"
+   ],
+   "os": "VxWorks",
+   "software": [
+    "Flight software with memory load/dump services"
+   ],
+   "hardware": "PowerPC",
+   "stores": [
+    {
+     "id": "Spacecraft-CDH-VxWorks.Flight-Software-Memory",
+     "holds": "flight software code and data, kernel memory",
+     "medium": "RAM"
+    }
+   ],
+   "controls": {},
+   "notes": "VxWorks can isolate user-mode real-time processes from the kernel (S3); whether this set-up used it is not documented. RAM as medium is inherent in 'memory'.",
+   "src": [
+    "S0",
+    "S3"
+   ]
+  },
+  {
+   "id": "Digital-Twin",
+   "name": "Digital-Twin",
+   "kind": "system",
+   "boundary": "Research Environment",
+   "role": "Simulated and emulated copy of the spacecraft used to study its flight software, hardware and RTOS.",
+   "functions": [
+    "emulate the flight computer",
+    "run the flight software",
+    "simulate spacecraft devices"
+   ],
+   "os": null,
+   "software": [],
+   "hardware": null,
+   "stores": [],
+   "controls": {},
+   "notes": "S1 states simulation/emulation of spacecraft and study of flight software and hardware/RTOS. The inner functions are the generic ones of S2. No link to the operational mission is documented, so it has no flows.",
+   "src": [
+    "S1",
+    "S2"
+   ]
+  }
+ ],
+ "flows": [
+  {
+   "id": "Attacker-to-Portal",
+   "name": "Attacker-to-Portal",
+   "from": "Remote Attacker",
+   "to": "Mission-Portal",
+   "carries": "requests to the public portal",
+   "protocol": "HTTPS",
+   "medium": "internet",
+   "encrypted": true,
+   "authenticated": false,
+   "notes": null,
+   "src": [
+    "S0"
+   ]
+  },
+  {
+   "id": "User-to-Portal",
+   "name": "User-to-Portal",
+   "from": "Mission Data User",
+   "to": "Mission-Portal",
+   "carries": "login, tasking and data requests",
+   "protocol": "HTTPS",
+   "medium": "internet",
+   "encrypted": true,
+   "authenticated": true,
+   "notes": null,
+   "src": [
+    "S0"
+   ]
+  },
+  {
+   "id": "Operator-to-Command",
+   "name": "Operator-to-Command",
+   "from": "Mission Operator",
+   "to": "Command-Module",
+   "carries": "command entry",
+   "protocol": "HTTPS",
+   "medium": "LAN",
+   "encrypted": true,
+   "authenticated": true,
+   "notes": null,
+   "src": [
+    "S0"
+   ]
+  },
+  {
+   "id": "Portal-to-Command",
+   "name": "Portal-to-Command",
+   "from": "Mission-Portal",
+   "to": "Command-Module",
+   "carries": "tasking requests",
+   "protocol": "HTTPS",
+   "medium": "LAN",
+   "encrypted": true,
+   "authenticated": true,
+   "notes": null,
+   "src": [
+    "S0"
+   ]
+  },
+  {
+   "id": "Command-to-Ground-Station",
+   "name": "Command-to-Ground-Station",
+   "from": "Command-Module",
+   "to": "Ground-Station",
+   "carries": "telecommands, including memory loads",
+   "protocol": "TCP",
+   "medium": "LAN",
+   "encrypted": true,
+   "authenticated": true,
+   "notes": null,
+   "src": [
+    "S0"
+   ]
+  },
+  {
+   "id": "Uplink",
+   "name": "Uplink",
+   "from": "Ground-Station",
+   "to": "Spacecraft-Communication-Module",
+   "carries": "protected telecommands",
+   "protocol": "CCSDS TC with SDLS",
+   "medium": "RF",
+   "encrypted": true,
+   "authenticated": true,
+   "notes": null,
+   "src": [
+    "S0",
+    "S4"
+   ]
+  },
+  {
+   "id": "Downlink",
+   "name": "Downlink",
+   "from": "Spacecraft-Communication-Module",
+   "to": "Ground-Station",
+   "carries": "telemetry, memory dumps",
+   "protocol": "CCSDS",
+   "medium": "RF",
+   "encrypted": true,
+   "authenticated": true,
+   "notes": null,
+   "src": [
+    "S0"
+   ]
+  },
+  {
+   "id": "Internal-Bus",
+   "name": "Internal-Bus",
+   "from": "Spacecraft-Communication-Module",
+   "to": "Spacecraft-CDH-VxWorks",
+   "carries": "decrypted telecommands",
+   "protocol": "MIL-STD-1553",
+   "medium": "bus",
+   "encrypted": false,
+   "authenticated": false,
+   "notes": null,
+   "src": [
+    "S0"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+asset: Ground-Station
+type: ground-station
+software_version: TT&C front end
+software:
+- name: TT&C front end
+hardware: 15 m S-band antenna
+running_services:
+- TCP
+- TM (S-band)
+notes: 'Radio contact with the satellite, 5 to 6 consecutive orbits per day of up to about 10 minutes
+  each. Documented controls: command_encryption=False. Between contact blocks there are 9 to 10 orbits
+  (about 16 h) without contact. Missing encryption is the published model''s value. The station is in
+  Weilheim, apart from the control centre in Oberpfaffenhofen; the published model puts both in one boundary.'

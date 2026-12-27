@@ -1,0 +1,7 @@
+asset: SM.PAYCOM
+type: leo-satellite
+software_version: GNU Radio
+software:
+- name: GNU Radio
+hardware: Great Scott Gadgets HackRF
+notes: Radio payload of the communication service. Store is inherent in the described function.

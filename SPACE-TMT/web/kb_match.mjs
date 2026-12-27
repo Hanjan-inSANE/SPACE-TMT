@@ -274,8 +274,24 @@ export function kbMatches(model, rows, threats) {
   const nodes = new Map(model.nodes.map(n => [n.id, n]));
   const kind = n => rows[n?.stencilId]?.dfd_type;
   const includes = (k, v, id) => rows[id]?.attributes[k]?.split('|').includes(v);
-  const attrs = (n, a) => Object.entries(a || {}).every(([k, v]) =>
-    (Array.isArray(v) ? v : [v]).some(x => x === valueOf(n, k) && includes(k, x, n.stencilId)));
+  // A stated value decides a precondition. An empty property of an element is unknown, so the path
+  // stays one to check when the values that it needs complete the element without a conflict.
+  // A flow is matched by its stated channel and operation.
+  const met = (n, k, v) => [v].flat().some(x => x === valueOf(n, k) && includes(k, x, n.stencilId));
+  const unknown = (n, a) => Object.entries(a || {}).filter(([k, v]) => !met(n, k, v));
+  const completed = new Map();
+  function attrs(n, a) {
+    const open = unknown(n, a);
+    if (!open.length) return true;
+    if (kind(n) === 'DATA FLOW') return false;
+    const key = n.id + JSON.stringify(open);
+    if (!completed.has(key)) {
+      const added = open.map(([k, v]) => [k, !valueOf(n, k) && [v].flat().find(x => includes(k, x, n.stencilId))]);
+      const full = {...n, attrs: {...n.attrs, ...Object.fromEntries(added)}};
+      completed.set(key, added.every(([, x]) => x) && !attributeIssue(full, rows));
+    }
+    return completed.get(key);
+  }
   const plays = (n, role) => n.stencilId === role || rows[role]?.parents.includes(n.stencilId);
   const valid = model.edges.filter(e => !flowIssue(e, nodes.get(e.source), nodes.get(e.target), rows));
   const trust = trustIndex(model, rows);
@@ -338,7 +354,9 @@ export function kbMatches(model, rows, threats) {
           const prior = branch.before ? (incoming.get(e.source) || []).filter(x => x !== e && witness(x, branch.before)) : [];
           const next = branch.after ? (outgoing.get(e.target) || []).filter(x => x !== e && witness(x, branch.after)) : [];
           if (branch.before && !prior.length || branch.after && !next.length) continue;
-          const state = exposure(branch, instance, e);
+          const assumed = [[instance, branch.attributes], ...(e ? [[nodes.get(e.source), g.source_attrs],
+            [nodes.get(e.target), g.target_attrs]] : [])].some(([n, a]) => unknown(n, a).length);
+          const state = exposure(assumed ? {...branch, assumes: true} : branch, instance, e);
           if (state !== 'closed') paths.push({state, flows: e ? [e, ...prior, ...next] : []});
         }
         if (!paths.length) continue;

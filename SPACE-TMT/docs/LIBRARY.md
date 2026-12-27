@@ -120,7 +120,7 @@ A stencil that no confirmed TTP reaches has no threat.
 
 The editor checks every attack path of every threat against the diagram.
 
-1. Find the elements that use the stencil of the path and have its property values.
+1. Find the elements that use the stencil of the path and have its property values. An empty property of an element is unknown, so the path stays one to check. A flow needs the stated value.
 2. Find the flows with the required kind, direction, endpoints and trust transition.
 3. Leave out a path when a stated value contradicts a precondition of the TTP, or when the element belongs to another vehicle.
 4. Read the protections of the path and set the status.
@@ -131,7 +131,7 @@ The conditions of one path combine with **AND**. The paths of one threat combine
 | Status | Meaning |
 |---|---|
 | **Unprotected** | The model meets the conditions of an attack path, and every protection of the path is set as absent. |
-| **Check protection** | The model meets the conditions of an attack path, and the protection is unknown. A value is open, the path has no protection property, or the system stencil has no property for a condition of its function. |
+| **Check protection** | The model meets the conditions of an attack path, and a protection or a property of the element is unknown. A value is open, the path has no protection property, or the system stencil has no property for a condition of its function. |
 
 All conditions of a path refer to the same flow and the same element. A read with authorization and a separate write without authorization stay two separate cases. A radio medium or a vehicle link implies a wireless link, and a wireless link implies network delivery. A stated value takes precedence over these inferences.
 

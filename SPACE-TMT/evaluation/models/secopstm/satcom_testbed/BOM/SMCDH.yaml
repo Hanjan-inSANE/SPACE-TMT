@@ -1,0 +1,12 @@
+asset: SM.C&DH
+type: onboard-computer
+os: Debian
+os_version: Debian
+software_version: NASA cFS
+software:
+- name: NASA cFS
+hardware: ARM Cortex-A76
+running_services:
+- CCSDS
+notes: 'Flight computer of the satellite. Documented controls: command_validation=True. The validation
+  method is not described; no command authentication is mentioned.'

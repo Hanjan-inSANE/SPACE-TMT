@@ -1,0 +1,7 @@
+asset: UM.PROC
+type: iot-gateway
+software_version: Bash scripts; Python scripts
+software:
+- name: Bash scripts
+- name: Python scripts
+notes: User terminal processing. Emulated module in the testbed.

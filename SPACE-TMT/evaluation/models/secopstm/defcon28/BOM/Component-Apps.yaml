@@ -1,0 +1,15 @@
+asset: Component-Apps
+type: onboard-computer
+software_version: applications for EPS, GPS, IMU, magnetometer, sun sensors, star tracker, reaction wheels,
+  torquers, thruster, camera, radio; HWLIB hardware library
+software:
+- name: applications for EPS, GPS, IMU, magnetometer, sun sensors, star tracker, reaction wheels, torquers,
+    thruster, camera, radio
+- name: HWLIB hardware library
+running_services:
+- CCSDS message
+- NOS Engine over TCP
+- UDP (port 5015)
+notes: One application per hardware component that commands it and publishes its data. Applications count
+  accepted and rejected commands in housekeeping telemetry. The hardware library is linked against the
+  simulation in place of real drivers, flight software is otherwise unchanged.

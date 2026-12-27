@@ -1,0 +1,10 @@
+asset: Ground-MO-Proxy
+type: api-gateway
+software_version: NanoSat MO Framework ground MO proxy (Java)
+software:
+- name: NanoSat MO Framework ground MO proxy (Java)
+running_services:
+- CCSDS MO services
+- MAL/TCP
+notes: Ground bridge between experimenter tools and their apps on board. Boundary placement inferred from
+  its listing as an experimenter access layer.

@@ -1,0 +1,12 @@
+asset: Spacecraft-Communication-Module
+type: ttc-link
+os: Radio firmware
+os_version: Radio firmware
+software_version: CCSDS telecommand decoder with SDLS
+software:
+- name: CCSDS telecommand decoder with SDLS
+running_services:
+- CCSDS TC with SDLS
+notes: 'Spacecraft transceiver that recovers telecommands and forwards them to the C&DH computer. Documented
+  controls: telecommand_decryption=True; telecommand_authentication=True. In the model the link protection
+  covers the radio link; the bus flow is marked as neither encrypted nor authenticated.'

@@ -1,0 +1,9 @@
+asset: MCS-Data-Proxy
+type: api-gateway
+running_services:
+- MAL/SPP
+- space packets over TCP/IP
+detection_level: low
+notes: 'Multiplexer that routes commands and telemetry between the control system, the experimenter services
+  and the spacecraft link. Documented controls: apid_filtering=True; audit_logging=True. Exact network
+  placement is not documented.'

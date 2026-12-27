@@ -1,0 +1,6 @@
+asset: Attitude-Sensors-Actuators
+type: onboard-computer
+hardware: 2 CCD star trackers on the XRT and 1 on the WFC, 4 gyros (X, Y, Z, skewed S), 3 reaction wheels,
+  coarse and fine sun sensors, 3-axis magnetometer on the antenna boom, magnetic torquers
+notes: 'Measure attitude and turn the spacecraft. Documented controls: redundancy=False. Status in 1998:
+  Y and Z gyros and both XRT star trackers had failed. The Y gyro is called a non-redundant component.'

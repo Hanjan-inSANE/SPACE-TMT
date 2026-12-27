@@ -10,8 +10,8 @@ This example models the satellite broadband network behind the KA-SAT incident o
 
 1. In the [SPACE-TMT directory](../../), run `python server.py` and open [the editor](http://127.0.0.1:8765/).
 2. Choose **Open model** and select `system.space.json`.
-3. Choose **Identified threats → Entire model**. The system diagram has **52 threats and 264 matches**.
-4. Choose **Open model** and load `function.space.json`. The function diagram has **78 threats and 410 matches**.
+3. Choose **Identified threats → Entire model**. The system diagram has **52 threats and 267 matches**.
+4. Choose **Open model** and load `function.space.json`. The function diagram has **80 threats and 427 matches**.
 
 ## System diagram
 
@@ -74,12 +74,12 @@ The function diagram keeps the 51 flows of the system diagram and adds 25 flows 
 
 | Family | System matches | Function matches |
 |---|---:|---:|
-| Loss of integrity | 52 | 90 |
-| Information disclosure | 55 | 87 |
-| Loss of availability | 49 | 61 |
-| Deception and impersonation | 54 | 88 |
-| Authentication and authorization failures | 54 | 84 |
-| **Total** | **264** | **410** |
+| Loss of integrity | 52 | 91 |
+| Information disclosure | 56 | 91 |
+| Loss of availability | 49 | 63 |
+| Deception and impersonation | 55 | 91 |
+| Authentication and authorization failures | 55 | 91 |
+| **Total** | **267** | **427** |
 
 The two stated gaps mark the findings at the end of the attack path as **Unprotected** in the function diagram.
 

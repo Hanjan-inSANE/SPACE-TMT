@@ -1,0 +1,1586 @@
+{
+ "schema": "sane-dfd-model/2",
+ "templateVersion": "kb-rebuild/5",
+ "name": "Simulated spacecraft and ground system - System",
+ "nodes": [
+  {
+   "id": "e796b491-1c5e-55a7-916c-28c423ff1644",
+   "name": "Ground system (COSMOS)",
+   "stencilId": "B.trust_domain",
+   "x": 20,
+   "y": 20,
+   "w": 1040,
+   "h": 330,
+   "attrs": {}
+  },
+  {
+   "id": "8b1c9d36-8d74-586e-a1c8-4bdbec20163d",
+   "name": "UDP link that stands in for the space link",
+   "stencilId": "B.trust_domain",
+   "x": 1140,
+   "y": 20,
+   "w": 540,
+   "h": 190,
+   "attrs": {}
+  },
+  {
+   "id": "79cc576e-da24-5922-88bc-70f62ba7ef59",
+   "name": "Simulated spacecraft: flight software (one cFS process)",
+   "stencilId": "B.trust_domain",
+   "x": 1760,
+   "y": 20,
+   "w": 1290,
+   "h": 470,
+   "attrs": {}
+  },
+  {
+   "id": "329fa60d-51b4-584c-a371-0e5496b2ce5d",
+   "name": "Simulated spacecraft: hardware component simulators",
+   "stencilId": "B.trust_domain",
+   "x": 20,
+   "y": 570,
+   "w": 790,
+   "h": 470,
+   "attrs": {}
+  },
+  {
+   "id": "9914d345-441f-5c16-a184-fe508c94fba2",
+   "name": "Simulation infrastructure",
+   "stencilId": "B.trust_domain",
+   "x": 890,
+   "y": 570,
+   "w": 790,
+   "h": 330,
+   "attrs": {}
+  },
+  {
+   "id": "27d7f9cf-4a43-5b87-a203-469af990a8aa",
+   "name": "Ground operator",
+   "stencilId": "E.participant",
+   "x": 60,
+   "y": 70,
+   "w": 184,
+   "h": 78,
+   "attrs": {
+    "participant_type": "person",
+    "participant_role": "user",
+    "deployment": "ground",
+    "platform": "satellite"
+   }
+  },
+  {
+   "id": "a0a50c28-fab3-5563-aa32-e76c7d9bbc9e",
+   "name": "COSMOS command and telemetry server",
+   "stencilId": "P.mission_operations_center",
+   "x": 310,
+   "y": 70,
+   "w": 184,
+   "h": 78,
+   "attrs": {
+    "deployment": "ground",
+    "platform": "satellite"
+   }
+  },
+  {
+   "id": "a8a8a8f9-e407-54f7-bd49-0a13a2a81c34",
+   "name": "COSMOS command and telemetry server (computer)",
+   "stencilId": "P.computing",
+   "x": 560,
+   "y": 70,
+   "w": 184,
+   "h": 78,
+   "attrs": {
+    "deployment": "ground",
+    "application_execution": "present",
+    "compute_role": "server",
+    "platform": "satellite"
+   }
+  },
+  {
+   "id": "41038320-8dd2-59ed-8735-548dee57268c",
+   "name": "COSMOS operator tools",
+   "stencilId": "P.computing",
+   "x": 810,
+   "y": 70,
+   "w": 184,
+   "h": 78,
+   "attrs": {
+    "deployment": "ground",
+    "client_type": "client",
+    "application_execution": "present",
+    "platform": "satellite"
+   }
+  },
+  {
+   "id": "79beda30-9df1-55f2-9d31-a377af653856",
+   "name": "CryptoLib ground endpoint (optional)",
+   "stencilId": "P.cryptographic_processing",
+   "x": 60,
+   "y": 210,
+   "w": 184,
+   "h": 78,
+   "attrs": {
+    "deployment": "ground",
+    "platform": "satellite"
+   }
+  },
+  {
+   "id": "eefe63ec-2d7b-535f-a3ee-156bad91dc59",
+   "name": "Command Telemetry Logs",
+   "stencilId": "S.data_storage",
+   "x": 310,
+   "y": 210,
+   "w": 184,
+   "h": 78,
+   "attrs": {
+    "deployment": "ground",
+    "platform": "satellite"
+   }
+  },
+  {
+   "id": "1e8e7559-264a-5fa8-9f12-0f8ce11f06dd",
+   "name": "Command Telemetry Definitions",
+   "stencilId": "S.data_storage",
+   "x": 560,
+   "y": 210,
+   "w": 184,
+   "h": 78,
+   "attrs": {
+    "deployment": "ground",
+    "platform": "satellite"
+   }
+  },
+  {
+   "id": "cb81c254-9f0b-5dbc-9429-6bbdccc574dd",
+   "name": "Procedures",
+   "stencilId": "S.data_storage",
+   "x": 810,
+   "y": 210,
+   "w": 184,
+   "h": 78,
+   "attrs": {
+    "deployment": "ground",
+    "platform": "satellite"
+   }
+  },
+  {
+   "id": "33cc518f-f194-5d44-b01b-24ba91837804",
+   "name": "Radio party in reach of the space link",
+   "stencilId": "E.participant",
+   "x": 1180,
+   "y": 70,
+   "w": 184,
+   "h": 78,
+   "attrs": {
+    "deployment": "ground",
+    "platform": "satellite"
+   }
+  },
+  {
+   "id": "f0b3789b-ff82-5b1c-9806-349b03f37d98",
+   "name": "cFS Command Ingest (CI / CI_LAB)",
+   "stencilId": "P.command_and_data_handling",
+   "x": 1800,
+   "y": 70,
+   "w": 184,
+   "h": 78,
+   "attrs": {
+    "deployment": "vehicle",
+    "platform": "satellite"
+   }
+  },
+  {
+   "id": "1186cc0e-85bb-555f-bc02-1a0f2348d334",
+   "name": "cFS Telemetry Output (TO / TO_LAB)",
+   "stencilId": "P.command_and_data_handling",
+   "x": 2050,
+   "y": 70,
+   "w": 184,
+   "h": 78,
+   "attrs": {
+    "deployment": "vehicle",
+    "platform": "satellite"
+   }
+  },
+  {
+   "id": "c9ef3a05-1e24-51d4-a094-bd63ebb16089",
+   "name": "cFE core services",
+   "stencilId": "P.computing",
+   "x": 2300,
+   "y": 70,
+   "w": 184,
+   "h": 78,
+   "attrs": {
+    "deployment": "vehicle",
+    "application_execution": "present",
+    "programming_libraries": "present",
+    "platform": "satellite"
+   }
+  },
+  {
+   "id": "98bdc78e-40c5-5fb6-8265-1253c08bf17f",
+   "name": "cFE core services (event services)",
+   "stencilId": "P.command_and_data_handling",
+   "x": 2550,
+   "y": 70,
+   "w": 184,
+   "h": 78,
+   "attrs": {
+    "deployment": "vehicle",
+    "platform": "satellite"
+   }
+  },
+  {
+   "id": "268e7d70-af1a-558a-97ae-0c135b56861c",
+   "name": "Scheduling and autonomy applications (SCH, SC, LC, HK)",
+   "stencilId": "P.command_and_data_handling",
+   "x": 2800,
+   "y": 70,
+   "w": 184,
+   "h": 78,
+   "attrs": {
+    "deployment": "vehicle",
+    "platform": "satellite"
+   }
+  },
+  {
+   "id": "d2ae8c55-f6b6-519b-bcd2-1db8ba9bdb14",
+   "name": "Data storage and file applications (DS, FM, CF)",
+   "stencilId": "P.command_and_data_handling",
+   "x": 1800,
+   "y": 210,
+   "w": 184,
+   "h": 78,
+   "attrs": {
+    "deployment": "vehicle",
+    "platform": "satellite"
+   }
+  },
+  {
+   "id": "cf08fd45-7522-5497-be65-afb270f689f1",
+   "name": "Hardware component applications",
+   "stencilId": "P.command_and_data_handling",
+   "x": 2050,
+   "y": 210,
+   "w": 184,
+   "h": 78,
+   "attrs": {
+    "deployment": "vehicle",
+    "platform": "satellite"
+   }
+  },
+  {
+   "id": "604614e4-8704-508e-87aa-e4aca319a0f8",
+   "name": "Attitude determination and control application",
+   "stencilId": "P.attitude_determination_and_control",
+   "x": 2300,
+   "y": 210,
+   "w": 184,
+   "h": 78,
+   "attrs": {
+    "deployment": "vehicle",
+    "platform": "satellite"
+   }
+  },
+  {
+   "id": "b8e879fc-4c9b-50d2-99b2-091785bb84c4",
+   "name": "Telemetry Filter Table",
+   "stencilId": "S.data_storage",
+   "x": 2550,
+   "y": 210,
+   "w": 184,
+   "h": 78,
+   "attrs": {
+    "deployment": "vehicle",
+    "platform": "satellite"
+   }
+  },
+  {
+   "id": "59fafcfa-e895-5a2e-92c5-7d69d93f8520",
+   "name": "Tables",
+   "stencilId": "S.data_storage",
+   "x": 2800,
+   "y": 210,
+   "w": 184,
+   "h": 78,
+   "attrs": {
+    "deployment": "vehicle",
+    "platform": "satellite"
+   }
+  },
+  {
+   "id": "231ac607-6fbb-5176-b7e6-589ef108e122",
+   "name": "System Log",
+   "stencilId": "S.data_storage",
+   "x": 1800,
+   "y": 350,
+   "w": 184,
+   "h": 78,
+   "attrs": {
+    "deployment": "vehicle",
+    "platform": "satellite"
+   }
+  },
+  {
+   "id": "f620d09c-3996-5b95-a494-976a846455b5",
+   "name": "Stored Command Tables",
+   "stencilId": "S.data_storage",
+   "x": 2050,
+   "y": 350,
+   "w": 184,
+   "h": 78,
+   "attrs": {
+    "deployment": "vehicle",
+    "platform": "satellite"
+   }
+  },
+  {
+   "id": "612cda93-fa34-5d2d-8bc0-fb6d713007ec",
+   "name": "Limit Tables",
+   "stencilId": "S.data_storage",
+   "x": 2300,
+   "y": 350,
+   "w": 184,
+   "h": 78,
+   "attrs": {
+    "deployment": "vehicle",
+    "platform": "satellite"
+   }
+  },
+  {
+   "id": "0ffb38df-9093-5327-9b41-4b2f9e47424d",
+   "name": "Onboard Files",
+   "stencilId": "S.data_storage",
+   "x": 2550,
+   "y": 350,
+   "w": 184,
+   "h": 78,
+   "attrs": {
+    "deployment": "vehicle",
+    "platform": "satellite"
+   }
+  },
+  {
+   "id": "ee7e5a84-55d3-5dd2-9d52-a48f8decad20",
+   "name": "Storage Filter Tables",
+   "stencilId": "S.data_storage",
+   "x": 2800,
+   "y": 350,
+   "w": 184,
+   "h": 78,
+   "attrs": {
+    "deployment": "vehicle",
+    "platform": "satellite"
+   }
+  },
+  {
+   "id": "54cf5046-e12c-593d-99a3-758faadeefcd",
+   "name": "Generic radio simulator",
+   "stencilId": "P.communications",
+   "x": 60,
+   "y": 620,
+   "w": 184,
+   "h": 78,
+   "attrs": {
+    "deployment": "vehicle",
+    "carrier": "RF",
+    "platform": "satellite"
+   }
+  },
+  {
+   "id": "76334bb4-3c51-550d-bf11-e4ee564f8ca7",
+   "name": "Electrical power system simulator",
+   "stencilId": "P.electrical_power",
+   "x": 310,
+   "y": 620,
+   "w": 184,
+   "h": 78,
+   "attrs": {
+    "deployment": "vehicle",
+    "power_source": "solar_arrays",
+    "energy_storage": "batteries",
+    "platform": "satellite"
+   }
+  },
+  {
+   "id": "301a069e-1994-532d-8000-f8c65cc582e2",
+   "name": "GPS receiver simulator",
+   "stencilId": "P.sensors_and_actuators",
+   "x": 560,
+   "y": 620,
+   "w": 184,
+   "h": 78,
+   "attrs": {
+    "deployment": "vehicle",
+    "gnss_receiver": "present",
+    "platform": "satellite"
+   }
+  },
+  {
+   "id": "e39e7961-4995-598f-8f91-287c47cffca8",
+   "name": "Attitude sensor and actuator simulators",
+   "stencilId": "P.sensors_and_actuators",
+   "x": 60,
+   "y": 760,
+   "w": 184,
+   "h": 78,
+   "attrs": {
+    "deployment": "vehicle",
+    "platform": "satellite"
+   }
+  },
+  {
+   "id": "232479bf-a00d-508e-95b7-51513d08867f",
+   "name": "Attitude sensor and actuator simulators (thruster)",
+   "stencilId": "P.propulsion",
+   "x": 310,
+   "y": 760,
+   "w": 184,
+   "h": 78,
+   "attrs": {
+    "deployment": "vehicle",
+    "platform": "satellite"
+   }
+  },
+  {
+   "id": "097562e0-7aaf-5277-8cbb-7cdb1dde9443",
+   "name": "Payload camera simulator",
+   "stencilId": "P.payload",
+   "x": 560,
+   "y": 760,
+   "w": 184,
+   "h": 78,
+   "attrs": {
+    "deployment": "vehicle",
+    "platform": "satellite"
+   }
+  },
+  {
+   "id": "d4dc893b-e600-5596-b343-aa11e7e1e2f9",
+   "name": "Switch States",
+   "stencilId": "S.data_storage",
+   "x": 60,
+   "y": 900,
+   "w": 184,
+   "h": 78,
+   "attrs": {
+    "deployment": "vehicle",
+    "platform": "satellite"
+   }
+  },
+  {
+   "id": "02536342-762a-5427-b775-a72e2200aca7",
+   "name": "NOS Engine middleware server",
+   "stencilId": "P.networking",
+   "x": 930,
+   "y": 620,
+   "w": 184,
+   "h": 78,
+   "attrs": {
+    "deployment": "vehicle",
+    "platform": "satellite"
+   }
+  },
+  {
+   "id": "a42b4255-3c58-5558-a217-18ad384ae587",
+   "name": "NOS Engine middleware server (computer)",
+   "stencilId": "P.computing",
+   "x": 1180,
+   "y": 620,
+   "w": 184,
+   "h": 78,
+   "attrs": {
+    "deployment": "vehicle",
+    "application_execution": "present",
+    "compute_role": "server",
+    "platform": "satellite"
+   }
+  },
+  {
+   "id": "f9c721bd-1749-5040-95b1-9b56a143daa6",
+   "name": "42 dynamics simulator",
+   "stencilId": "P.computing",
+   "x": 1430,
+   "y": 620,
+   "w": 184,
+   "h": 78,
+   "attrs": {
+    "deployment": "ground",
+    "application_execution": "present",
+    "platform": "satellite"
+   }
+  },
+  {
+   "id": "5ed5e50d-f92a-57e9-a38d-52d8553c4760",
+   "name": "Simulation Configuration",
+   "stencilId": "S.data_storage",
+   "x": 930,
+   "y": 760,
+   "w": 184,
+   "h": 78,
+   "attrs": {
+    "deployment": "ground",
+    "platform": "satellite"
+   }
+  }
+ ],
+ "edges": [
+  {
+   "id": "dd63bab3-c752-52a9-aa33-451e8c5065c8",
+   "name": "Processing request",
+   "stencilId": "F.exchange",
+   "attrs": {
+    "platform": "satellite"
+   },
+   "source": "a0a50c28-fab3-5563-aa32-e76c7d9bbc9e",
+   "target": "a8a8a8f9-e407-54f7-bd49-0a13a2a81c34"
+  },
+  {
+   "id": "9883706c-e7a4-536a-88b8-a414f2cf94c5",
+   "name": "Processing result",
+   "stencilId": "F.exchange",
+   "attrs": {
+    "platform": "satellite"
+   },
+   "source": "a8a8a8f9-e407-54f7-bd49-0a13a2a81c34",
+   "target": "a0a50c28-fab3-5563-aa32-e76c7d9bbc9e"
+  },
+  {
+   "id": "25c3d4f0-105b-52fe-ac79-5b5d95f1c013",
+   "name": "Event log",
+   "stencilId": "F.exchange",
+   "attrs": {
+    "platform": "satellite"
+   },
+   "source": "a0a50c28-fab3-5563-aa32-e76c7d9bbc9e",
+   "target": "a8a8a8f9-e407-54f7-bd49-0a13a2a81c34"
+  },
+  {
+   "id": "6d87927b-8ece-5e7c-a237-54921fb5835e",
+   "name": "Received packets",
+   "stencilId": "F.exchange",
+   "attrs": {
+    "platform": "satellite"
+   },
+   "source": "a8a8a8f9-e407-54f7-bd49-0a13a2a81c34",
+   "target": "a0a50c28-fab3-5563-aa32-e76c7d9bbc9e"
+  },
+  {
+   "id": "36892d29-e08d-52e3-8427-1f0a0b289896",
+   "name": "Event message",
+   "stencilId": "F.exchange",
+   "attrs": {
+    "platform": "satellite"
+   },
+   "source": "c9ef3a05-1e24-51d4-a094-bd63ebb16089",
+   "target": "98bdc78e-40c5-5fb6-8265-1253c08bf17f"
+  },
+  {
+   "id": "b60f2c80-d6b8-5fc5-baab-20c39d2bd968",
+   "name": "Filtered event",
+   "stencilId": "F.exchange",
+   "attrs": {
+    "platform": "satellite"
+   },
+   "source": "98bdc78e-40c5-5fb6-8265-1253c08bf17f",
+   "target": "c9ef3a05-1e24-51d4-a094-bd63ebb16089"
+  },
+  {
+   "id": "087a0860-7619-51ee-9f42-ab934e921aae",
+   "name": "Executive event",
+   "stencilId": "F.exchange",
+   "attrs": {
+    "platform": "satellite"
+   },
+   "source": "c9ef3a05-1e24-51d4-a094-bd63ebb16089",
+   "target": "98bdc78e-40c5-5fb6-8265-1253c08bf17f"
+  },
+  {
+   "id": "50007e2b-c8b7-551a-9089-05ee3ac4d963",
+   "name": "Thruster command",
+   "stencilId": "F.exchange.actuator_command",
+   "attrs": {
+    "platform": "satellite"
+   },
+   "source": "e39e7961-4995-598f-8f91-287c47cffca8",
+   "target": "232479bf-a00d-508e-95b7-51513d08867f"
+  },
+  {
+   "id": "5b49aa3c-fa42-54b2-b83f-0d2a186465bb",
+   "name": "Processing request",
+   "stencilId": "F.exchange",
+   "attrs": {
+    "platform": "satellite"
+   },
+   "source": "02536342-762a-5427-b775-a72e2200aca7",
+   "target": "a42b4255-3c58-5558-a217-18ad384ae587"
+  },
+  {
+   "id": "13ed54d2-2001-5a17-a425-cc410028acc2",
+   "name": "Processing result",
+   "stencilId": "F.exchange",
+   "attrs": {
+    "platform": "satellite"
+   },
+   "source": "a42b4255-3c58-5558-a217-18ad384ae587",
+   "target": "02536342-762a-5427-b775-a72e2200aca7"
+  },
+  {
+   "id": "e608eaec-4359-5154-b10f-6b0da9908c1d",
+   "name": "Operator Input: commands",
+   "stencilId": "F.exchange.command",
+   "attrs": {
+    "platform": "satellite"
+   },
+   "source": "27d7f9cf-4a43-5b87-a203-469af990a8aa",
+   "target": "41038320-8dd2-59ed-8735-548dee57268c"
+  },
+  {
+   "id": "79736b91-682c-5311-a48a-801ee28fdd9f",
+   "name": "Operator Input: scripts",
+   "stencilId": "F.exchange",
+   "attrs": {
+    "platform": "satellite"
+   },
+   "source": "27d7f9cf-4a43-5b87-a203-469af990a8aa",
+   "target": "41038320-8dd2-59ed-8735-548dee57268c"
+  },
+  {
+   "id": "cfe5ee57-4ea6-5546-ba36-99d0cecff002",
+   "name": "Telemetry Display",
+   "stencilId": "F.exchange.telemetry",
+   "attrs": {
+    "platform": "satellite"
+   },
+   "source": "41038320-8dd2-59ed-8735-548dee57268c",
+   "target": "27d7f9cf-4a43-5b87-a203-469af990a8aa"
+  },
+  {
+   "id": "6f846600-ab00-5085-9036-78c173ce511d",
+   "name": "Tools to Server",
+   "stencilId": "F.exchange.command",
+   "attrs": {
+    "platform": "satellite"
+   },
+   "source": "41038320-8dd2-59ed-8735-548dee57268c",
+   "target": "a0a50c28-fab3-5563-aa32-e76c7d9bbc9e"
+  },
+  {
+   "id": "364cdf6a-fa1a-55b1-9cc2-1abe9a4ca21c",
+   "name": "Server to Tools: telemetry",
+   "stencilId": "F.exchange.telemetry",
+   "attrs": {
+    "platform": "satellite"
+   },
+   "source": "a8a8a8f9-e407-54f7-bd49-0a13a2a81c34",
+   "target": "41038320-8dd2-59ed-8735-548dee57268c"
+  },
+  {
+   "id": "c357a561-4313-50b6-ae7a-4666970a5bbd",
+   "name": "Server to Tools: event log",
+   "stencilId": "F.exchange",
+   "attrs": {
+    "platform": "satellite"
+   },
+   "source": "a8a8a8f9-e407-54f7-bd49-0a13a2a81c34",
+   "target": "41038320-8dd2-59ed-8735-548dee57268c"
+  },
+  {
+   "id": "459dd3c4-fe22-5eec-8cdf-483faf2756db",
+   "name": "Debug Command Link",
+   "stencilId": "F.exchange.command",
+   "attrs": {
+    "delivery": "network",
+    "confidentiality": "plaintext",
+    "source_authentication": "absent",
+    "platform": "satellite"
+   },
+   "source": "a0a50c28-fab3-5563-aa32-e76c7d9bbc9e",
+   "target": "f0b3789b-ff82-5b1c-9806-349b03f37d98"
+  },
+  {
+   "id": "83de451d-c063-5e59-869d-d323d476af6d",
+   "name": "Debug Telemetry Link",
+   "stencilId": "F.exchange.telemetry",
+   "attrs": {
+    "delivery": "network",
+    "confidentiality": "plaintext",
+    "platform": "satellite"
+   },
+   "source": "1186cc0e-85bb-555f-bc02-1a0f2348d334",
+   "target": "a0a50c28-fab3-5563-aa32-e76c7d9bbc9e"
+  },
+  {
+   "id": "73f4e2dd-c137-50a2-a371-338ce160254c",
+   "name": "Radio Uplink",
+   "stencilId": "F.exchange.command",
+   "attrs": {
+    "delivery": "network",
+    "medium": "RF",
+    "link_medium": "wireless",
+    "confidentiality": "plaintext",
+    "source_authentication": "absent",
+    "path": "uplink",
+    "platform": "satellite"
+   },
+   "source": "a0a50c28-fab3-5563-aa32-e76c7d9bbc9e",
+   "target": "54cf5046-e12c-593d-99a3-758faadeefcd"
+  },
+  {
+   "id": "7a9cf55c-07fd-55c2-9c60-e0ac8baab20e",
+   "name": "Radio Downlink",
+   "stencilId": "F.exchange.telemetry",
+   "attrs": {
+    "delivery": "network",
+    "medium": "RF",
+    "link_medium": "wireless",
+    "confidentiality": "plaintext",
+    "path": "downlink",
+    "platform": "satellite"
+   },
+   "source": "54cf5046-e12c-593d-99a3-758faadeefcd",
+   "target": "a0a50c28-fab3-5563-aa32-e76c7d9bbc9e"
+  },
+  {
+   "id": "b003c9e0-98cb-5e28-a9bd-9a087499ba7b",
+   "name": "Server to CryptoLib",
+   "stencilId": "F.exchange.command",
+   "attrs": {
+    "platform": "satellite"
+   },
+   "source": "a0a50c28-fab3-5563-aa32-e76c7d9bbc9e",
+   "target": "79beda30-9df1-55f2-9d31-a377af653856"
+  },
+  {
+   "id": "c97ad7c2-0349-55e7-872d-eb8a5aa474d6",
+   "name": "CryptoLib to Server",
+   "stencilId": "F.exchange.telemetry",
+   "attrs": {
+    "platform": "satellite"
+   },
+   "source": "79beda30-9df1-55f2-9d31-a377af653856",
+   "target": "a0a50c28-fab3-5563-aa32-e76c7d9bbc9e"
+  },
+  {
+   "id": "e688f8ee-696e-5b3c-8896-bf6ecf527d2e",
+   "name": "CryptoLib to Radio",
+   "stencilId": "F.exchange.command",
+   "attrs": {
+    "delivery": "network",
+    "medium": "RF",
+    "link_medium": "wireless",
+    "path": "uplink",
+    "platform": "satellite"
+   },
+   "source": "79beda30-9df1-55f2-9d31-a377af653856",
+   "target": "54cf5046-e12c-593d-99a3-758faadeefcd"
+  },
+  {
+   "id": "77c1f32e-702e-5633-beed-d6d73f42814b",
+   "name": "Radio to CryptoLib",
+   "stencilId": "F.exchange.telemetry",
+   "attrs": {
+    "delivery": "network",
+    "medium": "RF",
+    "link_medium": "wireless",
+    "path": "downlink",
+    "platform": "satellite"
+   },
+   "source": "54cf5046-e12c-593d-99a3-758faadeefcd",
+   "target": "79beda30-9df1-55f2-9d31-a377af653856"
+  },
+  {
+   "id": "ab1116a6-d2c3-555b-87ca-81cf9f2f2e9f",
+   "name": "RF Party to Radio",
+   "stencilId": "F.exchange",
+   "attrs": {
+    "delivery": "network",
+    "medium": "RF",
+    "link_medium": "wireless",
+    "path": "uplink",
+    "platform": "satellite"
+   },
+   "source": "33cc518f-f194-5d44-b01b-24ba91837804",
+   "target": "54cf5046-e12c-593d-99a3-758faadeefcd"
+  },
+  {
+   "id": "a6b5c7f1-9657-5a38-bab2-5707d03f4f37",
+   "name": "Downlink to RF Party",
+   "stencilId": "F.exchange.telemetry",
+   "attrs": {
+    "delivery": "network",
+    "medium": "RF",
+    "link_medium": "wireless",
+    "path": "downlink",
+    "platform": "satellite"
+   },
+   "source": "54cf5046-e12c-593d-99a3-758faadeefcd",
+   "target": "33cc518f-f194-5d44-b01b-24ba91837804"
+  },
+  {
+   "id": "8439eaa0-57a3-5e15-aba0-a17bab87948d",
+   "name": "Radio to CI",
+   "stencilId": "F.exchange.command",
+   "attrs": {
+    "delivery": "network",
+    "confidentiality": "plaintext",
+    "source_authentication": "absent",
+    "platform": "satellite"
+   },
+   "source": "54cf5046-e12c-593d-99a3-758faadeefcd",
+   "target": "f0b3789b-ff82-5b1c-9806-349b03f37d98"
+  },
+  {
+   "id": "58dd283d-fa06-57e1-af85-2783e2fbd43c",
+   "name": "TO to Radio",
+   "stencilId": "F.exchange.telemetry",
+   "attrs": {
+    "delivery": "network",
+    "confidentiality": "plaintext",
+    "platform": "satellite"
+   },
+   "source": "1186cc0e-85bb-555f-bc02-1a0f2348d334",
+   "target": "54cf5046-e12c-593d-99a3-758faadeefcd"
+  },
+  {
+   "id": "c0e45b90-94d3-5134-a59e-3af35ecb7ea7",
+   "name": "Component Apps to Radio",
+   "stencilId": "F.exchange.management_request",
+   "attrs": {
+    "delivery": "network",
+    "platform": "satellite"
+   },
+   "source": "cf08fd45-7522-5497-be65-afb270f689f1",
+   "target": "54cf5046-e12c-593d-99a3-758faadeefcd"
+  },
+  {
+   "id": "9798b19f-3a02-50ae-8b58-6990ef32ed1a",
+   "name": "Radio to Component Apps",
+   "stencilId": "F.exchange.telemetry",
+   "attrs": {
+    "delivery": "network",
+    "platform": "satellite"
+   },
+   "source": "54cf5046-e12c-593d-99a3-758faadeefcd",
+   "target": "cf08fd45-7522-5497-be65-afb270f689f1"
+  },
+  {
+   "id": "10d6afa6-8632-579e-a5f1-851883777e2a",
+   "name": "CI to Bus",
+   "stencilId": "F.exchange.command",
+   "attrs": {
+    "path": "bus_transfer",
+    "delivery": "ipc",
+    "confidentiality": "plaintext",
+    "source_authentication": "absent",
+    "platform": "satellite"
+   },
+   "source": "f0b3789b-ff82-5b1c-9806-349b03f37d98",
+   "target": "c9ef3a05-1e24-51d4-a094-bd63ebb16089"
+  },
+  {
+   "id": "1d37b437-e3cd-53aa-8bac-1355b67fe2e9",
+   "name": "Bus to TO: telemetry packets",
+   "stencilId": "F.exchange.telemetry",
+   "attrs": {
+    "path": "bus_transfer",
+    "delivery": "ipc",
+    "platform": "satellite"
+   },
+   "source": "c9ef3a05-1e24-51d4-a094-bd63ebb16089",
+   "target": "1186cc0e-85bb-555f-bc02-1a0f2348d334"
+  },
+  {
+   "id": "49f93ce5-6270-52ac-9a1a-341d8a2227e8",
+   "name": "Bus to TO: output commands",
+   "stencilId": "F.exchange.command",
+   "attrs": {
+    "path": "bus_transfer",
+    "delivery": "ipc",
+    "platform": "satellite"
+   },
+   "source": "c9ef3a05-1e24-51d4-a094-bd63ebb16089",
+   "target": "1186cc0e-85bb-555f-bc02-1a0f2348d334"
+  },
+  {
+   "id": "e5d8e08d-9de9-51a9-89b4-d118eaa8271b",
+   "name": "Bus to Component Apps",
+   "stencilId": "F.exchange.command",
+   "attrs": {
+    "path": "bus_transfer",
+    "delivery": "ipc",
+    "platform": "satellite"
+   },
+   "source": "c9ef3a05-1e24-51d4-a094-bd63ebb16089",
+   "target": "cf08fd45-7522-5497-be65-afb270f689f1"
+  },
+  {
+   "id": "674a439e-9115-5b35-b4cd-e1e17f97db51",
+   "name": "Component Apps to Bus",
+   "stencilId": "F.exchange.telemetry",
+   "attrs": {
+    "path": "bus_transfer",
+    "delivery": "ipc",
+    "platform": "satellite"
+   },
+   "source": "cf08fd45-7522-5497-be65-afb270f689f1",
+   "target": "c9ef3a05-1e24-51d4-a094-bd63ebb16089"
+  },
+  {
+   "id": "1f195d5f-1e3f-57c1-af05-26bf75f525d2",
+   "name": "Bus to Autonomy: telemetry to watch",
+   "stencilId": "F.exchange.telemetry",
+   "attrs": {
+    "path": "bus_transfer",
+    "delivery": "ipc",
+    "platform": "satellite"
+   },
+   "source": "c9ef3a05-1e24-51d4-a094-bd63ebb16089",
+   "target": "268e7d70-af1a-558a-97ae-0c135b56861c"
+  },
+  {
+   "id": "a10f019a-8585-5e64-9a8d-7794527043cf",
+   "name": "Bus to Autonomy: commands",
+   "stencilId": "F.exchange.command",
+   "attrs": {
+    "path": "bus_transfer",
+    "delivery": "ipc",
+    "platform": "satellite"
+   },
+   "source": "c9ef3a05-1e24-51d4-a094-bd63ebb16089",
+   "target": "268e7d70-af1a-558a-97ae-0c135b56861c"
+  },
+  {
+   "id": "aaaa688e-bb8f-5e7d-bc23-40db63189936",
+   "name": "Bus to Autonomy: scheduler commands",
+   "stencilId": "F.exchange.command",
+   "attrs": {
+    "path": "bus_transfer",
+    "delivery": "ipc",
+    "platform": "satellite"
+   },
+   "source": "c9ef3a05-1e24-51d4-a094-bd63ebb16089",
+   "target": "268e7d70-af1a-558a-97ae-0c135b56861c"
+  },
+  {
+   "id": "f08153a9-e540-5ab8-8237-1d25f798b4b1",
+   "name": "Autonomy to Bus: stored commands",
+   "stencilId": "F.exchange.command",
+   "attrs": {
+    "path": "bus_transfer",
+    "delivery": "ipc",
+    "platform": "satellite"
+   },
+   "source": "268e7d70-af1a-558a-97ae-0c135b56861c",
+   "target": "c9ef3a05-1e24-51d4-a094-bd63ebb16089"
+  },
+  {
+   "id": "cce5b3b8-20cf-5862-85cb-0090858c98cb",
+   "name": "Autonomy to Bus: scheduled commands",
+   "stencilId": "F.exchange.command",
+   "attrs": {
+    "path": "bus_transfer",
+    "delivery": "ipc",
+    "platform": "satellite"
+   },
+   "source": "268e7d70-af1a-558a-97ae-0c135b56861c",
+   "target": "c9ef3a05-1e24-51d4-a094-bd63ebb16089"
+  },
+  {
+   "id": "f768e3e7-cde9-5b54-b500-626b6014d8ad",
+   "name": "Combined housekeeping packets",
+   "stencilId": "F.exchange.telemetry",
+   "attrs": {
+    "platform": "satellite"
+   },
+   "source": "268e7d70-af1a-558a-97ae-0c135b56861c",
+   "target": "c9ef3a05-1e24-51d4-a094-bd63ebb16089"
+  },
+  {
+   "id": "ce617c87-2323-56a1-af8b-e3e832cbb6d2",
+   "name": "Bus to Data Apps: packets to store",
+   "stencilId": "F.exchange.telemetry",
+   "attrs": {
+    "path": "bus_transfer",
+    "delivery": "ipc",
+    "platform": "satellite"
+   },
+   "source": "c9ef3a05-1e24-51d4-a094-bd63ebb16089",
+   "target": "d2ae8c55-f6b6-519b-bcd2-1db8ba9bdb14"
+  },
+  {
+   "id": "128d1508-1585-5e7b-b490-806f6b82fbca",
+   "name": "Bus to Data Apps: file commands",
+   "stencilId": "F.exchange.command",
+   "attrs": {
+    "path": "bus_transfer",
+    "delivery": "ipc",
+    "platform": "satellite"
+   },
+   "source": "c9ef3a05-1e24-51d4-a094-bd63ebb16089",
+   "target": "d2ae8c55-f6b6-519b-bcd2-1db8ba9bdb14"
+  },
+  {
+   "id": "d751ee5d-14e3-5270-ba83-de7ec2e52874",
+   "name": "Data Apps to Bus: file transfer data",
+   "stencilId": "F.exchange",
+   "attrs": {
+    "path": "bus_transfer",
+    "delivery": "ipc",
+    "service": "file_transfer",
+    "platform": "satellite"
+   },
+   "source": "d2ae8c55-f6b6-519b-bcd2-1db8ba9bdb14",
+   "target": "c9ef3a05-1e24-51d4-a094-bd63ebb16089"
+  },
+  {
+   "id": "66c0c0fa-cb33-522f-bebc-ea2e11929a27",
+   "name": "Data Apps to Bus: listings",
+   "stencilId": "F.exchange",
+   "attrs": {
+    "path": "bus_transfer",
+    "delivery": "ipc",
+    "platform": "satellite"
+   },
+   "source": "d2ae8c55-f6b6-519b-bcd2-1db8ba9bdb14",
+   "target": "c9ef3a05-1e24-51d4-a094-bd63ebb16089"
+  },
+  {
+   "id": "f7796126-4de6-5f1f-8c98-53ecceaa0ad7",
+   "name": "Bus to ADCS: sensor data",
+   "stencilId": "F.exchange.sensor_observation",
+   "attrs": {
+    "platform": "satellite"
+   },
+   "source": "c9ef3a05-1e24-51d4-a094-bd63ebb16089",
+   "target": "604614e4-8704-508e-87aa-e4aca319a0f8"
+  },
+  {
+   "id": "4fb520aa-e324-5c29-8131-1763754b1b1f",
+   "name": "Bus to ADCS: mode commands",
+   "stencilId": "F.exchange.command",
+   "attrs": {
+    "path": "bus_transfer",
+    "delivery": "ipc",
+    "platform": "satellite"
+   },
+   "source": "c9ef3a05-1e24-51d4-a094-bd63ebb16089",
+   "target": "604614e4-8704-508e-87aa-e4aca319a0f8"
+  },
+  {
+   "id": "83982182-844b-556a-a107-8c304fdf1245",
+   "name": "ADCS to Bus: actuator commands",
+   "stencilId": "F.exchange.actuator_command",
+   "attrs": {
+    "platform": "satellite"
+   },
+   "source": "604614e4-8704-508e-87aa-e4aca319a0f8",
+   "target": "c9ef3a05-1e24-51d4-a094-bd63ebb16089"
+  },
+  {
+   "id": "e03c43ef-38b2-5513-bd6d-7a2e04f20e6a",
+   "name": "ADCS to Bus: attitude telemetry",
+   "stencilId": "F.exchange.telemetry",
+   "attrs": {
+    "path": "bus_transfer",
+    "delivery": "ipc",
+    "platform": "satellite"
+   },
+   "source": "604614e4-8704-508e-87aa-e4aca319a0f8",
+   "target": "c9ef3a05-1e24-51d4-a094-bd63ebb16089"
+  },
+  {
+   "id": "dd435670-d495-5bf5-956b-a3e600ec6d15",
+   "name": "Apps to NOS Engine",
+   "stencilId": "F.exchange.command",
+   "attrs": {
+    "path": "bus_transfer",
+    "link_medium": "wired",
+    "platform": "satellite"
+   },
+   "source": "cf08fd45-7522-5497-be65-afb270f689f1",
+   "target": "02536342-762a-5427-b775-a72e2200aca7"
+  },
+  {
+   "id": "72c0afd6-e0bd-5226-8c29-234b66bfc262",
+   "name": "NOS Engine to Apps",
+   "stencilId": "F.exchange.telemetry",
+   "attrs": {
+    "path": "bus_transfer",
+    "link_medium": "wired",
+    "platform": "satellite"
+   },
+   "source": "02536342-762a-5427-b775-a72e2200aca7",
+   "target": "cf08fd45-7522-5497-be65-afb270f689f1"
+  },
+  {
+   "id": "9ff96d63-10ad-57b1-8689-67f10ac3351b",
+   "name": "NOS Engine to EPS",
+   "stencilId": "F.exchange.command",
+   "attrs": {
+    "path": "bus_transfer",
+    "link_medium": "wired",
+    "bus_protocol": "inter_integrated_circuit",
+    "medium": "electrical",
+    "platform": "satellite"
+   },
+   "source": "02536342-762a-5427-b775-a72e2200aca7",
+   "target": "76334bb4-3c51-550d-bf11-e4ee564f8ca7"
+  },
+  {
+   "id": "4ea92fcf-9442-521f-a8fe-d4348a170312",
+   "name": "EPS to NOS Engine",
+   "stencilId": "F.exchange.telemetry",
+   "attrs": {
+    "path": "bus_transfer",
+    "link_medium": "wired",
+    "bus_protocol": "inter_integrated_circuit",
+    "medium": "electrical",
+    "platform": "satellite"
+   },
+   "source": "76334bb4-3c51-550d-bf11-e4ee564f8ca7",
+   "target": "02536342-762a-5427-b775-a72e2200aca7"
+  },
+  {
+   "id": "e235fed2-ad0e-5738-9fde-1ef952eb4d85",
+   "name": "GPS to NOS Engine: position",
+   "stencilId": "F.exchange",
+   "attrs": {
+    "path": "bus_transfer",
+    "link_medium": "wired",
+    "message_purpose": "position",
+    "platform": "satellite"
+   },
+   "source": "301a069e-1994-532d-8000-f8c65cc582e2",
+   "target": "02536342-762a-5427-b775-a72e2200aca7"
+  },
+  {
+   "id": "20a0d0bf-0c06-50d1-9a77-d161c73e621d",
+   "name": "GPS to NOS Engine: time",
+   "stencilId": "F.exchange.time_synchronization",
+   "attrs": {
+    "path": "bus_transfer",
+    "link_medium": "wired",
+    "platform": "satellite"
+   },
+   "source": "301a069e-1994-532d-8000-f8c65cc582e2",
+   "target": "02536342-762a-5427-b775-a72e2200aca7"
+  },
+  {
+   "id": "33010e4b-178d-54c4-9e87-2a2ff8f1ca6c",
+   "name": "NOS Engine to ADCS Hardware: actuator commands",
+   "stencilId": "F.exchange.actuator_command",
+   "attrs": {
+    "platform": "satellite"
+   },
+   "source": "02536342-762a-5427-b775-a72e2200aca7",
+   "target": "e39e7961-4995-598f-8f91-287c47cffca8"
+  },
+  {
+   "id": "6cb135fb-fad0-57af-ab74-bd6ace892551",
+   "name": "NOS Engine to ADCS Hardware: sensor requests",
+   "stencilId": "F.exchange",
+   "attrs": {
+    "path": "bus_transfer",
+    "link_medium": "wired",
+    "platform": "satellite"
+   },
+   "source": "02536342-762a-5427-b775-a72e2200aca7",
+   "target": "e39e7961-4995-598f-8f91-287c47cffca8"
+  },
+  {
+   "id": "df9e930e-bb62-5a08-b028-568155d9632a",
+   "name": "ADCS Hardware to NOS Engine",
+   "stencilId": "F.exchange.sensor_observation",
+   "attrs": {
+    "platform": "satellite"
+   },
+   "source": "e39e7961-4995-598f-8f91-287c47cffca8",
+   "target": "02536342-762a-5427-b775-a72e2200aca7"
+  },
+  {
+   "id": "9d03d515-24c1-5829-a727-f706115e1b4c",
+   "name": "NOS Engine to Camera",
+   "stencilId": "F.exchange.command",
+   "attrs": {
+    "path": "bus_transfer",
+    "link_medium": "wired",
+    "platform": "satellite"
+   },
+   "source": "02536342-762a-5427-b775-a72e2200aca7",
+   "target": "097562e0-7aaf-5277-8cbb-7cdb1dde9443"
+  },
+  {
+   "id": "d465c41b-f8da-5599-ad9b-ab0bf7110c58",
+   "name": "Camera to NOS Engine",
+   "stencilId": "F.exchange.mission_data",
+   "attrs": {
+    "path": "bus_transfer",
+    "link_medium": "wired",
+    "platform": "satellite"
+   },
+   "source": "097562e0-7aaf-5277-8cbb-7cdb1dde9443",
+   "target": "02536342-762a-5427-b775-a72e2200aca7"
+  },
+  {
+   "id": "8021ec93-62da-5e45-9938-708e95a57397",
+   "name": "Time Ticks",
+   "stencilId": "F.exchange.time_synchronization",
+   "attrs": {
+    "delivery": "network",
+    "platform": "satellite"
+   },
+   "source": "a42b4255-3c58-5558-a217-18ad384ae587",
+   "target": "c9ef3a05-1e24-51d4-a094-bd63ebb16089"
+  },
+  {
+   "id": "1725560d-253e-5e5f-b573-b612cdfd7303",
+   "name": "Truth to GPS: position",
+   "stencilId": "F.exchange",
+   "attrs": {
+    "delivery": "network",
+    "network_extent": "local_area",
+    "message_purpose": "position",
+    "platform": "satellite"
+   },
+   "source": "f9c721bd-1749-5040-95b1-9b56a143daa6",
+   "target": "301a069e-1994-532d-8000-f8c65cc582e2"
+  },
+  {
+   "id": "50861a3e-ae20-5c45-93e0-89dc5cd507f8",
+   "name": "Truth to GPS: time",
+   "stencilId": "F.exchange.time_synchronization",
+   "attrs": {
+    "delivery": "network",
+    "platform": "satellite"
+   },
+   "source": "f9c721bd-1749-5040-95b1-9b56a143daa6",
+   "target": "301a069e-1994-532d-8000-f8c65cc582e2"
+  },
+  {
+   "id": "ae4f8e86-fdb6-551b-a534-32bbf21cc9ab",
+   "name": "Truth to ADCS Hardware: attitude",
+   "stencilId": "F.exchange.sensor_observation",
+   "attrs": {
+    "platform": "satellite"
+   },
+   "source": "f9c721bd-1749-5040-95b1-9b56a143daa6",
+   "target": "e39e7961-4995-598f-8f91-287c47cffca8"
+  },
+  {
+   "id": "cd00ed9e-3078-5e93-94df-a8127709cd7f",
+   "name": "Truth to ADCS Hardware: rates",
+   "stencilId": "F.exchange.sensor_observation",
+   "attrs": {
+    "platform": "satellite"
+   },
+   "source": "f9c721bd-1749-5040-95b1-9b56a143daa6",
+   "target": "e39e7961-4995-598f-8f91-287c47cffca8"
+  },
+  {
+   "id": "23a80237-1cf1-5953-8088-b9025c3a4c3f",
+   "name": "Truth to ADCS Hardware: sun vector",
+   "stencilId": "F.exchange.sensor_observation",
+   "attrs": {
+    "platform": "satellite"
+   },
+   "source": "f9c721bd-1749-5040-95b1-9b56a143daa6",
+   "target": "e39e7961-4995-598f-8f91-287c47cffca8"
+  },
+  {
+   "id": "6216199f-bc0e-5fee-adec-dc9910edbdb9",
+   "name": "Truth to ADCS Hardware: magnetic field",
+   "stencilId": "F.exchange.sensor_observation",
+   "attrs": {
+    "platform": "satellite"
+   },
+   "source": "f9c721bd-1749-5040-95b1-9b56a143daa6",
+   "target": "e39e7961-4995-598f-8f91-287c47cffca8"
+  },
+  {
+   "id": "97d92501-a480-5305-bd11-4dc9b1b9121d",
+   "name": "Actuation to 42: wheel commands",
+   "stencilId": "F.exchange.actuator_command",
+   "attrs": {
+    "platform": "satellite"
+   },
+   "source": "e39e7961-4995-598f-8f91-287c47cffca8",
+   "target": "f9c721bd-1749-5040-95b1-9b56a143daa6"
+  },
+  {
+   "id": "b7966559-384c-57ef-8fb3-a3a0764a4852",
+   "name": "Actuation to 42: torquer commands",
+   "stencilId": "F.exchange.actuator_command",
+   "attrs": {
+    "platform": "satellite"
+   },
+   "source": "e39e7961-4995-598f-8f91-287c47cffca8",
+   "target": "f9c721bd-1749-5040-95b1-9b56a143daa6"
+  },
+  {
+   "id": "389b7516-016d-50a0-9361-d0f446c9fce1",
+   "name": "Actuation to 42: thruster commands",
+   "stencilId": "F.exchange.actuator_command",
+   "attrs": {
+    "platform": "satellite"
+   },
+   "source": "232479bf-a00d-508e-95b7-51513d08867f",
+   "target": "f9c721bd-1749-5040-95b1-9b56a143daa6"
+  },
+  {
+   "id": "1250b3cd-1f21-522f-9d84-5a4ee6f38d48",
+   "name": "Truth to EPS",
+   "stencilId": "F.exchange",
+   "attrs": {
+    "delivery": "network",
+    "network_extent": "local_area",
+    "platform": "satellite"
+   },
+   "source": "f9c721bd-1749-5040-95b1-9b56a143daa6",
+   "target": "76334bb4-3c51-550d-bf11-e4ee564f8ca7"
+  },
+  {
+   "id": "4128d61b-9af3-5aad-bc8b-5902cd963c9a",
+   "name": "Truth to COSMOS",
+   "stencilId": "F.exchange",
+   "attrs": {
+    "delivery": "network",
+    "network_extent": "local_area",
+    "platform": "satellite"
+   },
+   "source": "f9c721bd-1749-5040-95b1-9b56a143daa6",
+   "target": "a8a8a8f9-e407-54f7-bd49-0a13a2a81c34"
+  },
+  {
+   "id": "e0d8d2f3-a94c-5830-aaf6-2d46bfeb2e9c",
+   "name": "Command Telemetry Logs append (Command, telemetry and event logging)",
+   "stencilId": "F.exchange.store_access",
+   "attrs": {
+    "operation": "append",
+    "platform": "satellite"
+   },
+   "target": "eefe63ec-2d7b-535f-a3ee-156bad91dc59",
+   "source": "a0a50c28-fab3-5563-aa32-e76c7d9bbc9e"
+  },
+  {
+   "id": "25b01d64-68c5-5da2-a3dd-c0e1080e9383",
+   "name": "Command Telemetry Logs read (Command, telemetry and event logging)",
+   "stencilId": "F.exchange.store_access",
+   "attrs": {
+    "operation": "read",
+    "platform": "satellite"
+   },
+   "source": "eefe63ec-2d7b-535f-a3ee-156bad91dc59",
+   "target": "a0a50c28-fab3-5563-aa32-e76c7d9bbc9e"
+  },
+  {
+   "id": "56c165ae-7267-56ac-a645-d638b5129fa4",
+   "name": "Command Telemetry Definitions read (Packet definitions)",
+   "stencilId": "F.exchange.store_access",
+   "attrs": {
+    "operation": "read",
+    "platform": "satellite"
+   },
+   "source": "1e8e7559-264a-5fa8-9f12-0f8ce11f06dd",
+   "target": "a0a50c28-fab3-5563-aa32-e76c7d9bbc9e"
+  },
+  {
+   "id": "8e4caba1-a871-56aa-a309-462416143ef1",
+   "name": "Procedures read (Script Runner (Ruby procedures))",
+   "stencilId": "F.exchange.store_access",
+   "attrs": {
+    "operation": "read",
+    "platform": "satellite"
+   },
+   "source": "cb81c254-9f0b-5dbc-9429-6bbdccc574dd",
+   "target": "41038320-8dd2-59ed-8735-548dee57268c"
+  },
+  {
+   "id": "43d98cf3-0b08-5f54-909a-0230fe40567f",
+   "name": "Telemetry Filter Table read (Telemetry packet output)",
+   "stencilId": "F.exchange.store_access",
+   "attrs": {
+    "operation": "read",
+    "platform": "satellite"
+   },
+   "source": "b8e879fc-4c9b-50d2-99b2-091785bb84c4",
+   "target": "1186cc0e-85bb-555f-bc02-1a0f2348d334"
+  },
+  {
+   "id": "1cbdeeee-bca9-5fa1-ab97-5dbdd2493517",
+   "name": "Tables read (Table services)",
+   "stencilId": "F.exchange.store_access",
+   "attrs": {
+    "operation": "read",
+    "platform": "satellite"
+   },
+   "source": "59fafcfa-e895-5a2e-92c5-7d69d93f8520",
+   "target": "c9ef3a05-1e24-51d4-a094-bd63ebb16089"
+  },
+  {
+   "id": "934db78d-ac13-5de0-8432-277111030e6c",
+   "name": "Tables write (Table services)",
+   "stencilId": "F.exchange.store_access",
+   "attrs": {
+    "operation": "write",
+    "platform": "satellite"
+   },
+   "target": "59fafcfa-e895-5a2e-92c5-7d69d93f8520",
+   "source": "c9ef3a05-1e24-51d4-a094-bd63ebb16089"
+  },
+  {
+   "id": "62a0538a-d77e-5078-8b90-3447952bbeb6",
+   "name": "System Log append (Event services)",
+   "stencilId": "F.exchange.store_access",
+   "attrs": {
+    "operation": "append",
+    "platform": "satellite"
+   },
+   "target": "231ac607-6fbb-5176-b7e6-589ef108e122",
+   "source": "98bdc78e-40c5-5fb6-8265-1253c08bf17f"
+  },
+  {
+   "id": "8328f50f-7a22-5c16-bdc2-e0613ee5bfcf",
+   "name": "System Log read (Executive services)",
+   "stencilId": "F.exchange.store_access",
+   "attrs": {
+    "operation": "read",
+    "platform": "satellite"
+   },
+   "source": "231ac607-6fbb-5176-b7e6-589ef108e122",
+   "target": "c9ef3a05-1e24-51d4-a094-bd63ebb16089"
+  },
+  {
+   "id": "32a30140-5619-567a-bca7-9cc9aebbae5b",
+   "name": "Stored Command Tables read (Stored commands (SC))",
+   "stencilId": "F.exchange.store_access",
+   "attrs": {
+    "operation": "read",
+    "platform": "satellite"
+   },
+   "source": "f620d09c-3996-5b95-a494-976a846455b5",
+   "target": "268e7d70-af1a-558a-97ae-0c135b56861c"
+  },
+  {
+   "id": "4d19227e-76a5-5537-9ce0-0634ec1f599d",
+   "name": "Limit Tables read (Limit checker (LC))",
+   "stencilId": "F.exchange.store_access",
+   "attrs": {
+    "operation": "read",
+    "platform": "satellite"
+   },
+   "source": "612cda93-fa34-5d2d-8bc0-fb6d713007ec",
+   "target": "268e7d70-af1a-558a-97ae-0c135b56861c"
+  },
+  {
+   "id": "91ab2368-d8e5-51ba-b26c-7f6584486e39",
+   "name": "Onboard Files write (Data storage (DS))",
+   "stencilId": "F.exchange.store_access",
+   "attrs": {
+    "operation": "write",
+    "platform": "satellite"
+   },
+   "target": "0ffb38df-9093-5327-9b41-4b2f9e47424d",
+   "source": "d2ae8c55-f6b6-519b-bcd2-1db8ba9bdb14"
+  },
+  {
+   "id": "91b448c9-6ee4-5c5a-8c28-3addc6357de9",
+   "name": "Onboard Files read (File manager (FM))",
+   "stencilId": "F.exchange.store_access",
+   "attrs": {
+    "operation": "read",
+    "platform": "satellite"
+   },
+   "source": "0ffb38df-9093-5327-9b41-4b2f9e47424d",
+   "target": "d2ae8c55-f6b6-519b-bcd2-1db8ba9bdb14"
+  },
+  {
+   "id": "064e3542-72b0-5925-88ad-7311a8ad2870",
+   "name": "Onboard Files write (File manager (FM))",
+   "stencilId": "F.exchange.store_access",
+   "attrs": {
+    "operation": "write",
+    "platform": "satellite"
+   },
+   "target": "0ffb38df-9093-5327-9b41-4b2f9e47424d",
+   "source": "d2ae8c55-f6b6-519b-bcd2-1db8ba9bdb14"
+  },
+  {
+   "id": "572a6fbf-7378-5aa7-943a-89f28a48807e",
+   "name": "Onboard Files delete (File manager (FM))",
+   "stencilId": "F.exchange.store_access",
+   "attrs": {
+    "operation": "delete",
+    "platform": "satellite"
+   },
+   "target": "0ffb38df-9093-5327-9b41-4b2f9e47424d",
+   "source": "d2ae8c55-f6b6-519b-bcd2-1db8ba9bdb14"
+  },
+  {
+   "id": "904c5dad-6910-5827-a20b-e384911a6f7b",
+   "name": "Onboard Files read (CFDP file transfer (CF))",
+   "stencilId": "F.exchange.store_access",
+   "attrs": {
+    "operation": "read",
+    "platform": "satellite"
+   },
+   "source": "0ffb38df-9093-5327-9b41-4b2f9e47424d",
+   "target": "d2ae8c55-f6b6-519b-bcd2-1db8ba9bdb14"
+  },
+  {
+   "id": "73c7a140-5248-50c5-b9cf-fe98bed30ec2",
+   "name": "Onboard Files write (CFDP file transfer (CF))",
+   "stencilId": "F.exchange.store_access",
+   "attrs": {
+    "operation": "write",
+    "platform": "satellite"
+   },
+   "target": "0ffb38df-9093-5327-9b41-4b2f9e47424d",
+   "source": "d2ae8c55-f6b6-519b-bcd2-1db8ba9bdb14"
+  },
+  {
+   "id": "98783978-481c-5db4-9419-d60b6aa8b735",
+   "name": "Storage Filter Tables read (Data storage (DS))",
+   "stencilId": "F.exchange.store_access",
+   "attrs": {
+    "operation": "read",
+    "platform": "satellite"
+   },
+   "source": "ee7e5a84-55d3-5dd2-9d52-a48f8decad20",
+   "target": "d2ae8c55-f6b6-519b-bcd2-1db8ba9bdb14"
+  },
+  {
+   "id": "63af6167-2102-5a06-8be9-4509cc17f82d",
+   "name": "Switch States read (Outlet switching and spacecraft reset)",
+   "stencilId": "F.exchange.store_access",
+   "attrs": {
+    "operation": "read",
+    "platform": "satellite"
+   },
+   "source": "d4dc893b-e600-5596-b343-aa11e7e1e2f9",
+   "target": "76334bb4-3c51-550d-bf11-e4ee564f8ca7"
+  },
+  {
+   "id": "ecedc8af-aa26-5311-a009-f078ebbb8cf2",
+   "name": "Switch States write (Outlet switching and spacecraft reset)",
+   "stencilId": "F.exchange.store_access",
+   "attrs": {
+    "operation": "write",
+    "platform": "satellite"
+   },
+   "target": "d4dc893b-e600-5596-b343-aa11e7e1e2f9",
+   "source": "76334bb4-3c51-550d-bf11-e4ee564f8ca7"
+  },
+  {
+   "id": "fd0d3d11-1543-5ef2-9c20-3526f07149d7",
+   "name": "Simulation Configuration read (Orbit, attitude and environment simulation)",
+   "stencilId": "F.exchange.store_access",
+   "attrs": {
+    "operation": "read",
+    "platform": "satellite"
+   },
+   "source": "5ed5e50d-f92a-57e9-a38d-52d8553c4760",
+   "target": "f9c721bd-1749-5040-95b1-9b56a143daa6"
+  }
+ ]
+}

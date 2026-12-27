@@ -1,0 +1,13 @@
+asset: Spacecraft-CDH-VxWorks
+type: onboard-computer
+os: VxWorks
+os_version: VxWorks
+software_version: Flight software with memory load/dump services
+software:
+- name: Flight software with memory load/dump services
+hardware: PowerPC
+running_services:
+- MIL-STD-1553
+notes: Command and data handling computer that runs the flight software. VxWorks can isolate user-mode
+  real-time processes from the kernel (S3); whether this set-up used it is not documented. RAM as medium
+  is inherent in 'memory'.

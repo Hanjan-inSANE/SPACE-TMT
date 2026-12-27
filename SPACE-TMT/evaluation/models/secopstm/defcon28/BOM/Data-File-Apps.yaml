@@ -1,0 +1,10 @@
+asset: Data-File-Apps
+type: onboard-computer
+software_version: ds; fm; cf
+software:
+- name: ds
+- name: fm
+- name: cf
+running_services:
+- CCSDS message
+notes: Store telemetry on board and manage and transfer files.

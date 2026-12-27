@@ -1,0 +1,10 @@
+asset: CCSDS-Engine
+type: ttc-link
+hardware: FPGA with ESA TM/TC IP core
+running_services:
+- CCSDS TC
+- space packets over CAN
+- space packets over CAN (up to 256 bytes)
+notes: 'FPGA unit that handles CCSDS framing between the radios, the platform computer and the experimental
+  processor. Documented controls: telecommand_decryption=True. Decryption is stated by S7 as ''to our
+  knowledge''; no ESA confirmation found.'
