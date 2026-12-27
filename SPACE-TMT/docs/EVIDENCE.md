@@ -1,12 +1,18 @@
-# Evidence guide and worked examples
+# Evidence guide
 
-[Methodology](METHODOLOGY.md) · [Stencil catalog](../web/kb/catalog.json) · [Threat catalog](../web/kb/threat_catalog.json) · [Example models](../examples/2-502-ice/)
+This guide follows the decisions of the algorithm from a knowledge base (KB) object to a stencil, a threat and a finding.
 
-Use this guide to answer three different questions. **Why does this role exist?** Follow the role's source objects. **Why is a value offered?** Follow its property evidence. **Why did this diagram produce a finding?** Read the relevant rule's evidence, then verify its required facts on the diagram. A source can justify asking about a control while the actual control state remains unknown.
+[Methodology](METHODOLOGY.md) · [User guide](USER_GUIDE.md) · [Stencil catalog](../web/kb/catalog.json) · [Threat catalog](../web/kb/threat_catalog.json) · [Object map](../web/kb/object_map.json)
 
-## 1. Corpus and counting units
+| Question | Where the answer is |
+|---|---|
+| Why does this stencil exist? | The source objects of its role, section [3](#3-from-an-asset-to-a-stencil) |
+| Why is this property value offered? | The property evidence, section [3](#3-from-an-asset-to-a-stencil) |
+| Why did this diagram produce a finding? | The evidence of the attack path and the values in the diagram, section [4](#4-from-a-ttp-to-a-finding) |
 
-The reference snapshot contains **18,634 object records across 24 KB identifiers**. The identifiers below are the values of the normalized `kb` field. The table describes this collection, including reference records and withdrawn entries. It is neither a count of complete upstream catalogs nor a count of independently verified threats. A zero indicates that the snapshot has no objects in that classification for that KB.
+## 1. Input objects and relationships
+
+The snapshot holds **18,634 objects from 24 KBs**. The counts include reference records and withdrawn entries, and zero marks a class without objects in the snapshot of that KB.
 
 | KB | Asset | TTP | Vulnerability | Mitigation | Threat actor | Total |
 |---|---:|---:|---:|---:|---:|---:|
@@ -36,11 +42,11 @@ The reference snapshot contains **18,634 object records across 24 KB identifiers
 | SPARTA | 185 | 235 | 0 | 882 | 0 | 1,302 |
 | **Total** | **1,855** | **3,700** | **4,899** | **7,972** | **208** | **18,634** |
 
-The normalized statuses are `current` (12,282), `catalog not received` (5,040), `deprecated` (520), `not stated` (442), `revoked` (219), `obsolete` (99) and `not found` (32). A referenced identifier can be present even when the original catalog or definition was unavailable to the project. Preserve that status when citing the record. For source editions, use the individual object's `kb_version`, `definition_source` and `definition_record` where available.
+The publishers mark 12,282 objects as current, 520 as deprecated, 219 as revoked and 99 as obsolete. The remaining 5,514 objects have no stated status or are known through a reference in another KB (`catalog not received` 5,040, `not stated` 442, `not found` 32). The fields `kb_version`, `definition_source` and `definition_record` of an object give its edition.
 
-### Relationship selection
+### Relationships for the stencils
 
-The [M3 tables](../research/M3_elements/) retain the wider evidence set. The [preparation code](../research/scripts/kb_rebuild/prepare.py) uses a narrower graph for classification.
+The [normalized tables](../research/M3_elements/) keep the complete set of links. The [preparation step](../research/scripts/kb_rebuild/prepare.py) selects the direct links that the asset classification uses.
 
 | Relation table | Input rows | Retained edges | What the rows represent |
 |---|---:|---:|---|
@@ -49,81 +55,83 @@ The [M3 tables](../research/M3_elements/) retain the wider evidence set. The [pr
 | `link_stage3` | 27 | 27 | Reviewed action–target mappings supported by source descriptions |
 | **Total** | **941,898** | **69,197** | **Rows and directed edges, before grouping into findings** |
 
-The projection excludes rows with an unresolved endpoint and rows marked as indirect by `ext_via` or `ext_link_1`. It retains direct connections involving a TTP and selected asset pairs with `skos:exactMatch`, `d3f:exactly` or `skos:closeMatch`. The 1,342 asset parent pairs are maintained separately. An edge that survives selection can still provide only context.
+The selection keeps direct links of a TTP and the asset pairs marked `skos:exactMatch`, `d3f:exactly` or `skos:closeMatch`. The 1,342 parent pairs of assets are kept separately.
 
-The generator can use an exact correspondence to fill an eligible missing role. A close match alone does not establish identity. A supported directed action from a TTP to an asset can contribute to a rule. Reversing that action changes its meaning. Stage 2 relationships do not independently authorize a positive action predicate. A Stage 3 mapping records a project interpretation, even when both endpoint definitions come from established publishers.
+### Relationships for the threats
 
-## 2. Files and fields for an audit
+The [relationship step](../research/scripts/kb_rebuild/relations.py) gives each published link one meaning and one grade. The result has 123,641 relationships.
+
+| Grade | Relationships | Origin of the meaning |
+|---|---:|---|
+| `stated` | 61,292 | The wording of the publisher |
+| `typed` | 60,848 | The classes of the two objects |
+| `matched` | 1,501 | A comparison made in this work |
+
+## 2. Files and fields
 
 | Question | File | Look up |
 |---|---|---|
-| Which original object is this? | [Normalized graph](../research/outputs/kb_rebuild/current/input.json) | `objects[object_id]` for the name, type, source edition, status, definition and aliases |
-| Which relationship was used? | [Normalized graph](../research/outputs/kb_rebuild/current/input.json) | Match both the table and link ID in `edges`. The seven fields are table, link ID, subject, predicate, object, source location and detail. |
-| How was an asset classified? | [Asset decisions](../research/outputs/kb_rebuild/current/assets.json) | The exact object ID, then `decision`, `stencil`, `attributes` and `reason` |
-| What happened to a TTP? | [Base TTP audit](../research/outputs/kb_rebuild/current/ttp_audit.json) | The exact TTP ID, then `interpretation`, `reasons`, `rules` and `context` |
-| Which role and properties did the release publish? | [Stencil catalog](../web/kb/catalog.json) | Match `stencil_id` in `stencils`. Consult `role_sources`, `parents`, `basis`, `fixed`, `property_info` and `attribute_evidence`. |
-| Why is this threat present? | [Threat catalog](../web/kb/threat_catalog.json) | Match `threat_id` or `name` in `threats`. Compare `basis`, each `evidence` row, `related_context` and all `conditions`. |
-| How do I verify the snapshot? | [Base manifest](../research/outputs/kb_rebuild/current/clean_build.json) and [editor build](../build.json) | Compare hashes at the correct stage. Base and released catalogs have different purposes. |
+| Which original object is this? | [Normalized graph](../research/outputs/kb_rebuild/current/input.json) | `objects[object_id]` for the name, class, edition, status and definition |
+| Which relationship was used? | [Relationships](../research/outputs/kb_rebuild/current/relations.tsv.gz) | The two object IDs, the meaning, the grade and the source record |
+| How was an asset classified? | [Asset decisions](../research/outputs/kb_rebuild/current/assets.json) | `decision`, `stencil`, `attributes` and `reason` of the object ID |
+| Which action and target does a definition state? | [Readings](../research/scripts/kb_rebuild/readings.tsv) | `target_objects`, `action` and `basis` of the object ID |
+| Which stencils and properties did the release publish? | [Stencil catalog](../web/kb/catalog.json) | `stencil_id`, then `role_sources`, `parents`, `fixed`, `property_info` and `attribute_evidence` |
+| Why is this threat present? | [Threat catalog](../web/kb/threat_catalog.json) | `threat_id` or `name`, then `attributes`, `graph`, `expects`, `guards` and `evidence` of each row in `conditions`. `from` and `covers` name the related threats and stencils. |
+| Where did an object arrive? | [Object map](../web/kb/object_map.json) | The route of the object to its stencils and threats |
 
-**Read the evidence row as a unit.** `basis` presents a representative TTP and asset. The `evidence` list contains the actual pairs. Avoid combining every source TTP with every target asset. A row with `table: definition` and an empty link identifies a definition-based inference. Consult its `reason` and source objects. A `related_context` entry supplies background about an actor, weakness or mitigation. It does not satisfy an executable condition.
+Each row of `evidence` names a TTP, the asset that it targets and the origin of that link. Read the three fields together. Mitigations, vulnerabilities and threat actors reach the threat through its TTPs.
 
-**Use publication-stage IDs when querying the editor.** The base classification keeps internal references. The release uses descriptive threat IDs. To follow a decision across stages, join the source TTP and affected asset through the evidence rows. A source may support several threats and several sources may support one threat.
+### Account for every asset and TTP
 
-### How to account for all assets and TTPs
+Of the **1,855 assets**, 233 support a stencil, 728 support a property value and 894 describe context. Several assets can support one stencil. An example of context is `ATTACK:DC0001` *Scheduled Job Creation*, which describes an observation in a log.
 
-Every one of the 1,855 assets has a primary decision. **233** support a stencil role, **728** support a property choice, and **894** supply context. Many objects can support one role. The compiler can also infer an exchange or participant from an interface described by another object. The number of assets assigned a role therefore differs from the number of published stencils.
+Of the **3,700 TTPs**, 2,578 are techniques. The others are tactics, software and campaigns, which reach a threat through the techniques that they use.
 
-For example, `ATTACK:DC0001` describes *Scheduled Job Creation*. The ledger records this observation as context. It does not by itself define a processing responsibility with inputs and outputs. In contrast, `D3FEND:File` maps to a representation value on a persistent repository.
+| Result of the techniques | Techniques |
+|---|---:|
+| Reach a stencil and support a threat | 2,159 |
+| Reach a stencil and are withdrawn by their publisher | 310 |
+| Prepare the attack outside the modeled system | 101 |
+| State no action or target in the snapshot | 8 |
+| **Total** | **2,578** |
 
-The base TTP audit accounts for all 3,700 entries.
-
-| Interpretation | Records | Meaning |
-|---|---:|---|
-| `rule_evidence` | 260 | Contributes evidence to one or more base rules |
-| `no_verified_asset_path` | 1,685 | No eligible target path in the base classifier |
-| `software_campaign_or_tactic_context` | 1,108 | Context such as software, campaign or tactic |
-| `source_unavailable_or_withdrawn` | 407 | Record status prevents use in this stage |
-| `unproven_interaction` | 234 | A relationship exists, but a supported interaction was not established |
-| `no_publisher_mechanism` | 6 | No sufficient mechanism description in the source record |
-
-[Base counts](../research/outputs/kb_rebuild/current/counts.json) cover 183 threat definitions and 795 branches. [The release compiler](../research/scripts/kb_rebuild/compile_release.py) and [two additional interaction rules](../research/scripts/kb_rebuild/interactions.py) produce the 185 definitions and 850 branches used in the editor. The release references 261 distinct source TTPs. In particular, `CAPEC:CAPEC-180` gains a definition-based interpretation during the interaction stage. Its base audit still records the absence of a verified asset path at that earlier stage.
+The asset classification also keeps a first [TTP audit](../research/outputs/kb_rebuild/current/ttp_audit.json). Its 183 reviewed rules supply preconditions to [the threat step](../research/scripts/kb_rebuild/threats.py).
 
 ## 3. From an asset to a stencil
 
-### One flight software role, two platform choices
+### One flight software stencil for two platforms
 
-Start with `D3FEND:FlightSoftware` and `SPARTA:SD-0.0_1.0_1.0_2.0`. The first describes software running on embedded avionics. The second places flight software in the spacecraft command and data handling context. The project represents the shared execution responsibility as **Process → Computing → Flight software execution**, with ID `P.computing.flight_software_execution`. Its input is flight state, commands and onboard inputs. Its output is flight decisions and execution status.
+`D3FEND:FlightSoftware` describes software on embedded avionics. `SPARTA:SD-0.0_1.0_1.0_2.0` places flight software in the command and data handling of a spacecraft. Both take flight state, commands and onboard inputs and give flight decisions and execution status. They share the stencil **Flight software execution** (`P.computing.flight_software_execution`).
 
-| Property | Allowed values | Evidence and interpretation |
+| Property | Values | Evidence |
 |---|---|---|
-| `deployment` | `vehicle` (fixed) | The role models onboard execution. Ground planning is a different responsibility. |
-| `platform` | `UAV`, `satellite` | `A38:4.2.1` supplies the UAV context. `D3FEND:Spacecraft` and `SPARTA:SD-0.0` supply the satellite context. Extending the shared role to both is a modeling decision. |
-| `gnss_receiver` | `present`, `absent` | `D3FEND:GNSSReceiver` motivates the capability question. Select it from the design. |
-| `input_validation` | `validated`, `not_validated` | The evidence includes `CWE:CWE-20`, `A38:NL-F`, `A38:SW-BO` and `SPARTA:EX-0009.01`. These justify examining validation. They do not assign its state. |
+| `deployment` | `vehicle` (fixed) | The function runs onboard. |
+| `platform` | `UAV`, `satellite` | `A38:4.2.1` describes the UAV. `D3FEND:Spacecraft` and `SPARTA:SD-0.0` describe the satellite. |
+| `gnss_receiver` | `present`, `absent` | `D3FEND:GNSSReceiver` gives the choice. |
+| `input_validation` | `validated`, `not_validated` | `CWE:CWE-20`, `A38:NL-F`, `A38:SW-BO` and `SPARTA:EX-0009.01` give the choice. |
 
-The same receiver can participate in different rules. For the **satellite** uplink branch of *Unauthorized modification of flight software (satellite)*, the receiver and command flow must both specify `platform=satellite`. The receiver has `input_validation=not_validated`. The incoming control command has `path=uplink`. The source evidence is `SPARTA:EX-0009.01` linked by `E103#42` to `D3FEND:FlightSoftware`. The link describes modification. The use of unvalidated input as an architectural indicator is the project's interpretation. This threat also has three other branches.
+The KB objects give the values that a property can take. The design of the modeled system decides which value applies.
 
-For *Unvalidated UAV command input · Flight software execution*, the receiver and incoming command instead have `platform=UAV`. In addition to missing input validation and an uplink path, the command requires `rate_limiting=disabled`. The project derives this case from `A38:NL-F` and the named target definitions. Removing the rate-limit value leaves that prerequisite unknown. The branch no longer matches. Changing only the platform on the receiver can make the connection inconsistent with the flow.
+### Functions with different outputs
 
-### Distinguishing functions by their outputs
-
-| Published role | Source example | Why the function is distinct |
+| Stencil | Source | Output |
 |---|---|---|
-| Attitude determination | `SPARTA:SD-0.0_1.0_9.0_2.0` | Converts observations and a reference frame into an orientation and angular-rate estimate. |
-| Attitude control | `SPARTA:SD-0.0_1.0_9.0_4.0_1.0` | Uses the estimate and target to compute a torque or control demand. |
-| Actuator drive | `A38:HW/Actuator`, `D3FEND:Actuator`, `D3FEND:OTActuator` | Accepts a set point and feedback, then issues a drive signal and reports status. Both *Attitude determination and control* and *Sensors and actuators* can use this function. |
-| Approach guidance | `SPARTA:SD-0.0_3.0_5.0` | Uses relative motion and the docking target to compute a trajectory and corrections. |
-| Capture and latching | `SPARTA:SD-0.0_3.0_1.0` and other docking component records | Uses contact state and a capture request to issue latch commands and report coupling status. |
+| Attitude determination | `SPARTA:SD-0.0_1.0_9.0_2.0` | Orientation and angular rate estimate |
+| Attitude control | `SPARTA:SD-0.0_1.0_9.0_4.0_1.0` | Torque or control demand |
+| Actuator drive | `A38:HW/Actuator`, `D3FEND:Actuator`, `D3FEND:OTActuator` | Drive signal and status |
+| Approach guidance | `SPARTA:SD-0.0_3.0_5.0` | Trajectory and corrections |
+| Capture and latching | `SPARTA:SD-0.0_3.0_1.0` and other docking components | Latch commands and coupling status |
 
-These summaries state the modeled interfaces. An individual source record may describe only one component of the resulting function. Use `role_sources` for its full set of contributing assets and `source_objects` for the wider supporting set.
+`role_sources` in the catalog lists the assets that define a stencil, and `source_objects` lists the wider supporting set.
 
-## 4. From a source relationship to a finding
+## 4. From a TTP to a finding
 
-### File read with missing authorization
+### Reading a file
 
-Follow the path `ATTACK:T1005` → `d3f:accesses` → `D3FEND:File` in table `link`, record `E072#166`. The source location is an OWL restriction. The project maps the file to **File and volume repository**, with `representation=file`. The affected instance is the store sending the contents. The project adds an authorization test to distinguish a potentially exposed read from ordinary file access.
-
-The published *Unauthorized file read* condition is reproduced below. The flow's source must be that same repository.
+1. `ATTACK:T1005` *Data from Local System* `d3f:accesses` `D3FEND:File`. The link is record `E072#166` of table `link`.
+2. The definition of the TTP confirms the action `discloses`.
+3. `D3FEND:File` belongs to **File and volume repository** with `representation=file`.
+4. The threat is *Information disclosure from file and volume repository*, with the following path.
 
 ```json
 {
@@ -132,27 +140,33 @@ The published *Unauthorized file read* condition is reproduced below. The flow's
   "attributes": {"representation": "file"},
   "graph": {
     "flow": "F.exchange.store_access",
-    "flow_attrs": {"operation": "read", "authorization": "not_enforced"}
-  }
+    "flow_attrs": {"operation": ["read", "enumerate", "export"]}
+  },
+  "guards": [{"on": "flow", "key": "authorization", "weak": "not_enforced"}]
 }
 ```
 
-The recipient must be a process for this flow to pass validation. An enforced or unset authorization value prevents this branch from matching. Reversing the arrow makes the read invalid. A separate insecure write cannot complete a read predicate. The rule also preserves evidence from `ATTACK:T1083`, `ATTACK:T1119` and `ATTACK:T1552.001`. These sources do not create four separate findings for the same read.
+The affected element is the store that sends the contents. An open authorization gives **Check protection**, `not_enforced` gives **Unprotected** and `enforced` closes the path. Other TTPs that read files, such as `ATTACK:T1083` and `ATTACK:T1119`, are listed on the same path.
 
-### When a boundary matters
+### A precondition from the definition
 
-*Interception across organizations · Mission data* uses the source definition for `SPARTA:EXF-0009` and the mission partner integration record `AEROGND:GF:External Connectivity Services/Mission Partner Integration`. Its single branch requires a satellite **Mission data** exchange, a **Partner service** endpoint and a transition between trust domains. The predicate accepts either direction. A line passing through a box with both endpoints outside does not meet this condition.
+`SPARTA:EX-0012.07` modifies the parameters of the propulsion subsystem, `SPARTA:SD-0.0_1.0_5.0`. The threat is *Unauthorized modification of propulsion*. The path expects a command, a maintenance request or a parameter file with `operation=parameter_write`. Another stated operation rules the path out, and an open operation keeps it as one to check.
 
-By contrast, *Parameter modification · Propulsion* uses the subsystem definition `SPARTA:EX-0012.07`, the parent technique `SPARTA:EX-0012` and asset `SPARTA:SD-0.0_1.0_5.0`. One of five branches requires an onboard satellite **Propulsion** receiver with `command_parameter_update=enabled` and an incoming satellite **Control command** with `path=uplink` and `operation=parameter_write`. An arbitrary command is insufficient. A trust crossing is not required for this branch. The ordinary uplink endpoint checks still apply.
+### One stencil on two vehicles
 
-### Reviewed mappings and cross-cutting controls
+`SPARTA:EX-0009.01` exploits flaws in the flight software of a spacecraft, and `A38:NL-F` sends generated messages to a UAV until one has a physical effect. The first gives *Unauthorized modification of flight software execution* on a satellite. The second gives *Disruption of flight software execution* on a UAV. The platform of the element decides which one applies, and `input_validation` protects against both.
 
-- **Radio link interference.** The reviewed row `link_stage3` / `S3#15` maps `CAPEC:CAPEC-601` to `D3FEND:WirelessLink` through `d3f:jams`. Sixteen compatible flow roles support the two required values `link_medium=wireless` and `medium=RF`. The branch does not require a perimeter. A more specific Wi-Fi result takes precedence on the corresponding exchange.
-- **Operation without authorization.** The project combines the access-control concept in `CAPEC:CAPEC-180` with the missing-check concept in `CWE:CWE-862`. This is a documented interpretation. The evidence does not assert a publisher-provided link between those objects. Thirty-nine branches use eligible operations with an explicitly missing authorization check. More specific findings can cover this general case on the same exchange.
+### Radio links
+
+`CAPEC:CAPEC-601` *Jamming* reaches `D3FEND:WirelessLink` through `d3f:jams`. The threat is *Interruption of data exchange*, and specific flows such as *Control command* take the path as well. `CAPEC:CAPEC-604` *Wi-Fi Jamming* expects a Wi-Fi network, so a stated cellular network rules it out.
+
+### A decision that removes a pair
+
+`ATTACK:T1190` *Exploit Public-Facing Application* `d3f:produces` inbound network traffic, and its definition targets a weakness in the application. The [target exclusions](../research/scripts/kb_rebuild/target_exclusions.tsv) record the pair with the traffic, and the [readings](../research/scripts/kb_rebuild/readings.tsv) record the application as the target.
 
 ## 5. Inspect the data locally
 
-The following Python example uses only the standard library. Run it with the **SPACE-TMT application directory** as the working directory, where `web/` and `research/` are siblings. The tables are read into memory. The script makes no network requests and writes no files.
+The following example uses only the Python standard library. Run it in the directory that contains `web/` and `research/`.
 
 ```python
 import json
@@ -176,32 +190,27 @@ for key, value in decision["attributes"].items():
     refs = role["attribute_evidence"][key]["values"][value]
     assert "D3FEND:File" in refs
 
-rule = next(t for t in threats if t["threat_id"] == "unauthorized-file-read")
-for evidence in rule["evidence"]:
-    source = graph["objects"][evidence["ttp"]]
-    asset = graph["objects"][evidence["asset"]]
-    print(source["name"], source["kb_version"], asset["name"])
-    if evidence["link"]:
-        edge = links[evidence["table"], evidence["link"]]
-        print(edge[2], edge[3], edge[4])
-    print(evidence["reason"])
-print(json.dumps(rule["conditions"], indent=2))
+rule = next(t for t in threats if t["threat_id"] == "information-disclosure-from-file-and-volume-repository")
+for path in rule["conditions"]:
+    print(path["attributes"], path["graph"], path["guards"])
+    for technique, asset, how in path["evidence"]:
+        print("  ", graph["objects"][technique]["name"], "->", graph["objects"][asset]["name"], "|", how)
 ```
 
-Expected first output line is `File and volume repository {'representation': 'file'}`. To investigate a different threat, replace the descriptive ID and inspect its actual target assets. A definition-based row may have no link to print.
+The first output line is `File and volume repository {'representation': 'file'}`. Replace the threat ID to inspect another threat. The last field of a printed line gives the origin of the target, which is a published relation, a published list, the source text or a common object.
 
 ## 6. What the tests establish
 
-The following observations apply to the reference snapshot and the supplied test fixtures.
+| Check | Result |
+|---|---|
+| Rebuild | Two isolated runs reproduce the nine classification files and the published catalogs byte for byte. |
+| Structure | 210 stencils, 202 parent relationships, 863 properties and 2,151 values are consistent. |
+| Rule engine | 3,039 attack paths, with those shared between related stencils, are evaluated. 3,481 matching cases, 25,592 cases without a match and 12,350 alternative values give the recorded result. |
+| Linked diagrams | 11 systems, 28 functions, 61 kept flows, 20 internal flows and 11 trust domains agree. The system diagram has 329 findings of 21 threats and the function diagram 473 of 27. |
+| Added objects | Seven synthetic objects and two links give 212 stencils, 320 threats and 1,009 paths. Two equivalent labels reuse an existing stencil, and two new functions give two stencils that take the threats of their system. |
+| Withdrawn objects | Removing the action link of the test technique removes its path. Revoking the radio jamming technique removes its path. A spoofing technique that loses its published target takes the targets of its broader technique. Every affected threat keeps the paths of its other TTPs. |
+| Restored release | Restoring the release recovers the synchronized files byte for byte. |
 
-| Check | Result | Interpretation |
-|---|---|---|
-| Isolated rebuild | Nine base output files and both published catalogs reproduced byte for byte after the ground-role classification correction | The correction preserves this baseline. |
-| Structural checks | 210 distinct stencils, 202 parent relationships, 863 controlled properties, 2,151 value combinations | These counts concern the published schema. |
-| Matcher checks | 850 branches, 1,114 positive checks, 14,053 negative checks and 8,887 alternative-value checks | The checks exercise the implementation and mutations of its inputs. They are not independent incident samples. |
-| Linked example | 11 system processes, 28 functions, 61 preserved flows, 20 internal flows and 11 trust domains | The two diagrams represent the same example at different levels. Each produces 12 matches across two threat types under the supplied assumptions. |
-| One added M3 asset | A new firmware target value appeared with the same number of threats | A new variant does not automatically justify an action. |
-| Seven synthetic objects and two links | 212 stencils, 186 threats and 851 branches in the temporary build | Two aliases or equivalent labels reuse the existing flight software role, two new functions remain distinct and the new weakness supplies context. |
-| Edit, withdraw and restore | Removing the test action link removed its threat. Retiring the radio source removed 16 branches. Withdrawing a corroborating navigation link preserved the independently supported threat. Restoring the release recovered the seven synchronized files byte for byte. | Applicability follows remaining evidence. The test objects are absent from the installed release. |
+Run `python -B tests/check.py` with Python and Node.js to repeat the editor checks. The [test sources](../tests/) define the cases.
 
-To repeat the editor checks, run `python -B tests/check.py` from the application directory with Python and Node.js available. Inspect [the test sources](../tests/) for the fixture definitions. Separate architecture checks from semantic review. A repeated build can expose unintended changes. A test generated from a rule can expose a matcher defect. Neither measures the accuracy of the researcher's rule in a new system. For that, independently establish the system facts, obtain expert judgments without first disclosing the expected findings, and record disputed cases and omitted threats alongside accepted ones.
+These tests establish reproducibility and correct execution of the rules. To measure precision and missed threats, model an independent system, collect expert judgments before showing the findings, and record the disputed and omitted threats with the accepted ones.

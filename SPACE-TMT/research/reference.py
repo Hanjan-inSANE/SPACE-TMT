@@ -30,9 +30,9 @@ def emit(name,lines):
     if '--check' in sys.argv:
         if not p.exists() or p.read_bytes()!=body:raise SystemExit('Stale reference: '+str(p))
     else:p.write_bytes(body)
-index=['# Library reference','','[User guide](../USER_GUIDE.md) · [How to trace a finding](../EVIDENCE.md) · [Classification method](../METHODOLOGY.md)','',
-       'These pages describe the packaged library. Stencil entries list the source for each property value. Threat entries separate alternative conditions and name the records behind each interpretation. Use the browser search function to find a source ID or a property key.','',
-       '## Stencils','', 'Every instance also accepts the optional free-text **Product** field for CVE lookup. The field is outside the controlled domains below. A fixed property comes from the role. Every other property can be left unset.','']
+index=['# Library reference','','These pages list every stencil, property, threat and attack path of the SPACE-TMT library.','','[Methodology](../METHODOLOGY.md) · [User guide](../USER_GUIDE.md) · [Evidence guide](../EVIDENCE.md)','',
+       'A stencil entry lists the KB objects behind each property value. A threat entry lists its attack paths with their conditions, protections and TTPs. Use the browser search to find an object ID or a property key.','',
+       '## Stencils','', 'Every instance also accepts the optional free-text **Product** field for CVE lookup. The tables below list the controlled properties. A fixed property is part of the stencil. Every other property can stay open.','']
 for kind in sorted(set(s['dfd_type'] for s in stencils)):
     ss=[r for r in stencils if r['dfd_type']==kind]
     name=page(ss[0])
@@ -56,28 +56,41 @@ for kind in sorted(set(s['dfd_type'] for s in stencils)):
             for v in domain.split('|'):lines+=['| <code>'+fmt(v)+'</code> | '+codes(ev['values'][v])+' |']
             lines+=['']
     emit(name,lines)
-index+=['## Threats','','A branch is one complete alternative. Within a branch all listed conditions must hold. The anchor identifies the affected element. Graph predicates refer to one directed exchange. Any before or after leg joins that exchange at the same endpoint.','']
+index+=['## Threats','','A threat is one action on one stencil. Each row below is one attack path. All conditions of a row must hold, and one row is enough to identify the threat. A value marked *if stated* may stay open in the model, but another value rules the path out. A protection that is in place closes the path. Its absence marks the threat as unprotected, and a missing value marks it as one to check.','']
+VIA={'kind':'the general flow','part':'its functions or kinds','system':'its system, for flows that enter from outside'}
+byid={t['threat_id']:t for t in threats}
+def tref(i):return '['+fmt(byid[i]['name'])+'](threats-'+slug(byid[i]['family'])+'.md#'+i+')'
+def expected(c):
+    e=c.get('expects',{})
+    for side in ('anchor','flow'):
+        for k,v in e.get(side,{}).items():yield '<code>'+fmt(('flow.' if side=='flow' else '')+k+' = '+' or '.join(v))+'</code> if stated'
+    if e.get('flows'):yield 'flow = '+' or '.join(map(ref,e['flows']))+' if stated'
 for family in sorted(set(t['family'] for t in threats)):
     ts=[t for t in threats if t['family']==family]
     name='threats-'+slug(family)+'.md'
     index+=['### ['+family+']('+name+') · '+str(len(ts)),'']
-    lines=['# '+family,'','[Index](README.md) · [Executable rules](../../web/kb/threat_catalog.json) · [Predicate semantics](../METHODOLOGY.md)','']
-    for mechanism in sorted(set(t['mechanism'] for t in ts)):
-        group=[t for t in ts if t['mechanism']==mechanism]
-        index+=['- **'+fmt(mechanism)+'** — '+', '.join('['+fmt(t['name'])+']('+name+'#'+t['threat_id']+')' for t in group)]
-        lines+=['## '+fmt(mechanism),'']
+    lines=['# '+family,'','[Index](README.md) · [Executable rules](../../web/kb/threat_catalog.json) · [Method](../METHODOLOGY.md)','']
+    for kind in sorted(set(t['dfd_kind'] for t in ts)):
+        group=sorted((t for t in ts if t['dfd_kind']==kind),key=lambda t:rows[t['target_stencil_ids'][0]]['name'])
+        index+=['- **'+kind.capitalize()+'** — '+', '.join('['+fmt(rows[t['target_stencil_ids'][0]]['name'])+']('+name+'#'+t['threat_id']+')' for t in group)]
+        lines+=['## '+kind.capitalize(),'']
         for t in group:
-            lines+=['<a id="'+t['threat_id']+'"></a>','','### '+fmt(t['name']),'',fmt(t['description']),'',fmt(t['distinction']),'',
-                    '| Alternative | Affected role | Required observations |','|---:|---|---|']
-            for i,branch in enumerate(t['conditions'],1):
-                observed={k:v for k,v in branch.items() if k not in ('anchor_role','stencil_id')}
-                lines+=['| '+str(i)+' | '+branch['anchor_role']+' · '+ref(branch['stencil_id'])+' | '+'<br>'.join(facts(observed))+' |']
-            lines+=['','**Evidence**','']
-            for e in t['evidence']:
-                origin=e['table']+(' / '+e['link'] if e['link'] else '')
-                lines+=['- '+codes([e['ttp']])+' → '+codes([e['asset']])+' ('+fmt(origin)+'). '+fmt(e['reason'])]
+            lines+=['<a id="'+t['threat_id']+'"></a>','','### '+fmt(t['name']),'',fmt(t['description']),'','**Stencil** · '+ref(t['target_stencil_ids'][0]),'']
+            if t['conditions']:lines+=['| Affected role | Conditions | Protections | Source TTP → affected asset |','|---|---|---|---|']
+            for c in t['conditions']:
+                observed=[*facts(c['attributes']),*facts({k:v for k,v in c['graph'].items()}),*expected(c)]
+                if c['scope'].get('platform'):observed+=[c['scope']['platform']+' element']
+                for leg in ('before','after'):
+                    if leg in c:observed+=list(facts(c[leg],leg+'.'))
+                shield=['<code>'+fmt(('flow.' if g['on']=='flow' else '')+g['key'])+'</code>' for g in c['guards']]
+                lines+=['| '+c['anchor_role']+' | '+('<br>'.join(observed) or 'Any instance')+' | '+('<br>'.join(shield) or '—')+' | '+
+                        '<br>'.join(codes([q])+' → '+codes([asset])+' ('+fmt(how)+')' for q,asset,how in c['evidence'])+' |']
+            for via in ('kind','part','system'):
+                extra=[f['threat'] for f in t.get('from',[]) if f['via']==via]
+                if extra:lines+=['','**Paths from '+VIA[via]+'** · '+', '.join(map(tref,extra))]
+            if t.get('covers'):lines+=['','**Also applies to** · '+', '.join(ref(i) for i in sorted({c['stencil'] for c in t['covers']},key=lambda i:rows[i]['name']))]
             lines+=['']
     emit(name,lines)
     index+=['']
 emit('README.md',index)
-print(len(rows),'stencils,',len(threats),'threat types,',sum(len(t['conditions']) for t in threats),'branches')
+print(len(rows),'stencils,',len(threats),'threats,',sum(len(t['conditions']) for t in threats),'paths')

@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>SPACE TMT — DFD Editor</title>
+  <title>SPACE-TMT — DFD Editor</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <header class="topbar">
-    <div class="brand"><span class="brand-mark">✦</span><div><strong>SPACE TMT</strong><small>DFD editor</small></div></div>
+    <div class="brand"><span class="brand-mark">✦</span><div><strong>SPACE-TMT</strong><small>DFD editor</small></div></div>
     <input id="model-name" aria-label="Model name" value="Untitled threat model">
     <div class="top-actions">
       <button id="open-model" class="quiet" title="Open a SPACE JSON or SPACE .tm7 model">Open model</button>
@@ -21,7 +21,7 @@
   <main class="layout">
     <aside class="palette panel">
       <div class="panel-heading"><h1>Library</h1><span id="palette-count" class="count"></span></div>
-      <div class="library-tabs"><button id="tab-stencils" class="active" aria-pressed="true">Stencils</button><button id="tab-threats" aria-pressed="false">Threat catalog</button></div>
+      <div class="library-tabs"><button id="tab-stencils" class="active" aria-pressed="true">Stencils</button><button id="tab-threats" aria-pressed="false">Threat catalog</button><button id="tab-objects" aria-pressed="false">KB objects</button></div>
       <input id="search" type="search" placeholder="Search stencils or KB objects…" aria-label="Search stencils">
       <div id="palette-tree" class="palette-tree"></div>
       <p id="palette-note" class="palette-note">Choose a flow, then click its source and target.</p>

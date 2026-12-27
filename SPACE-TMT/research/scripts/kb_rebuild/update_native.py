@@ -3,7 +3,7 @@ from copy import deepcopy
 import json
 from uuid import uuid5, UUID
 from xml.etree import ElementTree as ET
-from update_input import read, require
+from update_input import BASE, read, require
 
 # Same namespace and property keys as server.list_property and build_dfd_template.
 # A property is identified by its key across stencils, including newly added roles.
@@ -62,7 +62,7 @@ def sync(path,rows,mapping,embedded):
         [(child(a,'Name').text,child(a,'DisplayName').text,child(a,'Mode').text,[v.text for v in child(a,'AttributeValues')])
          for a in child(e,'Attributes')]) for e in actual}
 
-def project(app,cat,data):
+def project(app,cat,data,release=BASE/'release'):
     web=app/'web'
     mapping=read(web/'tmt_map.json')
     rows={s['stencil_id']:s for s in cat['stencils']}
@@ -78,7 +78,7 @@ def project(app,cat,data):
     sources={s['source_object'] for s in cat['sources']}
     previous=read(web/'object_name_index.json')
     index={}
-    ids={v['object_id'] for t in read(web/'kb/threat_catalog.json')['threats']
+    ids={v['object_id'] for t in read(release/'threat_catalog.json')['threats']
          for group in t['related_context'].values() for v in group}
     objects=data['objects']
     for i in sorted((ids-sources) | (ids & previous.keys())):

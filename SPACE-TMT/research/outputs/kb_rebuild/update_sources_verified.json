@@ -22,13 +22,13 @@
     "aliases": {},
     "counts": {
       "stencils": 210,
-      "threats": 185,
-      "branches": 850
+      "threats": 320,
+      "branches": 1008
     }
   },
   "one_more_row": {
     "previous": "base",
-    "revision": "b18dbbe166f4509cb1c2f8c6160a6e6f0a6157142bf1b377b0e7261ee463452f",
+    "revision": "96e7dbe24009ebd0362dc9a460f6e8a8fe7387925411362027cecf6cb9a41696",
     "installed": true,
     "difference": {
       "stencils": {
@@ -57,6 +57,7 @@
       "resources/model_skeleton.xml",
       "web/SPACE_CURRENT.tb7",
       "web/kb/catalog.json",
+      "web/kb/object_map.json",
       "build.json"
     ],
     "changes": [
@@ -65,13 +66,13 @@
     "removed": [],
     "aliases": {},
     "counts": {
-      "branches": 850,
       "stencils": 210,
-      "threats": 185
+      "threats": 320,
+      "branches": 1008
     }
   },
   "restore": {
-    "previous": "b18dbbe166f4509cb1c2f8c6160a6e6f0a6157142bf1b377b0e7261ee463452f",
+    "previous": "96e7dbe24009ebd0362dc9a460f6e8a8fe7387925411362027cecf6cb9a41696",
     "revision": "base",
     "installed": true,
     "difference": {
@@ -101,6 +102,7 @@
       "resources/model_skeleton.xml",
       "web/SPACE_CURRENT.tb7",
       "web/kb/catalog.json",
+      "web/kb/object_map.json",
       "build.json"
     ],
     "changes": [],
@@ -108,8 +110,8 @@
     "aliases": {},
     "counts": {
       "stencils": 210,
-      "threats": 185,
-      "branches": 850
+      "threats": 320,
+      "branches": 1008
     }
   },
   "byte_identical_restore": true

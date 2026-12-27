@@ -1,12 +1,15 @@
 {
-  "verified_utc": "2026-12-18T08:59:37.557866+00:00",
+  "verified_utc": "2026-12-27T08:34:07.066337+00:00",
   "mode": "isolated rebuild and replay",
   "build": {
     "inputs": "27a2e044ad487e3d09ec28632f3e5bb99237b3112c40a70b7955377830eb08af",
     "method": "e47373be5746f6fd11077a21fc7b8169cbb1402930e2060b469b09bff5e4dbf5",
     "catalogs": {
       "catalog.json": "cb00a56afcafc5cb6ad4c2e9cba54d906c8d8304b2946a064420d236d2191644",
-      "threat_catalog.json": "b77d38007825e997eadca0511f17f09a16a1365d786e7a1ac16e0396df6bfa81"
+      "threat_catalog.json": "fba274a10a1e997a12890817cb583f8fd81c43d8693950861ff4070970ed8343"
+    },
+    "maps": {
+      "object_map.json": "060963ce5fa0aee6c9f2497cf6d05a8a0fd426b9e86395ea4a3d796be49eec85"
     }
   },
   "tests": [
@@ -39,15 +42,9 @@
     {
       "program": "check.py",
       "output": [
-        "{\"independent_checks\":66}",
-        "All 185 threat detail views rendered with resolved references.",
-        "OK: one model canvas, file imports, flat flow/store menus, migrations, drop, attribute updates, selection and deletion",
-        "Independent path, missing-control, direction and trust-domain fixtures passed.",
-        "Specialization, provenance, independent operations and parallel flows passed.",
-        "{\"migrated_roles\":240,\"migrated_values\":1974,\"semantic_cases\":\"passed\"}",
-        "{\"hierarchy_edges\":202,\"branches\":850,\"positive\":1114,\"negative\":14053,\"alternatives\":8887,\"balance_cases\":8,\"diagram_checks\":2}",
         "model relationship validation passed",
-        "Library OK: 210 stencils, 863 properties, 2151 values, 185 threats, 2522 source references",
+        "Objects OK: 18634 objects, 18409 on a stencil, 225 without a target",
+        "Library OK: 210 stencils, 863 properties, 2151 values, 320 threats, 3144 source references",
         "Local HTTP and MS-TMT XML export OK",
         "All checks passed."
       ]
@@ -55,36 +52,10 @@
     {
       "program": "verify.mjs",
       "output": [
-        "2/502 IR - ICE with BN Ops Log - System 2 types, 12 matches. All 17 authorization transitions verified.",
-        "Without Ops Log [types, matches] [ 2, 12 ] also without assumed Wi-Fi [ 1, 4 ]",
-        "2/502 IR - ICE with BN Ops Log - Function 2 types, 12 matches. All 17 authorization transitions verified.",
-        "Without Ops Log [types, matches] [ 2, 12 ] also without assumed Wi-Fi [ 1, 4 ]",
-        "PASS: 11 processes, 28 functions, 14 external roles, 6 stores, 11 trust domains, 61 preserved flows, 20 internal flows, 11 invalid variants rejected"
-      ]
-    },
-    {
-      "program": "check.py",
-      "output": [
-        "{\"independent_checks\":66}",
-        "All 185 threat detail views rendered with resolved references.",
-        "OK: one model canvas, file imports, flat flow/store menus, migrations, drop, attribute updates, selection and deletion",
-        "Independent path, missing-control, direction and trust-domain fixtures passed.",
-        "Specialization, provenance, independent operations and parallel flows passed.",
-        "{\"migrated_roles\":240,\"migrated_values\":1974,\"semantic_cases\":\"passed\"}",
-        "{\"hierarchy_edges\":202,\"branches\":850,\"positive\":1114,\"negative\":14053,\"alternatives\":8887,\"balance_cases\":8,\"diagram_checks\":2}",
-        "model relationship validation passed",
-        "Library OK: 210 stencils, 863 properties, 2151 values, 185 threats, 2522 source references",
-        "Local HTTP and MS-TMT XML export OK",
-        "All checks passed."
-      ]
-    },
-    {
-      "program": "verify.mjs",
-      "output": [
-        "2/502 IR - ICE with BN Ops Log - System 2 types, 12 matches. All 17 authorization transitions verified.",
-        "Without Ops Log [types, matches] [ 2, 12 ] also without assumed Wi-Fi [ 1, 4 ]",
-        "2/502 IR - ICE with BN Ops Log - Function 2 types, 12 matches. All 17 authorization transitions verified.",
-        "Without Ops Log [types, matches] [ 2, 12 ] also without assumed Wi-Fi [ 1, 4 ]",
+        "2/502 IR - ICE with BN Ops Log - System [threats, findings] [ 21, 329 ] All 17 authorization transitions verified.",
+        "Without Ops Log [threats, findings] [ 21, 299 ] also without assumed Wi-Fi [ 21, 299 ]",
+        "2/502 IR - ICE with BN Ops Log - Function [threats, findings] [ 27, 473 ] All 17 authorization transitions verified.",
+        "Without Ops Log [threats, findings] [ 23, 441 ] also without assumed Wi-Fi [ 23, 441 ]",
         "PASS: 11 processes, 28 functions, 14 external roles, 6 stores, 11 trust domains, 61 preserved flows, 20 internal flows, 11 invalid variants rejected"
       ]
     }
@@ -93,25 +64,26 @@
     "nvd.py": "af5af169c924540d4c4e17d2a9e78a2b0fadb0f304b56ba290781c2ad41c50ee",
     "resources/model_prototypes.xml": "11f7d96eed39398c6baea03d4e086227163379908381d09722e996c4ea3b1790",
     "resources/model_skeleton.xml": "aebf309c3e85dd294c72c7e371a9629b3dcab9e611a4f8f39e675edf4b28f440",
-    "server.py": "58dbc36f7e4ef935966207911fa41c8bef2e410077bd0546b1e4820915c404dc",
-    "tests/check.py": "ab58be6e11b87b685d6cbc557f35b2814104854475417a161d7425c4f7b1c9b8",
-    "tests/domain_test.mjs": "2a287f24b56f9bccaafaa5872d5269925ffc183f67f81d2afa661f2dd9e1ecb0",
-    "tests/editor_test.mjs": "e74ad567282a112980d62cf92588cd6b86e63ea69803709fac55b71be29b244b",
-    "tests/paths.mjs": "d451993628f2eb0b4777c78b4dc1e99e8313b650eaf28730a538e85786aae6e4",
+    "server.py": "d437d57783b5a9372a004813b48736bca9e4e2c057eb7e556cd30a454cb916db",
+    "tests/check.py": "cc257c9f47ee70dd2cf635a525c89ca0ac70465feed5efb543d32713f0855983",
+    "tests/domain_test.mjs": "9c9c24561175680fb8c588b56698ddeb47550b2eff780bfeb6e41724053c372d",
+    "tests/editor_test.mjs": "cd40f11ddb951de8dfb9d938b79fcf43fcf9424ed2a037a58c80c37762fccc88",
+    "tests/paths.mjs": "0c12f2f674eb31d06a1091cd22f9d02dbad6b087b00d3534a6ac2772d3bfdc36",
     "tests/relationships.py": "2f4d18257986b58247fae1c252bf528d953b2386f1a30dbbc38365dde1ea1659",
-    "tests/specialization.mjs": "f292d24c30f8039477a798e221ba188aa5dad07d5ef08ebb6fc815cd33b17299",
-    "tests/taxonomy_test.mjs": "5ead394d62be68b46a88547752659bde5f0c4a0e39a0f38708bda8f1ca99878f",
-    "tests/validate.mjs": "9d879754392de2754143bf8c347b9427d745973549a6215c4193128de12eae4e",
-    "web/app.js": "c3f980b182f05ae990d93b6ed60b3c47438c0f83890a9933d0719e5ed7dc984e",
-    "web/index.html": "6836d621baeff4288affc384c5c4b6487f63e98944fed2905fb10f1b49f1a93c",
-    "web/kb_match.mjs": "1cbfdd652a23565ed562cfd7bb23cc38cd7abeb72fe7a9e7692efcbfe9edc1e3",
+    "tests/taxonomy_test.mjs": "39e1c8c1051b4964fd975d2e4a17262500cc5c5d8d9ad3d4c5a70691b8a96d10",
+    "tests/threats.mjs": "8e35c9e3c56fa94307e3e4b176dd02f298ce8c0f771936956304c47baa0d3db9",
+    "tests/validate.mjs": "62d3aa1927a794f1c12d3ac085eb7b6d216c28db918c64f23b25beb0f21de7b1",
+    "web/app.js": "1cca7da49c1bc5d9092f7e02af788f7507292ab134b3834efb2914ad8ae930fe",
+    "web/index.html": "bfbb02d4277c5fdee4803533a4500d6a9e26c4284117f8ebf3e0f250ddb2c26d",
+    "web/kb_match.mjs": "10f4af3735e26a7b4305e6c472819246e9d8ff0950d7d1fe11579adfe6b399db",
+    "web/kb_objects.mjs": "8d0735477be89d352dfa19cfb031560fe0fd00c95ff420ec1d91884367a516d0",
     "web/kb_upgrade.mjs": "e45cd470c493d418c733fdf332b9fe7d958a0efbcd851a8268575729354595d1",
     "web/SPACE_CURRENT.tb7": "d2f07286a5de8ce6030c7d91e679a82298f2906e78f4a61f84a5b26b17a08070",
-    "web/styles.css": "168f46ca054d7daad5c5f5841297007edac96b3543c012fa166b22e2fdc0a4b1"
+    "web/styles.css": "2bb84828b6a689e2df8d47f4c720cff5f80c77f7eb60f8355a3b88230083f941"
   },
   "example": {
     "system.space.json": "3bafcc5dd5c7160d8212de2de556a3eb2ab729b839b733893fb055ce087fbc25",
     "function.space.json": "78b43d93179fec384b980520280b61d91af4e755d4c15dba4e509a073ffdb376",
-    "verify.mjs": "f18eb0a5d91c257bdb9a625ec0fb7f463cddab799c4eb85ea68c642b01ab0a5a"
+    "verify.mjs": "061454e2863935ca6c3d039301d1c89b18513249838261432cbb62872f1621ba"
   }
 }

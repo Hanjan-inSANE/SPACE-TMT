@@ -1,14 +1,18 @@
-# SPACE TMT user guide
+# User guide
 
-SPACE TMT is an independent tool that **imitates the diagramming and threat-review workflow of the [Microsoft Threat Modeling Tool (MS-TMT)](https://learn.microsoft.com/en-us/azure/security/develop/threat-modeling-tool)**. The SPACE editor runs locally in a desktop browser. Its bundled knowledge base (KB) supplies stencils, properties, threat descriptions and detection rules for satellite and unmanned aircraft systems.
+This guide explains how to draw a data flow diagram (DFD) in the SPACE-TMT editor, read the identified threats and exchange models.
+
+[Methodology](METHODOLOGY.md) · [Evidence guide](EVIDENCE.md) · [Library reference](reference/) · [Examples](../examples/)
+
+The editor implements the result of the [algorithm](METHODOLOGY.md#1-the-algorithm). Its library holds the stencils and properties derived from the assets of 24 knowledge bases (KBs), and its rules hold the threats derived from their TTPs (tactics, techniques and procedures). The workflow follows the [Microsoft Threat Modeling Tool (MS-TMT)](https://learn.microsoft.com/en-us/azure/security/develop/threat-modeling-tool).
 
 For a first session, [start the editor](#start-the-editor), [draw a two-way file exchange](#draw-a-two-way-file-exchange) and [save a copy](#save-open-and-exchange-models). To examine a complete model first, [open the paired example](#open-the-paired-example).
 
 ## Start the editor
 
 1. Download or clone the repository. Extract a ZIP download before running anything.
-2. Open a terminal in the **SPACE-TMT folder containing [server.py](../server.py)**. Check that the adjacent `web` and `resources` directories and `build.json` are present. Keep these files together.
-3. Use Python 3.10 or later. The local editor needs only the Python standard library. Use one of the commands below.
+2. Open a terminal in the directory that contains [server.py](../server.py). Keep `web`, `resources` and `build.json` next to it.
+3. Use Python 3.10 or newer. The editor needs only the Python standard library.
 
    | Environment | Check Python | Start the server |
    |---|---|---|
@@ -16,139 +20,156 @@ For a first session, [start the editor](#start-the-editor), [draw a two-way file
    | Windows with Python on PATH | `python --version` | `python -B server.py` |
    | macOS or Linux | `python3 --version` | `python3 -B server.py` |
 
-   On Windows you can also double-click [start.cmd](../start.cmd). Leave the terminal open while editing.
-4. Wait for the server to print its address. Open [http://127.0.0.1:8765/](http://127.0.0.1:8765/) in a desktop browser. Use the HTTP address so the editor can load its library and reach the local exporter.
-5. Check that **Library**, the canvas and **Inspector** appear. The page can reopen a previously saved diagram. Download a copy before opening another model.
+   On Windows, a double-click on [start.cmd](../start.cmd) also starts the server. Keep the terminal open while editing.
+4. Open [http://127.0.0.1:8765/](http://127.0.0.1:8765/) in a desktop browser.
+5. Check that **Library**, the canvas and **Inspector** appear. The page restores the last diagram of the browser. Download a copy of it before opening another model.
 
-To choose another port, append `--port 8766` to the start command and open [http://127.0.0.1:8766/](http://127.0.0.1:8766/). The server listens on the local loopback address. To stop it, press **Ctrl+C** in its terminal. You can draw, inspect findings and export models offline. A live product lookup requires access to the National Vulnerability Database (NVD).
+If another application uses port 8765, add `--port 8766` to the command and open the address that the server prints. Press **Ctrl+C** in the terminal to stop.
 
 ## Draw a two-way file exchange
 
-This exercise models a program that reads a file, transforms its contents and writes the result back. It deliberately uses different access-control settings for the two operations. Start with an empty canvas. To keep an existing drawing open, start a second server on another unused port.
+This exercise models a program that reads a file, transforms it and writes the result back. The two operations have different access control settings. Start with an empty canvas.
 
 1. Replace **Untitled threat model** at the top with `File processing example`.
-2. In **Library → Stencils**, search for `File and volume repository`. Drag the repository from **Data Store** onto the left side of the canvas. In **Inspector → Details**, set **Instance name** to `Mission files`. Under **Attribute values**, expand **Storage and format** and choose **Representation → file**. Scroll inside the Inspector to reach a field.
-3. Search for `Computing`. Drag the **Computing** group header under **Process** to the right of the store. Name it `File processor`. Clicking the header expands its functions. Dragging the header places the system process itself.
-4. Search for `Store access` under **Data Flow**. Click this stencil, click **Mission files**, then click **File processor**. The arrow follows the data returned by the read. The new arrow is selected.
-5. In **Details**, set **Instance name** to `Input file`, **Operation** to **read**, and **Authorization** to **not enforced**. Leave the other choices blank.
-6. Choose **Store access** again. Click **File processor** first and **Mission files** second. Name this second arrow `Processed file`. Set **Operation** to **write** and **Authorization** to **enforced**.
-7. Click **Check DFD** above the canvas. The expected message is “No flow or process connectivity issues found.” If there are issues, the button reads **DFD checks** followed by a count. Click an issue to inspect its element or flow.
-8. Open **Inspector → Identified threats → Entire model**. Expect **1 threat type · 1 match**. Open **Unauthorized file read**. Its affected element is **Mission files**, the source of the outgoing read flow. The write has its own authorization setting.
+2. In **Library → Stencils**, search for `File and volume repository`. Drag the repository from **Data Store** onto the left side of the canvas. In **Inspector → Details**, set **Instance name** to `Mission files`. Under **Attribute values**, expand **Storage and format** and choose **Representation → file**.
+3. Search for `Computing`. Drag the **Computing** group header under **Process** to the right of the store and name it `File processor`. A click on the header expands its functions. Dragging it places the system process.
+4. Search for `Store access` under **Data Flow**. Click this stencil, then **Mission files**, then **File processor**. The arrow follows the data that the read returns.
+5. In **Details**, set **Instance name** to `Input file`, **Operation** to **read** and **Authorization** to **not enforced**. Leave the other values open.
+6. Choose **Store access** again. Click **File processor** first and **Mission files** second. Name this arrow `Processed file`. Set **Operation** to **write** and **Authorization** to **enforced**.
+7. Click **Check DFD** above the canvas. The expected message is “No flow or process connectivity issues found.” If there are issues, the button reads **DFD checks** with a count. Click an issue to select its element or flow.
+8. Open **Inspector → Identified threats → Entire model**. Expect **6 threats · 6 matches**, one of them unprotected. Open **Information disclosure from file and volume repository**. Its affected element is **Mission files**, the source of the read.
 
-To see how a control affects detection, select the **Input file** arrow, return to **Details** and change **Authorization**. Reopen **Identified threats → Entire model** after each change.
+To see the effect of a control, select the **Input file** arrow, change **Authorization** in **Details** and open **Identified threats → Entire model** again.
 
-| Authorization on the read | Expected matches | Interpretation |
-|---|---:|---|
-| **not enforced** | 1 | The reader receives file contents without an authorization check in the model. |
-| **enforced** | 0 | The declared control excludes this scenario. |
-| **Select value…** | 0 | The control is unknown. The rule requires evidence that it is absent. |
+| Authorization on the read | Information disclosure from the file | All matches | Meaning |
+|---|---|---:|---|
+| **not enforced** | **Unprotected** | 6 | The model states that a reader receives the contents without an authorization check. |
+| **Select value…** | **Check protection** | 6 | The control is unknown. Ask the system owner. |
+| **enforced** | Closed | 5 | The stated control closes the path. Confirm it against the design. |
 
-Both zero-result cases deserve different handling in a review. Confirm an asserted control against the design. Record an unknown control as a question for the system owner. A blank field gives no assurance that the operation is protected.
+The other five matches concern **File processor**. The model leaves its protections open, so they are marked **Check protection**.
 
 ## Choose and connect stencils
 
-A **stencil** defines a role and its available properties. An **instance** is one use of that stencil in the drawing. Two instances can have different names, products, deployments and controls. Renaming an instance changes the label. The selected stencil and values determine what the evaluator can use.
+A **stencil** defines a role and its properties. An **instance** is one use of the stencil in a drawing. The rules read the stencil and the values of an instance. The name is a label for the reader.
 
 | Library category | Use it for | Practical choice |
 |---|---|---|
-| **Process** | A system or function that transforms information | Start with the system responsibility. Expand its group to find a more specific function when the internal behavior matters. |
-| **Data Store** | Information retained between operations | Choose a store by what it retains. Connect the process that reads or writes it. |
-| **External Entity** | A person, device or service outside the modeled responsibility | Show only the information that passes across its interface. |
-| **Data Flow** | A directed transfer of information | Choose the content or operation, then set the path, medium and controls that actually apply. |
-| **Trust Boundary** | A change in who controls or can rely on the enclosed state | Place one **Generic Trust Boundary** instance around each distinct trust domain. |
+| **Process** | A system or function that transforms information | Start with the system. Expand its group for a function when the internal behavior matters. |
+| **Data Store** | Information kept between operations | Choose a store by what it keeps. Connect the process that reads or writes it. |
+| **External Entity** | A person, device or service outside the modeled scope | Show the information that passes across its interface. |
+| **Data Flow** | A directed transfer of information | Choose the content or operation, then set the path, medium and controls. |
+| **Trust Boundary** | A change of control over the enclosed elements | Place one **Generic Trust Boundary** around each trust domain. |
 
-The library uses one canvas for both systems and functions. Clicking a category expands or collapses it. A shared function can appear under several systems. Search also matches source names and identifiers. Clear the search field to restore the full hierarchy.
+One canvas serves systems and functions. A shared function appears under each of its systems. The search also matches KB names and identifiers. Clear the search field to restore the full hierarchy.
 
 ### Edit values and inspect their basis
 
-- Select one element or arrow and open **Details**. **Classification and comparison** describes the role and its distinction from related roles. **Mapped KB objects** lists the source objects associated with the stencil.
-- Expand a property group as needed. **Value evidence** shows the references for the selected value, or the available references for the field when it is unset. A KB reference explains why a choice exists. Your design evidence determines whether to select it.
-- A **fixed** value follows from the stencil. If the actual component contradicts it, choose a suitable role. To clear an editable field, choose **Select value…**.
-- Keep **Platform** and **Deployment** separate. A ground component may support a satellite. Its placement is still ground. Check the values on the flow and both endpoints before drawing a conclusion about an exchange.
+- Select one element or arrow and open **Details**. **Classification and comparison** describes the role and compares it with related roles. **Mapped KB objects** lists the KB objects behind the stencil.
+- **Value evidence** shows the KB objects behind the selected value, or behind the whole property while it is unset. The KB explains why the choice exists. The design of the modeled system decides the value.
+- A **fixed** value follows from the stencil. If the real component has another value, choose another stencil. To clear an editable property, choose **Select value…**.
+- Keep **Platform** and **Deployment** apart. A ground component that supports a satellite has the platform *satellite* and the deployment *ground*.
 
 ### Draw valid flows
 
-Choose a flow once per arrow. Click its source first and target second. Press **Esc** or click **Cancel connection** to leave connection mode. To reverse a mistaken direction, select the flow, record its properties, delete it and create the correctly directed flow.
+Choose the flow for each arrow, click its source and then its target. Press **Esc** or click **Cancel connection** to leave connection mode. To reverse an arrow, delete it and draw it again.
 
-Every flow needs two different endpoints and at least one process. A boundary cannot be an endpoint. Connect a store to an external entity through the process that handles the exchange. Show both directions explicitly when both carry information.
+Every flow has two different endpoints and at least one process. A store and an external entity connect through the process that handles the exchange. Draw both directions when both carry information.
 
 | Exchange | Direction and checks |
 |---|---|
 | Store read, export or enumeration | Store → process. Use **Store access** and set **Operation**. |
 | Store write, creation, deletion or append | Process → store. Use **Store access** and set **Operation**. |
-| Uplink | Ground or user site → vehicle. Set the endpoint deployments. |
-| Downlink | Vehicle → ground or user site. |
-| Crosslink or onboard bus | Both endpoints are on vehicles. An internal bus must have compatible local transport properties. |
-| Satellite navigation signal | External GNSS source → vehicle process with a GNSS receiver role or capability. |
+| Uplink | Ground or user site → vehicle. Set the deployment of both endpoints. |
+| Downlink | Vehicle → ground or user site |
+| Crosslink or onboard bus | Vehicle → vehicle, or two functions of one vehicle for a bus |
+| Satellite navigation signal | External GNSS source → vehicle process with a GNSS receiver |
 
-For a radio network, choose **RF** under **Signal medium**. A wired link conflicts with RF. A receive-only transceiver cannot send the signal. A process should have at least one valid input and output. Incomplete connectivity can produce a warning while the drawing is in progress. Invalid flows are excluded from matching.
+For a radio network, choose **RF** under **Signal medium**. A transceiver sends or receives according to its role. A process has at least one input and one output. The checker shows a warning while a drawing is incomplete, and the rules use only valid flows.
 
 ### Place boundaries and move groups
 
-Drag **Generic Trust Boundary** onto the canvas. Use its corner handle to resize it and give the domain a meaningful **Instance name**. Place each element completely inside or outside each boundary. Two domains may be disjoint or one may be fully inside the other. Avoid partly overlapping or coincident boxes.
+Drag **Generic Trust Boundary** onto the canvas, resize it with its corner handle and give the domain an **Instance name**. Place each element completely inside or outside each boundary. Two domains are either separate or nested.
 
-The evaluator compares the domains containing the two endpoints. A transfer from domain A to a separate domain B exits A and enters B. A line passing over another box adds no extra transition. An ambiguous endpoint cannot establish a required crossing. The boundary name has no effect on detection.
+The rules compare the domains of the two endpoints. A transfer from domain A to a separate domain B exits A and enters B.
 
-Drag from empty canvas space to select an area. The selection includes ordinary elements touched by the rectangle. To include a boundary, enclose the entire box. A flow is included if both endpoints are selected or the midpoint between their centers lies in the rectangle. Check the selection count in the Inspector before moving or deleting.
+Drag from empty canvas space to select an area. The selection includes the elements that the rectangle touches, the boundaries that it encloses completely, and the flows whose endpoints are selected. The Inspector shows the count.
 
-- Drag any selected element to move the group. To move a domain and its contents together, select both the box and its members. Connected flows follow their endpoints.
-- Click empty canvas space to clear the selection. To delete a selection, use **Delete selected** or press **Delete** or **Backspace** while focus is outside an input field. Deleting an endpoint also removes attached flows. Download a checkpoint before substantial edits.
+- Drag any selected element to move the group. To move a domain with its contents, select the box and its members.
+- Click empty canvas space to clear the selection. Use **Delete selected**, **Delete** or **Backspace** to delete it. Deleting an endpoint also removes its flows.
 
 ## Interpret findings and sources
 
-**Library → Threat catalog** browses the available threats by family and mechanism, even on an empty canvas. Search by name, stencil or source. **Inspector → Identified threats** shows matches for the current drawing. It updates when model facts change.
+**Library → Threat catalog** lists all threats by family and stencil. **Inspector → Identified threats** shows the matches for the current drawing and updates with every change.
 
-1. Choose **Entire model** for an overview. The tab badge counts matches across the drawing. The heading distinguishes unique threat types from total matches.
-2. Select one element or flow and reopen **Identified threats** to narrow the view. **Selected element** shows threats attached to that element. **Selected flow** also includes findings that rely on that exchange, even if the affected object is an endpoint.
-3. Open a finding. Check the affected instance and its role, such as **Source of an outgoing flow** or **Target of an incoming flow**. Follow the displayed route back to the diagram. Use **← Identified threats** to return to the list.
-4. Expand **Applicable stencils**, **Threat sources** and **Affected assets**. Where available, inspect **Control definitions**, **Related vulnerabilities**, **Related mitigations** and **Related threat actors**. These contextual links help reviewers investigate a finding. They do not establish that a particular vulnerability is present or an actor is involved.
+A threat is one action on one stencil, such as *Information disclosure from file and volume repository*. Its **Identification conditions** list the attack paths. All conditions of a path must hold, and one path is enough.
 
-For the file example, review **ATTACK:T1005** and **D3FEND:File**. The [stencil catalog](../web/kb/catalog.json) records source objects and property evidence. The [threat catalog](../web/kb/threat_catalog.json) contains the `unauthorized-file-read` record and its evidence and conditions. These files let a reviewer follow the model facts back to the source records.
+| Status | Meaning |
+|---|---|
+| **Unprotected** | The model states that the protection is absent. |
+| **Check protection** | The model leaves the protection open, or the TTP names none. |
 
-Several condition branches can support one match for the same threat and instance. A more specific match can cover a general one on the same operation. Separate flows and mechanisms can still produce separate findings. Rules that require multiple connected exchanges must have a matching path through the same elements. A match identifies a scenario for review. Confirm controls, consequences and applicability before assigning risk.
+A protection that is in place closes the path. Several paths can support one match of the same threat and element, and the match lists all of them.
+
+1. Choose **Entire model** for an overview. The heading shows the number of threats and the number of matches. One threat can match several elements.
+2. Select an element or flow and reopen **Identified threats** to narrow the view. **Selected element** shows the threats of that element. **Selected flow** adds the findings that rely on that exchange.
+3. Open a finding. Check the affected instance and its role, such as **Source of an outgoing flow**. The displayed route leads back to the diagram. **← Identified threats** returns to the list.
+4. Read **TTPs** for the attacks behind the finding and the asset that each one targets, then **Mitigations** for the responses. **Vulnerabilities** and **Threat actors** give background for the review.
+
+Under each mitigation, vulnerability and threat actor, a line names the TTP that links it to the threat. Objects of the TTPs of the threat come first. A group named **through related TTPs** holds the objects of other TTPs with the same action on the same stencil.
+
+A match identifies a scenario to review. Confirm the controls, the consequence and the applicability before assigning a risk.
+
+### Look up a KB object
+
+**Library → KB objects** lists every object of the 24 KBs with filters for type and KB. Choose an object to see its stencils, its threats, the objects that placed it there and its related objects. An object without a stencil or threat shows the reason.
+
+The `deprecated` tag marks every object that its publisher has deprecated, revoked or made obsolete. Point at the tag to read the original status.
+
+The [evidence guide](EVIDENCE.md#4-from-a-ttp-to-a-finding) follows the file example from `ATTACK:T1005` and `D3FEND:File` to the finding.
 
 ## Open the paired example
 
-The example covers brigade and battalion communications and an illustrative battalion operations log. Recording, transcription, trust domains and some link media are modeling assumptions. Read the [example notes](../examples/2-502-ice/README.md) before treating a diagram as a description of the source architecture.
+The [2/502 IR example](../examples/2-502-ice/) covers brigade and battalion communications and an illustrative operations log. Its README lists the modeling assumptions.
 
-1. Save your work. Click **Open model** and choose [system.space.json](../examples/2-502-ice/system.space.json) from the extracted files.
-2. Select **2.0 BN ICE server**. Click **Check DFD → Compare a refinement**. Choose [function.space.json](../examples/2-502-ice/function.space.json). The comparison reads the file and leaves the system drawing open.
-3. Expect “External interfaces match by role, direction, properties and required trust crossings.” A failure lists issues to investigate. Check the files are a matched pair, particularly after editing a flow or moving an element across a boundary.
-4. Click **Open model** and choose the function file to edit it. Trace the server functions and their channel membership store. Open **Identified threats → Entire model** to compare the findings.
+1. Click **Open model** and choose [system.space.json](../examples/2-502-ice/system.space.json).
+2. Select **2.0 BN ICE server**. Click **Check DFD → Compare a refinement** and choose [function.space.json](../examples/2-502-ice/function.space.json). The system drawing stays open.
+3. Expect “External interfaces match by role, direction, properties and required trust crossings.” Otherwise the result lists the differences.
+4. Click **Open model** and choose the function file to inspect the functions. Open **Identified threats → Entire model** to compare the findings.
 
-| Reference file | Canvas elements including boundaries | Directed flows | Threat types | Matches |
+| Model | Canvas elements with boundaries | Flows | Threats | Matches |
 |---|---:|---:|---:|---:|
-| System | 42 | 61 | 2 | 12 |
-| Function | 59 | 81 | 2 | 12 |
+| System | 42 | 61 | 21 | 329 |
+| Function | 59 | 81 | 27 | 473 |
 
-The function view refines 11 processes into 28 functions. It preserves 61 inherited exchanges and adds 20 internal flows. Both views include 14 external entities, six stores and 11 trust domains. Both show eight **Wi-Fi interference** matches and four **Radio link interference** matches with the reference library. Opposite flows can share a physical channel, so two matches may describe a single shared exposure.
+The function diagram refines 11 processes into 28 functions. It keeps the 61 flows of the system diagram and adds 20 internal flows. Both diagrams have 14 external entities, six stores and 11 trust domains.
 
 ### Compare your own refinement
 
-For a single process, first save the system diagram. Create a separate detail model with the selected system’s subordinate functions. Preserve the external peers with the same stencil and unique instance names. Preserve each incoming and outgoing exchange, its attributes and required boundary crossings. Use consistent boundary names. Add internal exchanges between functions as needed. Save the detail file, reopen the system diagram, select its process and use **Compare a refinement**.
+For one process, save the system diagram and create a separate model with the functions of that system. Keep each external peer with the same stencil and a unique name. Keep each incoming and outgoing flow with its values and boundary crossings, and use the same boundary names. Add the internal flows between the functions. Save the file, open the system diagram, select the process and use **Compare a refinement**.
 
-The supplied whole-model example uses explicit JSON links. Its detail model declares `decomposition.scope` as `all-processes` and records the system process IDs in `parentNodeIds`. Functions use `parentNodeId`, counterparts can use `refParentNodeId`, and inherited flows use `refParentFlowId`. The comparison checks the complete set of inherited interfaces, including names, endpoints and trust transitions. The editor preserves these links when present. Placing a function under a library heading does not automatically link two separate drawings.
+The supplied pairs refine a whole model with explicit links. The function file declares `decomposition.scope` as `all-processes` and lists the system processes in `parentNodeIds`. Functions use `parentNodeId`, counterparts use `refParentNodeId` and inherited flows use `refParentFlowId`. The editor keeps these links when it saves a file.
 
 ## Save, open and exchange models
 
-| Toolbar action | Result | When to use it |
+| Toolbar action | Result | Use |
 |---|---|---|
-| **Download model** | Editable `.space.json` | Keep this as the project master. It includes geometry, values and any refinement links. |
-| **Open model** | Loads a SPACE JSON file or compatible `.tm7` | Replaces the current drawing and its local autosave. Download the current drawing first. |
-| **MS-TMT model** | A `.tm7` drawing with an embedded template | Exchange a diagram and its properties. Try the [system export](../examples/2-502-ice/ms-tmt/system.tm7) or [function export](../examples/2-502-ice/ms-tmt/function.tm7). |
-| **MS-TMT template** | [SPACE_CURRENT.tb7](../web/SPACE_CURRENT.tb7) | Use the stencil and list-property definitions in Microsoft TMT. The template contains no project drawing. |
+| **Download model** | Editable `.space.json` | Project master with geometry, values and refinement links |
+| **Open model** | Loads a SPACE-TMT JSON file or a compatible `.tm7` | Replaces the current drawing and its autosave. Download the current drawing first. |
+| **MS-TMT model** | `.tm7` drawing with an embedded template | Exchange of a diagram and its properties. Try the [system export](../examples/2-502-ice/ms-tmt/system.tm7) or the [function export](../examples/2-502-ice/ms-tmt/function.tm7). |
+| **MS-TMT template** | [SPACE_CURRENT.tb7](../web/SPACE_CURRENT.tb7) | Stencils and list properties for use in MS-TMT |
 
-The browser keeps one current drawing in local storage for that browser profile, address and port. Changing the model title does not create another save slot. Clearing site data can erase local work. Keep separate downloaded files for each version and diagram. If a restored model shows **Review migrated values**, compare the previous classification with the active fields before saving a new copy.
+The browser keeps one current drawing for each browser profile, address and port. Clearing the site data erases it, so keep a downloaded file for each version. If a restored model shows **Review migrated values**, compare the previous classification with the active fields before saving a new copy.
 
-The MS-TMT template flattens the SPACE hierarchy. The SPACE engine evaluates the threat rules locally. Keep the JSON master for cross-file references and repeatable analysis. The importer recognizes SPACE template identifiers. Arbitrary third-party TM7 templates can use different identifiers. See [Microsoft's getting-started guide](https://learn.microsoft.com/en-us/azure/security/develop/threat-modeling-tool-getting-started) for the Microsoft application.
+The MS-TMT template has a flat stencil list. SPACE-TMT evaluates the threat rules and keeps the refinement links, so use the JSON file as the master. The importer recognizes the identifiers of the SPACE-TMT template. See the [MS-TMT getting-started guide](https://learn.microsoft.com/en-us/azure/security/develop/threat-modeling-tool-getting-started) for the Microsoft application.
 
 ## Look up product CVEs
 
-1. Select a component or exchange with an identifiable product. In **Details → Attribute values → Product**, type the public product name and version, up to 160 characters. Leave it blank when the implementation is unknown.
-2. Set **Count** from 1 to 20. The default is 5. Click **Retrieve CVEs**. This action sends the product query to the [NVD CVE API](https://nvd.nist.gov/developers/vulnerabilities) through the local server. Keep sensitive system names and private identifiers out of the query.
-3. Review the publication date, match label and available CVSS information. Results are ordered by NVD publication time, newest first. **Affected product** uses product information in an NVD configuration. **Description** indicates a text match. Open the CVE link to check affected versions, prerequisites and vendor guidance.
+1. Select an element or flow with an identifiable product. In **Details → Attribute values → Product**, enter the public product name and version, up to 160 characters.
+2. Set **Count** from 1 to 20 and click **Retrieve CVEs**. The local server sends the product name to the [National Vulnerability Database (NVD) CVE API](https://nvd.nist.gov/developers/vulnerabilities). Keep sensitive system names out of the query.
+3. Review the publication date, the match label and the CVSS information. The newest results come first. **Affected product** marks a match in the product configuration of the NVD, and **Description** marks a text match. Open the CVE link for affected versions and vendor guidance.
 
-The product string is saved in the model. The TM7 export carries it as text. The standalone TB7 template supports list attributes. Search results remain separate from diagram findings and are excluded from model downloads. The server caches results in memory for 15 minutes. An optional `NVD_API_KEY` can be supplied to the server through the environment before startup. Keep credentials out of model files and source control.
+The model file and the TM7 export keep the product name. Search results stay in the editor, and the server caches them for 15 minutes. An optional `NVD_API_KEY` environment variable supplies a key at startup.
 
 This product uses data from the NVD API but is not endorsed or certified by the NVD.
 
@@ -156,14 +177,14 @@ This product uses data from the NVD API but is not endorsed or certified by the 
 
 | Symptom | What to check |
 |---|---|
-| The page is blank or the library never loads | Start the local server, open the printed HTTP address and reload. A local `file://` URL bypasses the server. |
-| The terminal reports a busy port | Choose another port. If the old canvas appears empty on the new port, open a downloaded model or return to the original address. |
-| The server reports a library verification failure | Restore a complete matching release, including `build.json`, catalogs and export resources. Mixing files across versions can invalidate the checks. |
-| Clicking an element starts a connection | Use **Cancel connection** or **Esc**, then select the element again. |
-| A field is missing | Check that only one instance is selected, open **Details**, expand property groups and scroll inside the Inspector. Fields vary by stencil. |
-| A finding seems absent | Select **Entire model**. Review **DFD checks**, the flow direction, operation, platform, deployment, control values and boundary containment. Preserve unknowns until there is evidence for a value. |
-| **Compare a refinement** is missing | Select a system-level **Process** on the canvas first, then open **Check DFD**. Use the detail JSON file for comparison. |
-| TM7 export fails | Fix invalid flows, contradictory properties and boundary placement. The local exporter allows up to 2,000 elements, 4,000 flows and a 5,000,000-byte request. Retain an editable JSON copy. |
-| CVE retrieval times out or returns few matches | Use a precise public vendor, product and version. Check connectivity and allow time between requests. Rate limiting or an incomplete product description can affect results. |
+| The page is blank or the library stays empty | Start the local server, open the printed HTTP address and reload. |
+| The terminal reports a busy port | Choose another port. Each port has its own saved canvas, so open a downloaded model or return to the original address. |
+| The server reports a library verification failure | Restore a complete release with `build.json`, the catalogs and the export resources of the same version. |
+| A click on an element starts a connection | Use **Cancel connection** or **Esc**, then select the element again. |
+| A property is missing | Select one instance, open **Details**, expand the property groups and scroll. Properties differ between stencils. |
+| A finding seems absent | Select **Entire model**. Review **DFD checks**, the flow direction, operation, platform, deployment, control values and boundary containment. |
+| **Compare a refinement** is missing | Select a system-level **Process**, then open **Check DFD**. Compare with the JSON file of the function diagram. |
+| The TM7 export fails | Correct the flows, properties and boundaries that the message names. The limits are 2,000 elements, 4,000 flows and 5,000,000 bytes. |
+| The CVE search times out or returns few matches | Use a precise vendor, product and version. Check the connection and leave time between requests. |
 
-To verify a local installation, use Python and Node.js 20 or later from the folder containing `server.py`. Run `python -B tests/check.py`, substituting `py -3` or `python3` for `python` as appropriate. The offline checks exercise the bundled library, data-flow rules, model handling and local export. A successful run ends with **All checks passed.**
+To verify an installation, use Python and Node.js 20 or newer and run `python -B tests/check.py` in the directory that contains `server.py`. A successful run ends with **All checks passed.**

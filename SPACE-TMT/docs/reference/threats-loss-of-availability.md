@@ -1,725 +1,984 @@
 # Loss of availability
 
-[Index](README.md) · [Executable rules](../../web/kb/threat_catalog.json) · [Predicate semantics](../METHODOLOGY.md)
+[Index](README.md) · [Executable rules](../../web/kb/threat_catalog.json) · [Method](../METHODOLOGY.md)
 
-## Actuator signal interference
+## Data flow
 
-<a id="actuator-signal-interference-actuator-drive"></a>
+<a id="interruption-of-control-command"></a>
 
-### Actuator signal interference · Actuator drive
+### Interruption of control command
 
-Interference can alter or interrupt a drive signal before it reaches the actuator.
+An attacker may block, jam or flood the control command.
 
-Compare with Unverified actuator set point · Actuator drive. An actuator may follow a set point that the controller did not issue.
+**Stencil** · [Control command](stencils-data-flow.md#f-exchange-command)
 
-| Alternative | Affected role | Required observations |
-|---:|---|---|
-| 1 | target · [Actuator drive](stencils-process.md#p-sensors-and-actuators-actuation) | <code>attributes.deployment = vehicle</code><br><code>attributes.platform = UAV</code><br>graph.flow = [Actuator command](stencils-data-flow.md#f-exchange-actuator-command)<br><code>graph.flow_attrs.platform = UAV</code><br><code>graph.flow_attrs.signal_protection = unshielded</code><br><code>graph.source_deployment = vehicle</code><br><code>graph.source_kind = PROCESS</code> |
+| Affected role | Conditions | Protections | Source TTP → affected asset |
+|---|---|---|---|
+| flow | <code>link_medium = wireless</code><br><code>medium = RF</code> if stated<br><code>path = uplink</code> if stated<br><code>radio_network = wifi</code> if stated<br>UAV element | <code>management_frame_protection</code> | <code>A38:NL-D</code> → <code>D3FEND:WirelessCommand</code> (published relation) |
+| flow | <code>link_medium = wireless</code><br><code>path = uplink</code> if stated<br>UAV element | <code>rate_limiting</code> | <code>A38:NL-PBJam</code> → <code>D3FEND:WirelessCommand</code> (published relation) |
+| flow | <code>link_medium = wireless</code><br>UAV element | — | <code>A38:GCS-FQA</code> → <code>D3FEND:WirelessCommand</code> (published relation)<br><code>A38:NL-F</code> → <code>D3FEND:WirelessCommand</code> (published relation) |
+| flow | <code>link_medium = wireless</code><br>satellite element | <code>rate_limiting</code> | <code>SPARTA:EX-0013.01</code> → <code>D3FEND:WirelessCommand</code> (source text) |
+| flow | <code>link_medium = wireless</code><br>satellite element | — | <code>SPACESHIELD:T2055</code> → <code>D3FEND:WirelessCommand</code> (source text) |
+| flow | <code>link_medium = wireless</code><br><code>medium = RF</code> if stated<br><code>radio_network = cellular</code> if stated | — | <code>CAPEC:CAPEC-605</code> → <code>D3FEND:WirelessCommand</code> (published relation) |
+| flow | <code>link_medium = wireless</code><br><code>medium = RF</code> if stated<br><code>radio_network = wifi</code> if stated | — | <code>CAPEC:CAPEC-604</code> → <code>D3FEND:WirelessCommand</code> (published relation) |
+| flow | Any instance | — | <code>ESTM:EST000191</code> → <code>D3FEND:Command</code> (source text) |
 
-**Evidence**
+**Paths from the general flow** · [Interruption of data exchange](threats-loss-of-availability.md#interruption-of-data-exchange)
 
-- <code>A38:HW-J/A</code> → <code>A38:HW/Actuator</code> (definition). The controller-to-actuator signal lacks the modeled protection.
+<a id="interruption-of-data-exchange"></a>
 
-## Function disruption
+### Interruption of data exchange
 
-<a id="disruption-of-ot-control-logic-process"></a>
+An attacker may block, jam or flood the data exchange.
 
-### Disruption of OT Control Logic Process
+**Stencil** · [Generic flow](stencils-data-flow.md#f-exchange)
 
-Disruption of the input or processing path can prevent the component from performing its function.
+| Affected role | Conditions | Protections | Source TTP → affected asset |
+|---|---|---|---|
+| flow | <code>delivery = network</code><br><code>network_domain = ot</code> | — | <code>ATTACK:T1695</code> → <code>D3FEND:OTNetworkTraffic</code> (source text)<br><code>ATTACK:T1695.002</code> → <code>D3FEND:OTNetworkTraffic</code> (source text) |
+| flow | <code>delivery = network</code><br><code>network_scope = internet</code><br><code>perimeter_direction = inbound</code><br><code>boundary = True</code><br><code>crossing = in</code><br><code>audience = public</code> if stated<br><code>exposure = external</code> if stated | <code>rate_limiting</code> | <code>ATTACK:T1498.001</code> → <code>D3FEND:InboundInternetNetworkTraffic</code> (published relation) |
+| flow | <code>delivery = network</code><br><code>network_scope = internet</code><br><code>perimeter_direction = inbound</code> | <code>rate_limiting</code> | <code>CAPEC:CAPEC-125</code> → <code>D3FEND:InboundInternetNetworkTraffic</code> (source text)<br><code>CAPEC:CAPEC-482</code> → <code>D3FEND:InboundInternetNetworkTraffic</code> (source text)<br><code>CAPEC:CAPEC-488</code> → <code>D3FEND:InboundInternetNetworkTraffic</code> (source text)<br><code>CAPEC:CAPEC-489</code> → <code>D3FEND:InboundInternetNetworkTraffic</code> (source text)<br><code>CAPEC:CAPEC-490</code> → <code>D3FEND:InboundInternetNetworkTraffic</code> (source text)<br><code>CAPEC:CAPEC-528</code> → <code>D3FEND:InboundInternetNetworkTraffic</code> (source text) |
+| flow | <code>delivery = network</code><br><code>protocol_layer = physical</code> | — | <code>ATTACK:T1695.001</code> → <code>D3FEND:PhysicalLink</code> (source text) |
+| flow | <code>delivery = network</code><br><code>service = dns</code> | — | <code>CAPEC:CAPEC-589</code> → <code>D3FEND:DNSNetworkTraffic</code> (source text) |
+| flow | <code>delivery = network</code><br><code>medium = RF</code> if stated<br><code>path = downlink or uplink</code> if stated<br><code>radio_network = wifi</code> if stated<br>UAV element | <code>management_frame_protection</code> | <code>A38:NL-D</code> → <code>A38:4.2.4</code> (published relation) |
+| flow | <code>delivery = network</code><br>UAV element | — | <code>A38:NL-BH/GH</code> → <code>A38:4.2.4</code> (published relation)<br><code>A38:NL-BH/GH</code> → <code>D3FEND:NetworkTraffic</code> (published relation)<br><code>A38:NL-F</code> → <code>A38:4.2.4</code> (published relation) |
+| flow | <code>delivery = network</code><br><code>boundary = True</code><br><code>crossing = in</code><br><code>audience = public</code> if stated<br><code>exposure = external</code> if stated | <code>rate_limiting</code> | <code>ATTACK:T1498.001</code> → <code>D3FEND:NetworkTraffic</code> (published relation) |
+| flow | <code>delivery = network</code> | <code>rate_limiting</code> | <code>ATTACK:T1464</code> → <code>D3FEND:NetworkTraffic</code> (source text)<br><code>ATTACK:T1498</code> → <code>D3FEND:NetworkTraffic</code> (source text)<br><code>ATTACK:T1498.002</code> → <code>D3FEND:NetworkTraffic</code> (source text) |
+| flow | <code>delivery = network</code> | — | <code>CAPEC:CAPEC-582</code> → <code>D3FEND:NetworkTraffic</code> (common object)<br><code>CAPEC:CAPEC-596</code> → <code>D3FEND:NetworkTraffic</code> (source text)<br><code>CAPEC:CAPEC-603</code> → <code>D3FEND:NetworkTraffic</code> (source text)<br><code>CAPEC:CAPEC-607</code> → <code>D3FEND:NetworkTraffic</code> (source text)<br><code>NISTMTC:CEL-7</code> → <code>D3FEND:NetworkTraffic</code> (common object)<br><code>NISTMTC:CEL-8</code> → <code>D3FEND:NetworkTraffic</code> (common object)<br><code>NISTMTC:GPS-0</code> → <code>D3FEND:NetworkTraffic</code> (common object)<br><code>NISTMTC:LPN-5</code> → <code>D3FEND:NetworkTraffic</code> (common object) |
+| flow | <code>link_medium = wireless</code><br>UAV element | <code>rate_limiting</code> | <code>A38:NL-PBJam</code> → <code>A38:4.2.4</code> (published relation) |
+| flow | <code>link_medium = wireless</code><br><code>medium = RF</code> if stated<br>UAV element | — | <code>A38:NL-RFJam</code> → <code>D3FEND:WirelessLink</code> (published relation) |
+| flow | <code>link_medium = wireless</code><br>UAV element | — | <code>A38:HW-J</code> → <code>D3FEND:WirelessLink</code> (source text)<br><code>A38:HW-J/ADSB-ID</code> → <code>D3FEND:WirelessLink</code> (published relation) |
+| flow | <code>link_medium = wireless</code><br>satellite element | <code>rate_limiting</code> | <code>SPARTA:EX-0013</code> → <code>D3FEND:WirelessLink</code> (source text) |
+| flow | <code>link_medium = wireless</code><br><code>medium = RF</code> if stated<br><code>path = downlink or uplink</code> if stated<br>satellite element | — | <code>AERO:SV-AV-1</code> → <code>D3FEND:WirelessLink</code> (source text) |
+| flow | <code>link_medium = wireless</code><br><code>medium = RF</code> if stated<br><code>path = downlink</code> if stated<br>satellite element | — | <code>SPACESHIELD:T2050</code> → <code>D3FEND:WirelessLink</code> (published relation)<br><code>SPARTA:EX-0016.02</code> → <code>D3FEND:WirelessLink</code> (published relation) |
+| flow | <code>link_medium = wireless</code><br><code>medium = RF</code> if stated<br><code>path = uplink</code> if stated<br>satellite element | — | <code>SPACESHIELD:T2049</code> → <code>D3FEND:WirelessLink</code> (published relation)<br><code>SPARTA:EX-0016.01</code> → <code>D3FEND:WirelessLink</code> (published relation) |
+| flow | <code>link_medium = wireless</code><br>satellite element | — | <code>SPACESHIELD:T2049.002</code> → <code>D3FEND:WirelessLink</code> (source text)<br><code>SPACESHIELD:T2050.001</code> → <code>D3FEND:WirelessLink</code> (source text)<br><code>SPACESHIELD:T2050.002</code> → <code>D3FEND:WirelessLink</code> (common object)<br><code>SPARTA:EX-0013.02</code> → <code>D3FEND:WirelessLink</code> (source text)<br><code>SPARTA:EX-0016</code> → <code>D3FEND:WirelessLink</code> (source text) |
+| flow | <code>link_medium = wireless</code> | <code>rate_limiting</code> | <code>CAPEC:CAPEC-666</code> → <code>D3FEND:WirelessLink</code> (source text) |
+| flow | <code>link_medium = wireless</code><br><code>medium = RF</code> if stated<br><code>path = downlink</code> if stated | — | <code>CAPEC:CAPEC-599</code> → <code>D3FEND:WirelessLink</code> (published relation) |
+| flow | <code>link_medium = wireless</code><br><code>medium = RF</code> if stated<br><code>path = uplink</code> if stated | — | <code>CAPEC:CAPEC-559</code> → <code>D3FEND:WirelessLink</code> (published relation) |
+| flow | <code>link_medium = wireless</code><br><code>medium = RF</code> if stated<br><code>radio_network = cellular</code> if stated | — | <code>CAPEC:CAPEC-605</code> → <code>D3FEND:WirelessLink</code> (published relation) |
+| flow | <code>link_medium = wireless</code><br><code>medium = RF</code> if stated<br><code>radio_network = wifi</code> if stated | — | <code>CAPEC:CAPEC-604</code> → <code>D3FEND:WirelessLink</code> (published relation) |
+| flow | <code>link_medium = wireless</code><br><code>medium = RF</code> if stated | — | <code>CAPEC:CAPEC-601</code> → <code>D3FEND:WirelessLink</code> (published relation) |
+| flow | <code>link_medium = wireless</code> | — | <code>ATTACK:T1695.003</code> → <code>D3FEND:WirelessLink</code> (source text)<br><code>CAPEC:CAPEC-603</code> → <code>D3FEND:WirelessLink</code> (source text) |
+| flow | <code>path = bus_transfer</code><br>satellite element | <code>rate_limiting</code> | <code>SPACESHIELD:T2053.002</code> → <code>D3FEND:BusNetworkTraffic</code> (source text)<br><code>SPARTA:EX-0013</code> → <code>D3FEND:BusNetworkTraffic</code> (source text)<br><code>SPARTA:EX-0013.01</code> → <code>D3FEND:BusNetworkTraffic</code> (source text)<br><code>SPARTA:EX-0013.01</code> → <code>SPARTA:SD-0.0_1.0_6.0</code> (published list) |
+| flow | <code>path = crosslink</code><br>satellite element | <code>rate_limiting</code> | <code>SPACESHIELD:T2052</code> → <code>SPARTA:SD-0.0_2.0_8.0</code> (source text) |
+| flow | <code>path = crosslink</code><br>satellite element | — | <code>SPACESHIELD:T2052.001</code> → <code>SPARTA:SD-0.0_2.0_8.0</code> (source text) |
+| flow | <code>path = crosslink</code><br><code>medium = RF</code> if stated<br><code>radio_network = cellular</code> if stated | — | <code>CAPEC:CAPEC-605</code> → <code>SPARTA:SD-0.0_2.0_8.0</code> (published relation) |
+| flow | <code>path = crosslink</code><br><code>medium = RF</code> if stated<br><code>radio_network = wifi</code> if stated | — | <code>CAPEC:CAPEC-604</code> → <code>SPARTA:SD-0.0_2.0_8.0</code> (published relation) |
 
-Compare with Unauthorized modification of OT control logic process. A write operation may change existing data or behavior without authorization.
+**Also applies to** · [Authentication request](stencils-data-flow.md#f-exchange-authentication-request), [Data release](stencils-data-flow.md#f-exchange-data-release), [Database query](stencils-data-flow.md#f-exchange-database-query), [Maintenance request](stencils-data-flow.md#f-exchange-maintenance-request), [Management request](stencils-data-flow.md#f-exchange-management-request), [Mission data](stencils-data-flow.md#f-exchange-mission-data), [Parameter file](stencils-data-flow.md#f-exchange-parameter-file), [Routing advertisement](stencils-data-flow.md#f-exchange-routing-advertisement), [Scheduling request](stencils-data-flow.md#f-exchange-scheduling-request), [Software update](stencils-data-flow.md#f-exchange-software-update), [Time synchronization](stencils-data-flow.md#f-exchange-time-synchronization)
 
-| Alternative | Affected role | Required observations |
-|---:|---|---|
-| 1 | target · [Control law execution](stencils-process.md#p-industrial-control-control-logic) | <code>attributes.recovery_path = single</code><br>graph.flow = [Industrial message](stencils-data-flow.md#f-exchange-industrial-message)<br><code>graph.flow_attrs.industrial_operation = control</code><br><code>graph.flow_attrs.rate_limiting = disabled</code> |
+<a id="interruption-of-industrial-message"></a>
 
-**Evidence**
+### Interruption of industrial message
 
-- <code>ATTACK:T0813</code> → <code>D3FEND:OTControlLogicProcess</code> (link / E072#28). a single control path accepts unthrottled control commands
+An attacker may block, jam or flood the industrial message.
 
-<a id="disruption-of-receiver-satellite-downlink"></a>
+**Stencil** · [Industrial message](stencils-data-flow.md#f-exchange-industrial-message)
 
-### Disruption of Receiver (satellite, Downlink)
+| Affected role | Conditions | Protections | Source TTP → affected asset |
+|---|---|---|---|
+| flow | <code>industrial_operation = alarm</code> | — | <code>ATTACK:T1691.002</code> → <code>D3FEND:OTAlarmMessage</code> (source text)<br><code>ESTM:EST000190</code> → <code>D3FEND:OTAlarmMessage</code> (source text)<br><code>ESTM:EST000192</code> → <code>D3FEND:OTAlarmMessage</code> (source text) |
+| flow | <code>industrial_operation = control</code> | — | <code>ATTACK:T1691</code> → <code>D3FEND:OTControlCommand</code> (source text)<br><code>ATTACK:T1691.001</code> → <code>D3FEND:OTControlCommand</code> (source text) |
+| flow | <code>industrial_operation = diagnostics</code> | — | <code>ATTACK:T0878</code> → <code>D3FEND:OTDiagnosticsMessage</code> (published relation)<br><code>ATTACK:T1691.002</code> → <code>D3FEND:OTDiagnosticsMessage</code> (source text) |
+| flow | <code>industrial_operation = process_data</code> | — | <code>ATTACK:T1691</code> → <code>D3FEND:OTProcessDataCommand</code> (source text)<br><code>ATTACK:T1691.002</code> → <code>D3FEND:OTProcessDataCommand</code> (source text) |
 
-Disruption of the input or processing path can prevent the component from performing its function.
+**Paths from the general flow** · [Interruption of data exchange](threats-loss-of-availability.md#interruption-of-data-exchange)
 
-Compare with Disruption of Receiver (satellite, Uplink). This case concerns downlink, ground. The other concerns uplink, vehicle.
+<a id="interruption-of-navigation-reference"></a>
 
-| Alternative | Affected role | Required observations |
-|---:|---|---|
-| 1 | target · [Transmission and reception](stencils-process.md#p-communications-transmission-and-reception) | <code>attributes.carrier = RF</code><br><code>attributes.deployment = ground</code><br><code>attributes.platform = satellite</code><br><code>attributes.transceiver_role = receive</code><br>graph.flow = [Generic flow](stencils-data-flow.md#f-exchange)<br><code>graph.flow_attrs.medium = RF</code><br><code>graph.flow_attrs.path = downlink</code><br><code>graph.flow_attrs.platform = satellite</code><br><code>graph.source_deployment = vehicle</code><br><code>graph.target_deployment = ground</code> |
-| 2 | target · [Transmission and reception](stencils-process.md#p-communications-transmission-and-reception) | <code>attributes.carrier = RF</code><br><code>attributes.deployment = ground</code><br><code>attributes.platform = satellite</code><br><code>attributes.transceiver_role = receive</code><br>graph.flow = [Authentication request](stencils-data-flow.md#f-exchange-authentication-request)<br><code>graph.flow_attrs.medium = RF</code><br><code>graph.flow_attrs.path = downlink</code><br><code>graph.flow_attrs.platform = satellite</code><br><code>graph.source_deployment = vehicle</code><br><code>graph.target_deployment = ground</code> |
-| 3 | target · [Transmission and reception](stencils-process.md#p-communications-transmission-and-reception) | <code>attributes.carrier = RF</code><br><code>attributes.deployment = ground</code><br><code>attributes.platform = satellite</code><br><code>attributes.transceiver_role = receive</code><br>graph.flow = [Data release](stencils-data-flow.md#f-exchange-data-release)<br><code>graph.flow_attrs.medium = RF</code><br><code>graph.flow_attrs.path = downlink</code><br><code>graph.flow_attrs.platform = satellite</code><br><code>graph.source_deployment = vehicle</code><br><code>graph.target_deployment = ground</code> |
-| 4 | target · [Transmission and reception](stencils-process.md#p-communications-transmission-and-reception) | <code>attributes.carrier = RF</code><br><code>attributes.deployment = ground</code><br><code>attributes.platform = satellite</code><br><code>attributes.transceiver_role = receive</code><br>graph.flow = [Industrial message](stencils-data-flow.md#f-exchange-industrial-message)<br><code>graph.flow_attrs.medium = RF</code><br><code>graph.flow_attrs.path = downlink</code><br><code>graph.flow_attrs.platform = satellite</code><br><code>graph.source_deployment = vehicle</code><br><code>graph.target_deployment = ground</code> |
-| 5 | target · [Transmission and reception](stencils-process.md#p-communications-transmission-and-reception) | <code>attributes.carrier = RF</code><br><code>attributes.deployment = ground</code><br><code>attributes.platform = satellite</code><br><code>attributes.transceiver_role = receive</code><br>graph.flow = [Management request](stencils-data-flow.md#f-exchange-management-request)<br><code>graph.flow_attrs.medium = RF</code><br><code>graph.flow_attrs.path = downlink</code><br><code>graph.flow_attrs.platform = satellite</code><br><code>graph.source_deployment = vehicle</code><br><code>graph.target_deployment = ground</code> |
-| 6 | target · [Transmission and reception](stencils-process.md#p-communications-transmission-and-reception) | <code>attributes.carrier = RF</code><br><code>attributes.deployment = ground</code><br><code>attributes.platform = satellite</code><br><code>attributes.transceiver_role = receive</code><br>graph.flow = [Mission data](stencils-data-flow.md#f-exchange-mission-data)<br><code>graph.flow_attrs.medium = RF</code><br><code>graph.flow_attrs.path = downlink</code><br><code>graph.flow_attrs.platform = satellite</code><br><code>graph.source_deployment = vehicle</code><br><code>graph.target_deployment = ground</code> |
-| 7 | target · [Transmission and reception](stencils-process.md#p-communications-transmission-and-reception) | <code>attributes.carrier = RF</code><br><code>attributes.deployment = ground</code><br><code>attributes.platform = satellite</code><br><code>attributes.transceiver_role = receive</code><br>graph.flow = [Routing advertisement](stencils-data-flow.md#f-exchange-routing-advertisement)<br><code>graph.flow_attrs.medium = RF</code><br><code>graph.flow_attrs.path = downlink</code><br><code>graph.flow_attrs.platform = satellite</code><br><code>graph.source_deployment = vehicle</code><br><code>graph.target_deployment = ground</code> |
-| 8 | target · [Transmission and reception](stencils-process.md#p-communications-transmission-and-reception) | <code>attributes.carrier = RF</code><br><code>attributes.deployment = ground</code><br><code>attributes.platform = satellite</code><br><code>attributes.transceiver_role = receive</code><br>graph.flow = [Session](stencils-data-flow.md#f-exchange-session)<br><code>graph.flow_attrs.medium = RF</code><br><code>graph.flow_attrs.path = downlink</code><br><code>graph.flow_attrs.platform = satellite</code><br><code>graph.source_deployment = vehicle</code><br><code>graph.target_deployment = ground</code> |
-| 9 | target · [Transmission and reception](stencils-process.md#p-communications-transmission-and-reception) | <code>attributes.carrier = RF</code><br><code>attributes.deployment = ground</code><br><code>attributes.platform = satellite</code><br><code>attributes.transceiver_role = receive</code><br>graph.flow = [Vehicle telemetry](stencils-data-flow.md#f-exchange-telemetry)<br><code>graph.flow_attrs.medium = RF</code><br><code>graph.flow_attrs.path = downlink</code><br><code>graph.flow_attrs.platform = satellite</code><br><code>graph.source_deployment = vehicle</code><br><code>graph.target_deployment = ground</code> |
-| 10 | target · [Transmission and reception](stencils-process.md#p-communications-transmission-and-reception) | <code>attributes.carrier = RF</code><br><code>attributes.deployment = ground</code><br><code>attributes.platform = satellite</code><br><code>attributes.transceiver_role = receive</code><br>graph.flow = [Time synchronization](stencils-data-flow.md#f-exchange-time-synchronization)<br><code>graph.flow_attrs.medium = RF</code><br><code>graph.flow_attrs.path = downlink</code><br><code>graph.flow_attrs.platform = satellite</code><br><code>graph.source_deployment = vehicle</code><br><code>graph.target_deployment = ground</code> |
-| 11 | target · [Transmission and reception](stencils-process.md#p-communications-transmission-and-reception) | <code>attributes.carrier = RF</code><br><code>attributes.deployment = ground</code><br><code>attributes.platform = satellite</code><br><code>attributes.transceiver_role = bidirectional</code><br>graph.flow = [Generic flow](stencils-data-flow.md#f-exchange)<br><code>graph.flow_attrs.medium = RF</code><br><code>graph.flow_attrs.path = downlink</code><br><code>graph.flow_attrs.platform = satellite</code><br><code>graph.source_deployment = vehicle</code><br><code>graph.target_deployment = ground</code> |
-| 12 | target · [Transmission and reception](stencils-process.md#p-communications-transmission-and-reception) | <code>attributes.carrier = RF</code><br><code>attributes.deployment = ground</code><br><code>attributes.platform = satellite</code><br><code>attributes.transceiver_role = bidirectional</code><br>graph.flow = [Authentication request](stencils-data-flow.md#f-exchange-authentication-request)<br><code>graph.flow_attrs.medium = RF</code><br><code>graph.flow_attrs.path = downlink</code><br><code>graph.flow_attrs.platform = satellite</code><br><code>graph.source_deployment = vehicle</code><br><code>graph.target_deployment = ground</code> |
-| 13 | target · [Transmission and reception](stencils-process.md#p-communications-transmission-and-reception) | <code>attributes.carrier = RF</code><br><code>attributes.deployment = ground</code><br><code>attributes.platform = satellite</code><br><code>attributes.transceiver_role = bidirectional</code><br>graph.flow = [Data release](stencils-data-flow.md#f-exchange-data-release)<br><code>graph.flow_attrs.medium = RF</code><br><code>graph.flow_attrs.path = downlink</code><br><code>graph.flow_attrs.platform = satellite</code><br><code>graph.source_deployment = vehicle</code><br><code>graph.target_deployment = ground</code> |
-| 14 | target · [Transmission and reception](stencils-process.md#p-communications-transmission-and-reception) | <code>attributes.carrier = RF</code><br><code>attributes.deployment = ground</code><br><code>attributes.platform = satellite</code><br><code>attributes.transceiver_role = bidirectional</code><br>graph.flow = [Industrial message](stencils-data-flow.md#f-exchange-industrial-message)<br><code>graph.flow_attrs.medium = RF</code><br><code>graph.flow_attrs.path = downlink</code><br><code>graph.flow_attrs.platform = satellite</code><br><code>graph.source_deployment = vehicle</code><br><code>graph.target_deployment = ground</code> |
-| 15 | target · [Transmission and reception](stencils-process.md#p-communications-transmission-and-reception) | <code>attributes.carrier = RF</code><br><code>attributes.deployment = ground</code><br><code>attributes.platform = satellite</code><br><code>attributes.transceiver_role = bidirectional</code><br>graph.flow = [Management request](stencils-data-flow.md#f-exchange-management-request)<br><code>graph.flow_attrs.medium = RF</code><br><code>graph.flow_attrs.path = downlink</code><br><code>graph.flow_attrs.platform = satellite</code><br><code>graph.source_deployment = vehicle</code><br><code>graph.target_deployment = ground</code> |
-| 16 | target · [Transmission and reception](stencils-process.md#p-communications-transmission-and-reception) | <code>attributes.carrier = RF</code><br><code>attributes.deployment = ground</code><br><code>attributes.platform = satellite</code><br><code>attributes.transceiver_role = bidirectional</code><br>graph.flow = [Mission data](stencils-data-flow.md#f-exchange-mission-data)<br><code>graph.flow_attrs.medium = RF</code><br><code>graph.flow_attrs.path = downlink</code><br><code>graph.flow_attrs.platform = satellite</code><br><code>graph.source_deployment = vehicle</code><br><code>graph.target_deployment = ground</code> |
-| 17 | target · [Transmission and reception](stencils-process.md#p-communications-transmission-and-reception) | <code>attributes.carrier = RF</code><br><code>attributes.deployment = ground</code><br><code>attributes.platform = satellite</code><br><code>attributes.transceiver_role = bidirectional</code><br>graph.flow = [Routing advertisement](stencils-data-flow.md#f-exchange-routing-advertisement)<br><code>graph.flow_attrs.medium = RF</code><br><code>graph.flow_attrs.path = downlink</code><br><code>graph.flow_attrs.platform = satellite</code><br><code>graph.source_deployment = vehicle</code><br><code>graph.target_deployment = ground</code> |
-| 18 | target · [Transmission and reception](stencils-process.md#p-communications-transmission-and-reception) | <code>attributes.carrier = RF</code><br><code>attributes.deployment = ground</code><br><code>attributes.platform = satellite</code><br><code>attributes.transceiver_role = bidirectional</code><br>graph.flow = [Session](stencils-data-flow.md#f-exchange-session)<br><code>graph.flow_attrs.medium = RF</code><br><code>graph.flow_attrs.path = downlink</code><br><code>graph.flow_attrs.platform = satellite</code><br><code>graph.source_deployment = vehicle</code><br><code>graph.target_deployment = ground</code> |
-| 19 | target · [Transmission and reception](stencils-process.md#p-communications-transmission-and-reception) | <code>attributes.carrier = RF</code><br><code>attributes.deployment = ground</code><br><code>attributes.platform = satellite</code><br><code>attributes.transceiver_role = bidirectional</code><br>graph.flow = [Vehicle telemetry](stencils-data-flow.md#f-exchange-telemetry)<br><code>graph.flow_attrs.medium = RF</code><br><code>graph.flow_attrs.path = downlink</code><br><code>graph.flow_attrs.platform = satellite</code><br><code>graph.source_deployment = vehicle</code><br><code>graph.target_deployment = ground</code> |
-| 20 | target · [Transmission and reception](stencils-process.md#p-communications-transmission-and-reception) | <code>attributes.carrier = RF</code><br><code>attributes.deployment = ground</code><br><code>attributes.platform = satellite</code><br><code>attributes.transceiver_role = bidirectional</code><br>graph.flow = [Time synchronization](stencils-data-flow.md#f-exchange-time-synchronization)<br><code>graph.flow_attrs.medium = RF</code><br><code>graph.flow_attrs.path = downlink</code><br><code>graph.flow_attrs.platform = satellite</code><br><code>graph.source_deployment = vehicle</code><br><code>graph.target_deployment = ground</code> |
+### Interruption of navigation reference
 
-**Evidence**
+An attacker may block, jam or flood the navigation reference.
 
-- <code>SPARTA:EX-0016.02</code> → <code>D3FEND:Receiver</code> (link / E103#74). receiver at receiving end of directed RF link
+**Stencil** · [Navigation reference](stencils-data-flow.md#f-exchange-navigation-reference)
 
-<a id="disruption-of-receiver-satellite-uplink"></a>
+| Affected role | Conditions | Protections | Source TTP → affected asset |
+|---|---|---|---|
+| flow | <code>navigation_source = GNSS</code><br><code>medium = RF</code> if stated<br>UAV element | — | <code>A38:HW-J/GPS</code> → <code>D3FEND:GNSSSignal</code> (published relation) |
+| flow | <code>navigation_source = GNSS</code><br><code>medium = RF</code> if stated<br>satellite element | — | <code>SPARTA:EX-0016.03</code> → <code>D3FEND:GNSSSignal</code> (published relation) |
+| flow | <code>navigation_source = GNSS</code><br>satellite element | — | <code>AERO:SV-AV-2</code> → <code>D3FEND:GNSSSignal</code> (source text) |
 
-### Disruption of Receiver (satellite, Uplink)
+<a id="interruption-of-session"></a>
 
-Disruption of the input or processing path can prevent the component from performing its function.
+### Interruption of session
 
-Compare with Disruption of Receiver (satellite, Downlink). This case concerns uplink, vehicle. The other concerns downlink, ground.
+An attacker may block, jam or flood the session.
 
-| Alternative | Affected role | Required observations |
-|---:|---|---|
-| 1 | target · [Transmission and reception](stencils-process.md#p-communications-transmission-and-reception) | <code>attributes.carrier = RF</code><br><code>attributes.deployment = vehicle</code><br><code>attributes.platform = satellite</code><br><code>attributes.transceiver_role = receive</code><br>graph.flow = [Generic flow](stencils-data-flow.md#f-exchange)<br><code>graph.flow_attrs.medium = RF</code><br><code>graph.flow_attrs.path = uplink</code><br><code>graph.flow_attrs.platform = satellite</code><br><code>graph.source_deployment = ground</code><br><code>graph.target_deployment = vehicle</code> |
-| 2 | target · [Transmission and reception](stencils-process.md#p-communications-transmission-and-reception) | <code>attributes.carrier = RF</code><br><code>attributes.deployment = vehicle</code><br><code>attributes.platform = satellite</code><br><code>attributes.transceiver_role = receive</code><br>graph.flow = [Authentication request](stencils-data-flow.md#f-exchange-authentication-request)<br><code>graph.flow_attrs.medium = RF</code><br><code>graph.flow_attrs.path = uplink</code><br><code>graph.flow_attrs.platform = satellite</code><br><code>graph.source_deployment = ground</code><br><code>graph.target_deployment = vehicle</code> |
-| 3 | target · [Transmission and reception](stencils-process.md#p-communications-transmission-and-reception) | <code>attributes.carrier = RF</code><br><code>attributes.deployment = vehicle</code><br><code>attributes.platform = satellite</code><br><code>attributes.transceiver_role = receive</code><br>graph.flow = [Control command](stencils-data-flow.md#f-exchange-command)<br><code>graph.flow_attrs.medium = RF</code><br><code>graph.flow_attrs.path = uplink</code><br><code>graph.flow_attrs.platform = satellite</code><br><code>graph.source_deployment = ground</code><br><code>graph.target_deployment = vehicle</code> |
-| 4 | target · [Transmission and reception](stencils-process.md#p-communications-transmission-and-reception) | <code>attributes.carrier = RF</code><br><code>attributes.deployment = vehicle</code><br><code>attributes.platform = satellite</code><br><code>attributes.transceiver_role = receive</code><br>graph.flow = [Industrial message](stencils-data-flow.md#f-exchange-industrial-message)<br><code>graph.flow_attrs.medium = RF</code><br><code>graph.flow_attrs.path = uplink</code><br><code>graph.flow_attrs.platform = satellite</code><br><code>graph.source_deployment = ground</code><br><code>graph.target_deployment = vehicle</code> |
-| 5 | target · [Transmission and reception](stencils-process.md#p-communications-transmission-and-reception) | <code>attributes.carrier = RF</code><br><code>attributes.deployment = vehicle</code><br><code>attributes.platform = satellite</code><br><code>attributes.transceiver_role = receive</code><br>graph.flow = [Maintenance request](stencils-data-flow.md#f-exchange-maintenance-request)<br><code>graph.flow_attrs.medium = RF</code><br><code>graph.flow_attrs.path = uplink</code><br><code>graph.flow_attrs.platform = satellite</code><br><code>graph.source_deployment = ground</code><br><code>graph.target_deployment = vehicle</code> |
-| 6 | target · [Transmission and reception](stencils-process.md#p-communications-transmission-and-reception) | <code>attributes.carrier = RF</code><br><code>attributes.deployment = vehicle</code><br><code>attributes.platform = satellite</code><br><code>attributes.transceiver_role = receive</code><br>graph.flow = [Management request](stencils-data-flow.md#f-exchange-management-request)<br><code>graph.flow_attrs.medium = RF</code><br><code>graph.flow_attrs.path = uplink</code><br><code>graph.flow_attrs.platform = satellite</code><br><code>graph.source_deployment = ground</code><br><code>graph.target_deployment = vehicle</code> |
-| 7 | target · [Transmission and reception](stencils-process.md#p-communications-transmission-and-reception) | <code>attributes.carrier = RF</code><br><code>attributes.deployment = vehicle</code><br><code>attributes.platform = satellite</code><br><code>attributes.transceiver_role = receive</code><br>graph.flow = [Mission data](stencils-data-flow.md#f-exchange-mission-data)<br><code>graph.flow_attrs.medium = RF</code><br><code>graph.flow_attrs.path = uplink</code><br><code>graph.flow_attrs.platform = satellite</code><br><code>graph.source_deployment = ground</code><br><code>graph.target_deployment = vehicle</code> |
-| 8 | target · [Transmission and reception](stencils-process.md#p-communications-transmission-and-reception) | <code>attributes.carrier = RF</code><br><code>attributes.deployment = vehicle</code><br><code>attributes.platform = satellite</code><br><code>attributes.transceiver_role = receive</code><br>graph.flow = [Parameter file](stencils-data-flow.md#f-exchange-parameter-file)<br><code>graph.flow_attrs.medium = RF</code><br><code>graph.flow_attrs.path = uplink</code><br><code>graph.flow_attrs.platform = satellite</code><br><code>graph.source_deployment = ground</code><br><code>graph.target_deployment = vehicle</code> |
-| 9 | target · [Transmission and reception](stencils-process.md#p-communications-transmission-and-reception) | <code>attributes.carrier = RF</code><br><code>attributes.deployment = vehicle</code><br><code>attributes.platform = satellite</code><br><code>attributes.transceiver_role = receive</code><br>graph.flow = [Routing advertisement](stencils-data-flow.md#f-exchange-routing-advertisement)<br><code>graph.flow_attrs.medium = RF</code><br><code>graph.flow_attrs.path = uplink</code><br><code>graph.flow_attrs.platform = satellite</code><br><code>graph.source_deployment = ground</code><br><code>graph.target_deployment = vehicle</code> |
-| 10 | target · [Transmission and reception](stencils-process.md#p-communications-transmission-and-reception) | <code>attributes.carrier = RF</code><br><code>attributes.deployment = vehicle</code><br><code>attributes.platform = satellite</code><br><code>attributes.transceiver_role = receive</code><br>graph.flow = [Session](stencils-data-flow.md#f-exchange-session)<br><code>graph.flow_attrs.medium = RF</code><br><code>graph.flow_attrs.path = uplink</code><br><code>graph.flow_attrs.platform = satellite</code><br><code>graph.source_deployment = ground</code><br><code>graph.target_deployment = vehicle</code> |
-| 11 | target · [Transmission and reception](stencils-process.md#p-communications-transmission-and-reception) | <code>attributes.carrier = RF</code><br><code>attributes.deployment = vehicle</code><br><code>attributes.platform = satellite</code><br><code>attributes.transceiver_role = receive</code><br>graph.flow = [Software update](stencils-data-flow.md#f-exchange-software-update)<br><code>graph.flow_attrs.medium = RF</code><br><code>graph.flow_attrs.path = uplink</code><br><code>graph.flow_attrs.platform = satellite</code><br><code>graph.source_deployment = ground</code><br><code>graph.target_deployment = vehicle</code> |
-| 12 | target · [Transmission and reception](stencils-process.md#p-communications-transmission-and-reception) | <code>attributes.carrier = RF</code><br><code>attributes.deployment = vehicle</code><br><code>attributes.platform = satellite</code><br><code>attributes.transceiver_role = receive</code><br>graph.flow = [Time synchronization](stencils-data-flow.md#f-exchange-time-synchronization)<br><code>graph.flow_attrs.medium = RF</code><br><code>graph.flow_attrs.path = uplink</code><br><code>graph.flow_attrs.platform = satellite</code><br><code>graph.source_deployment = ground</code><br><code>graph.target_deployment = vehicle</code> |
-| 13 | target · [Transmission and reception](stencils-process.md#p-communications-transmission-and-reception) | <code>attributes.carrier = RF</code><br><code>attributes.deployment = vehicle</code><br><code>attributes.platform = satellite</code><br><code>attributes.transceiver_role = bidirectional</code><br>graph.flow = [Generic flow](stencils-data-flow.md#f-exchange)<br><code>graph.flow_attrs.medium = RF</code><br><code>graph.flow_attrs.path = uplink</code><br><code>graph.flow_attrs.platform = satellite</code><br><code>graph.source_deployment = ground</code><br><code>graph.target_deployment = vehicle</code> |
-| 14 | target · [Transmission and reception](stencils-process.md#p-communications-transmission-and-reception) | <code>attributes.carrier = RF</code><br><code>attributes.deployment = vehicle</code><br><code>attributes.platform = satellite</code><br><code>attributes.transceiver_role = bidirectional</code><br>graph.flow = [Authentication request](stencils-data-flow.md#f-exchange-authentication-request)<br><code>graph.flow_attrs.medium = RF</code><br><code>graph.flow_attrs.path = uplink</code><br><code>graph.flow_attrs.platform = satellite</code><br><code>graph.source_deployment = ground</code><br><code>graph.target_deployment = vehicle</code> |
-| 15 | target · [Transmission and reception](stencils-process.md#p-communications-transmission-and-reception) | <code>attributes.carrier = RF</code><br><code>attributes.deployment = vehicle</code><br><code>attributes.platform = satellite</code><br><code>attributes.transceiver_role = bidirectional</code><br>graph.flow = [Control command](stencils-data-flow.md#f-exchange-command)<br><code>graph.flow_attrs.medium = RF</code><br><code>graph.flow_attrs.path = uplink</code><br><code>graph.flow_attrs.platform = satellite</code><br><code>graph.source_deployment = ground</code><br><code>graph.target_deployment = vehicle</code> |
-| 16 | target · [Transmission and reception](stencils-process.md#p-communications-transmission-and-reception) | <code>attributes.carrier = RF</code><br><code>attributes.deployment = vehicle</code><br><code>attributes.platform = satellite</code><br><code>attributes.transceiver_role = bidirectional</code><br>graph.flow = [Industrial message](stencils-data-flow.md#f-exchange-industrial-message)<br><code>graph.flow_attrs.medium = RF</code><br><code>graph.flow_attrs.path = uplink</code><br><code>graph.flow_attrs.platform = satellite</code><br><code>graph.source_deployment = ground</code><br><code>graph.target_deployment = vehicle</code> |
-| 17 | target · [Transmission and reception](stencils-process.md#p-communications-transmission-and-reception) | <code>attributes.carrier = RF</code><br><code>attributes.deployment = vehicle</code><br><code>attributes.platform = satellite</code><br><code>attributes.transceiver_role = bidirectional</code><br>graph.flow = [Maintenance request](stencils-data-flow.md#f-exchange-maintenance-request)<br><code>graph.flow_attrs.medium = RF</code><br><code>graph.flow_attrs.path = uplink</code><br><code>graph.flow_attrs.platform = satellite</code><br><code>graph.source_deployment = ground</code><br><code>graph.target_deployment = vehicle</code> |
-| 18 | target · [Transmission and reception](stencils-process.md#p-communications-transmission-and-reception) | <code>attributes.carrier = RF</code><br><code>attributes.deployment = vehicle</code><br><code>attributes.platform = satellite</code><br><code>attributes.transceiver_role = bidirectional</code><br>graph.flow = [Management request](stencils-data-flow.md#f-exchange-management-request)<br><code>graph.flow_attrs.medium = RF</code><br><code>graph.flow_attrs.path = uplink</code><br><code>graph.flow_attrs.platform = satellite</code><br><code>graph.source_deployment = ground</code><br><code>graph.target_deployment = vehicle</code> |
-| 19 | target · [Transmission and reception](stencils-process.md#p-communications-transmission-and-reception) | <code>attributes.carrier = RF</code><br><code>attributes.deployment = vehicle</code><br><code>attributes.platform = satellite</code><br><code>attributes.transceiver_role = bidirectional</code><br>graph.flow = [Mission data](stencils-data-flow.md#f-exchange-mission-data)<br><code>graph.flow_attrs.medium = RF</code><br><code>graph.flow_attrs.path = uplink</code><br><code>graph.flow_attrs.platform = satellite</code><br><code>graph.source_deployment = ground</code><br><code>graph.target_deployment = vehicle</code> |
-| 20 | target · [Transmission and reception](stencils-process.md#p-communications-transmission-and-reception) | <code>attributes.carrier = RF</code><br><code>attributes.deployment = vehicle</code><br><code>attributes.platform = satellite</code><br><code>attributes.transceiver_role = bidirectional</code><br>graph.flow = [Parameter file](stencils-data-flow.md#f-exchange-parameter-file)<br><code>graph.flow_attrs.medium = RF</code><br><code>graph.flow_attrs.path = uplink</code><br><code>graph.flow_attrs.platform = satellite</code><br><code>graph.source_deployment = ground</code><br><code>graph.target_deployment = vehicle</code> |
-| 21 | target · [Transmission and reception](stencils-process.md#p-communications-transmission-and-reception) | <code>attributes.carrier = RF</code><br><code>attributes.deployment = vehicle</code><br><code>attributes.platform = satellite</code><br><code>attributes.transceiver_role = bidirectional</code><br>graph.flow = [Routing advertisement](stencils-data-flow.md#f-exchange-routing-advertisement)<br><code>graph.flow_attrs.medium = RF</code><br><code>graph.flow_attrs.path = uplink</code><br><code>graph.flow_attrs.platform = satellite</code><br><code>graph.source_deployment = ground</code><br><code>graph.target_deployment = vehicle</code> |
-| 22 | target · [Transmission and reception](stencils-process.md#p-communications-transmission-and-reception) | <code>attributes.carrier = RF</code><br><code>attributes.deployment = vehicle</code><br><code>attributes.platform = satellite</code><br><code>attributes.transceiver_role = bidirectional</code><br>graph.flow = [Session](stencils-data-flow.md#f-exchange-session)<br><code>graph.flow_attrs.medium = RF</code><br><code>graph.flow_attrs.path = uplink</code><br><code>graph.flow_attrs.platform = satellite</code><br><code>graph.source_deployment = ground</code><br><code>graph.target_deployment = vehicle</code> |
-| 23 | target · [Transmission and reception](stencils-process.md#p-communications-transmission-and-reception) | <code>attributes.carrier = RF</code><br><code>attributes.deployment = vehicle</code><br><code>attributes.platform = satellite</code><br><code>attributes.transceiver_role = bidirectional</code><br>graph.flow = [Software update](stencils-data-flow.md#f-exchange-software-update)<br><code>graph.flow_attrs.medium = RF</code><br><code>graph.flow_attrs.path = uplink</code><br><code>graph.flow_attrs.platform = satellite</code><br><code>graph.source_deployment = ground</code><br><code>graph.target_deployment = vehicle</code> |
-| 24 | target · [Transmission and reception](stencils-process.md#p-communications-transmission-and-reception) | <code>attributes.carrier = RF</code><br><code>attributes.deployment = vehicle</code><br><code>attributes.platform = satellite</code><br><code>attributes.transceiver_role = bidirectional</code><br>graph.flow = [Time synchronization](stencils-data-flow.md#f-exchange-time-synchronization)<br><code>graph.flow_attrs.medium = RF</code><br><code>graph.flow_attrs.path = uplink</code><br><code>graph.flow_attrs.platform = satellite</code><br><code>graph.source_deployment = ground</code><br><code>graph.target_deployment = vehicle</code> |
+**Stencil** · [Session](stencils-data-flow.md#f-exchange-session)
 
-**Evidence**
+| Affected role | Conditions | Protections | Source TTP → affected asset |
+|---|---|---|---|
+| flow | <code>session_kind = network</code> | — | <code>CAPEC:CAPEC-595</code> → <code>D3FEND:NetworkSession</code> (source text) |
 
-- <code>SPARTA:EX-0016.01</code> → <code>D3FEND:Receiver</code> (link / E103#72). receiver at receiving end of directed RF link
+**Paths from the general flow** · [Interruption of data exchange](threats-loss-of-availability.md#interruption-of-data-exchange)
 
-## Log capacity exhaustion
+<a id="interruption-of-vehicle-telemetry"></a>
 
-<a id="overflow-of-event-log-satellite"></a>
+### Interruption of vehicle telemetry
 
-### Overflow of Event Log (satellite)
+An attacker may block, jam or flood the vehicle telemetry.
 
-New entries may exhaust log capacity or overwrite records needed for investigation.
+**Stencil** · [Vehicle telemetry](stencils-data-flow.md#f-exchange-telemetry)
 
-Compare with Unauthorized modification of command history log (satellite). A write operation may change existing data or behavior without authorization.
+| Affected role | Conditions | Protections | Source TTP → affected asset |
+|---|---|---|---|
+| flow | <code>path = downlink</code><br><code>medium = RF</code> if stated<br><code>radio_network = wifi</code> if stated<br>UAV element | <code>management_frame_protection</code> | <code>A38:NL-D</code> → <code>SPARTA:SD-0.0_2.0_7.0_2.0</code> (published relation) |
+| flow | <code>path = downlink</code><br><code>medium = RF</code> if stated<br>satellite element | — | <code>SPARTA:EX-0016.02</code> → <code>SPARTA:SD-0.0_2.0_7.0_2.0</code> (published list) |
+| flow | <code>path = downlink</code><br>satellite element | — | <code>SPARTA:DE-0002</code> → <code>SPARTA:SD-0.0_2.0_7.0_2.0</code> (source text)<br><code>SPARTA:DE-0002.02</code> → <code>SPARTA:SD-0.0_2.0_7.0_2.0</code> (source text) |
+| flow | <code>path = downlink</code><br><code>medium = RF</code> if stated<br><code>radio_network = cellular</code> if stated | — | <code>CAPEC:CAPEC-605</code> → <code>SPARTA:SD-0.0_2.0_7.0_2.0</code> (published relation) |
+| flow | <code>path = downlink</code><br><code>medium = RF</code> if stated<br><code>radio_network = wifi</code> if stated | — | <code>CAPEC:CAPEC-604</code> → <code>SPARTA:SD-0.0_2.0_7.0_2.0</code> (published relation) |
+| flow | <code>path = downlink</code><br><code>medium = RF</code> if stated | — | <code>CAPEC:CAPEC-599</code> → <code>SPARTA:SD-0.0_2.0_7.0_2.0</code> (published relation) |
 
-| Alternative | Affected role | Required observations |
-|---:|---|---|
-| 1 | target · [Event logs](stencils-data-store.md#s-data-storage-event-logs) | <code>attributes.deployment = vehicle</code><br><code>attributes.log_kind = event_log</code><br><code>attributes.platform = satellite</code><br><code>attributes.retention = overwrite_oldest</code><br>graph.flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>graph.flow_attrs.operation = append</code> |
+**Paths from the general flow** · [Interruption of data exchange](threats-loss-of-availability.md#interruption-of-data-exchange)
 
-**Evidence**
+## Data store
 
-- <code>SPARTA:DE-0010</code> → <code>D3FEND:EventLog</code> (link / E103#28). onboard circular log with an incoming append path
+<a id="disruption-of-configuration"></a>
 
-## Loss of connectivity
+### Disruption of configuration
 
-<a id="packet-loss-through-a-single-advertised-route-routing"></a>
+An attacker may delete or overwrite records in the configuration.
 
-### Packet loss through a single advertised route · Routing
+**Stencil** · [Configuration](stencils-data-store.md#s-data-storage-configuration)
 
-Traffic can lose its only usable route.
+| Affected role | Conditions | Protections | Source TTP → affected asset |
+|---|---|---|---|
+| target | <code>configuration_kind = cloud_metadata</code><br>flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>flow_attrs.operation = ['delete', 'write']</code> | <code>flow.authorization</code> | <code>ATTACK:T1578.003</code> → <code>D3FEND:CloudInstanceMetadata</code> (published relation) |
+| target | <code>configuration_kind = operating_system_configuration</code><br>flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>flow_attrs.operation = ['delete', 'write']</code> | <code>flow.authorization</code> | <code>ATTACK:T1490</code> → <code>D3FEND:OperatingSystemConfiguration</code> (published relation) |
 
-Compare with Unverified route preference · Routing. A router may select a path based on false routing information.
+<a id="disruption-of-credential-storage"></a>
 
-| Alternative | Affected role | Required observations |
-|---:|---|---|
-| 1 | target · [Routing](stencils-process.md#p-networking-routing) | <code>attributes.forwarding = single_path</code><br><code>attributes.platform = UAV</code><br>graph.flow = [Routing advertisement](stencils-data-flow.md#f-exchange-routing-advertisement)<br><code>graph.flow_attrs.platform = UAV</code><br><code>graph.flow_attrs.route_validation = not_enforced</code><br>graph.source_role = [Peer vehicle](stencils-external-entity.md#e-peer-vehicle) |
+### Disruption of credential storage
 
-**Evidence**
+An attacker may delete or overwrite records in the credential storage.
 
-- <code>A38:NL-BH/GH</code> → <code>D3FEND:NetworkTraffic</code> (definition). The only forwarding path depends on an unchecked peer advertisement.
-- <code>A38:NL-BH/GH</code> → <code>ATTACK:A0014</code> (definition). The only forwarding path depends on an unchecked peer advertisement.
-- <code>A38:NL-BH/GH</code> → <code>D3FEND:Router</code> (definition). The only forwarding path depends on an unchecked peer advertisement.
+**Stencil** · [Credential storage](stencils-data-store.md#s-data-storage-credential-storage)
 
-## Loss of recovery path
+| Affected role | Conditions | Protections | Source TTP → affected asset |
+|---|---|---|---|
+| target | <code>credential_kind = digital_access_badge</code><br>flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>flow_attrs.operation = ['delete', 'write']</code> | <code>flow.authorization</code> | <code>CAPEC:CAPEC-400</code> → <code>D3FEND:DigitalAccessBadge</code> (source text) |
 
-<a id="loss-of-control-after-application-failure-ground-control"></a>
+<a id="disruption-of-event-logs"></a>
 
-### Loss of control after application failure · Ground control
+### Disruption of event logs
 
-A failed control component may leave the operator without a working alternative.
+An attacker may delete or overwrite records in the event logs.
 
-Compare with Ground station data disclosure · Ground control. Information may leave its intended audience without a release decision.
+**Stencil** · [Event logs](stencils-data-store.md#s-data-storage-event-logs)
 
-| Alternative | Affected role | Required observations |
-|---:|---|---|
-| 1 | source · [Ground control](stencils-process.md#p-ground-control) | <code>attributes.platform = UAV</code><br><code>attributes.recovery_path = single</code><br>graph.flow = [Control command](stencils-data-flow.md#f-exchange-command)<br><code>graph.flow_attrs.path = uplink</code><br><code>graph.flow_attrs.platform = UAV</code><br><code>graph.target_deployment = vehicle</code> |
+| Affected role | Conditions | Protections | Source TTP → affected asset |
+|---|---|---|---|
+| target | <code>log_kind = command_history_log</code><br>flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>flow_attrs.operation = ['delete', 'write']</code> | <code>flow.authorization</code> | <code>ATTACK:T1690</code> → <code>D3FEND:CommandHistoryLog</code> (source text) |
+| target | <code>log_kind = event_log</code><br>flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>flow_attrs.operation = ['write', 'create', 'append']</code><br><code>deployment = vehicle</code> if stated<br>satellite element | <code>retention</code> | <code>SPARTA:DE-0010</code> → <code>D3FEND:EventLog</code> (published relation) |
+| target | <code>log_kind = event_log</code><br>flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>flow_attrs.operation = ['delete', 'write']</code> | <code>flow.authorization</code> | <code>ATTACK:T1685.001</code> → <code>D3FEND:EventLog</code> (source text)<br><code>ATTACK:T1685.002</code> → <code>D3FEND:EventLog</code> (source text)<br><code>ATTACK:T1685.004</code> → <code>D3FEND:EventLog</code> (source text)<br><code>CAPEC:CAPEC-571</code> → <code>D3FEND:EventLog</code> (source text)<br><code>ESTM:EST000079</code> → <code>D3FEND:EventLog</code> (source text) |
 
-**Evidence**
+<a id="disruption-of-file-and-volume-repository"></a>
 
-- <code>A38:GCS-FQA</code> → <code>D3FEND:WirelessCommand</code> (definition). The only control application sends commands to the vehicle with no redundant path.
-- <code>A38:GCS-FQA</code> → <code>A38:4.2.3</code> (definition). The only control application sends commands to the vehicle with no redundant path.
+### Disruption of file and volume repository
 
-## Reception interference
+An attacker may delete or overwrite records in the file and volume repository.
 
-<a id="ads-b-reception-interference-identification-broadcast-processing"></a>
+**Stencil** · [File and volume repository](stencils-data-store.md#s-data-storage-repository)
 
-### ADS-B reception interference · Identification broadcast processing
+| Affected role | Conditions | Protections | Source TTP → affected asset |
+|---|---|---|---|
+| target | <code>access_scope = network</code><br><code>storage_model = file_share</code><br>flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>flow_attrs.operation = ['delete', 'write']</code> | <code>flow.authorization</code> | <code>ATTACK:T1070.005</code> → <code>D3FEND:NetworkFileShareResource</code> (published relation) |
+| target | <code>deployment = cloud</code><br>flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>flow_attrs.operation = ['delete', 'write']</code> | <code>flow.authorization</code> | <code>ATTACK:T1485.001</code> → <code>D3FEND:CloudStorage</code> (source text) |
+| target | <code>representation = file</code><br><code>stored_content = shared_library</code><br>flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>flow_attrs.operation = ['delete', 'write']</code> | <code>flow.authorization</code> | <code>CAPEC:CAPEC-96</code> → <code>D3FEND:SharedLibraryFile</code> (source text) |
+| target | <code>representation = file</code><br>flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>flow_attrs.operation = ['delete', 'write']</code><br><code>deployment = vehicle</code> if stated<br>satellite element | <code>flow.authorization</code> | <code>SPARTA:EX-0010.01</code> → <code>D3FEND:File</code> (published relation)<br><code>SPARTA:EX-0010.02</code> → <code>D3FEND:File</code> (published relation) |
+| target | <code>representation = file</code><br>flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>flow_attrs.operation = ['delete', 'write']</code> | <code>flow.authorization</code> | <code>ATTACK:T0809</code> → <code>D3FEND:File</code> (source text)<br><code>ATTACK:T1070.004</code> → <code>D3FEND:File</code> (published relation)<br><code>ATTACK:T1471</code> → <code>D3FEND:File</code> (source text)<br><code>ATTACK:T1485</code> → <code>D3FEND:File</code> (source text)<br><code>ATTACK:T1486</code> → <code>D3FEND:File</code> (published relation)<br><code>ATTACK:T1662</code> → <code>D3FEND:File</code> (source text)<br><code>ATTACK:T1679</code> → <code>D3FEND:File</code> (source text)<br><code>ESTM:EST000078</code> → <code>D3FEND:File</code> (source text)<br><code>NISTMTC:APP-28</code> → <code>D3FEND:File</code> (common object) |
+| target | <code>representation = record</code><br><code>stored_content = dns</code><br>flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>flow_attrs.operation = ['delete', 'write']</code> | <code>flow.authorization</code> | <code>CAPEC:CAPEC-585</code> → <code>D3FEND:DNSRecord</code> (source text) |
+| target | <code>snapshot_scope = volume</code><br><code>stored_content = snapshot</code><br>flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>flow_attrs.operation = ['delete', 'write']</code> | <code>flow.authorization</code> | <code>ATTACK:T1490</code> → <code>D3FEND:VolumeSnapshot</code> (source text) |
+| target | <code>storage_medium = ram</code><br>flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>flow_attrs.operation = ['delete', 'write']</code><br><code>deployment = vehicle</code> if stated<br>satellite element | <code>flow.authorization</code> | <code>SPARTA:EX-0007</code> → <code>D3FEND:RAM</code> (source text) |
+| target | <code>storage_model = block_device</code><br>flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>flow_attrs.operation = ['delete', 'write']</code> | <code>flow.authorization</code> | <code>ATTACK:T1561.001</code> → <code>D3FEND:BlockDevice</code> (published relation) |
+| target | <code>storage_model = partition</code><br>flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>flow_attrs.operation = ['delete', 'write']</code> | <code>flow.authorization</code> | <code>ATTACK:T1561.001</code> → <code>D3FEND:Partition</code> (published relation) |
+| target | <code>storage_model = volume</code><br>flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>flow_attrs.operation = ['delete', 'write']</code> | <code>flow.authorization</code> | <code>ATTACK:T1561.001</code> → <code>D3FEND:Volume</code> (published relation) |
+| target | <code>storage_tier = secondary</code><br>flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>flow_attrs.operation = ['delete', 'write']</code> | <code>flow.authorization</code> | <code>ATTACK:T1561</code> → <code>D3FEND:SecondaryStorage</code> (source text) |
+| target | <code>stored_content = boot_sector</code><br>flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>flow_attrs.operation = ['delete', 'write']</code> | <code>flow.authorization</code> | <code>ATTACK:T1561.001</code> → <code>D3FEND:BootSector</code> (published relation)<br><code>ATTACK:T1561.002</code> → <code>D3FEND:BootSector</code> (published relation) |
+| target | <code>stored_content = email</code><br>flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>flow_attrs.operation = ['delete', 'write']</code> | <code>flow.authorization</code> | <code>ATTACK:T1667</code> → <code>D3FEND:Email</code> (source text) |
+| target | <code>stored_content = partition_table</code><br>flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>flow_attrs.operation = ['delete', 'write']</code> | <code>flow.authorization</code> | <code>ATTACK:T1561.001</code> → <code>D3FEND:PartitionTable</code> (published relation)<br><code>ATTACK:T1561.002</code> → <code>D3FEND:PartitionTable</code> (published relation) |
 
-Interference can prevent the receiver from recovering a usable signal.
+<a id="disruption-of-data-store"></a>
 
-Compare with Unverified identification broadcast · Identification broadcast processing. A false broadcast may be accepted as the identity or position of a real vehicle.
+### Disruption of data store
 
-| Alternative | Affected role | Required observations |
-|---:|---|---|
-| 1 | target · [Identification broadcast processing](stencils-process.md#p-communications-identification-broadcast) | <code>attributes.deployment = vehicle</code><br><code>attributes.platform = UAV</code><br><code>attributes.transceiver_role = receive</code><br>graph.flow = [Identification broadcast](stencils-data-flow.md#f-exchange-identification-broadcast)<br><code>graph.flow_attrs.broadcast_type = ads_b</code><br><code>graph.flow_attrs.medium = RF</code><br><code>graph.flow_attrs.platform = UAV</code> |
-| 2 | target · [Identification broadcast processing](stencils-process.md#p-communications-identification-broadcast) | <code>attributes.deployment = vehicle</code><br><code>attributes.platform = UAV</code><br><code>attributes.transceiver_role = bidirectional</code><br>graph.flow = [Identification broadcast](stencils-data-flow.md#f-exchange-identification-broadcast)<br><code>graph.flow_attrs.broadcast_type = ads_b</code><br><code>graph.flow_attrs.medium = RF</code><br><code>graph.flow_attrs.platform = UAV</code> |
+An attacker may delete or overwrite records in the data store.
 
-**Evidence**
+**Stencil** · [Generic store](stencils-data-store.md#s-data-storage)
 
-- <code>A38:HW-J/ADSB-ID</code> → <code>A38:HW/ADS-B, Remote ID</code> (definition). The onboard unit receives an ADS-B broadcast on an RF channel.
 
-<a id="cellular-radio-interference"></a>
+**Paths from its functions or kinds** · [Disruption of configuration](threats-loss-of-availability.md#disruption-of-configuration), [Disruption of credential storage](threats-loss-of-availability.md#disruption-of-credential-storage), [Disruption of event logs](threats-loss-of-availability.md#disruption-of-event-logs), [Disruption of identity records](threats-loss-of-availability.md#disruption-of-identity-records), [Disruption of mission archive](threats-loss-of-availability.md#disruption-of-mission-archive), [Disruption of file and volume repository](threats-loss-of-availability.md#disruption-of-file-and-volume-repository)
 
-### Cellular radio interference
+<a id="disruption-of-identity-records"></a>
 
-Interference can prevent the receiver from recovering a usable signal.
+### Disruption of identity records
 
-Compare with Wi-Fi interference. This case concerns cellular. The other concerns wifi.
+An attacker may delete or overwrite records in the identity records.
 
-| Alternative | Affected role | Required observations |
-|---:|---|---|
-| 1 | flow · [Generic flow](stencils-data-flow.md#f-exchange) | <code>attributes.medium = RF</code><br><code>attributes.path = uplink</code><br><code>attributes.radio_network = cellular</code> |
-| 2 | flow · [Authentication request](stencils-data-flow.md#f-exchange-authentication-request) | <code>attributes.medium = RF</code><br><code>attributes.path = uplink</code><br><code>attributes.radio_network = cellular</code> |
-| 3 | flow · [Control command](stencils-data-flow.md#f-exchange-command) | <code>attributes.medium = RF</code><br><code>attributes.path = uplink</code><br><code>attributes.radio_network = cellular</code> |
-| 4 | flow · [Industrial message](stencils-data-flow.md#f-exchange-industrial-message) | <code>attributes.medium = RF</code><br><code>attributes.path = uplink</code><br><code>attributes.radio_network = cellular</code> |
-| 5 | flow · [Maintenance request](stencils-data-flow.md#f-exchange-maintenance-request) | <code>attributes.medium = RF</code><br><code>attributes.path = uplink</code><br><code>attributes.radio_network = cellular</code> |
-| 6 | flow · [Management request](stencils-data-flow.md#f-exchange-management-request) | <code>attributes.medium = RF</code><br><code>attributes.path = uplink</code><br><code>attributes.radio_network = cellular</code> |
-| 7 | flow · [Mission data](stencils-data-flow.md#f-exchange-mission-data) | <code>attributes.medium = RF</code><br><code>attributes.path = uplink</code><br><code>attributes.radio_network = cellular</code> |
-| 8 | flow · [Parameter file](stencils-data-flow.md#f-exchange-parameter-file) | <code>attributes.medium = RF</code><br><code>attributes.path = uplink</code><br><code>attributes.radio_network = cellular</code> |
-| 9 | flow · [Routing advertisement](stencils-data-flow.md#f-exchange-routing-advertisement) | <code>attributes.medium = RF</code><br><code>attributes.path = uplink</code><br><code>attributes.radio_network = cellular</code> |
-| 10 | flow · [Session](stencils-data-flow.md#f-exchange-session) | <code>attributes.medium = RF</code><br><code>attributes.path = uplink</code><br><code>attributes.radio_network = cellular</code> |
-| 11 | flow · [Software update](stencils-data-flow.md#f-exchange-software-update) | <code>attributes.medium = RF</code><br><code>attributes.path = uplink</code><br><code>attributes.radio_network = cellular</code> |
-| 12 | flow · [Time synchronization](stencils-data-flow.md#f-exchange-time-synchronization) | <code>attributes.medium = RF</code><br><code>attributes.path = uplink</code><br><code>attributes.radio_network = cellular</code> |
-| 13 | flow · [Generic flow](stencils-data-flow.md#f-exchange) | <code>attributes.medium = RF</code><br><code>attributes.path = downlink</code><br><code>attributes.radio_network = cellular</code> |
-| 14 | flow · [Authentication request](stencils-data-flow.md#f-exchange-authentication-request) | <code>attributes.medium = RF</code><br><code>attributes.path = downlink</code><br><code>attributes.radio_network = cellular</code> |
-| 15 | flow · [Data release](stencils-data-flow.md#f-exchange-data-release) | <code>attributes.medium = RF</code><br><code>attributes.path = downlink</code><br><code>attributes.radio_network = cellular</code> |
-| 16 | flow · [Industrial message](stencils-data-flow.md#f-exchange-industrial-message) | <code>attributes.medium = RF</code><br><code>attributes.path = downlink</code><br><code>attributes.radio_network = cellular</code> |
-| 17 | flow · [Management request](stencils-data-flow.md#f-exchange-management-request) | <code>attributes.medium = RF</code><br><code>attributes.path = downlink</code><br><code>attributes.radio_network = cellular</code> |
-| 18 | flow · [Mission data](stencils-data-flow.md#f-exchange-mission-data) | <code>attributes.medium = RF</code><br><code>attributes.path = downlink</code><br><code>attributes.radio_network = cellular</code> |
-| 19 | flow · [Routing advertisement](stencils-data-flow.md#f-exchange-routing-advertisement) | <code>attributes.medium = RF</code><br><code>attributes.path = downlink</code><br><code>attributes.radio_network = cellular</code> |
-| 20 | flow · [Session](stencils-data-flow.md#f-exchange-session) | <code>attributes.medium = RF</code><br><code>attributes.path = downlink</code><br><code>attributes.radio_network = cellular</code> |
-| 21 | flow · [Vehicle telemetry](stencils-data-flow.md#f-exchange-telemetry) | <code>attributes.medium = RF</code><br><code>attributes.path = downlink</code><br><code>attributes.radio_network = cellular</code> |
-| 22 | flow · [Time synchronization](stencils-data-flow.md#f-exchange-time-synchronization) | <code>attributes.medium = RF</code><br><code>attributes.path = downlink</code><br><code>attributes.radio_network = cellular</code> |
-| 23 | flow · [Generic flow](stencils-data-flow.md#f-exchange) | <code>attributes.medium = RF</code><br><code>attributes.path = crosslink</code><br><code>attributes.radio_network = cellular</code> |
-| 24 | flow · [Authentication request](stencils-data-flow.md#f-exchange-authentication-request) | <code>attributes.medium = RF</code><br><code>attributes.path = crosslink</code><br><code>attributes.radio_network = cellular</code> |
-| 25 | flow · [Control command](stencils-data-flow.md#f-exchange-command) | <code>attributes.medium = RF</code><br><code>attributes.path = crosslink</code><br><code>attributes.radio_network = cellular</code> |
-| 26 | flow · [Data release](stencils-data-flow.md#f-exchange-data-release) | <code>attributes.medium = RF</code><br><code>attributes.path = crosslink</code><br><code>attributes.radio_network = cellular</code> |
-| 27 | flow · [Industrial message](stencils-data-flow.md#f-exchange-industrial-message) | <code>attributes.medium = RF</code><br><code>attributes.path = crosslink</code><br><code>attributes.radio_network = cellular</code> |
-| 28 | flow · [Maintenance request](stencils-data-flow.md#f-exchange-maintenance-request) | <code>attributes.medium = RF</code><br><code>attributes.path = crosslink</code><br><code>attributes.radio_network = cellular</code> |
-| 29 | flow · [Management request](stencils-data-flow.md#f-exchange-management-request) | <code>attributes.medium = RF</code><br><code>attributes.path = crosslink</code><br><code>attributes.radio_network = cellular</code> |
-| 30 | flow · [Mission data](stencils-data-flow.md#f-exchange-mission-data) | <code>attributes.medium = RF</code><br><code>attributes.path = crosslink</code><br><code>attributes.radio_network = cellular</code> |
-| 31 | flow · [Parameter file](stencils-data-flow.md#f-exchange-parameter-file) | <code>attributes.medium = RF</code><br><code>attributes.path = crosslink</code><br><code>attributes.radio_network = cellular</code> |
-| 32 | flow · [Routing advertisement](stencils-data-flow.md#f-exchange-routing-advertisement) | <code>attributes.medium = RF</code><br><code>attributes.path = crosslink</code><br><code>attributes.radio_network = cellular</code> |
-| 33 | flow · [Session](stencils-data-flow.md#f-exchange-session) | <code>attributes.medium = RF</code><br><code>attributes.path = crosslink</code><br><code>attributes.radio_network = cellular</code> |
-| 34 | flow · [Software update](stencils-data-flow.md#f-exchange-software-update) | <code>attributes.medium = RF</code><br><code>attributes.path = crosslink</code><br><code>attributes.radio_network = cellular</code> |
-| 35 | flow · [Vehicle telemetry](stencils-data-flow.md#f-exchange-telemetry) | <code>attributes.medium = RF</code><br><code>attributes.path = crosslink</code><br><code>attributes.radio_network = cellular</code> |
-| 36 | flow · [Time synchronization](stencils-data-flow.md#f-exchange-time-synchronization) | <code>attributes.medium = RF</code><br><code>attributes.path = crosslink</code><br><code>attributes.radio_network = cellular</code> |
-| 37 | flow · [Generic flow](stencils-data-flow.md#f-exchange) | <code>attributes.delivery = network</code><br><code>attributes.medium = RF</code><br><code>attributes.radio_network = cellular</code> |
-| 38 | flow · [Authentication request](stencils-data-flow.md#f-exchange-authentication-request) | <code>attributes.delivery = network</code><br><code>attributes.medium = RF</code><br><code>attributes.radio_network = cellular</code> |
-| 39 | flow · [Control command](stencils-data-flow.md#f-exchange-command) | <code>attributes.delivery = network</code><br><code>attributes.medium = RF</code><br><code>attributes.radio_network = cellular</code> |
-| 40 | flow · [Data release](stencils-data-flow.md#f-exchange-data-release) | <code>attributes.delivery = network</code><br><code>attributes.medium = RF</code><br><code>attributes.radio_network = cellular</code> |
-| 41 | flow · [Database query](stencils-data-flow.md#f-exchange-database-query) | <code>attributes.delivery = network</code><br><code>attributes.medium = RF</code><br><code>attributes.radio_network = cellular</code> |
-| 42 | flow · [Industrial message](stencils-data-flow.md#f-exchange-industrial-message) | <code>attributes.delivery = network</code><br><code>attributes.medium = RF</code><br><code>attributes.radio_network = cellular</code> |
-| 43 | flow · [Maintenance request](stencils-data-flow.md#f-exchange-maintenance-request) | <code>attributes.delivery = network</code><br><code>attributes.medium = RF</code><br><code>attributes.radio_network = cellular</code> |
-| 44 | flow · [Management request](stencils-data-flow.md#f-exchange-management-request) | <code>attributes.delivery = network</code><br><code>attributes.medium = RF</code><br><code>attributes.radio_network = cellular</code> |
-| 45 | flow · [Mission data](stencils-data-flow.md#f-exchange-mission-data) | <code>attributes.delivery = network</code><br><code>attributes.medium = RF</code><br><code>attributes.radio_network = cellular</code> |
-| 46 | flow · [Parameter file](stencils-data-flow.md#f-exchange-parameter-file) | <code>attributes.delivery = network</code><br><code>attributes.medium = RF</code><br><code>attributes.radio_network = cellular</code> |
-| 47 | flow · [Routing advertisement](stencils-data-flow.md#f-exchange-routing-advertisement) | <code>attributes.delivery = network</code><br><code>attributes.medium = RF</code><br><code>attributes.radio_network = cellular</code> |
-| 48 | flow · [Scheduling request](stencils-data-flow.md#f-exchange-scheduling-request) | <code>attributes.delivery = network</code><br><code>attributes.medium = RF</code><br><code>attributes.radio_network = cellular</code> |
-| 49 | flow · [Session](stencils-data-flow.md#f-exchange-session) | <code>attributes.delivery = network</code><br><code>attributes.medium = RF</code><br><code>attributes.radio_network = cellular</code> |
-| 50 | flow · [Software update](stencils-data-flow.md#f-exchange-software-update) | <code>attributes.delivery = network</code><br><code>attributes.medium = RF</code><br><code>attributes.radio_network = cellular</code> |
-| 51 | flow · [Vehicle telemetry](stencils-data-flow.md#f-exchange-telemetry) | <code>attributes.delivery = network</code><br><code>attributes.medium = RF</code><br><code>attributes.radio_network = cellular</code> |
-| 52 | flow · [Time synchronization](stencils-data-flow.md#f-exchange-time-synchronization) | <code>attributes.delivery = network</code><br><code>attributes.medium = RF</code><br><code>attributes.radio_network = cellular</code> |
+**Stencil** · [Identity records](stencils-data-store.md#s-data-storage-identity-records)
 
-**Evidence**
+| Affected role | Conditions | Protections | Source TTP → affected asset |
+|---|---|---|---|
+| target | <code>account_type = user</code><br>flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>flow_attrs.operation = ['delete', 'write']</code> | <code>flow.authorization</code> | <code>ATTACK:T1531</code> → <code>D3FEND:UserAccount</code> (published relation)<br><code>ATTACK:T1640</code> → <code>D3FEND:UserAccount</code> (source text)<br><code>CAPEC:CAPEC-2</code> → <code>D3FEND:UserAccount</code> (source text) |
 
-- <code>CAPEC:CAPEC-605</code> → <code>D3FEND:WirelessCommand</code> (definition). The RF network technology matches the affected wireless channel.
-- <code>CAPEC:CAPEC-605</code> → <code>SPARTA:SD-0.0_2.0_7.0_2.0</code> (definition). The RF network technology matches the affected wireless channel.
-- <code>CAPEC:CAPEC-605</code> → <code>SPARTA:SD-0.0_2.0_8.0</code> (definition). The RF network technology matches the affected wireless channel.
-- <code>CAPEC:CAPEC-605</code> → <code>SPARTA:SD-0.0_3.0_9.0</code> (definition). The RF network technology matches the affected wireless channel.
-- <code>CAPEC:CAPEC-605</code> → <code>D3FEND:WirelessLink</code> (definition). The RF network technology matches the affected wireless channel.
+<a id="disruption-of-mission-archive"></a>
 
-<a id="interference-at-a-subscriber-receiver-downlink"></a>
+### Disruption of mission archive
 
-### Interference at a subscriber receiver · Downlink
+An attacker may delete or overwrite records in the mission archive.
 
-Interference can prevent the receiver from recovering a usable signal.
+**Stencil** · [Mission archive](stencils-data-store.md#s-data-storage-mission-archive)
 
-Compare with Telemetry interference · Downlink. This case concerns RF. The other concerns the broader scope.
+| Affected role | Conditions | Protections | Source TTP → affected asset |
+|---|---|---|---|
+| target | <code>deployment = ground</code><br>flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>flow_attrs.operation = ['delete', 'write']</code> | <code>flow.authorization</code> | <code>ATTACK:T1485</code> → <code>AEROGND:GF:Data Processing/Telemetry &amp; Mission Data Archival</code> (published list)<br><code>ATTACK:T1485</code> → <code>AEROGND:GF:Network Storage Services/Mission Storage Services (e.g., NAS/SAN)</code> (published list)<br><code>ATTACK:T1486</code> → <code>AEROGND:GF:Data Processing/Telemetry &amp; Mission Data Archival</code> (published list) |
 
-| Alternative | Affected role | Required observations |
-|---:|---|---|
-| 1 | flow · [Generic flow](stencils-data-flow.md#f-exchange) | <code>attributes.medium = RF</code><br><code>attributes.path = downlink</code><br><code>attributes.platform = satellite</code><br><code>graph.source_deployment = vehicle</code><br><code>graph.target_deployment = user_site</code> |
-| 2 | flow · [Authentication request](stencils-data-flow.md#f-exchange-authentication-request) | <code>attributes.medium = RF</code><br><code>attributes.path = downlink</code><br><code>attributes.platform = satellite</code><br><code>graph.source_deployment = vehicle</code><br><code>graph.target_deployment = user_site</code> |
-| 3 | flow · [Data release](stencils-data-flow.md#f-exchange-data-release) | <code>attributes.medium = RF</code><br><code>attributes.path = downlink</code><br><code>attributes.platform = satellite</code><br><code>graph.source_deployment = vehicle</code><br><code>graph.target_deployment = user_site</code> |
-| 4 | flow · [Industrial message](stencils-data-flow.md#f-exchange-industrial-message) | <code>attributes.medium = RF</code><br><code>attributes.path = downlink</code><br><code>attributes.platform = satellite</code><br><code>graph.source_deployment = vehicle</code><br><code>graph.target_deployment = user_site</code> |
-| 5 | flow · [Management request](stencils-data-flow.md#f-exchange-management-request) | <code>attributes.medium = RF</code><br><code>attributes.path = downlink</code><br><code>attributes.platform = satellite</code><br><code>graph.source_deployment = vehicle</code><br><code>graph.target_deployment = user_site</code> |
-| 6 | flow · [Mission data](stencils-data-flow.md#f-exchange-mission-data) | <code>attributes.medium = RF</code><br><code>attributes.path = downlink</code><br><code>attributes.platform = satellite</code><br><code>graph.source_deployment = vehicle</code><br><code>graph.target_deployment = user_site</code> |
-| 7 | flow · [Routing advertisement](stencils-data-flow.md#f-exchange-routing-advertisement) | <code>attributes.medium = RF</code><br><code>attributes.path = downlink</code><br><code>attributes.platform = satellite</code><br><code>graph.source_deployment = vehicle</code><br><code>graph.target_deployment = user_site</code> |
-| 8 | flow · [Session](stencils-data-flow.md#f-exchange-session) | <code>attributes.medium = RF</code><br><code>attributes.path = downlink</code><br><code>attributes.platform = satellite</code><br><code>graph.source_deployment = vehicle</code><br><code>graph.target_deployment = user_site</code> |
-| 9 | flow · [Vehicle telemetry](stencils-data-flow.md#f-exchange-telemetry) | <code>attributes.medium = RF</code><br><code>attributes.path = downlink</code><br><code>attributes.platform = satellite</code><br><code>graph.source_deployment = vehicle</code><br><code>graph.target_deployment = user_site</code> |
-| 10 | flow · [Time synchronization](stencils-data-flow.md#f-exchange-time-synchronization) | <code>attributes.medium = RF</code><br><code>attributes.path = downlink</code><br><code>attributes.platform = satellite</code><br><code>graph.source_deployment = vehicle</code><br><code>graph.target_deployment = user_site</code> |
+## Process
 
-**Evidence**
+<a id="disruption-of-actuator-drive"></a>
 
-- <code>CAPEC:CAPEC-599</code> → <code>SPARTA:SD-0.0_2.0_7.0_2.0</code> (definition). An RF downlink terminates at a subscriber installation.
+### Disruption of actuator drive
 
-<a id="jamming-of-gnss-signal-satellite-navigation-reference"></a>
+An attacker may stop, delay or exhaust actuator drive.
 
-### Jamming of GNSS Signal (satellite, Navigation reference)
+**Stencil** · [Actuator drive](stencils-process.md#p-sensors-and-actuators-actuation)
 
-Interference can prevent the receiver from recovering a usable signal.
+| Affected role | Conditions | Protections | Source TTP → affected asset |
+|---|---|---|---|
+| target | <code>deployment = vehicle</code> if stated<br>flow = [Actuator command](stencils-data-flow.md#f-exchange-actuator-command) if stated<br>UAV element | <code>flow.signal_protection</code> | <code>A38:HW-J/A</code> → <code>A38:HW/Actuator</code> (published relation) |
 
-Compare with Jamming of GNSS Signal (UAV, Navigation reference). This case concerns satellite. The other concerns UAV.
+**Paths from its system, for flows that enter from outside** · [Disruption of attitude determination and control](threats-loss-of-availability.md#disruption-of-attitude-determination-and-control)
 
-| Alternative | Affected role | Required observations |
-|---:|---|---|
-| 1 | flow · [Navigation reference](stencils-data-flow.md#f-exchange-navigation-reference) | <code>attributes.medium = RF</code><br><code>attributes.navigation_source = GNSS</code><br><code>attributes.platform = satellite</code><br><code>graph.receiver = GNSS</code><br><code>graph.source_kind = EXTERNAL ENTITY</code><br>graph.source_role = [Navigation source](stencils-external-entity.md#e-navigation-source)<br><code>graph.target_deployment = vehicle</code> |
+<a id="disruption-of-antenna-coupling"></a>
 
-**Evidence**
+### Disruption of antenna coupling
 
-- <code>SPARTA:EX-0016.03</code> → <code>D3FEND:GNSSSignal</code> (link_stage3 / S3#26). GNSS source to a modeled navigation receiver
+An attacker may stop, delay or exhaust antenna coupling.
 
-<a id="jamming-of-gnss-signal-uav-navigation-reference"></a>
+**Stencil** · [Antenna coupling](stencils-process.md#p-communications-antenna-coupling)
 
-### Jamming of GNSS Signal (UAV, Navigation reference)
+| Affected role | Conditions | Protections | Source TTP → affected asset |
+|---|---|---|---|
+| target | <code>deployment = vehicle</code> if stated<br>satellite element | — | <code>SPARTA:EX-0018.03</code> → <code>SPARTA:SD-0.0_1.0_1.0_15.0_1.0</code> (published list) |
 
-Interference can prevent the receiver from recovering a usable signal.
+<a id="disruption-of-application-execution"></a>
 
-Compare with Jamming of GNSS Signal (satellite, Navigation reference). This case concerns UAV. The other concerns satellite.
+### Disruption of application execution
 
-| Alternative | Affected role | Required observations |
-|---:|---|---|
-| 1 | flow · [Navigation reference](stencils-data-flow.md#f-exchange-navigation-reference) | <code>attributes.medium = RF</code><br><code>attributes.navigation_source = GNSS</code><br><code>attributes.platform = UAV</code><br><code>graph.receiver = GNSS</code><br><code>graph.source_kind = EXTERNAL ENTITY</code><br>graph.source_role = [Navigation source](stencils-external-entity.md#e-navigation-source)<br><code>graph.target_deployment = vehicle</code> |
+An attacker may stop, delay or exhaust application execution.
 
-**Evidence**
+**Stencil** · [Application execution](stencils-process.md#p-computing-application-execution)
 
-- <code>A38:HW-J/GPS</code> → <code>D3FEND:GNSSSignal</code> (link_stage3 / S3#4). GNSS source to a modeled navigation receiver
+| Affected role | Conditions | Protections | Source TTP → affected asset |
+|---|---|---|---|
+| target | <code>application_kind = virtualization_software</code><br><code>deployment = vehicle</code> if stated<br>satellite element | — | <code>SPACESHIELD:T2053.007</code> → <code>D3FEND:VirtualizationSoftware</code> (source text) |
+| target | <code>execution_role = service</code><br><code>flow.managed_resource = service_state</code> if stated<br><code>flow.operation = stop</code> if stated<br>flow = [Management request](stencils-data-flow.md#f-exchange-management-request) if stated | <code>flow.authorization</code> | <code>ATTACK:T1489</code> → <code>D3FEND:ServiceApplication</code> (published relation)<br><code>ATTACK:T1489</code> → <code>D3FEND:ServiceApplicationProcess</code> (published relation) |
+| target | UAV element | <code>flow.rate_limiting</code> | <code>A38:SW-BD</code> → <code>A38:4.2.2</code> (published relation) |
+| target | UAV element | — | <code>A38:GCS-FQA</code> → <code>D3FEND:Application</code> (published relation) |
+| target | <code>boundary = True</code><br><code>crossing = in</code> | — | <code>CAPEC:CAPEC-221</code> → <code>D3FEND:Application</code> (source text) |
+| target | Any instance | <code>flow.rate_limiting</code> | <code>ATTACK:T1499.003</code> → <code>D3FEND:Application</code> (source text)<br><code>CAPEC:CAPEC-231</code> → <code>D3FEND:Application</code> (source text)<br><code>CAPEC:CAPEC-25</code> → <code>D3FEND:Process</code> (source text)<br><code>CAPEC:CAPEC-491</code> → <code>D3FEND:Application</code> (common object) |
+| target | Any instance | — | <code>ATTACK:T0820</code> → <code>D3FEND:Process</code> (published relation)<br><code>ATTACK:T1499.004</code> → <code>D3FEND:Application</code> (source text)<br><code>CAPEC:CAPEC-197</code> → <code>D3FEND:Application</code> (common object)<br><code>CAPEC:CAPEC-229</code> → <code>D3FEND:Application</code> (common object)<br><code>CAPEC:CAPEC-230</code> → <code>D3FEND:Application</code> (source text) |
 
-<a id="jamming-of-wireless-link-satellite-downlink"></a>
+**Paths from its system, for flows that enter from outside** · [Disruption of computing](threats-loss-of-availability.md#disruption-of-computing)
 
-### Jamming of Wireless Link (satellite, Downlink)
+<a id="disruption-of-attitude-determination-and-control"></a>
 
-Interference can prevent the receiver from recovering a usable signal.
+### Disruption of attitude determination and control
 
-Compare with Jamming of Wireless Link (satellite, Uplink). This case concerns downlink. The other concerns uplink.
+An attacker may stop, delay or exhaust attitude determination and control.
 
-| Alternative | Affected role | Required observations |
-|---:|---|---|
-| 1 | flow · [Generic flow](stencils-data-flow.md#f-exchange) | <code>attributes.medium = RF</code><br><code>attributes.path = downlink</code><br><code>attributes.platform = satellite</code><br><code>graph.source_deployment = vehicle</code><br><code>graph.target_deployment = ground</code> |
-| 2 | flow · [Authentication request](stencils-data-flow.md#f-exchange-authentication-request) | <code>attributes.medium = RF</code><br><code>attributes.path = downlink</code><br><code>attributes.platform = satellite</code><br><code>graph.source_deployment = vehicle</code><br><code>graph.target_deployment = ground</code> |
-| 3 | flow · [Data release](stencils-data-flow.md#f-exchange-data-release) | <code>attributes.medium = RF</code><br><code>attributes.path = downlink</code><br><code>attributes.platform = satellite</code><br><code>graph.source_deployment = vehicle</code><br><code>graph.target_deployment = ground</code> |
-| 4 | flow · [Industrial message](stencils-data-flow.md#f-exchange-industrial-message) | <code>attributes.medium = RF</code><br><code>attributes.path = downlink</code><br><code>attributes.platform = satellite</code><br><code>graph.source_deployment = vehicle</code><br><code>graph.target_deployment = ground</code> |
-| 5 | flow · [Management request](stencils-data-flow.md#f-exchange-management-request) | <code>attributes.medium = RF</code><br><code>attributes.path = downlink</code><br><code>attributes.platform = satellite</code><br><code>graph.source_deployment = vehicle</code><br><code>graph.target_deployment = ground</code> |
-| 6 | flow · [Mission data](stencils-data-flow.md#f-exchange-mission-data) | <code>attributes.medium = RF</code><br><code>attributes.path = downlink</code><br><code>attributes.platform = satellite</code><br><code>graph.source_deployment = vehicle</code><br><code>graph.target_deployment = ground</code> |
-| 7 | flow · [Routing advertisement](stencils-data-flow.md#f-exchange-routing-advertisement) | <code>attributes.medium = RF</code><br><code>attributes.path = downlink</code><br><code>attributes.platform = satellite</code><br><code>graph.source_deployment = vehicle</code><br><code>graph.target_deployment = ground</code> |
-| 8 | flow · [Session](stencils-data-flow.md#f-exchange-session) | <code>attributes.medium = RF</code><br><code>attributes.path = downlink</code><br><code>attributes.platform = satellite</code><br><code>graph.source_deployment = vehicle</code><br><code>graph.target_deployment = ground</code> |
-| 9 | flow · [Vehicle telemetry](stencils-data-flow.md#f-exchange-telemetry) | <code>attributes.medium = RF</code><br><code>attributes.path = downlink</code><br><code>attributes.platform = satellite</code><br><code>graph.source_deployment = vehicle</code><br><code>graph.target_deployment = ground</code> |
-| 10 | flow · [Time synchronization](stencils-data-flow.md#f-exchange-time-synchronization) | <code>attributes.medium = RF</code><br><code>attributes.path = downlink</code><br><code>attributes.platform = satellite</code><br><code>graph.source_deployment = vehicle</code><br><code>graph.target_deployment = ground</code> |
-
-**Evidence**
-
-- <code>SPARTA:EX-0016.02</code> → <code>D3FEND:WirelessLink</code> (link / E103#75). directed RF link
-- <code>SPACESHIELD:T2050</code> → <code>D3FEND:WirelessLink</code> (definition). RF interference with ground reception
-- <code>AERO:SV-AV-1</code> → <code>D3FEND:WirelessLink</code> (definition). RF interference with ground reception
-
-<a id="jamming-of-wireless-link-satellite-uplink"></a>
-
-### Jamming of Wireless Link (satellite, Uplink)
-
-Interference can prevent the receiver from recovering a usable signal.
+**Stencil** · [Attitude determination and control](stencils-process.md#p-attitude-determination-and-control)
 
-Compare with Jamming of Wireless Link (satellite, Downlink). This case concerns uplink. The other concerns downlink.
+| Affected role | Conditions | Protections | Source TTP → affected asset |
+|---|---|---|---|
+| target | satellite element | — | <code>AERO:SV-MA-3</code> → <code>SPARTA:SD-0.0_1.0_9.0</code> (source text) |
 
-| Alternative | Affected role | Required observations |
-|---:|---|---|
-| 1 | flow · [Generic flow](stencils-data-flow.md#f-exchange) | <code>attributes.medium = RF</code><br><code>attributes.path = uplink</code><br><code>attributes.platform = satellite</code><br><code>graph.source_deployment = ground</code><br><code>graph.target_deployment = vehicle</code> |
-| 2 | flow · [Authentication request](stencils-data-flow.md#f-exchange-authentication-request) | <code>attributes.medium = RF</code><br><code>attributes.path = uplink</code><br><code>attributes.platform = satellite</code><br><code>graph.source_deployment = ground</code><br><code>graph.target_deployment = vehicle</code> |
-| 3 | flow · [Control command](stencils-data-flow.md#f-exchange-command) | <code>attributes.medium = RF</code><br><code>attributes.path = uplink</code><br><code>attributes.platform = satellite</code><br><code>graph.source_deployment = ground</code><br><code>graph.target_deployment = vehicle</code> |
-| 4 | flow · [Industrial message](stencils-data-flow.md#f-exchange-industrial-message) | <code>attributes.medium = RF</code><br><code>attributes.path = uplink</code><br><code>attributes.platform = satellite</code><br><code>graph.source_deployment = ground</code><br><code>graph.target_deployment = vehicle</code> |
-| 5 | flow · [Maintenance request](stencils-data-flow.md#f-exchange-maintenance-request) | <code>attributes.medium = RF</code><br><code>attributes.path = uplink</code><br><code>attributes.platform = satellite</code><br><code>graph.source_deployment = ground</code><br><code>graph.target_deployment = vehicle</code> |
-| 6 | flow · [Management request](stencils-data-flow.md#f-exchange-management-request) | <code>attributes.medium = RF</code><br><code>attributes.path = uplink</code><br><code>attributes.platform = satellite</code><br><code>graph.source_deployment = ground</code><br><code>graph.target_deployment = vehicle</code> |
-| 7 | flow · [Mission data](stencils-data-flow.md#f-exchange-mission-data) | <code>attributes.medium = RF</code><br><code>attributes.path = uplink</code><br><code>attributes.platform = satellite</code><br><code>graph.source_deployment = ground</code><br><code>graph.target_deployment = vehicle</code> |
-| 8 | flow · [Parameter file](stencils-data-flow.md#f-exchange-parameter-file) | <code>attributes.medium = RF</code><br><code>attributes.path = uplink</code><br><code>attributes.platform = satellite</code><br><code>graph.source_deployment = ground</code><br><code>graph.target_deployment = vehicle</code> |
-| 9 | flow · [Routing advertisement](stencils-data-flow.md#f-exchange-routing-advertisement) | <code>attributes.medium = RF</code><br><code>attributes.path = uplink</code><br><code>attributes.platform = satellite</code><br><code>graph.source_deployment = ground</code><br><code>graph.target_deployment = vehicle</code> |
-| 10 | flow · [Session](stencils-data-flow.md#f-exchange-session) | <code>attributes.medium = RF</code><br><code>attributes.path = uplink</code><br><code>attributes.platform = satellite</code><br><code>graph.source_deployment = ground</code><br><code>graph.target_deployment = vehicle</code> |
-| 11 | flow · [Software update](stencils-data-flow.md#f-exchange-software-update) | <code>attributes.medium = RF</code><br><code>attributes.path = uplink</code><br><code>attributes.platform = satellite</code><br><code>graph.source_deployment = ground</code><br><code>graph.target_deployment = vehicle</code> |
-| 12 | flow · [Time synchronization](stencils-data-flow.md#f-exchange-time-synchronization) | <code>attributes.medium = RF</code><br><code>attributes.path = uplink</code><br><code>attributes.platform = satellite</code><br><code>graph.source_deployment = ground</code><br><code>graph.target_deployment = vehicle</code> |
-
-**Evidence**
-
-- <code>SPARTA:EX-0016.01</code> → <code>D3FEND:WirelessLink</code> (link / E103#73). directed RF link
-- <code>CAPEC:CAPEC-559</code> → <code>D3FEND:WirelessLink</code> (definition). RF interference with spacecraft reception
-- <code>SPACESHIELD:T2049</code> → <code>D3FEND:WirelessLink</code> (definition). RF interference with spacecraft reception
-- <code>AERO:SV-AV-1</code> → <code>D3FEND:WirelessLink</code> (definition). RF interference with spacecraft reception
-
-<a id="jamming-of-wireless-link-uav-network-communication"></a>
-
-### Jamming of Wireless Link (UAV, Network communication)
-
-Interference can prevent the receiver from recovering a usable signal.
-
-Compare with Jamming of Wireless Link (satellite, Downlink). This case concerns UAV, crosslink, network, uplink, wireless. The other concerns satellite.
+**Paths from its functions or kinds** · [Disruption of actuator drive](threats-loss-of-availability.md#disruption-of-actuator-drive), [Disruption of timekeeping](threats-loss-of-availability.md#disruption-of-timekeeping)
 
-| Alternative | Affected role | Required observations |
-|---:|---|---|
-| 1 | flow · [Generic flow](stencils-data-flow.md#f-exchange) | <code>attributes.delivery = network</code><br><code>attributes.link_medium = wireless</code><br><code>attributes.medium = RF</code><br><code>attributes.platform = UAV</code> |
-| 2 | flow · [Authentication request](stencils-data-flow.md#f-exchange-authentication-request) | <code>attributes.delivery = network</code><br><code>attributes.link_medium = wireless</code><br><code>attributes.medium = RF</code><br><code>attributes.platform = UAV</code> |
-| 3 | flow · [Control command](stencils-data-flow.md#f-exchange-command) | <code>attributes.delivery = network</code><br><code>attributes.link_medium = wireless</code><br><code>attributes.medium = RF</code><br><code>attributes.platform = UAV</code> |
-| 4 | flow · [Data release](stencils-data-flow.md#f-exchange-data-release) | <code>attributes.delivery = network</code><br><code>attributes.link_medium = wireless</code><br><code>attributes.medium = RF</code><br><code>attributes.platform = UAV</code> |
-| 5 | flow · [Database query](stencils-data-flow.md#f-exchange-database-query) | <code>attributes.delivery = network</code><br><code>attributes.link_medium = wireless</code><br><code>attributes.medium = RF</code><br><code>attributes.platform = UAV</code> |
-| 6 | flow · [Industrial message](stencils-data-flow.md#f-exchange-industrial-message) | <code>attributes.delivery = network</code><br><code>attributes.link_medium = wireless</code><br><code>attributes.medium = RF</code><br><code>attributes.platform = UAV</code> |
-| 7 | flow · [Maintenance request](stencils-data-flow.md#f-exchange-maintenance-request) | <code>attributes.delivery = network</code><br><code>attributes.link_medium = wireless</code><br><code>attributes.medium = RF</code><br><code>attributes.platform = UAV</code> |
-| 8 | flow · [Management request](stencils-data-flow.md#f-exchange-management-request) | <code>attributes.delivery = network</code><br><code>attributes.link_medium = wireless</code><br><code>attributes.medium = RF</code><br><code>attributes.platform = UAV</code> |
-| 9 | flow · [Mission data](stencils-data-flow.md#f-exchange-mission-data) | <code>attributes.delivery = network</code><br><code>attributes.link_medium = wireless</code><br><code>attributes.medium = RF</code><br><code>attributes.platform = UAV</code> |
-| 10 | flow · [Parameter file](stencils-data-flow.md#f-exchange-parameter-file) | <code>attributes.delivery = network</code><br><code>attributes.link_medium = wireless</code><br><code>attributes.medium = RF</code><br><code>attributes.platform = UAV</code> |
-| 11 | flow · [Routing advertisement](stencils-data-flow.md#f-exchange-routing-advertisement) | <code>attributes.delivery = network</code><br><code>attributes.link_medium = wireless</code><br><code>attributes.medium = RF</code><br><code>attributes.platform = UAV</code> |
-| 12 | flow · [Scheduling request](stencils-data-flow.md#f-exchange-scheduling-request) | <code>attributes.delivery = network</code><br><code>attributes.link_medium = wireless</code><br><code>attributes.medium = RF</code><br><code>attributes.platform = UAV</code> |
-| 13 | flow · [Session](stencils-data-flow.md#f-exchange-session) | <code>attributes.delivery = network</code><br><code>attributes.link_medium = wireless</code><br><code>attributes.medium = RF</code><br><code>attributes.platform = UAV</code> |
-| 14 | flow · [Software update](stencils-data-flow.md#f-exchange-software-update) | <code>attributes.delivery = network</code><br><code>attributes.link_medium = wireless</code><br><code>attributes.medium = RF</code><br><code>attributes.platform = UAV</code> |
-| 15 | flow · [Vehicle telemetry](stencils-data-flow.md#f-exchange-telemetry) | <code>attributes.delivery = network</code><br><code>attributes.link_medium = wireless</code><br><code>attributes.medium = RF</code><br><code>attributes.platform = UAV</code> |
-| 16 | flow · [Time synchronization](stencils-data-flow.md#f-exchange-time-synchronization) | <code>attributes.delivery = network</code><br><code>attributes.link_medium = wireless</code><br><code>attributes.medium = RF</code><br><code>attributes.platform = UAV</code> |
-| 17 | flow · [Generic flow](stencils-data-flow.md#f-exchange) | <code>attributes.medium = RF</code><br><code>attributes.path = uplink</code><br><code>attributes.platform = UAV</code> |
-| 18 | flow · [Authentication request](stencils-data-flow.md#f-exchange-authentication-request) | <code>attributes.medium = RF</code><br><code>attributes.path = uplink</code><br><code>attributes.platform = UAV</code> |
-| 19 | flow · [Control command](stencils-data-flow.md#f-exchange-command) | <code>attributes.medium = RF</code><br><code>attributes.path = uplink</code><br><code>attributes.platform = UAV</code> |
-| 20 | flow · [Industrial message](stencils-data-flow.md#f-exchange-industrial-message) | <code>attributes.medium = RF</code><br><code>attributes.path = uplink</code><br><code>attributes.platform = UAV</code> |
-| 21 | flow · [Maintenance request](stencils-data-flow.md#f-exchange-maintenance-request) | <code>attributes.medium = RF</code><br><code>attributes.path = uplink</code><br><code>attributes.platform = UAV</code> |
-| 22 | flow · [Management request](stencils-data-flow.md#f-exchange-management-request) | <code>attributes.medium = RF</code><br><code>attributes.path = uplink</code><br><code>attributes.platform = UAV</code> |
-| 23 | flow · [Mission data](stencils-data-flow.md#f-exchange-mission-data) | <code>attributes.medium = RF</code><br><code>attributes.path = uplink</code><br><code>attributes.platform = UAV</code> |
-| 24 | flow · [Parameter file](stencils-data-flow.md#f-exchange-parameter-file) | <code>attributes.medium = RF</code><br><code>attributes.path = uplink</code><br><code>attributes.platform = UAV</code> |
-| 25 | flow · [Routing advertisement](stencils-data-flow.md#f-exchange-routing-advertisement) | <code>attributes.medium = RF</code><br><code>attributes.path = uplink</code><br><code>attributes.platform = UAV</code> |
-| 26 | flow · [Session](stencils-data-flow.md#f-exchange-session) | <code>attributes.medium = RF</code><br><code>attributes.path = uplink</code><br><code>attributes.platform = UAV</code> |
-| 27 | flow · [Software update](stencils-data-flow.md#f-exchange-software-update) | <code>attributes.medium = RF</code><br><code>attributes.path = uplink</code><br><code>attributes.platform = UAV</code> |
-| 28 | flow · [Time synchronization](stencils-data-flow.md#f-exchange-time-synchronization) | <code>attributes.medium = RF</code><br><code>attributes.path = uplink</code><br><code>attributes.platform = UAV</code> |
-| 29 | flow · [Generic flow](stencils-data-flow.md#f-exchange) | <code>attributes.medium = RF</code><br><code>attributes.path = downlink</code><br><code>attributes.platform = UAV</code> |
-| 30 | flow · [Authentication request](stencils-data-flow.md#f-exchange-authentication-request) | <code>attributes.medium = RF</code><br><code>attributes.path = downlink</code><br><code>attributes.platform = UAV</code> |
-| 31 | flow · [Data release](stencils-data-flow.md#f-exchange-data-release) | <code>attributes.medium = RF</code><br><code>attributes.path = downlink</code><br><code>attributes.platform = UAV</code> |
-| 32 | flow · [Industrial message](stencils-data-flow.md#f-exchange-industrial-message) | <code>attributes.medium = RF</code><br><code>attributes.path = downlink</code><br><code>attributes.platform = UAV</code> |
-| 33 | flow · [Management request](stencils-data-flow.md#f-exchange-management-request) | <code>attributes.medium = RF</code><br><code>attributes.path = downlink</code><br><code>attributes.platform = UAV</code> |
-| 34 | flow · [Mission data](stencils-data-flow.md#f-exchange-mission-data) | <code>attributes.medium = RF</code><br><code>attributes.path = downlink</code><br><code>attributes.platform = UAV</code> |
-| 35 | flow · [Routing advertisement](stencils-data-flow.md#f-exchange-routing-advertisement) | <code>attributes.medium = RF</code><br><code>attributes.path = downlink</code><br><code>attributes.platform = UAV</code> |
-| 36 | flow · [Session](stencils-data-flow.md#f-exchange-session) | <code>attributes.medium = RF</code><br><code>attributes.path = downlink</code><br><code>attributes.platform = UAV</code> |
-| 37 | flow · [Vehicle telemetry](stencils-data-flow.md#f-exchange-telemetry) | <code>attributes.medium = RF</code><br><code>attributes.path = downlink</code><br><code>attributes.platform = UAV</code> |
-| 38 | flow · [Time synchronization](stencils-data-flow.md#f-exchange-time-synchronization) | <code>attributes.medium = RF</code><br><code>attributes.path = downlink</code><br><code>attributes.platform = UAV</code> |
-| 39 | flow · [Generic flow](stencils-data-flow.md#f-exchange) | <code>attributes.medium = RF</code><br><code>attributes.path = crosslink</code><br><code>attributes.platform = UAV</code> |
-| 40 | flow · [Authentication request](stencils-data-flow.md#f-exchange-authentication-request) | <code>attributes.medium = RF</code><br><code>attributes.path = crosslink</code><br><code>attributes.platform = UAV</code> |
-| 41 | flow · [Control command](stencils-data-flow.md#f-exchange-command) | <code>attributes.medium = RF</code><br><code>attributes.path = crosslink</code><br><code>attributes.platform = UAV</code> |
-| 42 | flow · [Data release](stencils-data-flow.md#f-exchange-data-release) | <code>attributes.medium = RF</code><br><code>attributes.path = crosslink</code><br><code>attributes.platform = UAV</code> |
-| 43 | flow · [Industrial message](stencils-data-flow.md#f-exchange-industrial-message) | <code>attributes.medium = RF</code><br><code>attributes.path = crosslink</code><br><code>attributes.platform = UAV</code> |
-| 44 | flow · [Maintenance request](stencils-data-flow.md#f-exchange-maintenance-request) | <code>attributes.medium = RF</code><br><code>attributes.path = crosslink</code><br><code>attributes.platform = UAV</code> |
-| 45 | flow · [Management request](stencils-data-flow.md#f-exchange-management-request) | <code>attributes.medium = RF</code><br><code>attributes.path = crosslink</code><br><code>attributes.platform = UAV</code> |
-| 46 | flow · [Mission data](stencils-data-flow.md#f-exchange-mission-data) | <code>attributes.medium = RF</code><br><code>attributes.path = crosslink</code><br><code>attributes.platform = UAV</code> |
-| 47 | flow · [Parameter file](stencils-data-flow.md#f-exchange-parameter-file) | <code>attributes.medium = RF</code><br><code>attributes.path = crosslink</code><br><code>attributes.platform = UAV</code> |
-| 48 | flow · [Routing advertisement](stencils-data-flow.md#f-exchange-routing-advertisement) | <code>attributes.medium = RF</code><br><code>attributes.path = crosslink</code><br><code>attributes.platform = UAV</code> |
-| 49 | flow · [Session](stencils-data-flow.md#f-exchange-session) | <code>attributes.medium = RF</code><br><code>attributes.path = crosslink</code><br><code>attributes.platform = UAV</code> |
-| 50 | flow · [Software update](stencils-data-flow.md#f-exchange-software-update) | <code>attributes.medium = RF</code><br><code>attributes.path = crosslink</code><br><code>attributes.platform = UAV</code> |
-| 51 | flow · [Vehicle telemetry](stencils-data-flow.md#f-exchange-telemetry) | <code>attributes.medium = RF</code><br><code>attributes.path = crosslink</code><br><code>attributes.platform = UAV</code> |
-| 52 | flow · [Time synchronization](stencils-data-flow.md#f-exchange-time-synchronization) | <code>attributes.medium = RF</code><br><code>attributes.path = crosslink</code><br><code>attributes.platform = UAV</code> |
-
-**Evidence**
-
-- <code>A38:NL-RFJam</code> → <code>D3FEND:WirelessLink</code> (link_stage3 / S3#8). RF transfer, including directed vehicle links
-- <code>CAPEC:CAPEC-601</code> → <code>D3FEND:WirelessLink</code> (definition). radio channel interference
-
-<a id="radio-link-interference"></a>
-
-### Radio link interference
-
-Interference can prevent reception over a radio channel. The result describes exposure and does not establish actual interference.
-
-Wi-Fi interference identifies a specific channel technology. This finding covers radio links without a more specific interference match.
-
-| Alternative | Affected role | Required observations |
-|---:|---|---|
-| 1 | flow · [Generic flow](stencils-data-flow.md#f-exchange) | <code>attributes.link_medium = wireless</code><br><code>attributes.medium = RF</code> |
-| 2 | flow · [Authentication request](stencils-data-flow.md#f-exchange-authentication-request) | <code>attributes.link_medium = wireless</code><br><code>attributes.medium = RF</code> |
-| 3 | flow · [Control command](stencils-data-flow.md#f-exchange-command) | <code>attributes.link_medium = wireless</code><br><code>attributes.medium = RF</code> |
-| 4 | flow · [Data release](stencils-data-flow.md#f-exchange-data-release) | <code>attributes.link_medium = wireless</code><br><code>attributes.medium = RF</code> |
-| 5 | flow · [Database query](stencils-data-flow.md#f-exchange-database-query) | <code>attributes.link_medium = wireless</code><br><code>attributes.medium = RF</code> |
-| 6 | flow · [Industrial message](stencils-data-flow.md#f-exchange-industrial-message) | <code>attributes.link_medium = wireless</code><br><code>attributes.medium = RF</code> |
-| 7 | flow · [Maintenance request](stencils-data-flow.md#f-exchange-maintenance-request) | <code>attributes.link_medium = wireless</code><br><code>attributes.medium = RF</code> |
-| 8 | flow · [Management request](stencils-data-flow.md#f-exchange-management-request) | <code>attributes.link_medium = wireless</code><br><code>attributes.medium = RF</code> |
-| 9 | flow · [Mission data](stencils-data-flow.md#f-exchange-mission-data) | <code>attributes.link_medium = wireless</code><br><code>attributes.medium = RF</code> |
-| 10 | flow · [Parameter file](stencils-data-flow.md#f-exchange-parameter-file) | <code>attributes.link_medium = wireless</code><br><code>attributes.medium = RF</code> |
-| 11 | flow · [Routing advertisement](stencils-data-flow.md#f-exchange-routing-advertisement) | <code>attributes.link_medium = wireless</code><br><code>attributes.medium = RF</code> |
-| 12 | flow · [Scheduling request](stencils-data-flow.md#f-exchange-scheduling-request) | <code>attributes.link_medium = wireless</code><br><code>attributes.medium = RF</code> |
-| 13 | flow · [Session](stencils-data-flow.md#f-exchange-session) | <code>attributes.link_medium = wireless</code><br><code>attributes.medium = RF</code> |
-| 14 | flow · [Software update](stencils-data-flow.md#f-exchange-software-update) | <code>attributes.link_medium = wireless</code><br><code>attributes.medium = RF</code> |
-| 15 | flow · [Vehicle telemetry](stencils-data-flow.md#f-exchange-telemetry) | <code>attributes.link_medium = wireless</code><br><code>attributes.medium = RF</code> |
-| 16 | flow · [Time synchronization](stencils-data-flow.md#f-exchange-time-synchronization) | <code>attributes.link_medium = wireless</code><br><code>attributes.medium = RF</code> |
-
-**Evidence**
-
-- <code>CAPEC:CAPEC-601</code> → <code>D3FEND:WirelessLink</code> (link_stage3 / S3#15). The attack pattern describes disruptive radio signals. The affected object is a wireless link.
-
-<a id="telemetry-interference-downlink"></a>
-
-### Telemetry interference · Downlink
-
-Interference can prevent the receiver from recovering a usable signal.
-
-Compare with Interference at a subscriber receiver · Downlink. This case concerns the broader scope. The other concerns RF.
-
-| Alternative | Affected role | Required observations |
-|---:|---|---|
-| 1 | flow · [Vehicle telemetry](stencils-data-flow.md#f-exchange-telemetry) | <code>attributes.path = downlink</code><br><code>attributes.platform = satellite</code><br><code>graph.source_deployment = vehicle</code><br><code>graph.target_deployment = ground</code> |
-
-**Evidence**
-
-- <code>SPARTA:DE-0002.02</code> → <code>SPARTA:SD-0.0_2.0_7.0_2.0</code> (definition). telemetry delivery from vehicle to ground
-
-<a id="wi-fi-interference"></a>
-
-### Wi-Fi interference
-
-Interference can prevent the receiver from recovering a usable signal.
-
-Compare with Cellular radio interference. This case concerns wifi. The other concerns cellular.
-
-| Alternative | Affected role | Required observations |
-|---:|---|---|
-| 1 | flow · [Generic flow](stencils-data-flow.md#f-exchange) | <code>attributes.medium = RF</code><br><code>attributes.path = uplink</code><br><code>attributes.radio_network = wifi</code> |
-| 2 | flow · [Authentication request](stencils-data-flow.md#f-exchange-authentication-request) | <code>attributes.medium = RF</code><br><code>attributes.path = uplink</code><br><code>attributes.radio_network = wifi</code> |
-| 3 | flow · [Control command](stencils-data-flow.md#f-exchange-command) | <code>attributes.medium = RF</code><br><code>attributes.path = uplink</code><br><code>attributes.radio_network = wifi</code> |
-| 4 | flow · [Industrial message](stencils-data-flow.md#f-exchange-industrial-message) | <code>attributes.medium = RF</code><br><code>attributes.path = uplink</code><br><code>attributes.radio_network = wifi</code> |
-| 5 | flow · [Maintenance request](stencils-data-flow.md#f-exchange-maintenance-request) | <code>attributes.medium = RF</code><br><code>attributes.path = uplink</code><br><code>attributes.radio_network = wifi</code> |
-| 6 | flow · [Management request](stencils-data-flow.md#f-exchange-management-request) | <code>attributes.medium = RF</code><br><code>attributes.path = uplink</code><br><code>attributes.radio_network = wifi</code> |
-| 7 | flow · [Mission data](stencils-data-flow.md#f-exchange-mission-data) | <code>attributes.medium = RF</code><br><code>attributes.path = uplink</code><br><code>attributes.radio_network = wifi</code> |
-| 8 | flow · [Parameter file](stencils-data-flow.md#f-exchange-parameter-file) | <code>attributes.medium = RF</code><br><code>attributes.path = uplink</code><br><code>attributes.radio_network = wifi</code> |
-| 9 | flow · [Routing advertisement](stencils-data-flow.md#f-exchange-routing-advertisement) | <code>attributes.medium = RF</code><br><code>attributes.path = uplink</code><br><code>attributes.radio_network = wifi</code> |
-| 10 | flow · [Session](stencils-data-flow.md#f-exchange-session) | <code>attributes.medium = RF</code><br><code>attributes.path = uplink</code><br><code>attributes.radio_network = wifi</code> |
-| 11 | flow · [Software update](stencils-data-flow.md#f-exchange-software-update) | <code>attributes.medium = RF</code><br><code>attributes.path = uplink</code><br><code>attributes.radio_network = wifi</code> |
-| 12 | flow · [Time synchronization](stencils-data-flow.md#f-exchange-time-synchronization) | <code>attributes.medium = RF</code><br><code>attributes.path = uplink</code><br><code>attributes.radio_network = wifi</code> |
-| 13 | flow · [Generic flow](stencils-data-flow.md#f-exchange) | <code>attributes.medium = RF</code><br><code>attributes.path = downlink</code><br><code>attributes.radio_network = wifi</code> |
-| 14 | flow · [Authentication request](stencils-data-flow.md#f-exchange-authentication-request) | <code>attributes.medium = RF</code><br><code>attributes.path = downlink</code><br><code>attributes.radio_network = wifi</code> |
-| 15 | flow · [Data release](stencils-data-flow.md#f-exchange-data-release) | <code>attributes.medium = RF</code><br><code>attributes.path = downlink</code><br><code>attributes.radio_network = wifi</code> |
-| 16 | flow · [Industrial message](stencils-data-flow.md#f-exchange-industrial-message) | <code>attributes.medium = RF</code><br><code>attributes.path = downlink</code><br><code>attributes.radio_network = wifi</code> |
-| 17 | flow · [Management request](stencils-data-flow.md#f-exchange-management-request) | <code>attributes.medium = RF</code><br><code>attributes.path = downlink</code><br><code>attributes.radio_network = wifi</code> |
-| 18 | flow · [Mission data](stencils-data-flow.md#f-exchange-mission-data) | <code>attributes.medium = RF</code><br><code>attributes.path = downlink</code><br><code>attributes.radio_network = wifi</code> |
-| 19 | flow · [Routing advertisement](stencils-data-flow.md#f-exchange-routing-advertisement) | <code>attributes.medium = RF</code><br><code>attributes.path = downlink</code><br><code>attributes.radio_network = wifi</code> |
-| 20 | flow · [Session](stencils-data-flow.md#f-exchange-session) | <code>attributes.medium = RF</code><br><code>attributes.path = downlink</code><br><code>attributes.radio_network = wifi</code> |
-| 21 | flow · [Vehicle telemetry](stencils-data-flow.md#f-exchange-telemetry) | <code>attributes.medium = RF</code><br><code>attributes.path = downlink</code><br><code>attributes.radio_network = wifi</code> |
-| 22 | flow · [Time synchronization](stencils-data-flow.md#f-exchange-time-synchronization) | <code>attributes.medium = RF</code><br><code>attributes.path = downlink</code><br><code>attributes.radio_network = wifi</code> |
-| 23 | flow · [Generic flow](stencils-data-flow.md#f-exchange) | <code>attributes.medium = RF</code><br><code>attributes.path = crosslink</code><br><code>attributes.radio_network = wifi</code> |
-| 24 | flow · [Authentication request](stencils-data-flow.md#f-exchange-authentication-request) | <code>attributes.medium = RF</code><br><code>attributes.path = crosslink</code><br><code>attributes.radio_network = wifi</code> |
-| 25 | flow · [Control command](stencils-data-flow.md#f-exchange-command) | <code>attributes.medium = RF</code><br><code>attributes.path = crosslink</code><br><code>attributes.radio_network = wifi</code> |
-| 26 | flow · [Data release](stencils-data-flow.md#f-exchange-data-release) | <code>attributes.medium = RF</code><br><code>attributes.path = crosslink</code><br><code>attributes.radio_network = wifi</code> |
-| 27 | flow · [Industrial message](stencils-data-flow.md#f-exchange-industrial-message) | <code>attributes.medium = RF</code><br><code>attributes.path = crosslink</code><br><code>attributes.radio_network = wifi</code> |
-| 28 | flow · [Maintenance request](stencils-data-flow.md#f-exchange-maintenance-request) | <code>attributes.medium = RF</code><br><code>attributes.path = crosslink</code><br><code>attributes.radio_network = wifi</code> |
-| 29 | flow · [Management request](stencils-data-flow.md#f-exchange-management-request) | <code>attributes.medium = RF</code><br><code>attributes.path = crosslink</code><br><code>attributes.radio_network = wifi</code> |
-| 30 | flow · [Mission data](stencils-data-flow.md#f-exchange-mission-data) | <code>attributes.medium = RF</code><br><code>attributes.path = crosslink</code><br><code>attributes.radio_network = wifi</code> |
-| 31 | flow · [Parameter file](stencils-data-flow.md#f-exchange-parameter-file) | <code>attributes.medium = RF</code><br><code>attributes.path = crosslink</code><br><code>attributes.radio_network = wifi</code> |
-| 32 | flow · [Routing advertisement](stencils-data-flow.md#f-exchange-routing-advertisement) | <code>attributes.medium = RF</code><br><code>attributes.path = crosslink</code><br><code>attributes.radio_network = wifi</code> |
-| 33 | flow · [Session](stencils-data-flow.md#f-exchange-session) | <code>attributes.medium = RF</code><br><code>attributes.path = crosslink</code><br><code>attributes.radio_network = wifi</code> |
-| 34 | flow · [Software update](stencils-data-flow.md#f-exchange-software-update) | <code>attributes.medium = RF</code><br><code>attributes.path = crosslink</code><br><code>attributes.radio_network = wifi</code> |
-| 35 | flow · [Vehicle telemetry](stencils-data-flow.md#f-exchange-telemetry) | <code>attributes.medium = RF</code><br><code>attributes.path = crosslink</code><br><code>attributes.radio_network = wifi</code> |
-| 36 | flow · [Time synchronization](stencils-data-flow.md#f-exchange-time-synchronization) | <code>attributes.medium = RF</code><br><code>attributes.path = crosslink</code><br><code>attributes.radio_network = wifi</code> |
-| 37 | flow · [Generic flow](stencils-data-flow.md#f-exchange) | <code>attributes.delivery = network</code><br><code>attributes.medium = RF</code><br><code>attributes.radio_network = wifi</code> |
-| 38 | flow · [Authentication request](stencils-data-flow.md#f-exchange-authentication-request) | <code>attributes.delivery = network</code><br><code>attributes.medium = RF</code><br><code>attributes.radio_network = wifi</code> |
-| 39 | flow · [Control command](stencils-data-flow.md#f-exchange-command) | <code>attributes.delivery = network</code><br><code>attributes.medium = RF</code><br><code>attributes.radio_network = wifi</code> |
-| 40 | flow · [Data release](stencils-data-flow.md#f-exchange-data-release) | <code>attributes.delivery = network</code><br><code>attributes.medium = RF</code><br><code>attributes.radio_network = wifi</code> |
-| 41 | flow · [Database query](stencils-data-flow.md#f-exchange-database-query) | <code>attributes.delivery = network</code><br><code>attributes.medium = RF</code><br><code>attributes.radio_network = wifi</code> |
-| 42 | flow · [Industrial message](stencils-data-flow.md#f-exchange-industrial-message) | <code>attributes.delivery = network</code><br><code>attributes.medium = RF</code><br><code>attributes.radio_network = wifi</code> |
-| 43 | flow · [Maintenance request](stencils-data-flow.md#f-exchange-maintenance-request) | <code>attributes.delivery = network</code><br><code>attributes.medium = RF</code><br><code>attributes.radio_network = wifi</code> |
-| 44 | flow · [Management request](stencils-data-flow.md#f-exchange-management-request) | <code>attributes.delivery = network</code><br><code>attributes.medium = RF</code><br><code>attributes.radio_network = wifi</code> |
-| 45 | flow · [Mission data](stencils-data-flow.md#f-exchange-mission-data) | <code>attributes.delivery = network</code><br><code>attributes.medium = RF</code><br><code>attributes.radio_network = wifi</code> |
-| 46 | flow · [Parameter file](stencils-data-flow.md#f-exchange-parameter-file) | <code>attributes.delivery = network</code><br><code>attributes.medium = RF</code><br><code>attributes.radio_network = wifi</code> |
-| 47 | flow · [Routing advertisement](stencils-data-flow.md#f-exchange-routing-advertisement) | <code>attributes.delivery = network</code><br><code>attributes.medium = RF</code><br><code>attributes.radio_network = wifi</code> |
-| 48 | flow · [Scheduling request](stencils-data-flow.md#f-exchange-scheduling-request) | <code>attributes.delivery = network</code><br><code>attributes.medium = RF</code><br><code>attributes.radio_network = wifi</code> |
-| 49 | flow · [Session](stencils-data-flow.md#f-exchange-session) | <code>attributes.delivery = network</code><br><code>attributes.medium = RF</code><br><code>attributes.radio_network = wifi</code> |
-| 50 | flow · [Software update](stencils-data-flow.md#f-exchange-software-update) | <code>attributes.delivery = network</code><br><code>attributes.medium = RF</code><br><code>attributes.radio_network = wifi</code> |
-| 51 | flow · [Vehicle telemetry](stencils-data-flow.md#f-exchange-telemetry) | <code>attributes.delivery = network</code><br><code>attributes.medium = RF</code><br><code>attributes.radio_network = wifi</code> |
-| 52 | flow · [Time synchronization](stencils-data-flow.md#f-exchange-time-synchronization) | <code>attributes.delivery = network</code><br><code>attributes.medium = RF</code><br><code>attributes.radio_network = wifi</code> |
+**Also applies to** · [Attitude control](stencils-process.md#p-attitude-determination-and-control-attitude-control), [Attitude determination](stencils-process.md#p-attitude-determination-and-control-attitude-determination), [Position Determination](stencils-process.md#p-attitude-determination-and-control-position-determination), [Sensor Fusion](stencils-process.md#p-attitude-determination-and-control-sensor-fusion), [Thrust actuation](stencils-process.md#p-propulsion-thrust-actuation)
 
-**Evidence**
+<a id="disruption-of-authentication"></a>
 
-- <code>CAPEC:CAPEC-604</code> → <code>D3FEND:WirelessCommand</code> (definition). The RF network technology matches the affected wireless channel.
-- <code>CAPEC:CAPEC-604</code> → <code>SPARTA:SD-0.0_2.0_7.0_2.0</code> (definition). The RF network technology matches the affected wireless channel.
-- <code>CAPEC:CAPEC-604</code> → <code>SPARTA:SD-0.0_2.0_8.0</code> (definition). The RF network technology matches the affected wireless channel.
-- <code>CAPEC:CAPEC-604</code> → <code>SPARTA:SD-0.0_3.0_9.0</code> (definition). The RF network technology matches the affected wireless channel.
-- <code>CAPEC:CAPEC-604</code> → <code>D3FEND:WirelessLink</code> (definition). The RF network technology matches the affected wireless channel.
+### Disruption of authentication
 
-## Resource exhaustion
+An attacker may stop, delay or exhaust authentication.
 
-<a id="unbounded-battery-powered-work-computing"></a>
+**Stencil** · [Authentication](stencils-process.md#p-shared-authentication)
 
-### Unbounded battery-powered work · Computing
+| Affected role | Conditions | Protections | Source TTP → affected asset |
+|---|---|---|---|
+| target | Any instance | <code>flow.rate_limiting</code> | <code>CAPEC:CAPEC-2</code> → <code>D3FEND:AuthenticationService</code> (source text) |
 
-Unbounded requests or workloads may consume resources needed for normal operation.
+**Paths from its system, for flows that enter from outside** · [Disruption of cryptographic processing](threats-loss-of-availability.md#disruption-of-cryptographic-processing)
 
-Compare with Unauthorized cloud instance creation · Computing. A management operation may change the state of a cloud instance without permission.
+**Also applies to** · [Access management](stencils-process.md#p-access-management)
 
-| Alternative | Affected role | Required observations |
-|---:|---|---|
-| 1 | target · [Computing](stencils-process.md#p-computing) | <code>attributes.deployment = vehicle</code><br><code>attributes.platform = UAV</code><br><code>attributes.power_source = battery</code><br><code>attributes.workload_limit = not_enforced</code><br>graph.flow = [Management request](stencils-data-flow.md#f-exchange-management-request)<br><code>graph.flow_attrs.authorization = not_enforced</code><br><code>graph.flow_attrs.managed_resource = scheduled_workload</code><br><code>graph.flow_attrs.operation = schedule</code><br><code>graph.flow_attrs.platform = UAV</code> |
+<a id="disruption-of-command-acceptance"></a>
 
-**Evidence**
+### Disruption of command acceptance
 
-- <code>A38:SW-BD</code> → <code>D3FEND:Host</code> (definition). A battery-powered processor permits unrestricted remote work scheduling.
-- <code>A38:SW-BD</code> → <code>D3FEND:VehicleComputer</code> (definition). A battery-powered processor permits unrestricted remote work scheduling.
+An attacker may stop, delay or exhaust command acceptance.
 
-<a id="unrestricted-public-network-traffic-network-traffic"></a>
+**Stencil** · [Command acceptance](stencils-process.md#p-command-and-data-handling-receiving-commands)
 
-### Unrestricted public network traffic · Network traffic
+| Affected role | Conditions | Protections | Source TTP → affected asset |
+|---|---|---|---|
+| target | satellite element | <code>flow.rate_limiting</code> | <code>SPARTA:EX-0013</code> → <code>SPARTA:SD-0.0_2.0_7.0_4.0</code> (source text)<br><code>SPARTA:EX-0013.01</code> → <code>SPARTA:SD-0.0_2.0_7.0_4.0</code> (source text) |
+| target | satellite element | — | <code>SPACESHIELD:T2026</code> → <code>SPARTA:SD-0.0_2.0_7.0_4.0</code> (source text)<br><code>SPACESHIELD:T2027</code> → <code>SPARTA:SD-0.0_2.0_7.0_4.0</code> (source text)<br><code>SPARTA:EX-0016.01</code> → <code>SPARTA:SD-0.0_2.0_7.0_4.0</code> (published list) |
 
-Unbounded requests or workloads may consume resources needed for normal operation.
+**Paths from its system, for flows that enter from outside** · [Disruption of command and data handling](threats-loss-of-availability.md#disruption-of-command-and-data-handling), [Disruption of payload](threats-loss-of-availability.md#disruption-of-payload)
 
-This scenario concerns Network Traffic. The related scenario “Unrestricted UAV command traffic · Uplink” concerns Wireless Command.
+<a id="disruption-of-command-and-data-handling"></a>
 
-| Alternative | Affected role | Required observations |
-|---:|---|---|
-| 1 | flow · [Generic flow](stencils-data-flow.md#f-exchange) | <code>attributes.audience = public</code><br><code>attributes.delivery = network</code><br><code>attributes.exposure = external</code><br><code>attributes.rate_limiting = disabled</code><br><code>graph.boundary = True</code><br><code>graph.crossing = in</code> |
+### Disruption of command and data handling
 
-**Evidence**
+An attacker may stop, delay or exhaust command and data handling.
 
-- <code>ATTACK:T1498.001</code> → <code>D3FEND:NetworkTraffic</code> (definition). Public ingress has no configured rate limit at the enclave boundary.
+**Stencil** · [Command and data handling](stencils-process.md#p-command-and-data-handling)
 
-<a id="unrestricted-repeated-control-writes-field-input-and-output"></a>
+| Affected role | Conditions | Protections | Source TTP → affected asset |
+|---|---|---|---|
+| target | satellite element | <code>flow.rate_limiting</code> | <code>SPACESHIELD:T2053</code> → <code>SPARTA:SD-0.0_1.0_1.0</code> (source text)<br><code>SPARTA:IMP-0013</code> → <code>SPARTA:SD-0.0_1.0_1.0</code> (source text) |
+| target | satellite element | — | <code>AERO:SV-AV-3</code> → <code>SPARTA:SD-0.0_1.0_1.0</code> (source text)<br><code>SPACESHIELD:T2053.003</code> → <code>SPARTA:SD-0.0_1.0_1.0</code> (source text) |
 
-### Unrestricted repeated control writes · Field input and output
+**Paths from its functions or kinds** · [Disruption of command acceptance](threats-loss-of-availability.md#disruption-of-command-acceptance), [Disruption of fault detection and recovery](threats-loss-of-availability.md#disruption-of-fault-detection-and-recovery), [Disruption of intrusion detection](threats-loss-of-availability.md#disruption-of-intrusion-detection), [Disruption of telemetry collection](threats-loss-of-availability.md#disruption-of-telemetry-collection), [Disruption of timekeeping](threats-loss-of-availability.md#disruption-of-timekeeping)
 
-Unbounded requests or workloads may consume resources needed for normal operation.
+**Also applies to** · [Autonomous Recovery](stencils-process.md#p-command-and-data-handling-autonomous-recovery), [Autonomous command processing](stencils-process.md#p-shared-autonomous-command-processing), [Command Execution](stencils-process.md#p-command-and-data-handling-command-execution), [Diagnostic Algorithms](stencils-process.md#p-command-and-data-handling-diagnostic-algorithms), [Error Handling](stencils-process.md#p-command-and-data-handling-error-handling), [Event Logging](stencils-process.md#p-command-and-data-handling-event-logging), [Onboard data processing](stencils-process.md#p-command-and-data-handling-data-processing), [Protocol handling](stencils-process.md#p-command-and-data-handling-protocol-handling), [Redundancy Analysis](stencils-process.md#p-command-and-data-handling-redundancy-analysis), [Safe Mode](stencils-process.md#p-command-and-data-handling-safe-mode), [Secure Over-the-Air Update](stencils-process.md#p-command-and-data-handling-secure-over-the-air-update), [Sensor Data Analytics](stencils-process.md#p-command-and-data-handling-sensor-data-analytics), [Software Monitoring](stencils-process.md#p-command-and-data-handling-software-monitoring), [Vehicle health monitoring](stencils-process.md#p-command-and-data-handling-health-monitoring-health-and-safety)
 
-This scenario concerns I/O Module. The related scenario “Unrestricted UAV command traffic · Uplink” concerns Wireless Command.
+<a id="disruption-of-communications"></a>
 
-| Alternative | Affected role | Required observations |
-|---:|---|---|
-| 1 | target · [Field input and output](stencils-process.md#p-industrial-control-field-input-and-output) | graph.flow = [Industrial message](stencils-data-flow.md#f-exchange-industrial-message)<br><code>graph.flow_attrs.authorization = not_enforced</code><br><code>graph.flow_attrs.industrial_operation = write</code><br><code>graph.flow_attrs.rate_limiting = disabled</code> |
+### Disruption of communications
 
-**Evidence**
+An attacker may stop, delay or exhaust communications.
 
-- <code>ATTACK:T0806</code> → <code>D3FEND:OTWriteCommand</code> (definition). Repeated input or output writes face neither an authorization check nor a rate limit.
-- <code>ATTACK:T0806</code> → <code>ATTACK:A0013</code> (definition). Repeated input or output writes face neither an authorization check nor a rate limit.
-- <code>ATTACK:T0806</code> → <code>D3FEND:IOModule</code> (definition). Repeated input or output writes face neither an authorization check nor a rate limit.
-- <code>ATTACK:T0806</code> → <code>D3FEND:OTIOModule</code> (definition). Repeated input or output writes face neither an authorization check nor a rate limit.
+**Stencil** · [Communications](stencils-process.md#p-communications)
 
-<a id="unrestricted-uav-command-traffic-uplink"></a>
 
-### Unrestricted UAV command traffic · Uplink
+**Paths from its functions or kinds** · [Disruption of antenna coupling](threats-loss-of-availability.md#disruption-of-antenna-coupling), [Disruption of identification broadcast processing](threats-loss-of-availability.md#disruption-of-identification-broadcast-processing), [Disruption of transmission and reception](threats-loss-of-availability.md#disruption-of-transmission-and-reception)
 
-Unbounded requests or workloads may consume resources needed for normal operation.
+<a id="disruption-of-computing"></a>
 
-This scenario concerns Wireless Command. The related scenario “Unrestricted public network traffic · Network traffic” concerns Network Traffic.
+### Disruption of computing
 
-| Alternative | Affected role | Required observations |
-|---:|---|---|
-| 1 | flow · [Control command](stencils-data-flow.md#f-exchange-command) | <code>attributes.path = uplink</code><br><code>attributes.platform = UAV</code><br><code>attributes.rate_limiting = disabled</code> |
+An attacker may stop, delay or exhaust computing.
 
-**Evidence**
+**Stencil** · [Computing](stencils-process.md#p-computing)
 
-- <code>A38:NL-PBJam</code> → <code>D3FEND:WirelessCommand</code> (definition). Protocol traffic to a UAV command endpoint has no rate limit.
+| Affected role | Conditions | Protections | Source TTP → affected asset |
+|---|---|---|---|
+| target | <code>compute_role = host</code><br><code>workload = jump</code> | — | <code>ATTACK:T0820</code> → <code>ATTACK:A0012</code> (published relation)<br><code>ATTACK:T0881</code> → <code>ATTACK:A0012</code> (published relation)<br><code>ATTACK:T1695</code> → <code>ATTACK:A0012</code> (published relation)<br><code>ATTACK:T1695.001</code> → <code>ATTACK:A0012</code> (published relation)<br><code>ATTACK:T1695.002</code> → <code>ATTACK:A0012</code> (published relation)<br><code>ATTACK:T1695.003</code> → <code>ATTACK:A0012</code> (published relation) |
+| target | <code>compute_role = host</code><br><code>deployment = vehicle</code> if stated<br><code>power_source = battery</code> if stated<br><code>flow.managed_resource = scheduled_workload</code> if stated<br><code>flow.operation = schedule</code> if stated<br>flow = [Management request](stencils-data-flow.md#f-exchange-management-request) if stated<br>UAV element | <code>workload_limit</code><br><code>flow.authorization</code> | <code>A38:SW-BD</code> → <code>D3FEND:Host</code> (published relation) |
+| target | <code>compute_role = host</code> | <code>flow.authorization</code> | <code>ATTACK:T1578.003</code> → <code>D3FEND:Host</code> (published relation) |
+| target | <code>compute_role = host</code> | — | <code>ATTACK:T0816</code> → <code>D3FEND:Host</code> (published relation)<br><code>ATTACK:T1489</code> → <code>D3FEND:Host</code> (published relation) |
+| target | <code>compute_role = server</code><br><code>server_role = application</code> | — | <code>ATTACK:T0820</code> → <code>ATTACK:A0008</code> (published relation)<br><code>ATTACK:T0881</code> → <code>ATTACK:A0008</code> (published relation)<br><code>ATTACK:T1695</code> → <code>ATTACK:A0008</code> (published relation)<br><code>ATTACK:T1695.002</code> → <code>ATTACK:A0008</code> (published relation)<br><code>ATTACK:T1695.003</code> → <code>ATTACK:A0008</code> (published relation) |
+| target | <code>compute_role = server</code><br><code>server_role = control</code> | — | <code>ATTACK:T0820</code> → <code>ATTACK:A0007</code> (published relation)<br><code>ATTACK:T0881</code> → <code>ATTACK:A0007</code> (published relation)<br><code>ATTACK:T1691</code> → <code>ATTACK:A0007</code> (published relation)<br><code>ATTACK:T1691.001</code> → <code>ATTACK:A0007</code> (published relation)<br><code>ATTACK:T1691.002</code> → <code>ATTACK:A0007</code> (published relation)<br><code>ATTACK:T1695</code> → <code>ATTACK:A0007</code> (published relation)<br><code>ATTACK:T1695.001</code> → <code>ATTACK:A0007</code> (published relation)<br><code>ATTACK:T1695.002</code> → <code>ATTACK:A0007</code> (published relation)<br><code>ATTACK:T1695.003</code> → <code>ATTACK:A0007</code> (published relation) |
+| target | <code>compute_role = server</code><br>UAV element | <code>workload_limit</code> | <code>NASA-UAM:III.D</code> → <code>D3FEND:Server</code> (source text) |
+| target | <code>compute_role = server</code> | <code>workload_limit</code> | <code>ATTACK:T1498.002</code> → <code>D3FEND:Server</code> (source text)<br><code>ATTACK:T1499</code> → <code>D3FEND:Server</code> (source text)<br><code>ATTACK:T1499.002</code> → <code>D3FEND:Server</code> (source text)<br><code>CAPEC:CAPEC-125</code> → <code>D3FEND:Server</code> (source text)<br><code>CAPEC:CAPEC-469</code> → <code>D3FEND:Server</code> (source text)<br><code>CAPEC:CAPEC-482</code> → <code>D3FEND:Server</code> (source text)<br><code>CAPEC:CAPEC-486</code> → <code>D3FEND:Server</code> (source text)<br><code>CAPEC:CAPEC-487</code> → <code>D3FEND:Server</code> (source text)<br><code>CAPEC:CAPEC-488</code> → <code>D3FEND:Server</code> (source text)<br><code>CAPEC:CAPEC-489</code> → <code>D3FEND:Server</code> (source text)<br><code>CAPEC:CAPEC-490</code> → <code>D3FEND:Server</code> (source text)<br><code>CAPEC:CAPEC-528</code> → <code>D3FEND:Server</code> (source text) |
+| target | <code>compute_role = server</code> | — | <code>ATTACK:T1496</code> → <code>D3FEND:Server</code> (source text)<br><code>ATTACK:T1496.001</code> → <code>D3FEND:Server</code> (common object)<br><code>ATTACK:T1496.003</code> → <code>D3FEND:Server</code> (common object)<br><code>ATTACK:T1496.004</code> → <code>D3FEND:Server</code> (common object)<br><code>CAPEC:CAPEC-130</code> → <code>D3FEND:Server</code> (source text)<br><code>CAPEC:CAPEC-131</code> → <code>D3FEND:Server</code> (source text)<br><code>CAPEC:CAPEC-147</code> → <code>D3FEND:Server</code> (source text)<br><code>CAPEC:CAPEC-227</code> → <code>D3FEND:Server</code> (source text)<br><code>CAPEC:CAPEC-492</code> → <code>D3FEND:Server</code> (common object)<br><code>CAPEC:CAPEC-493</code> → <code>D3FEND:Server</code> (common object)<br><code>CAPEC:CAPEC-495</code> → <code>D3FEND:Server</code> (common object)<br><code>CAPEC:CAPEC-496</code> → <code>D3FEND:Server</code> (common object) |
+| target | <code>compute_role = workstation</code> | — | <code>ATTACK:T0820</code> → <code>ATTACK:A0001</code> (published relation)<br><code>ATTACK:T0881</code> → <code>ATTACK:A0001</code> (published relation)<br><code>ATTACK:T1695</code> → <code>ATTACK:A0001</code> (published relation)<br><code>ATTACK:T1695.001</code> → <code>ATTACK:A0001</code> (published relation)<br><code>ATTACK:T1695.002</code> → <code>ATTACK:A0001</code> (published relation)<br><code>ATTACK:T1695.003</code> → <code>ATTACK:A0001</code> (published relation) |
+| target | <code>deployment = vehicle</code><br><code>power_source = battery</code> if stated<br><code>flow.managed_resource = scheduled_workload</code> if stated<br><code>flow.operation = schedule</code> if stated<br>flow = [Management request](stencils-data-flow.md#f-exchange-management-request) if stated<br>UAV element | <code>workload_limit</code><br><code>flow.authorization</code> | <code>A38:SW-BD</code> → <code>D3FEND:VehicleComputer</code> (published relation) |
+| target | <code>form_factor = embedded</code><br><code>sector = ot</code> | — | <code>ATTACK:T0816</code> → <code>D3FEND:OTEmbeddedComputer</code> (published relation) |
+| target | <code>deployment = vehicle</code> if stated<br>satellite element | — | <code>AERO:SV-AV-7</code> → <code>D3FEND:HardwareDevice</code> (source text) |
+| target | Any instance | <code>workload_limit</code> | <code>ATTACK:T1642</code> → <code>D3FEND:ComputerPlatform</code> (source text)<br><code>ESTM:EST000194</code> → <code>D3FEND:ComputerPlatform</code> (source text) |
+| target | Any instance | — | <code>ATTACK:T0826</code> → <code>D3FEND:ComputerPlatform</code> (source text)<br><code>ATTACK:T0828</code> → <code>D3FEND:ComputerPlatform</code> (source text)<br><code>ATTACK:T1629.002</code> → <code>D3FEND:ComputerPlatform</code> (source text)<br><code>CAPEC:CAPEC-547</code> → <code>D3FEND:HardwareDevice</code> (source text)<br><code>CAPEC:CAPEC-624</code> → <code>D3FEND:HardwareDevice</code> (source text)<br><code>CAPEC:CAPEC-625</code> → <code>D3FEND:HardwareDevice</code> (common object)<br><code>ESTM:EST000068</code> → <code>D3FEND:HardwareDevice</code> (source text)<br><code>ESTM:EST000095</code> → <code>D3FEND:ComputerPlatform</code> (source text)<br><code>ESTM:EST000195</code> → <code>D3FEND:ComputerPlatform</code> (source text)<br><code>NISTMTC:APP-22</code> → <code>D3FEND:ComputerPlatform</code> (common object) |
 
-## Service interruption
+**Paths from its functions or kinds** · [Disruption of application execution](threats-loss-of-availability.md#disruption-of-application-execution), [Disruption of flight software execution](threats-loss-of-availability.md#disruption-of-flight-software-execution), [Disruption of operating system services](threats-loss-of-availability.md#disruption-of-operating-system-services), [Disruption of security event collection](threats-loss-of-availability.md#disruption-of-security-event-collection), [Disruption of intrusion detection](threats-loss-of-availability.md#disruption-of-intrusion-detection), [Disruption of timekeeping](threats-loss-of-availability.md#disruption-of-timekeeping)
 
-<a id="unrestricted-controller-restart-or-shutdown-industrial-controller-operation"></a>
+**Also applies to** · [Asset inventory](stencils-process.md#p-computing-asset-inventory), [Boot loading](stencils-process.md#p-computing-boot-loading), [DHCP Service](stencils-process.md#p-computing-dhcp-service), [Database Service](stencils-process.md#p-computing-database-service), [Directory Service](stencils-process.md#p-computing-directory-service), [File Share Service](stencils-process.md#p-computing-file-share-service), [Mail Service](stencils-process.md#p-computing-mail-service), [Operator interface](stencils-process.md#p-computing-operator-interface), [Task scheduling](stencils-process.md#p-computing-task-scheduling)
 
-### Unrestricted controller restart or shutdown · Industrial controller operation
+<a id="disruption-of-control-law-execution"></a>
 
-An unauthorized stop or restart may interrupt normal processing.
+### Disruption of control law execution
 
-Compare with Unauthorized firmware mode command · Industrial controller operation. The controller may accept unauthorized parameter writes or mode changes.
+An attacker may stop, delay or exhaust control law execution.
 
-| Alternative | Affected role | Required observations |
-|---:|---|---|
-| 1 | target · [Industrial controller operation](stencils-process.md#p-industrial-control-process-control) | graph.flow = [Management request](stencils-data-flow.md#f-exchange-management-request)<br><code>graph.flow_attrs.authorization = not_enforced</code><br><code>graph.flow_attrs.managed_resource = controller_state</code><br><code>graph.flow_attrs.operation = shutdown</code> |
-| 2 | target · [Industrial controller operation](stencils-process.md#p-industrial-control-process-control) | graph.flow = [Management request](stencils-data-flow.md#f-exchange-management-request)<br><code>graph.flow_attrs.authorization = not_enforced</code><br><code>graph.flow_attrs.managed_resource = controller_state</code><br><code>graph.flow_attrs.operation = restart</code> |
+**Stencil** · [Control law execution](stencils-process.md#p-industrial-control-control-logic)
 
-**Evidence**
+| Affected role | Conditions | Protections | Source TTP → affected asset |
+|---|---|---|---|
+| target | <code>flow.industrial_operation = control</code> if stated<br>flow = [Industrial message](stencils-data-flow.md#f-exchange-industrial-message) if stated | <code>recovery_path</code><br><code>flow.rate_limiting</code> | <code>ATTACK:T0813</code> → <code>D3FEND:OTControlLogicProcess</code> (published relation) |
+| target | Any instance | <code>flow.rate_limiting</code> | <code>ATTACK:T0814</code> → <code>D3FEND:OTControlLogicProcess</code> (published relation) |
 
-- <code>ATTACK:T0816</code> → <code>D3FEND:Host</code> (definition). A controller management operation can stop current processing without checking authority.
-- <code>ATTACK:T0816</code> → <code>D3FEND:OTController</code> (definition). A controller management operation can stop current processing without checking authority.
+<a id="disruption-of-cryptographic-processing"></a>
 
-<a id="unrestricted-service-stop-application-execution"></a>
+### Disruption of cryptographic processing
 
-### Unrestricted service stop · Application execution
+An attacker may stop, delay or exhaust cryptographic processing.
 
-An unauthorized stop or restart may interrupt normal processing.
+**Stencil** · [Cryptographic processing](stencils-process.md#p-cryptographic-processing)
 
-Compare with Unvalidated public service input · Application execution. A handler may accept data outside the expected format or range.
+| Affected role | Conditions | Protections | Source TTP → affected asset |
+|---|---|---|---|
+| target | <code>deployment = vehicle</code> if stated<br>satellite element | — | <code>SPARTA:EX-0006</code> → <code>SPARTA:SD-0.0_1.0_2.0</code> (source text) |
 
-| Alternative | Affected role | Required observations |
-|---:|---|---|
-| 1 | target · [Application execution](stencils-process.md#p-computing-application-execution) | <code>attributes.execution_role = service</code><br>graph.flow = [Management request](stencils-data-flow.md#f-exchange-management-request)<br><code>graph.flow_attrs.authorization = not_enforced</code><br><code>graph.flow_attrs.managed_resource = service_state</code><br><code>graph.flow_attrs.operation = stop</code> |
+**Paths from its functions or kinds** · [Disruption of encryption and decryption](threats-loss-of-availability.md#disruption-of-encryption-and-decryption), [Disruption of authentication](threats-loss-of-availability.md#disruption-of-authentication)
 
-**Evidence**
+**Also applies to** · [Integrity Check](stencils-process.md#p-cryptographic-processing-integrity-check), [Secure Boot and Firmware Verification](stencils-process.md#p-cryptographic-processing-secure-boot-and-firmware-verification), [Secure Key Exchange/Key Management](stencils-process.md#p-cryptographic-processing-secure-key-exchange-key-management)
 
-- <code>ATTACK:T1489</code> → <code>D3FEND:Host</code> (definition). A remote service management request can stop a running service without authorization.
-- <code>ATTACK:T1489</code> → <code>D3FEND:ServiceApplicationProcess</code> (definition). A remote service management request can stop a running service without authorization.
+<a id="disruption-of-data-distribution-services"></a>
 
-## Unauthorized deletion
+### Disruption of data distribution services
 
-<a id="unauthorized-deletion-of-file"></a>
+An attacker may stop, delay or exhaust data distribution services.
 
-### Unauthorized deletion of file
+**Stencil** · [Data Distribution Services](stencils-process.md#p-mission-operations-center-data-distribution-services)
 
-A request may remove stored information without authorization.
+| Affected role | Conditions | Protections | Source TTP → affected asset |
+|---|---|---|---|
+| target | <code>deployment = ground</code> | <code>flow.rate_limiting</code> | <code>ATTACK:T1499</code> → <code>AEROGND:GF:Data Processing/Data Distribution Services</code> (published list) |
 
-Compare with Unauthorized file read. A process may read a file from a repository that does not check permission on the read operation.
+**Paths from its system, for flows that enter from outside** · [Disruption of mission operations center](threats-loss-of-availability.md#disruption-of-mission-operations-center)
 
-| Alternative | Affected role | Required observations |
-|---:|---|---|
-| 1 | target · [File and volume repository](stencils-data-store.md#s-data-storage-repository) | <code>attributes.representation = file</code><br>graph.flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>graph.flow_attrs.authorization = not_enforced</code><br><code>graph.flow_attrs.operation = delete</code> |
+<a id="disruption-of-electrical-power"></a>
 
-**Evidence**
+### Disruption of electrical power
 
-- <code>ATTACK:T1070.004</code> → <code>D3FEND:File</code> (link / E072#268). the named storage operation lacks authorization on this exact read or write path
+An attacker may stop, delay or exhaust electrical power.
 
-## Wireless disconnection
+**Stencil** · [Electrical power](stencils-process.md#p-electrical-power)
 
-<a id="forced-disconnection-of-uav-link"></a>
+| Affected role | Conditions | Protections | Source TTP → affected asset |
+|---|---|---|---|
+| target | satellite element | <code>flow.rate_limiting</code> | <code>SPACESHIELD:T2053</code> → <code>SPARTA:SD-0.0_1.0_4.0</code> (source text) |
+| target | satellite element | — | <code>AERO:SV-MA-8</code> → <code>SPARTA:SD-0.0_1.0_4.0</code> (source text)<br><code>SPACESHIELD:T2053.004</code> → <code>SPARTA:SD-0.0_1.0_4.0</code> (source text) |
 
-### Forced disconnection of UAV link
+**Paths from its functions or kinds** · [Disruption of fault detection and recovery](threats-loss-of-availability.md#disruption-of-fault-detection-and-recovery)
 
-Unprotected management traffic can interrupt the wireless association.
+**Also applies to** · [Power distribution](stencils-process.md#p-electrical-power-power-distribution), [Power management](stencils-process.md#p-electrical-power-power-management), [Power monitoring](stencils-process.md#p-electrical-power-power-monitoring), [Power regulation](stencils-process.md#p-electrical-power-power-regulation)
 
-Compare with Jamming of Wireless Link (UAV, Network communication). Interference can prevent the receiver from recovering a usable signal.
+<a id="disruption-of-encryption-and-decryption"></a>
 
-| Alternative | Affected role | Required observations |
-|---:|---|---|
-| 1 | flow · [Generic flow](stencils-data-flow.md#f-exchange) | <code>attributes.management_frame_protection = disabled</code><br><code>attributes.medium = RF</code><br><code>attributes.path = uplink</code><br><code>attributes.platform = UAV</code><br><code>attributes.radio_network = wifi</code> |
-| 2 | flow · [Authentication request](stencils-data-flow.md#f-exchange-authentication-request) | <code>attributes.management_frame_protection = disabled</code><br><code>attributes.medium = RF</code><br><code>attributes.path = uplink</code><br><code>attributes.platform = UAV</code><br><code>attributes.radio_network = wifi</code> |
-| 3 | flow · [Control command](stencils-data-flow.md#f-exchange-command) | <code>attributes.management_frame_protection = disabled</code><br><code>attributes.medium = RF</code><br><code>attributes.path = uplink</code><br><code>attributes.platform = UAV</code><br><code>attributes.radio_network = wifi</code> |
-| 4 | flow · [Industrial message](stencils-data-flow.md#f-exchange-industrial-message) | <code>attributes.management_frame_protection = disabled</code><br><code>attributes.medium = RF</code><br><code>attributes.path = uplink</code><br><code>attributes.platform = UAV</code><br><code>attributes.radio_network = wifi</code> |
-| 5 | flow · [Maintenance request](stencils-data-flow.md#f-exchange-maintenance-request) | <code>attributes.management_frame_protection = disabled</code><br><code>attributes.medium = RF</code><br><code>attributes.path = uplink</code><br><code>attributes.platform = UAV</code><br><code>attributes.radio_network = wifi</code> |
-| 6 | flow · [Management request](stencils-data-flow.md#f-exchange-management-request) | <code>attributes.management_frame_protection = disabled</code><br><code>attributes.medium = RF</code><br><code>attributes.path = uplink</code><br><code>attributes.platform = UAV</code><br><code>attributes.radio_network = wifi</code> |
-| 7 | flow · [Mission data](stencils-data-flow.md#f-exchange-mission-data) | <code>attributes.management_frame_protection = disabled</code><br><code>attributes.medium = RF</code><br><code>attributes.path = uplink</code><br><code>attributes.platform = UAV</code><br><code>attributes.radio_network = wifi</code> |
-| 8 | flow · [Parameter file](stencils-data-flow.md#f-exchange-parameter-file) | <code>attributes.management_frame_protection = disabled</code><br><code>attributes.medium = RF</code><br><code>attributes.path = uplink</code><br><code>attributes.platform = UAV</code><br><code>attributes.radio_network = wifi</code> |
-| 9 | flow · [Routing advertisement](stencils-data-flow.md#f-exchange-routing-advertisement) | <code>attributes.management_frame_protection = disabled</code><br><code>attributes.medium = RF</code><br><code>attributes.path = uplink</code><br><code>attributes.platform = UAV</code><br><code>attributes.radio_network = wifi</code> |
-| 10 | flow · [Session](stencils-data-flow.md#f-exchange-session) | <code>attributes.management_frame_protection = disabled</code><br><code>attributes.medium = RF</code><br><code>attributes.path = uplink</code><br><code>attributes.platform = UAV</code><br><code>attributes.radio_network = wifi</code> |
-| 11 | flow · [Software update](stencils-data-flow.md#f-exchange-software-update) | <code>attributes.management_frame_protection = disabled</code><br><code>attributes.medium = RF</code><br><code>attributes.path = uplink</code><br><code>attributes.platform = UAV</code><br><code>attributes.radio_network = wifi</code> |
-| 12 | flow · [Time synchronization](stencils-data-flow.md#f-exchange-time-synchronization) | <code>attributes.management_frame_protection = disabled</code><br><code>attributes.medium = RF</code><br><code>attributes.path = uplink</code><br><code>attributes.platform = UAV</code><br><code>attributes.radio_network = wifi</code> |
-| 13 | flow · [Generic flow](stencils-data-flow.md#f-exchange) | <code>attributes.management_frame_protection = disabled</code><br><code>attributes.medium = RF</code><br><code>attributes.path = downlink</code><br><code>attributes.platform = UAV</code><br><code>attributes.radio_network = wifi</code> |
-| 14 | flow · [Authentication request](stencils-data-flow.md#f-exchange-authentication-request) | <code>attributes.management_frame_protection = disabled</code><br><code>attributes.medium = RF</code><br><code>attributes.path = downlink</code><br><code>attributes.platform = UAV</code><br><code>attributes.radio_network = wifi</code> |
-| 15 | flow · [Data release](stencils-data-flow.md#f-exchange-data-release) | <code>attributes.management_frame_protection = disabled</code><br><code>attributes.medium = RF</code><br><code>attributes.path = downlink</code><br><code>attributes.platform = UAV</code><br><code>attributes.radio_network = wifi</code> |
-| 16 | flow · [Industrial message](stencils-data-flow.md#f-exchange-industrial-message) | <code>attributes.management_frame_protection = disabled</code><br><code>attributes.medium = RF</code><br><code>attributes.path = downlink</code><br><code>attributes.platform = UAV</code><br><code>attributes.radio_network = wifi</code> |
-| 17 | flow · [Management request](stencils-data-flow.md#f-exchange-management-request) | <code>attributes.management_frame_protection = disabled</code><br><code>attributes.medium = RF</code><br><code>attributes.path = downlink</code><br><code>attributes.platform = UAV</code><br><code>attributes.radio_network = wifi</code> |
-| 18 | flow · [Mission data](stencils-data-flow.md#f-exchange-mission-data) | <code>attributes.management_frame_protection = disabled</code><br><code>attributes.medium = RF</code><br><code>attributes.path = downlink</code><br><code>attributes.platform = UAV</code><br><code>attributes.radio_network = wifi</code> |
-| 19 | flow · [Routing advertisement](stencils-data-flow.md#f-exchange-routing-advertisement) | <code>attributes.management_frame_protection = disabled</code><br><code>attributes.medium = RF</code><br><code>attributes.path = downlink</code><br><code>attributes.platform = UAV</code><br><code>attributes.radio_network = wifi</code> |
-| 20 | flow · [Session](stencils-data-flow.md#f-exchange-session) | <code>attributes.management_frame_protection = disabled</code><br><code>attributes.medium = RF</code><br><code>attributes.path = downlink</code><br><code>attributes.platform = UAV</code><br><code>attributes.radio_network = wifi</code> |
-| 21 | flow · [Vehicle telemetry](stencils-data-flow.md#f-exchange-telemetry) | <code>attributes.management_frame_protection = disabled</code><br><code>attributes.medium = RF</code><br><code>attributes.path = downlink</code><br><code>attributes.platform = UAV</code><br><code>attributes.radio_network = wifi</code> |
-| 22 | flow · [Time synchronization](stencils-data-flow.md#f-exchange-time-synchronization) | <code>attributes.management_frame_protection = disabled</code><br><code>attributes.medium = RF</code><br><code>attributes.path = downlink</code><br><code>attributes.platform = UAV</code><br><code>attributes.radio_network = wifi</code> |
+### Disruption of encryption and decryption
 
-**Evidence**
+An attacker may stop, delay or exhaust encryption and decryption.
 
-- <code>A38:NL-D</code> → <code>D3FEND:WirelessCommand</code> (definition). The vehicle-to-ground Wi-Fi link lacks protected management frames.
-- <code>A38:NL-D</code> → <code>SPARTA:SD-0.0_2.0_7.0_2.0</code> (definition). The vehicle-to-ground Wi-Fi link lacks protected management frames.
+**Stencil** · [Encryption and decryption](stencils-process.md#p-cryptographic-processing-encryption)
+
+| Affected role | Conditions | Protections | Source TTP → affected asset |
+|---|---|---|---|
+| target | <code>deployment = ground</code><br><code>protection_scope = command_telemetry</code> | — | <code>ATTACK:T1600.002</code> → <code>AEROGND:GF:Launch Security Services/Cryptographic Services</code> (published list) |
+| target | <code>deployment = ground</code><br><code>protection_scope = customer_link</code> | — | <code>ATTACK:T1600.002</code> → <code>AEROGND:GF:Encryption &amp; Network Security/GaaS Link Encryption</code> (published list) |
+| target | <code>deployment = vehicle</code> if stated<br>satellite element | — | <code>SPARTA:EX-0006</code> → <code>SPARTA:SD-0.0_1.0_2.0_1.0</code> (published list) |
+
+**Paths from its system, for flows that enter from outside** · [Disruption of cryptographic processing](threats-loss-of-availability.md#disruption-of-cryptographic-processing), [Disruption of ground station service](threats-loss-of-availability.md#disruption-of-ground-station-service), [Disruption of launch integration &amp; operations](threats-loss-of-availability.md#disruption-of-launch-integration-operations), [Disruption of mission operations center](threats-loss-of-availability.md#disruption-of-mission-operations-center), [Disruption of networking](threats-loss-of-availability.md#disruption-of-networking)
+
+<a id="disruption-of-fault-detection-and-recovery"></a>
+
+### Disruption of fault detection and recovery
+
+An attacker may stop, delay or exhaust fault detection and recovery.
+
+**Stencil** · [Fault detection and recovery](stencils-process.md#p-shared-fault-detection-and-recovery)
+
+| Affected role | Conditions | Protections | Source TTP → affected asset |
+|---|---|---|---|
+| target | <code>deployment = vehicle</code> if stated<br>satellite element | — | <code>AERO:SV-AV-3</code> → <code>SPARTA:SD-0.0_1.0_1.0_7.0</code> (source text) |
+
+**Paths from its system, for flows that enter from outside** · [Disruption of command and data handling](threats-loss-of-availability.md#disruption-of-command-and-data-handling), [Disruption of electrical power](threats-loss-of-availability.md#disruption-of-electrical-power)
+
+<a id="disruption-of-field-input-and-output"></a>
+
+### Disruption of field input and output
+
+An attacker may stop, delay or exhaust field input and output.
+
+**Stencil** · [Field input and output](stencils-process.md#p-industrial-control-field-input-and-output)
+
+| Affected role | Conditions | Protections | Source TTP → affected asset |
+|---|---|---|---|
+| target | Any instance | — | <code>ATTACK:T1691</code> → <code>ATTACK:A0013</code> (published relation)<br><code>ATTACK:T1691.001</code> → <code>ATTACK:A0013</code> (published relation)<br><code>ATTACK:T1691.002</code> → <code>ATTACK:A0013</code> (published relation)<br><code>ATTACK:T1695</code> → <code>ATTACK:A0013</code> (published relation)<br><code>ATTACK:T1695.001</code> → <code>ATTACK:A0013</code> (published relation)<br><code>ATTACK:T1695.002</code> → <code>ATTACK:A0013</code> (published relation)<br><code>ATTACK:T1695.003</code> → <code>ATTACK:A0013</code> (published relation) |
+
+<a id="disruption-of-flight-software-execution"></a>
+
+### Disruption of flight software execution
+
+An attacker may stop, delay or exhaust flight software execution.
+
+**Stencil** · [Flight software execution](stencils-process.md#p-computing-flight-software-execution)
+
+| Affected role | Conditions | Protections | Source TTP → affected asset |
+|---|---|---|---|
+| target | UAV element | <code>input_validation</code><br><code>flow.rate_limiting</code> | <code>A38:NL-F</code> → <code>D3FEND:FlightSoftware</code> (published relation)<br><code>A38:NL-F</code> → <code>SPARTA:SD-0.0_1.0_1.0_2.0</code> (published relation) |
+| target | satellite element | — | <code>AERO:SV-MA-3</code> → <code>D3FEND:FlightSoftware</code> (source text) |
+
+**Paths from its system, for flows that enter from outside** · [Disruption of computing](threats-loss-of-availability.md#disruption-of-computing)
+
+<a id="disruption-of-gnss-reception"></a>
+
+### Disruption of GNSS reception
+
+An attacker may stop, delay or exhaust GNSS reception.
+
+**Stencil** · [GNSS reception](stencils-process.md#p-sensors-and-actuators-position-reception)
+
+| Affected role | Conditions | Protections | Source TTP → affected asset |
+|---|---|---|---|
+| target | <code>navigation_source = GNSS</code><br>satellite element | — | <code>SPARTA:EX-0016.03</code> → <code>SPARTA:SD-0.0_1.0_9.0_1.0_1.0</code> (published list) |
+
+<a id="disruption-of-gateway"></a>
+
+### Disruption of gateway
+
+An attacker may stop, delay or exhaust gateway.
+
+**Stencil** · [Gateway](stencils-process.md#p-networking-gateway)
+
+| Affected role | Conditions | Protections | Source TTP → affected asset |
+|---|---|---|---|
+| target | Any instance | — | <code>ATTACK:T0820</code> → <code>ATTACK:A0009</code> (published relation)<br><code>ATTACK:T0881</code> → <code>ATTACK:A0009</code> (published relation)<br><code>ATTACK:T1691.002</code> → <code>ATTACK:A0009</code> (published relation)<br><code>ATTACK:T1695</code> → <code>ATTACK:A0009</code> (published relation)<br><code>ATTACK:T1695.001</code> → <code>ATTACK:A0009</code> (published relation)<br><code>ATTACK:T1695.002</code> → <code>ATTACK:A0009</code> (published relation)<br><code>ATTACK:T1695.003</code> → <code>ATTACK:A0009</code> (published relation) |
+
+**Paths from its system, for flows that enter from outside** · [Disruption of networking](threats-loss-of-availability.md#disruption-of-networking)
+
+<a id="disruption-of-ground-security-operations-center"></a>
+
+### Disruption of ground security operations center
+
+An attacker may stop, delay or exhaust ground security operations center.
+
+**Stencil** · [Ground Security Operations Center](stencils-process.md#p-ground-security-operations-center)
+
+| Affected role | Conditions | Protections | Source TTP → affected asset |
+|---|---|---|---|
+| target | <code>deployment = ground</code> | <code>flow.rate_limiting</code> | <code>ATTACK:T1499</code> → <code>AEROGND:GA:Ground Security Operations Center</code> (published list) |
+| target | <code>deployment = ground</code> | — | <code>ATTACK:T1489</code> → <code>AEROGND:GA:Ground Security Operations Center</code> (published list) |
+
+**Paths from its functions or kinds** · [Disruption of intrusion detection](threats-loss-of-availability.md#disruption-of-intrusion-detection)
+
+**Also applies to** · [Active Defense Execution](stencils-process.md#p-ground-security-operations-center-active-defense-execution), [Adversary Deception Techniques](stencils-process.md#p-ground-security-operations-center-adversary-deception-techniques), [Asset and Threat Telemetry Aggregation](stencils-process.md#p-ground-security-operations-center-asset-and-threat-telemetry-aggregation), [Cyber Incident Coordination](stencils-process.md#p-ground-security-operations-center-cyber-incident-coordination), [Malware and Artifact Analysis](stencils-process.md#p-ground-security-operations-center-malware-and-artifact-analysis), [Red Team Integration &amp; Adversary Emulation](stencils-process.md#p-ground-security-operations-center-red-team-integration-adversary-emulation), [SOC Automation &amp; Orchestration](stencils-process.md#p-ground-security-operations-center-soc-automation-orchestration), [Threat Intelligence Correlation](stencils-process.md#p-ground-security-operations-center-threat-intelligence-correlation), [Vulnerability Risk Management](stencils-process.md#p-ground-security-operations-center-vulnerability-risk-management)
+
+<a id="disruption-of-ground-station"></a>
+
+### Disruption of ground station
+
+An attacker may stop, delay or exhaust ground station.
+
+**Stencil** · [Ground Station](stencils-process.md#p-ground-station)
+
+| Affected role | Conditions | Protections | Source TTP → affected asset |
+|---|---|---|---|
+| target | <code>deployment = ground</code> | <code>flow.rate_limiting</code> | <code>ATTACK:T1498</code> → <code>AEROGND:GA:Ground Station</code> (published list)<br><code>ATTACK:T1499</code> → <code>AEROGND:GA:Ground Station</code> (published list) |
+| target | <code>deployment = ground</code> | — | <code>ATTACK:T0829</code> → <code>AEROGND:GA:Ground Station</code> (published list)<br><code>ATTACK:T1489</code> → <code>AEROGND:GA:Ground Station</code> (published list)<br><code>SPACESHIELD:T1489.001</code> → <code>AEROGND:GA:Ground Station</code> (source text)<br><code>SPARTA:DE-0002.01</code> → <code>AEROGND:GA:Ground Station</code> (source text)<br><code>SPARTA:DE-0009.05</code> → <code>AEROGND:GA:Ground Station</code> (source text) |
+
+**Also applies to** · [Air to Cable](stencils-process.md#p-ground-station-air-to-cable), [Amplification](stencils-process.md#p-ground-station-amplification), [Antenna position feedback](stencils-process.md#p-ground-station-antenna-position-feedback), [Anti-jamming Systems](stencils-process.md#p-ground-station-anti-jamming-systems), [Auto-tracking](stencils-process.md#p-ground-station-auto-tracking), [Beam Pattern Calibration](stencils-process.md#p-ground-station-beam-pattern-calibration), [Data Mux / Demux](stencils-process.md#p-ground-station-data-mux-demux), [Frequency Conversion](stencils-process.md#p-ground-station-frequency-conversion), [Polarization Handling](stencils-process.md#p-ground-station-polarization-handling), [Ranging / Doppler Measure](stencils-process.md#p-ground-station-ranging-doppler-measure), [Servo-driving](stencils-process.md#p-ground-station-servo-driving), [Signal Processing &amp; Analog to Digital Conversion](stencils-process.md#p-ground-station-signal-processing-analog-to-digital-conversion)
+
+<a id="disruption-of-ground-control"></a>
+
+### Disruption of ground control
+
+An attacker may stop, delay or exhaust ground control.
+
+**Stencil** · [Ground control](stencils-process.md#p-ground-control)
+
+| Affected role | Conditions | Protections | Source TTP → affected asset |
+|---|---|---|---|
+| target | <code>deployment = ground</code><br><code>flow.path = uplink</code> if stated<br>flow = [Control command](stencils-data-flow.md#f-exchange-command) if stated | <code>recovery_path</code> | <code>A38:GCS-FQA</code> → <code>A38:4.2.3</code> (published relation) |
+
+**Also applies to** · [Interactive commanding](stencils-process.md#p-mission-operations-center-real-time-commanding-interface)
+
+<a id="disruption-of-ground-station-service"></a>
+
+### Disruption of ground station service
+
+An attacker may stop, delay or exhaust ground station service.
+
+**Stencil** · [Ground station service](stencils-process.md#p-ground-station-as-a-service)
+
+| Affected role | Conditions | Protections | Source TTP → affected asset |
+|---|---|---|---|
+| target | <code>deployment = ground</code> | <code>flow.rate_limiting</code> | <code>ATTACK:T1499</code> → <code>AEROGND:GA:Ground Station as a Service (GaaS)</code> (published list) |
+
+**Paths from its functions or kinds** · [Disruption of encryption and decryption](threats-loss-of-availability.md#disruption-of-encryption-and-decryption), [Disruption of scheduling API access](threats-loss-of-availability.md#disruption-of-scheduling-api-access)
+
+**Also applies to** · [API Credential and Token Management](stencils-process.md#p-ground-station-as-a-service-api-credential-and-token-management), [Command Uplink Gateway](stencils-process.md#p-ground-station-as-a-service-command-uplink-gateway), [Telemetry Downlink Gateway](stencils-process.md#p-ground-station-as-a-service-telemetry-downlink-gateway)
+
+<a id="disruption-of-human-machine-interface"></a>
+
+### Disruption of human machine interface
+
+An attacker may stop, delay or exhaust human machine interface.
+
+**Stencil** · [Human machine interface](stencils-process.md#p-industrial-control-human-machine-interface)
+
+| Affected role | Conditions | Protections | Source TTP → affected asset |
+|---|---|---|---|
+| target | Any instance | — | <code>ATTACK:T0815</code> → <code>ATTACK:A0002</code> (source text)<br><code>ATTACK:T0820</code> → <code>ATTACK:A0002</code> (published relation)<br><code>ATTACK:T0829</code> → <code>ATTACK:A0002</code> (source text)<br><code>ATTACK:T0881</code> → <code>ATTACK:A0002</code> (published relation)<br><code>ATTACK:T1691</code> → <code>ATTACK:A0002</code> (published relation)<br><code>ATTACK:T1691.001</code> → <code>ATTACK:A0002</code> (published relation)<br><code>ATTACK:T1691.002</code> → <code>ATTACK:A0002</code> (published relation)<br><code>ATTACK:T1695</code> → <code>ATTACK:A0002</code> (published relation)<br><code>ATTACK:T1695.001</code> → <code>ATTACK:A0002</code> (published relation)<br><code>ATTACK:T1695.002</code> → <code>ATTACK:A0002</code> (published relation)<br><code>ATTACK:T1695.003</code> → <code>ATTACK:A0002</code> (published relation) |
+
+<a id="disruption-of-ip-address-and-dns-management"></a>
+
+### Disruption of IP address and DNS management
+
+An attacker may stop, delay or exhaust IP address and DNS management.
+
+**Stencil** · [IP address and DNS management](stencils-process.md#p-networking-ips-and-dns)
+
+| Affected role | Conditions | Protections | Source TTP → affected asset |
+|---|---|---|---|
+| target | <code>deployment = ground</code> | <code>flow.rate_limiting</code> | <code>ATTACK:T1498</code> → <code>AEROGND:GF:IP Address &amp; Name Services/IPs and DNS</code> (published list) |
+
+**Paths from its system, for flows that enter from outside** · [Disruption of networking](threats-loss-of-availability.md#disruption-of-networking)
+
+<a id="disruption-of-identification-broadcast-processing"></a>
+
+### Disruption of identification broadcast processing
+
+An attacker may stop, delay or exhaust identification broadcast processing.
+
+**Stencil** · [Identification broadcast processing](stencils-process.md#p-communications-identification-broadcast)
+
+| Affected role | Conditions | Protections | Source TTP → affected asset |
+|---|---|---|---|
+| target | <code>flow_attrs.link_medium = wireless</code><br><code>deployment = vehicle</code> if stated<br><code>transceiver_role = bidirectional or receive</code> if stated<br><code>flow.broadcast_type = ads_b</code> if stated<br><code>flow.medium = RF</code> if stated<br>flow = [Identification broadcast](stencils-data-flow.md#f-exchange-identification-broadcast) if stated<br>UAV element | — | <code>A38:HW-J/ADSB-ID</code> → <code>A38:HW/ADS-B, Remote ID</code> (published relation) |
+
+<a id="disruption-of-industrial-control"></a>
+
+### Disruption of industrial control
+
+An attacker may stop, delay or exhaust industrial control.
+
+**Stencil** · [Industrial control](stencils-process.md#p-industrial-control)
+
+
+**Paths from its functions or kinds** · [Disruption of control law execution](threats-loss-of-availability.md#disruption-of-control-law-execution), [Disruption of field input and output](threats-loss-of-availability.md#disruption-of-field-input-and-output), [Disruption of human machine interface](threats-loss-of-availability.md#disruption-of-human-machine-interface), [Disruption of industrial controller operation](threats-loss-of-availability.md#disruption-of-industrial-controller-operation)
+
+<a id="disruption-of-industrial-controller-operation"></a>
+
+### Disruption of industrial controller operation
+
+An attacker may stop, delay or exhaust industrial controller operation.
+
+**Stencil** · [Industrial controller operation](stencils-process.md#p-industrial-control-process-control)
+
+| Affected role | Conditions | Protections | Source TTP → affected asset |
+|---|---|---|---|
+| target | <code>controller_type = distributed_control_system_controller</code> | — | <code>ATTACK:T0820</code> → <code>ATTACK:A0017</code> (published relation)<br><code>ATTACK:T1691</code> → <code>ATTACK:A0017</code> (published relation)<br><code>ATTACK:T1691.001</code> → <code>ATTACK:A0017</code> (published relation)<br><code>ATTACK:T1691.002</code> → <code>ATTACK:A0017</code> (published relation)<br><code>ATTACK:T1695</code> → <code>ATTACK:A0017</code> (published relation)<br><code>ATTACK:T1695.001</code> → <code>ATTACK:A0017</code> (published relation)<br><code>ATTACK:T1695.002</code> → <code>ATTACK:A0017</code> (published relation)<br><code>ATTACK:T1695.003</code> → <code>ATTACK:A0017</code> (published relation) |
+| target | <code>controller_type = intelligent_electronic_device</code> | — | <code>ATTACK:T0820</code> → <code>ATTACK:A0005</code> (published relation)<br><code>ATTACK:T0881</code> → <code>ATTACK:A0005</code> (published relation)<br><code>ATTACK:T1691</code> → <code>ATTACK:A0005</code> (published relation)<br><code>ATTACK:T1691.001</code> → <code>ATTACK:A0005</code> (published relation)<br><code>ATTACK:T1691.002</code> → <code>ATTACK:A0005</code> (published relation)<br><code>ATTACK:T1695</code> → <code>ATTACK:A0005</code> (published relation)<br><code>ATTACK:T1695.001</code> → <code>ATTACK:A0005</code> (published relation)<br><code>ATTACK:T1695.002</code> → <code>ATTACK:A0005</code> (published relation)<br><code>ATTACK:T1695.003</code> → <code>ATTACK:A0005</code> (published relation) |
+| target | <code>controller_type = ot_controller</code><br><code>flow.managed_resource = controller_state</code> if stated<br><code>flow.operation = restart or shutdown</code> if stated<br>flow = [Management request](stencils-data-flow.md#f-exchange-management-request) if stated | <code>flow.authorization</code> | <code>ATTACK:T0816</code> → <code>D3FEND:OTController</code> (published relation) |
+| target | <code>controller_type = ot_controller</code> | — | <code>ATTACK:T0827</code> → <code>D3FEND:OTController</code> (source text)<br><code>ATTACK:T0879</code> → <code>D3FEND:OTController</code> (source text)<br><code>ESTM:EST000188</code> → <code>D3FEND:OTController</code> (source text)<br><code>ESTM:EST000190</code> → <code>D3FEND:OTController</code> (source text)<br><code>ESTM:EST000202</code> → <code>D3FEND:OTController</code> (source text) |
+| target | <code>controller_type = programmable_automation_controller</code> | — | <code>ATTACK:T0820</code> → <code>ATTACK:A0018</code> (published relation)<br><code>ATTACK:T1691</code> → <code>ATTACK:A0018</code> (published relation)<br><code>ATTACK:T1691.001</code> → <code>ATTACK:A0018</code> (published relation)<br><code>ATTACK:T1691.002</code> → <code>ATTACK:A0018</code> (published relation)<br><code>ATTACK:T1695</code> → <code>ATTACK:A0018</code> (published relation)<br><code>ATTACK:T1695.001</code> → <code>ATTACK:A0018</code> (published relation)<br><code>ATTACK:T1695.002</code> → <code>ATTACK:A0018</code> (published relation)<br><code>ATTACK:T1695.003</code> → <code>ATTACK:A0018</code> (published relation) |
+| target | <code>controller_type = programmable_logic_controller</code> | — | <code>ATTACK:T0820</code> → <code>ATTACK:A0003</code> (published relation)<br><code>ATTACK:T1691</code> → <code>ATTACK:A0003</code> (published relation)<br><code>ATTACK:T1691.001</code> → <code>ATTACK:A0003</code> (published relation)<br><code>ATTACK:T1691.002</code> → <code>ATTACK:A0003</code> (published relation)<br><code>ATTACK:T1695</code> → <code>ATTACK:A0003</code> (published relation)<br><code>ATTACK:T1695.001</code> → <code>ATTACK:A0003</code> (published relation)<br><code>ATTACK:T1695.002</code> → <code>ATTACK:A0003</code> (published relation)<br><code>ATTACK:T1695.003</code> → <code>ATTACK:A0003</code> (published relation) |
+| target | <code>controller_type = remote_terminal_unit</code> | — | <code>ATTACK:T0881</code> → <code>ATTACK:A0004</code> (published relation)<br><code>ATTACK:T1691</code> → <code>ATTACK:A0004</code> (published relation)<br><code>ATTACK:T1691.001</code> → <code>ATTACK:A0004</code> (published relation)<br><code>ATTACK:T1691.002</code> → <code>ATTACK:A0004</code> (published relation)<br><code>ATTACK:T1695</code> → <code>ATTACK:A0004</code> (published relation)<br><code>ATTACK:T1695.001</code> → <code>ATTACK:A0004</code> (published relation)<br><code>ATTACK:T1695.002</code> → <code>ATTACK:A0004</code> (published relation)<br><code>ATTACK:T1695.003</code> → <code>ATTACK:A0004</code> (published relation) |
+| target | <code>controller_type = safety_controller</code> | — | <code>ATTACK:T0820</code> → <code>ATTACK:A0010</code> (published relation)<br><code>ATTACK:T0837</code> → <code>ATTACK:A0010</code> (source text)<br><code>ATTACK:T0880</code> → <code>ATTACK:A0010</code> (source text)<br><code>ATTACK:T0881</code> → <code>ATTACK:A0010</code> (published relation)<br><code>ATTACK:T1691</code> → <code>ATTACK:A0010</code> (published relation)<br><code>ATTACK:T1691.001</code> → <code>ATTACK:A0010</code> (published relation)<br><code>ATTACK:T1691.002</code> → <code>ATTACK:A0010</code> (published relation)<br><code>ATTACK:T1695</code> → <code>ATTACK:A0010</code> (published relation)<br><code>ATTACK:T1695.001</code> → <code>ATTACK:A0010</code> (published relation)<br><code>ATTACK:T1695.002</code> → <code>ATTACK:A0010</code> (published relation)<br><code>ATTACK:T1695.003</code> → <code>ATTACK:A0010</code> (published relation) |
+
+<a id="disruption-of-intrusion-detection"></a>
+
+### Disruption of intrusion detection
+
+An attacker may stop, delay or exhaust intrusion detection.
+
+**Stencil** · [Intrusion detection](stencils-process.md#p-shared-intrusion-detection)
+
+| Affected role | Conditions | Protections | Source TTP → affected asset |
+|---|---|---|---|
+| target | <code>deployment = ground</code> | — | <code>ATTACK:T1211</code> → <code>AEROGND:GF:Defensive Cyber Ops (DCO)/Intrusion Detection / Anomaly Detection</code> (published list) |
+
+**Paths from its system, for flows that enter from outside** · [Disruption of command and data handling](threats-loss-of-availability.md#disruption-of-command-and-data-handling), [Disruption of computing](threats-loss-of-availability.md#disruption-of-computing), [Disruption of ground security operations center](threats-loss-of-availability.md#disruption-of-ground-security-operations-center)
+
+<a id="disruption-of-launch-integration-operations"></a>
+
+### Disruption of launch integration &amp; operations
+
+An attacker may stop, delay or exhaust launch integration &amp; operations.
+
+**Stencil** · [Launch Integration &amp; Operations](stencils-process.md#p-launch-integration-operations)
+
+| Affected role | Conditions | Protections | Source TTP → affected asset |
+|---|---|---|---|
+| target | <code>deployment = ground</code> | <code>flow.rate_limiting</code> | <code>ATTACK:T1498</code> → <code>AEROGND:GA:Launch Integration &amp; Operations</code> (published list)<br><code>ATTACK:T1499</code> → <code>AEROGND:GA:Launch Integration &amp; Operations</code> (published list) |
+| target | <code>deployment = ground</code> | — | <code>ATTACK:T0826</code> → <code>AEROGND:GA:Launch Integration &amp; Operations</code> (published list)<br><code>ATTACK:T0829</code> → <code>AEROGND:GA:Launch Integration &amp; Operations</code> (published list)<br><code>ATTACK:T1070.004</code> → <code>AEROGND:GA:Launch Integration &amp; Operations</code> (published list)<br><code>ATTACK:T1485</code> → <code>AEROGND:GA:Launch Integration &amp; Operations</code> (published list)<br><code>ATTACK:T1489</code> → <code>AEROGND:GA:Launch Integration &amp; Operations</code> (published list) |
+
+**Paths from its functions or kinds** · [Disruption of encryption and decryption](threats-loss-of-availability.md#disruption-of-encryption-and-decryption), [Disruption of launch equipment control](threats-loss-of-availability.md#disruption-of-launch-equipment-control), [Disruption of telemetry collection](threats-loss-of-availability.md#disruption-of-telemetry-collection)
+
+**Also applies to** · [Access enforcement](stencils-process.md#p-shared-access-control), [Cybersecurity Operations](stencils-process.md#p-launch-integration-operations-cybersecurity-operations), [Data Analysis](stencils-process.md#p-launch-integration-operations-data-analysis), [Flight System Safety](stencils-process.md#p-launch-integration-operations-flight-system-safety), [Launch Visualization](stencils-process.md#p-launch-integration-operations-launch-visualization), [Launch control](stencils-process.md#p-launch-integration-operations-launch-control), [Telemetry and Commanding Relay](stencils-process.md#p-launch-integration-operations-telemetry-and-commanding-relay), [Test Management](stencils-process.md#p-launch-integration-operations-test-management)
+
+<a id="disruption-of-launch-equipment-control"></a>
+
+### Disruption of launch equipment control
+
+An attacker may stop, delay or exhaust launch equipment control.
+
+**Stencil** · [Launch equipment control](stencils-process.md#p-launch-integration-operations-launch-equipment-control)
+
+| Affected role | Conditions | Protections | Source TTP → affected asset |
+|---|---|---|---|
+| target | <code>deployment = ground</code> | <code>flow.rate_limiting</code> | <code>ATTACK:T0814</code> → <code>AEROGND:GF:Facility Management/Industrial Control Systems (ICS) / Operational Technology (OT)</code> (published list) |
+| target | <code>deployment = ground</code> | — | <code>ATTACK:T0809</code> → <code>AEROGND:GF:Facility Management/Industrial Control Systems (ICS) / Operational Technology (OT)</code> (published list)<br><code>ATTACK:T0815</code> → <code>AEROGND:GF:Facility Management/Industrial Control Systems (ICS) / Operational Technology (OT)</code> (published list)<br><code>ATTACK:T0820</code> → <code>AEROGND:GF:Facility Management/Industrial Control Systems (ICS) / Operational Technology (OT)</code> (published list) |
+
+**Paths from its system, for flows that enter from outside** · [Disruption of launch integration &amp; operations](threats-loss-of-availability.md#disruption-of-launch-integration-operations)
+
+<a id="disruption-of-mission-operations-center"></a>
+
+### Disruption of mission operations center
+
+An attacker may stop, delay or exhaust mission operations center.
+
+**Stencil** · [Mission Operations Center](stencils-process.md#p-mission-operations-center)
+
+| Affected role | Conditions | Protections | Source TTP → affected asset |
+|---|---|---|---|
+| target | <code>deployment = ground</code> | <code>flow.rate_limiting</code> | <code>ATTACK:T1498</code> → <code>AEROGND:GA:Mission Operations Center</code> (published list)<br><code>ATTACK:T1499</code> → <code>AEROGND:GA:Mission Operations Center</code> (published list) |
+| target | <code>deployment = ground</code> | — | <code>ATTACK:T0828</code> → <code>AEROGND:GA:Mission Operations Center</code> (published list)<br><code>ATTACK:T1489</code> → <code>AEROGND:GA:Mission Operations Center</code> (published list)<br><code>ATTACK:T1490</code> → <code>AEROGND:GA:Mission Operations Center</code> (published list) |
+
+**Paths from its functions or kinds** · [Disruption of security event collection](threats-loss-of-availability.md#disruption-of-security-event-collection), [Disruption of encryption and decryption](threats-loss-of-availability.md#disruption-of-encryption-and-decryption), [Disruption of data distribution services](threats-loss-of-availability.md#disruption-of-data-distribution-services)
+
+**Also applies to** · [Access enforcement](stencils-process.md#p-shared-access-control), [Anomaly Detection and Trend Analysis](stencils-process.md#p-mission-operations-center-anomaly-detection-and-trend-analysis), [Asset Resource Modeling](stencils-process.md#p-mission-operations-center-asset-resource-modeling), [Audit Logging &amp; Centralized Log Management](stencils-process.md#p-mission-operations-center-audit-logging-centralized-log-management), [Command &amp; Telemetry Dictionary Management](stencils-process.md#p-mission-operations-center-command-telemetry-dictionary-management), [Command History Logging and Playback](stencils-process.md#p-mission-operations-center-command-history-logging-and-playback), [Command Sequencing](stencils-process.md#p-mission-operations-center-command-sequencing), [Ephemeris Management](stencils-process.md#p-mission-operations-center-ephemeris-management), [Ground payload commanding](stencils-process.md#p-mission-operations-center-payload-command-and-control), [Infrastructure as Code / Platform as Code](stencils-process.md#p-mission-operations-center-infrastructure-as-code-platform-as-code), [Interactive commanding](stencils-process.md#p-mission-operations-center-real-time-commanding-interface), [Mission Data Processing](stencils-process.md#p-mission-operations-center-mission-data-processing), [Operator Console Management](stencils-process.md#p-mission-operations-center-operator-console-management), [Orbit Determination](stencils-process.md#p-mission-operations-center-orbit-determination), [Orbit Propagation/Pass Predictions](stencils-process.md#p-mission-operations-center-orbit-propagation-pass-predictions), [Patch management](stencils-process.md#p-shared-patch-management), [Planning](stencils-process.md#p-mission-operations-center-planning), [Rate Checkers](stencils-process.md#p-mission-operations-center-rate-checkers), [Remote Access Security &amp; Session Management](stencils-process.md#p-mission-operations-center-remote-access-security-session-management), [Resource Estimation/Modeling and Allocation](stencils-process.md#p-mission-operations-center-resource-estimation-modeling-and-allocation), [Scheduling](stencils-process.md#p-mission-operations-center-scheduling), [Secure Configuration Management](stencils-process.md#p-mission-operations-center-secure-configuration-management), [Spacecraft Performance Monitoring](stencils-process.md#p-mission-operations-center-spacecraft-performance-monitoring), [Telemetry Ingestion and Decoding](stencils-process.md#p-mission-operations-center-telemetry-ingestion-and-decoding), [Telemetry Trending and Visualization](stencils-process.md#p-mission-operations-center-telemetry-trending-and-visualization), [Time Synchronization Services](stencils-process.md#p-mission-operations-center-time-synchronization-services)
+
+<a id="disruption-of-networking"></a>
+
+### Disruption of networking
+
+An attacker may stop, delay or exhaust networking.
+
+**Stencil** · [Networking](stencils-process.md#p-networking)
+
+| Affected role | Conditions | Protections | Source TTP → affected asset |
+|---|---|---|---|
+| target | <code>deployment = ground</code><br><code>forwarding_service = routing_and_switching</code> | <code>flow.rate_limiting</code> | <code>ATTACK:T1498</code> → <code>AEROGND:GF:Network Access Control Services/Routing and Switching Operations</code> (published list) |
+| target | <code>deployment = ground</code> | <code>flow.rate_limiting</code> | <code>ATTACK:T1499</code> → <code>AEROGND:GA:Ground Networking Services</code> (published list) |
+| target | <code>deployment = ground</code> | — | <code>ATTACK:T0826</code> → <code>AEROGND:GA:Ground Networking Services</code> (published list)<br><code>ATTACK:T1489</code> → <code>AEROGND:GA:Ground Networking Services</code> (published list)<br><code>ATTACK:T1490</code> → <code>AEROGND:GA:Ground Networking Services</code> (published list) |
+| target | Any instance | — | <code>CAPEC:CAPEC-583</code> → <code>D3FEND:NetworkNode</code> (source text)<br><code>CAPEC:CAPEC-590</code> → <code>D3FEND:NetworkNode</code> (source text) |
+
+**Paths from its functions or kinds** · [Disruption of security event collection](threats-loss-of-availability.md#disruption-of-security-event-collection), [Disruption of encryption and decryption](threats-loss-of-availability.md#disruption-of-encryption-and-decryption), [Disruption of gateway](threats-loss-of-availability.md#disruption-of-gateway), [Disruption of IP address and DNS management](threats-loss-of-availability.md#disruption-of-ip-address-and-dns-management), [Disruption of routing](threats-loss-of-availability.md#disruption-of-routing), [Disruption of switching](threats-loss-of-availability.md#disruption-of-switching), [Disruption of traffic filtering](threats-loss-of-availability.md#disruption-of-traffic-filtering), [Disruption of VPN termination](threats-loss-of-availability.md#disruption-of-vpn-termination)
+
+**Also applies to** · [Bootstrapping protocols](stencils-process.md#p-networking-bootstrapping-protocols), [Enterprise it integration](stencils-process.md#p-networking-enterprise-it-integration), [Mail relay](stencils-process.md#p-networking-mail-relay), [Mission partner integration](stencils-process.md#p-networking-mission-partner-integration), [Network reporting](stencils-process.md#p-networking-network-reporting), [One-way forwarding](stencils-process.md#p-networking-one-way-forwarding), [Out of band access control](stencils-process.md#p-networking-out-of-band-access-control), [Perimeter enforcement](stencils-process.md#p-networking-perimeter-enforcement), [Protocol stack management](stencils-process.md#p-networking-protocol-stack-management), [Proxy forwarding](stencils-process.md#p-networking-proxy-forwarding), [Routing and traffic integrity](stencils-process.md#p-networking-routing-and-traffic-integrity), [Time distribution management](stencils-process.md#p-networking-time-distribution-management), [Wireless access](stencils-process.md#p-networking-wireless-access)
+
+<a id="disruption-of-operating-system-services"></a>
+
+### Disruption of operating system services
+
+An attacker may stop, delay or exhaust operating system services.
+
+**Stencil** · [Operating system services](stencils-process.md#p-computing-operating-system-services)
+
+| Affected role | Conditions | Protections | Source TTP → affected asset |
+|---|---|---|---|
+| target | <code>os_component = system_service_software</code><br>satellite element | — | <code>SPACESHIELD:T1489</code> → <code>D3FEND:SystemServiceSoftware</code> (source text) |
+| target | <code>os_component = system_service_software</code> | — | <code>ATTACK:T1490</code> → <code>D3FEND:SystemServiceSoftware</code> (published relation)<br><code>ESTM:EST000213</code> → <code>D3FEND:SystemServiceSoftware</code> (source text) |
+| target | <code>scheduling_class = real_time</code><br><code>deployment = vehicle</code> if stated<br>satellite element | — | <code>SPACESHIELD:T2053.006</code> → <code>D3FEND:Real-timeOperatingSystem</code> (source text) |
+| target | Any instance | <code>flow.rate_limiting</code> | <code>ATTACK:T1499.001</code> → <code>D3FEND:OperatingSystem</code> (source text) |
+| target | Any instance | — | <code>ATTACK:T1529</code> → <code>D3FEND:OperatingSystem</code> (source text) |
+
+**Paths from its system, for flows that enter from outside** · [Disruption of computing](threats-loss-of-availability.md#disruption-of-computing)
+
+<a id="disruption-of-payload"></a>
+
+### Disruption of payload
+
+An attacker may stop, delay or exhaust payload.
+
+**Stencil** · [Payload](stencils-process.md#p-payload)
+
+| Affected role | Conditions | Protections | Source TTP → affected asset |
+|---|---|---|---|
+| target | satellite element | — | <code>AERO:SV-MA-8</code> → <code>SPARTA:SD-0.0_2.0</code> (source text)<br><code>SPACESHIELD:T1489.002</code> → <code>SPARTA:SD-0.0_2.0</code> (source text) |
+
+**Paths from its functions or kinds** · [Disruption of command acceptance](threats-loss-of-availability.md#disruption-of-command-acceptance), [Disruption of payload data handling](threats-loss-of-availability.md#disruption-of-payload-data-handling), [Disruption of telemetry collection](threats-loss-of-availability.md#disruption-of-telemetry-collection)
+
+**Also applies to** · [Mechanism deployment](stencils-process.md#p-vehicle-mechanism-deployment), [Onboard payload command processing](stencils-process.md#p-payload-payload-command-processing), [Payload telemetry and command link](stencils-process.md#p-payload-payload-telemetry-tracking-and-command)
+
+<a id="disruption-of-payload-data-handling"></a>
+
+### Disruption of payload data handling
+
+An attacker may stop, delay or exhaust payload data handling.
+
+**Stencil** · [Payload data handling](stencils-process.md#p-payload-payload-data-handling)
+
+| Affected role | Conditions | Protections | Source TTP → affected asset |
+|---|---|---|---|
+| target | satellite element | — | <code>SPARTA:EX-0010.01</code> → <code>SPARTA:SD-0.0_2.0_2.0</code> (published list) |
+
+**Paths from its system, for flows that enter from outside** · [Disruption of payload](threats-loss-of-availability.md#disruption-of-payload)
+
+<a id="disruption-of-propulsion"></a>
+
+### Disruption of propulsion
+
+An attacker may stop, delay or exhaust propulsion.
+
+**Stencil** · [Propulsion](stencils-process.md#p-propulsion)
+
+| Affected role | Conditions | Protections | Source TTP → affected asset |
+|---|---|---|---|
+| target | satellite element | — | <code>SPACESHIELD:T2053.005</code> → <code>SPARTA:SD-0.0_1.0_5.0</code> (source text) |
+
+**Also applies to** · [Maneuver execution](stencils-process.md#p-propulsion-maneuver-execution), [Thrust actuation](stencils-process.md#p-propulsion-thrust-actuation)
+
+<a id="disruption-of-routing"></a>
+
+### Disruption of routing
+
+An attacker may stop, delay or exhaust routing.
+
+**Stencil** · [Routing](stencils-process.md#p-networking-routing)
+
+| Affected role | Conditions | Protections | Source TTP → affected asset |
+|---|---|---|---|
+| target | flow = [Routing advertisement](stencils-data-flow.md#f-exchange-routing-advertisement) if stated | <code>forwarding</code><br><code>flow.route_validation</code> | <code>A38:NL-BH/GH</code> → <code>ATTACK:A0014</code> (published relation)<br><code>A38:NL-BH/GH</code> → <code>D3FEND:Router</code> (published relation) |
+| target | Any instance | — | <code>ATTACK:T0820</code> → <code>ATTACK:A0014</code> (published relation)<br><code>ATTACK:T1600.002</code> → <code>D3FEND:Router</code> (source text)<br><code>ATTACK:T1695</code> → <code>ATTACK:A0014</code> (published relation)<br><code>ATTACK:T1695.002</code> → <code>ATTACK:A0014</code> (published relation)<br><code>ATTACK:T1695.003</code> → <code>ATTACK:A0014</code> (published relation)<br><code>CAPEC:CAPEC-584</code> → <code>D3FEND:Router</code> (source text) |
+
+**Paths from its system, for flows that enter from outside** · [Disruption of networking](threats-loss-of-availability.md#disruption-of-networking)
+
+<a id="disruption-of-scheduling-api-access"></a>
+
+### Disruption of scheduling API access
+
+An attacker may stop, delay or exhaust scheduling API access.
+
+**Stencil** · [Scheduling API Access](stencils-process.md#p-ground-station-as-a-service-scheduling-api-access)
+
+| Affected role | Conditions | Protections | Source TTP → affected asset |
+|---|---|---|---|
+| target | <code>deployment = ground</code> | <code>flow.rate_limiting</code> | <code>ATTACK:T1499</code> → <code>AEROGND:GF:Access Scheduling Interface/Scheduling API Access</code> (published list) |
+
+**Paths from its system, for flows that enter from outside** · [Disruption of ground station service](threats-loss-of-availability.md#disruption-of-ground-station-service)
+
+<a id="disruption-of-security-event-collection"></a>
+
+### Disruption of security event collection
+
+An attacker may stop, delay or exhaust security event collection.
+
+**Stencil** · [Security event collection](stencils-process.md#p-computing-security-monitoring)
+
+| Affected role | Conditions | Protections | Source TTP → affected asset |
+|---|---|---|---|
+| target | <code>deployment = ground</code><br><code>monitoring_target = network_traffic</code> | — | <code>ATTACK:T1211</code> → <code>AEROGND:GF:Network Monitoring and Visibility/Network Traffic Monitoring</code> (published list) |
+| target | <code>monitoring_target = endpoint</code><br><code>deployment = vehicle</code> if stated<br>satellite element | — | <code>SPARTA:DE-0003.13</code> → <code>D3FEND:EndpointSensor</code> (source text) |
+| target | <code>monitoring_target = endpoint</code><br>satellite element | — | <code>AERO:SV-DCO-1</code> → <code>D3FEND:EndpointSensor</code> (source text)<br><code>SPACESHIELD:T1562</code> → <code>D3FEND:EndpointSensor</code> (source text) |
+| target | <code>monitoring_target = endpoint</code> | — | <code>ATTACK:T1629</code> → <code>D3FEND:EndpointSensor</code> (source text)<br><code>ATTACK:T1629.001</code> → <code>D3FEND:EndpointSensor</code> (common object)<br><code>ATTACK:T1629.003</code> → <code>D3FEND:EndpointSensor</code> (common object)<br><code>ATTACK:T1685</code> → <code>D3FEND:EndpointSensor</code> (source text)<br><code>ATTACK:T1685.007</code> → <code>D3FEND:EndpointSensor</code> (common object)<br><code>ATTACK:T1687</code> → <code>D3FEND:EndpointSensor</code> (source text)<br><code>ATTACK:T1688</code> → <code>D3FEND:EndpointSensor</code> (source text)<br><code>CAPEC:CAPEC-571</code> → <code>D3FEND:EndpointSensor</code> (source text)<br><code>CAPEC:CAPEC-578</code> → <code>D3FEND:EndpointSensor</code> (source text)<br><code>ESTM:EST000075</code> → <code>D3FEND:EndpointSensor</code> (source text)<br><code>ESTM:EST000077</code> → <code>D3FEND:EndpointSensor</code> (source text)<br><code>NISTMTC:APP-22</code> → <code>D3FEND:EndpointSensor</code> (common object) |
+
+**Paths from its system, for flows that enter from outside** · [Disruption of computing](threats-loss-of-availability.md#disruption-of-computing), [Disruption of mission operations center](threats-loss-of-availability.md#disruption-of-mission-operations-center), [Disruption of networking](threats-loss-of-availability.md#disruption-of-networking)
+
+<a id="disruption-of-sensing"></a>
+
+### Disruption of sensing
+
+An attacker may stop, delay or exhaust sensing.
+
+**Stencil** · [Sensing](stencils-process.md#p-sensors-and-actuators-sensing)
+
+| Affected role | Conditions | Protections | Source TTP → affected asset |
+|---|---|---|---|
+| target | UAV element | — | <code>A38:HW-J/OS</code> → <code>A38:HW/Other Sensors</code> (published relation) |
+| target | <code>deployment = vehicle</code> if stated<br>satellite element | — | <code>SPACESHIELD:T2028.009</code> → <code>D3FEND:Sensor</code> (source text) |
+| target | satellite element | — | <code>SPACESHIELD:T2049.002</code> → <code>D3FEND:Sensor</code> (source text) |
+
+**Also applies to** · [Thermal control](stencils-process.md#p-thermal-control)
+
+<a id="disruption-of-sensors-and-actuators"></a>
+
+### Disruption of sensors and actuators
+
+An attacker may stop, delay or exhaust sensors and actuators.
+
+**Stencil** · [Sensors and actuators](stencils-process.md#p-sensors-and-actuators)
+
+
+**Paths from its functions or kinds** · [Disruption of actuator drive](threats-loss-of-availability.md#disruption-of-actuator-drive), [Disruption of GNSS reception](threats-loss-of-availability.md#disruption-of-gnss-reception), [Disruption of sensing](threats-loss-of-availability.md#disruption-of-sensing)
+
+<a id="disruption-of-switching"></a>
+
+### Disruption of switching
+
+An attacker may stop, delay or exhaust switching.
+
+**Stencil** · [Switching](stencils-process.md#p-networking-switching)
+
+| Affected role | Conditions | Protections | Source TTP → affected asset |
+|---|---|---|---|
+| target | Any instance | — | <code>ATTACK:T0820</code> → <code>ATTACK:A0015</code> (published relation)<br><code>ATTACK:T0881</code> → <code>ATTACK:A0015</code> (published relation)<br><code>ATTACK:T1695</code> → <code>ATTACK:A0015</code> (published relation)<br><code>ATTACK:T1695.002</code> → <code>ATTACK:A0015</code> (published relation)<br><code>ATTACK:T1695.003</code> → <code>ATTACK:A0015</code> (published relation) |
+
+**Paths from its system, for flows that enter from outside** · [Disruption of networking](threats-loss-of-availability.md#disruption-of-networking)
+
+<a id="disruption-of-telemetry-collection"></a>
+
+### Disruption of telemetry collection
+
+An attacker may stop, delay or exhaust telemetry collection.
+
+**Stencil** · [Telemetry collection](stencils-process.md#p-shared-telemetry-collection)
+
+| Affected role | Conditions | Protections | Source TTP → affected asset |
+|---|---|---|---|
+| target | satellite element | <code>flow.rate_limiting</code> | <code>SPARTA:DE-0002.02</code> → <code>SPARTA:SD-0.0_1.0_1.0_5.0</code> (published list)<br><code>SPARTA:EX-0013</code> → <code>SPARTA:SD-0.0_1.0_1.0_5.0</code> (published list) |
+| target | <code>deployment = vehicle</code> if stated<br>satellite element | — | <code>SPARTA:DE-0002.03</code> → <code>SPARTA:SD-0.0_1.0_1.0_5.0</code> (published list)<br><code>SPARTA:DE-0002.03</code> → <code>SPARTA:SD-0.0_2.0_7.0_1.0</code> (source text)<br><code>SPARTA:DE-0003.13</code> → <code>SPARTA:SD-0.0_2.0_7.0_1.0</code> (source text) |
+| target | satellite element | — | <code>SPARTA:DE-0002</code> → <code>SPARTA:SD-0.0_1.0_1.0_5.0</code> (published list)<br><code>SPARTA:DE-0002</code> → <code>SPARTA:SD-0.0_2.0_7.0_1.0</code> (source text)<br><code>SPARTA:DE-0002.01</code> → <code>SPARTA:SD-0.0_1.0_1.0_5.0</code> (published list) |
+
+**Paths from its system, for flows that enter from outside** · [Disruption of command and data handling](threats-loss-of-availability.md#disruption-of-command-and-data-handling), [Disruption of launch integration &amp; operations](threats-loss-of-availability.md#disruption-of-launch-integration-operations), [Disruption of payload](threats-loss-of-availability.md#disruption-of-payload)
+
+<a id="disruption-of-timekeeping"></a>
+
+### Disruption of timekeeping
+
+An attacker may stop, delay or exhaust timekeeping.
+
+**Stencil** · [Timekeeping](stencils-process.md#p-shared-timekeeping)
+
+| Affected role | Conditions | Protections | Source TTP → affected asset |
+|---|---|---|---|
+| target | <code>deployment = vehicle</code> if stated<br>satellite element | <code>flow.source_authentication</code> | <code>AERO:SV-AV-2</code> → <code>D3FEND:Clock</code> (source text)<br><code>AERO:SV-AV-2</code> → <code>SPARTA:SD-0.0_1.0_1.0_12.0</code> (source text) |
+
+**Paths from its system, for flows that enter from outside** · [Disruption of attitude determination and control](threats-loss-of-availability.md#disruption-of-attitude-determination-and-control), [Disruption of command and data handling](threats-loss-of-availability.md#disruption-of-command-and-data-handling), [Disruption of computing](threats-loss-of-availability.md#disruption-of-computing)
+
+<a id="disruption-of-traffic-filtering"></a>
+
+### Disruption of traffic filtering
+
+An attacker may stop, delay or exhaust traffic filtering.
+
+**Stencil** · [Traffic filtering](stencils-process.md#p-networking-traffic-filtering)
+
+| Affected role | Conditions | Protections | Source TTP → affected asset |
+|---|---|---|---|
+| target | Any instance | — | <code>ATTACK:T0820</code> → <code>ATTACK:A0016</code> (published relation)<br><code>ATTACK:T0881</code> → <code>ATTACK:A0016</code> (published relation)<br><code>ATTACK:T1695</code> → <code>ATTACK:A0016</code> (published relation)<br><code>ATTACK:T1695.002</code> → <code>ATTACK:A0016</code> (published relation)<br><code>ATTACK:T1695.003</code> → <code>ATTACK:A0016</code> (published relation)<br><code>CAPEC:CAPEC-24</code> → <code>D3FEND:Firewall</code> (source text) |
+
+**Paths from its system, for flows that enter from outside** · [Disruption of networking](threats-loss-of-availability.md#disruption-of-networking)
+
+<a id="disruption-of-transmission-and-reception"></a>
+
+### Disruption of transmission and reception
+
+An attacker may stop, delay or exhaust transmission and reception.
+
+**Stencil** · [Transmission and reception](stencils-process.md#p-communications-transmission-and-reception)
+
+| Affected role | Conditions | Protections | Source TTP → affected asset |
+|---|---|---|---|
+| target | <code>carrier = RF</code><br><code>radio_type = software_defined</code><br>satellite element | — | <code>SPACESHIELD:T2049.003</code> → <code>D3FEND:Software-definedRadio</code> (source text) |
+| target | <code>transceiver_role = receive</code><br><code>flow_attrs.link_medium = wireless</code><br><code>carrier = RF</code> if stated<br><code>deployment = ground</code> if stated<br><code>flow.medium = RF</code> if stated<br><code>flow.path = downlink</code> if stated<br>flow = [Generic flow](stencils-data-flow.md#f-exchange) or [Authentication request](stencils-data-flow.md#f-exchange-authentication-request) or [Data release](stencils-data-flow.md#f-exchange-data-release) or [Industrial message](stencils-data-flow.md#f-exchange-industrial-message) or [Management request](stencils-data-flow.md#f-exchange-management-request) or [Mission data](stencils-data-flow.md#f-exchange-mission-data) or [Routing advertisement](stencils-data-flow.md#f-exchange-routing-advertisement) or [Session](stencils-data-flow.md#f-exchange-session) or [Vehicle telemetry](stencils-data-flow.md#f-exchange-telemetry) or [Time synchronization](stencils-data-flow.md#f-exchange-time-synchronization) if stated<br>satellite element | — | <code>SPARTA:EX-0016.02</code> → <code>D3FEND:Receiver</code> (published relation) |
+| target | <code>transceiver_role = receive</code><br><code>flow_attrs.link_medium = wireless</code><br><code>carrier = RF</code> if stated<br><code>deployment = vehicle</code> if stated<br><code>flow.medium = RF</code> if stated<br><code>flow.path = uplink</code> if stated<br>flow = [Generic flow](stencils-data-flow.md#f-exchange) or [Authentication request](stencils-data-flow.md#f-exchange-authentication-request) or [Control command](stencils-data-flow.md#f-exchange-command) or [Industrial message](stencils-data-flow.md#f-exchange-industrial-message) or [Maintenance request](stencils-data-flow.md#f-exchange-maintenance-request) or [Management request](stencils-data-flow.md#f-exchange-management-request) or [Mission data](stencils-data-flow.md#f-exchange-mission-data) or [Parameter file](stencils-data-flow.md#f-exchange-parameter-file) or [Routing advertisement](stencils-data-flow.md#f-exchange-routing-advertisement) or [Session](stencils-data-flow.md#f-exchange-session) or [Software update](stencils-data-flow.md#f-exchange-software-update) or [Time synchronization](stencils-data-flow.md#f-exchange-time-synchronization) if stated<br>satellite element | — | <code>SPARTA:EX-0016.01</code> → <code>D3FEND:Receiver</code> (published relation) |
+| target | <code>transceiver_role = receive</code><br><code>deployment = vehicle</code> if stated<br>satellite element | — | <code>SPACESHIELD:T2028.010</code> → <code>D3FEND:Receiver</code> (source text) |
+| target | <code>transceiver_role = receive</code><br>satellite element | — | <code>SPACESHIELD:T2049.001</code> → <code>D3FEND:Receiver</code> (source text)<br><code>SPARTA:EX-0013.02</code> → <code>D3FEND:Receiver</code> (source text) |
+| target | <code>deployment = vehicle</code> if stated<br>satellite element | <code>flow.rate_limiting</code> | <code>SPACESHIELD:T2053.001</code> → <code>D3FEND:Transceiver</code> (source text) |
+| target | satellite element | — | <code>SPACESHIELD:(empty in source)</code> → <code>D3FEND:Transceiver</code> (source text) |
+
+<a id="disruption-of-vpn-termination"></a>
+
+### Disruption of VPN termination
+
+An attacker may stop, delay or exhaust VPN termination.
+
+**Stencil** · [VPN termination](stencils-process.md#p-networking-vpn-termination)
+
+| Affected role | Conditions | Protections | Source TTP → affected asset |
+|---|---|---|---|
+| target | Any instance | — | <code>ATTACK:T0820</code> → <code>ATTACK:A0011</code> (published relation)<br><code>ATTACK:T0881</code> → <code>ATTACK:A0011</code> (published relation)<br><code>ATTACK:T1695</code> → <code>ATTACK:A0011</code> (published relation)<br><code>ATTACK:T1695.001</code> → <code>ATTACK:A0011</code> (published relation)<br><code>ATTACK:T1695.002</code> → <code>ATTACK:A0011</code> (published relation)<br><code>ATTACK:T1695.003</code> → <code>ATTACK:A0011</code> (published relation) |
+
+**Paths from its system, for flows that enter from outside** · [Disruption of networking](threats-loss-of-availability.md#disruption-of-networking)
+
+<a id="disruption-of-vehicle"></a>
+
+### Disruption of vehicle
+
+An attacker may stop, delay or exhaust vehicle.
+
+**Stencil** · [Vehicle](stencils-process.md#p-vehicle)
+
+| Affected role | Conditions | Protections | Source TTP → affected asset |
+|---|---|---|---|
+| target | UAV element | <code>flow.rate_limiting</code> | <code>A38:HW-J/A</code> → <code>A38:4.2.1</code> (published relation) |
+| target | UAV element | — | <code>A38:HW-J/OS</code> → <code>A38:4.2.1</code> (published relation) |
+| target | satellite element | — | <code>AERO:SV-AV-7</code> → <code>D3FEND:Spacecraft</code> (source text)<br><code>AERO:SV-MA-1</code> → <code>D3FEND:Spacecraft</code> (source text)<br><code>AERO:SV-MA-5</code> → <code>D3FEND:Spacecraft</code> (source text)<br><code>SPACESHIELD:T2028</code> → <code>D3FEND:Spacecraft</code> (source text)<br><code>SPACESHIELD:T2028.004</code> → <code>D3FEND:Spacecraft</code> (source text)<br><code>SPACESHIELD:T2028.005</code> → <code>D3FEND:Spacecraft</code> (source text)<br><code>SPACESHIELD:T2028.007</code> → <code>D3FEND:Spacecraft</code> (common object)<br><code>SPACESHIELD:T2028.011</code> → <code>D3FEND:Spacecraft</code> (common object)<br><code>SPACESHIELD:T2028.012</code> → <code>D3FEND:Spacecraft</code> (source text)<br><code>SPARTA:EX-0017</code> → <code>D3FEND:Spacecraft</code> (source text)<br><code>SPARTA:EX-0017.01</code> → <code>D3FEND:Spacecraft</code> (source text)<br><code>SPARTA:EX-0017.02</code> → <code>D3FEND:Spacecraft</code> (source text)<br><code>SPARTA:EX-0018</code> → <code>D3FEND:Spacecraft</code> (source text)<br><code>SPARTA:EX-0018.01</code> → <code>D3FEND:Spacecraft</code> (source text)<br><code>SPARTA:EX-0018.02</code> → <code>D3FEND:Spacecraft</code> (source text)<br><code>SPARTA:EX-0018.03</code> → <code>D3FEND:Spacecraft</code> (source text)<br><code>SPARTA:IA-0008.03</code> → <code>D3FEND:Spacecraft</code> (source text) |
+
+**Also applies to** · [Flight termination](stencils-process.md#p-vehicle-flight-termination), [Mechanism deployment](stencils-process.md#p-vehicle-mechanism-deployment)

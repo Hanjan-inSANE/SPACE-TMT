@@ -1,0 +1,89 @@
+object_id	words
+SD-0.0_1.0_1.0	command and data handling|C&DH
+SD-0.0_1.0_1.0_1.0	on-?board computer|single-board computer|flight computer
+SD-0.0_1.0_1.0_10.0	stored command|onboard sequence|autonomous sequence|autonomy (rule|script|engine)|command sequence
+SD-0.0_1.0_1.0_11.0	limit (file|table|check|threshold)
+SD-0.0_1.0_1.0_12.0	timekeeping|onboard clock|spacecraft clock|time source|time distribution|time reference|epoch
+SD-0.0_1.0_1.0_13.0	protocol (state|handler|parser|stack)|frame parser|command parser
+SD-0.0_1.0_1.0_14.0	operating system|RTOS|kernel
+SD-0.0_1.0_1.0_14.0_7.0	error handl|exception handl|error-handl
+SD-0.0_1.0_1.0_14.0_9.0	access control
+SD-0.0_1.0_1.0_14.0_12.0	privilege
+SD-0.0_1.0_1.0_15.0_1.0	antenna
+SD-0.0_1.0_1.0_15.0_2.0	(?<!de)modulation|(?<!de)modulator
+SD-0.0_1.0_1.0_15.0_3.0	demodulat
+SD-0.0_1.0_1.0_15.0_4.0	transmitter
+SD-0.0_1.0_1.0_15.0_5.0	receiver
+SD-0.0_1.0_1.0_2.0	flight software|FSW
+SD-0.0_1.0_1.0_3.0	(software|firmware|on-orbit|over-the-air) (update|patch)|update pipeline|patch
+SD-0.0_1.0_1.0_4.0	command (execution|dispatch|handler|decod|sequenc|processing)
+SD-0.0_1.0_1.0_5.0	telemetry
+SD-0.0_1.0_1.0_6.0	health (monitor|and safety|and status|data|check)|housekeeping|heartbeat
+SD-0.0_1.0_1.0_7.0	fault (management|detection|protection|response|handling)|FDIR
+SD-0.0_1.0_1.0_7.0_1.0	sensor data analy
+SD-0.0_1.0_1.0_7.0_10.0	intrusion detection|intrusion prevention|\bIDS\b|\bIPS\b
+SD-0.0_1.0_1.0_7.0_2.0	watchdog|software monitor
+SD-0.0_1.0_1.0_7.0_3.0	diagnostic
+SD-0.0_1.0_1.0_7.0_4.0	redundan
+SD-0.0_1.0_1.0_7.0_5.0	(autonomous|automatic|onboard) recovery|recovery (logic|action|sequence)
+SD-0.0_1.0_1.0_7.0_6.0	safe[- ]mode|safing
+SD-0.0_1.0_1.0_7.0_7.0	event log|onboard log|logging|command log
+SD-0.0_1.0_1.0_8.0	data processing|onboard processing
+SD-0.0_1.0_1.0_9.0	recorder|mass memory|onboard storage|solid-state
+SD-0.0_1.0_2.0	cryptographic (module|unit|function|hardware|service)|crypto (unit|module|hardware|mode|state)
+SD-0.0_1.0_2.0_1.0	encrypt
+SD-0.0_1.0_2.0_2.0	authenticat
+SD-0.0_1.0_2.0_3.0	integrity check|checksum|\bCRC\b|\bMAC\b|signature (check|verif|valid)
+SD-0.0_1.0_2.0_4.0	key (exchange|management|storage|load|material|rotation|selection)|rekey|session key
+SD-0.0_1.0_2.0_5.0	secure boot|verified boot|boot verification|measured boot
+SD-0.0_1.0_3.0	flight termination
+SD-0.0_1.0_4.0	electrical power|\bEPS\b|power (subsystem|system|budget|state)|batter
+SD-0.0_1.0_4.0_10.0	power management|load shed|power mode
+SD-0.0_1.0_4.0_5.0	power (regulat|condition)|voltage regulat
+SD-0.0_1.0_4.0_6.0	power distribution|power switch|load switch|power line|power rail
+SD-0.0_1.0_4.0_8.0	(voltage|current|power) (monitor|telemetry|sensor|draw)
+SD-0.0_1.0_5.0	propulsion|propellant
+SD-0.0_1.0_5.0_1.0_4.0	thruster
+SD-0.0_1.0_5.0_3.0	orbit insertion
+SD-0.0_1.0_5.0_4.0	trajectory
+SD-0.0_1.0_5.0_6.0	station-?\s?keeping
+SD-0.0_1.0_5.0_7.0	deorbit|end-of-mission|end-of-life
+SD-0.0_1.0_5.0_10.0	collision avoidance|conjunction
+SD-0.0_1.0_6.0	(spacecraft|avionics|data|onboard|internal|shared|common) bus|bus traffic|bus message|bus segregation|flat bus
+SD-0.0_1.0_6.0_3.0	SpaceWire
+SD-0.0_1.0_6.0_4.0	1553
+SD-0.0_1.0_6.0_5.0	CAN bus|controller area network
+SD-0.0_1.0_7.0_2.0	deployable|deployment mechanism|release mechanism
+SD-0.0_1.0_7.0_4.0_1.0	reaction wheel
+SD-0.0_1.0_7.0_4.0_2.0	momentum wheel
+SD-0.0_1.0_7.0_4.0_3.0	gimbal
+SD-0.0_1.0_8.0	thermal
+SD-0.0_1.0_8.0_5.0	heater
+SD-0.0_1.0_8.0_9.0	thermal control|thermal regulat
+SD-0.0_1.0_9.0	\bADCS\b|\bAOCS\b|\bGNC\b|attitude
+SD-0.0_1.0_9.0_1.0	position (determination|solution|fix)|navigation solution|orbit determination
+SD-0.0_1.0_9.0_1.0_1.0	GPS|GNSS
+SD-0.0_1.0_9.0_2.0	attitude (determination|estimat|knowledge|solution)
+SD-0.0_1.0_9.0_2.0_1.0	attitude sensor
+SD-0.0_1.0_9.0_2.0_1.0_1.0	inertial|\bIMU\b|gyro
+SD-0.0_1.0_9.0_2.0_1.0_2.0	sun sensor
+SD-0.0_1.0_9.0_2.0_1.0_3.0	star tracker
+SD-0.0_1.0_9.0_2.0_1.0_4.0	magnetometer
+SD-0.0_1.0_9.0_2.0_1.0_5.0	horizon sensor|earth sensor
+SD-0.0_1.0_9.0_2.0_1.0_7.0	camera|imager
+SD-0.0_1.0_9.0_2.0_2.0	actuator
+SD-0.0_1.0_9.0_2.0_2.0_3.0	torquer|torque rod
+SD-0.0_1.0_9.0_4.0_1.0	control (law|algorithm|loop)|attitude control|pointing control
+SD-0.0_1.0_9.0_4.0_2.0	sensor fusion|state estimat|estimator
+SD-0.0_1.0_9.0_4.0_3.0	kalman
+SD-0.0_2.0	payload
+SD-0.0_2.0_2.0	payload (data|product)|science data|mission data
+SD-0.0_2.0_6.0	payload (command|task|control)
+SD-0.0_2.0_7.0	payload telemetry|payload link|payload TT&C
+SD-0.0_2.0_7.0_2.0	downlink
+SD-0.0_2.0_7.0_4.0	telecommand|command (link|path|uplink|receiv)|uplink
+SD-0.0_2.0_8.0	crosslink|inter-?satellite
+SD-0.0_3.0	docking|berth|rendezvous
+SD-0.0_3.0_3.0	docking mechanism|grappl
+SD-0.0_3.0_4.0	proximity sensor|rendezvous sensor|relative navigation sensor
+SD-0.0_3.0_5.0	approach (guidance|corridor)|relative (guidance|navigation)

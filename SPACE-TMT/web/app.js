@@ -28,9 +28,14 @@ const {
 } = await import('./kb_upgrade.mjs');
 const {
   kbMatches,
+  expandThreats,
   diagramIssues,
   compareDecomposition
 } = await import('./kb_match.mjs');
+const {
+  objectIndex,
+  TYPE_LABEL
+} = await import('./kb_objects.mjs');
 const fixed = (row, key) => row.fixed.includes(key);
 const raw = await fetch(prefix + 'catalog.json', {
   cache: 'no-store'
@@ -56,24 +61,39 @@ const objectNameIndex = await fetch('object_name_index.json', {
   if (!r.ok) throw new Error('KB object index unavailable');
   return r.json()
 });
+const objectMapResponse = await fetch(prefix + 'object_map.json', {
+  cache: 'no-store'
+});
+if (!objectMapResponse.ok) throw new Error('KB object map unavailable');
+const objectMapDate = objectMapResponse.headers?.get('Last-Modified');
+const objectMap = await objectMapResponse.json();
 const stencils = Object.fromEntries(raw.stencils.map(r => [r.stencil_id, r]));
-const threats = Object.fromEntries(threatRaw.threats.map(r => [r.threat_id, r]));
+const threatList = expandThreats(threatRaw.threats, stencils);
+const threats = Object.fromEntries(threatList.map(r => [r.threat_id, r]));
 const tmtToStencil = Object.fromEntries(Object.entries(raw.tmt_ids).map(([id, tmt]) => [tmt, id]));
 for (const id of raw.boundaryAliases || [])
   if (raw.tmt_ids[id]) tmtToStencil[raw.tmt_ids[id]] = raw.genericBoundary;
 const sources = Object.fromEntries(raw.sources.map(s => [s.source_object, s]));
+const kbObjects = objectIndex(objectMap, stencils);
+
+function withdrawnTag(row) {
+  return row?.withdrawn ?
+    ` <span class="tag-deprecated" title="Publisher status: ${escapeHtml(row.status)}">deprecated</span>` : '';
+}
 
 function sourceName(id) {
-  return sources[id]?.name || objectNameIndex[id]?.name || 'Unknown source'
+  return sources[id]?.name || objectNameIndex[id]?.name || kbObjects.byId.get(id)?.name || 'Unknown source'
 }
 
 function sourceReference(id, technique) {
   const description = objectNameIndex[id]?.referenceOnly && technique ?
     'Referenced by ' + sourceName(technique) + '. The source supplied a cross-reference only.' :
-    sources[id]?.description;
+    kbObjects.byId.get(id)?.text || sources[id]?.description;
   const reference = id.replace(/^CVE:CVE-/, 'CVE-').replace(/^NIST53:/, 'NIST SP 800-53 ').replace(
     /^ATTACK:/, 'MITRE ATT&CK ').replace(/^D3FEND:/, 'MITRE D3FEND ');
-  return `<strong>${escapeHtml(sourceName(id))}</strong><code>${escapeHtml(reference)}</code>${description?`<p class="kb-quote">${escapeHtml(description)}</p>`:''}`;
+  const known = kbObjects.byId.get(id);
+  const name = escapeHtml(sourceName(id));
+  return `${known ? `<button class="object-link" data-object="${escapeHtml(id)}">${name}</button>` : `<strong>${name}</strong>`}${withdrawnTag(known)}<code>${escapeHtml(reference)}</code>${description?`<p class="kb-quote">${escapeHtml(description)}</p>`:''}`;
 }
 
 function evidenceCard(row) {
@@ -281,21 +301,43 @@ function matches(row) {
   if (!search) return true;
   const hay = [row.name, row.stencil_id, row.description, row.distinction, ...row.source_objects.map(id =>
     `${id} ${sources[id]?.name||''}`)].join(' ').toLowerCase();
-  return hay.includes(search)
+  return hay.includes(search) || searchReach().stencils.has(row.stencil_id)
+}
+
+let reachedFor = null, reached = null;
+// Objects that the search text names, and the stencils and threats that they reach.
+function searchReach() {
+  if (reachedFor !== search) reached = kbObjects.reached(reachedFor = search);
+  return reached
+}
+
+function objectMatches() {
+  const count = search.length < 2 ? 0 : kbObjects.search(search).length;
+  return count ? `<button class="object-matches">KB objects matching “${escapeHtml(search)}” · ${count}</button>` : ''
+}
+
+function bindObjectMatches() {
+  const button = $('palette-tree').querySelectorAll('.object-matches')[0];
+  button?.addEventListener('click', () => {
+    const text = $('search').value;
+    switchLibrary('objects');
+    $('search').value = text;
+    search = text.trim().toLowerCase();
+    renderPalette()
+  });
 }
 
 function matchesThreat(row) {
   if (!search) return true;
-  return [row.name, row.threat_id, row.family, row.mechanism, row.description, row.action_family, row
-    .action_relation, ...row.target_stencil_ids.map(id => stencils[id]?.name || id), ...row
-    .source_ttp_ids, ...row.source_ttp_ids.map(sourceName), ...row.target_asset_ids, ...row
-    .target_asset_ids.map(sourceName), ...row.related_context.vulnerability.map(x => x.object_id)
-  ].join(' ').toLowerCase().includes(search)
+  return [row.name, row.threat_id, row.family, row.description, ...row.target_stencil_ids.map(id => stencils[id].name),
+    ...(row.covers || []).map(x => stencils[x.stencil].name),
+    ...row.source_ttp_ids, ...row.source_ttp_ids.map(sourceName), ...row.target_asset_ids, ...row.target_asset_ids.map(sourceName)
+  ].join(' ').toLowerCase().includes(search) || searchReach().threats.has(row.threat_id)
 }
 
 function threatMatches() {
   return {
-    hits: kbMatches(diagram(), stencils, threatRaw.threats)
+    hits: kbMatches(diagram(), stencils, threatList)
   }
 }
 
@@ -319,17 +361,25 @@ function findingLabel(hit) {
   return nodeById(e.source).name+' → '+nodeById(e.target).name+' · '+e.name;
 }
 
+// Processes are listed under their system. Other stencils are listed under their DFD type.
+function threatPlace(threat) {
+  const row = stencils[threat.target_stencil_ids[0]];
+  if (row.dfd_type !== 'PROCESS') return KIND_LABEL[row.dfd_type];
+  return row.level === 'system' ? row.name : row.parents.length === 1 ? stencils[row.parents[0]].name : 'Shared functions'
+}
+
 function renderThreatPalette() {
-  const shown = threatRaw.threats.filter(matchesThreat);
+  const shown = threatList.filter(matchesThreat);
   let html = '';
   const groups = new Map();
   const button = t =>
     `<button class="threat-item" data-threat="${escapeHtml(t.threat_id)}">${escapeHtml(t.name)}</button>`;
   for (const t of shown) {
     if (!groups.has(t.family)) groups.set(t.family, new Map());
-    const methods = groups.get(t.family);
-    if (!methods.has(t.mechanism)) methods.set(t.mechanism, []);
-    methods.get(t.mechanism).push(t);
+    const places = groups.get(t.family);
+    const place = threatPlace(t);
+    if (!places.has(place)) places.set(place, []);
+    places.get(place).push(t);
   }
   const folder = (css, title, n, body) =>
     `<details class="${css}" ${search?'open':''}><summary><span class="folder-label">${escapeHtml(title)}</span><span class="folder-count">${n}</span></summary>${body}</details>`;
@@ -343,10 +393,12 @@ function renderThreatPalette() {
     }
     html += folder('threat-family', family, count, body);
   }
-  $('palette-tree').innerHTML = html || '<p class="inspector-empty">No matching threats.</p>';
-  $('palette-count').textContent = `${shown.length} / ${threatRaw.threats.length} threats`;
+  $('palette-tree').innerHTML = objectMatches() + (html || '<p class="inspector-empty">No matching threats.</p>');
+  bindObjectMatches();
+  $('palette-count').textContent = `${shown.length} / ${threatList.length} threats`;
   $('palette-tree').querySelectorAll('.threat-item').forEach(el => el.addEventListener('click', () => {
     clearSelection();
+    objectTrail.length = 0;
     selected = {
       kind: 'threat',
       id: el.dataset.threat
@@ -357,6 +409,193 @@ function renderThreatPalette() {
   }));
 }
 
+const objectFilter = {
+  type: '',
+  kb: '',
+  shown: 100
+};
+
+function renderObjectPalette() {
+  const found = kbObjects.search(search, objectFilter.type, objectFilter.kb);
+  const option = (value, label, current) =>
+    `<option value="${escapeHtml(value)}" ${value===current?'selected':''}>${escapeHtml(label)}</option>`;
+  const kbs = [...kbObjects.kbs].sort((a, b) => a[1].localeCompare(b[1], 'en'));
+  const item = r =>
+    `<button class="threat-item" data-object="${escapeHtml(r.id)}">${escapeHtml(r.name)}${withdrawnTag(r)}<small>${escapeHtml(r.kbName)} · ${escapeHtml(r.id.slice(r.kb.length+1))} · ${escapeHtml(r.type)}</small></button>`;
+  $('palette-tree').innerHTML =
+    `<div class="object-filter"><select id="object-type" aria-label="Object type">${option('','All types',objectFilter.type)}${kbObjects.types.map(t=>option(t,TYPE_LABEL[t],objectFilter.type)).join('')}</select><select id="object-kb" aria-label="Knowledge base">${option('','All KBs',objectFilter.kb)}${kbs.map(([id,name])=>option(id,name,objectFilter.kb)).join('')}</select></div>` +
+    (found.slice(0, objectFilter.shown).map(item).join('') || '<p class="inspector-empty">No matching KB objects.</p>') +
+    (found.length > objectFilter.shown ? `<button id="object-more" class="quiet more">Show more · ${found.length-objectFilter.shown} left</button>` : '');
+  $('palette-count').textContent = `${found.length} / ${kbObjects.rows.length} objects`;
+  for (const key of ['type', 'kb']) $('object-' + key).addEventListener('change', e => {
+    objectFilter[key] = e.target.value;
+    objectFilter.shown = 100;
+    renderPalette()
+  });
+  if (found.length > objectFilter.shown) $('object-more').addEventListener('click', () => {
+    objectFilter.shown += 200;
+    renderPalette()
+  });
+  $('palette-tree').querySelectorAll('[data-object]').forEach(el => el.addEventListener('click', () => {
+    objectTrail.length = 0;
+    showObject(el.dataset.object, false)
+  }));
+}
+
+const objectTrail = [];
+
+function leaveTrail() {
+  if (selected?.kind !== 'object' && selected?.kind !== 'threat') objectTrail.length = 0;
+  if (selected) objectTrail.push({
+    selected,
+    nodes: [...selection.nodes],
+    edges: [...selection.edges],
+    findingContext
+  })
+}
+
+function goBack() {
+  const last = objectTrail.pop();
+  clearSelection();
+  last.nodes.forEach(id => selection.nodes.add(id));
+  last.edges.forEach(id => selection.edges.add(id));
+  selected = last.selected;
+  findingContext = last.findingContext;
+  inspectorMode = 'instance';
+  renderAll()
+}
+
+function showObject(id, keep = true) {
+  if (!kbObjects.byId.has(id)) return;
+  if (keep) leaveTrail();
+  clearSelection();
+  selected = {
+    kind: 'object',
+    id
+  };
+  inspectorMode = 'instance';
+  renderAll()
+}
+
+// Lists of mapped objects. A group is filled when it opens, because some hold thousands of objects.
+const PAGE = 40;
+let objectGroups = [];
+
+function objectItem(row, scope) {
+  const path = scope.links ? [] : kbObjects.path(row, scope);
+  const via = path.length ?
+    `<small class="object-path">${escapeHtml(path[0].link)}: ${path.slice(0,3).map(x=>escapeHtml(x.peer.name)).join(', ')}${path.length>3?` +${path.length-3}`:''}</small>` : '';
+  const link = scope.links ? `<small class="object-path">${escapeHtml(scope.links.get(row).join(', '))}</small>` : '';
+  return `<li><button class="object-link" data-object="${escapeHtml(row.id)}">${escapeHtml(row.name)}</button>${withdrawnTag(row)}<code>${escapeHtml(row.kbName)} · ${escapeHtml(row.id.slice(row.kb.length+1))}</code>${via}${link}</li>`;
+}
+
+function groupBody(group) {
+  const text = group.query.toLowerCase();
+  const rows = text ? group.rows.filter(r => r.hay.includes(text)) : group.rows;
+  return `<ul class="source-list">${rows.slice(0,group.shown).map(r=>objectItem(r,group.scope)).join('')||'<li>No matching objects.</li>'}</ul>` +
+    (rows.length > group.shown ? `<button class="quiet more" data-more="${group.index}">Show more · ${rows.length-group.shown} left</button>` : '');
+}
+
+function objectGroup(title, rows, scope = {}, open = false) {
+  if (!rows.length) return '';
+  const group = {
+    rows,
+    scope,
+    index: objectGroups.length,
+    shown: PAGE,
+    query: ''
+  };
+  objectGroups.push(group);
+  const filter = rows.length > PAGE ?
+    `<input type="search" class="group-filter" data-filter="${group.index}" placeholder="Filter by name or ID…" aria-label="Filter ${escapeHtml(title)}">` : '';
+  return `<details class="evidence-group" data-group="${group.index}" ${open?'open':''}><summary>${escapeHtml(title)} · ${rows.length}</summary>${filter}<div data-body="${group.index}">${open?groupBody(group):''}</div></details>`;
+}
+
+function typedGroups(rows, scope, open = []) {
+  return kbObjects.types.map(type => objectGroup(TYPE_LABEL[type], rows.filter(r => r.type === type), scope, open
+    .includes(type))).join('')
+}
+
+function bindObjectGroups() {
+  const host = $('inspector-body');
+  const refill = index => {
+    host.querySelector(`[data-body="${index}"]`).innerHTML = groupBody(objectGroups[index])
+  };
+  host.querySelectorAll('[data-group]').forEach(el => el.addEventListener('toggle', () => {
+    // The event arrives late, so the list may already have been replaced.
+    const body = el.isConnected && el.querySelector('[data-body]');
+    if (body && el.open && !body.innerHTML) refill(el.dataset.group)
+  }));
+  host.querySelectorAll('[data-filter]').forEach(el => el.addEventListener('input', () => {
+    const group = objectGroups[el.dataset.filter];
+    group.query = el.value.trim();
+    group.shown = PAGE;
+    refill(el.dataset.filter)
+  }));
+}
+$('inspector-body').addEventListener('click', e => {
+  const more = e.target.closest?.('[data-more]');
+  if (more) {
+    const group = objectGroups[more.dataset.more];
+    group.shown += 100;
+    $('inspector-body').querySelector(`[data-body="${group.index}"]`).innerHTML = groupBody(group);
+    return
+  }
+  const link = e.target.closest?.('[data-object]');
+  if (link) showObject(link.dataset.object)
+});
+
+const STEP_TEXT = {
+  'defines the stencil': 'This asset has the function, input and output of the stencil.',
+  'gives a stencil attribute': 'This asset shares the function, input and output of the stencil. Its difference is a stencil attribute.',
+  'relates to the stencil': 'This asset is placed through the assets below.',
+  'gives the threat': 'The action of this technique on the stencil below gives the threats below.',
+  'same action on the same stencil': 'The publisher withdrew this technique. Current techniques with the same action on the same stencil give the threats below.',
+  'targets the stencil': 'This technique targets the stencil. No threat in the library has the same action on it.',
+  'arrives through related objects': 'This object is placed through the objects below.',
+  'prepares the attack outside the modeled system': 'This technique prepares an attack outside the modeled system, so no stencil or threat lists it.',
+  'concerns preparation outside the modeled system': 'This object concerns an attack preparation outside the modeled system, so no stencil or threat lists it.',
+  'has no target in the KBs': 'No related object leads to an asset of the modeled system, so no stencil or threat lists it.'
+};
+
+function renderObjectDetail(row) {
+  const host = $('inspector-body');
+  const links = new Map();
+  const add = (peer, word) => {
+    if (!links.has(peer)) links.set(peer, []);
+    if (!links.get(peer).includes(word)) links.get(peer).push(word)
+  };
+  for (const x of row.links) add(x.peer, x.link);
+  for (const x of row.back) add(x.peer, '← ' + x.link);
+  const related = [...links.keys()].sort((a, b) => a.withdrawn - b.withdrawn || a.name.localeCompare(b.name, 'en'));
+  const names = [...row.stencils].map(id => stencils[id]).sort((a, b) => a.name.localeCompare(b.name, 'en'));
+  const hits = [...row.threats].map(id => threats[id]).sort((a, b) => a.name.localeCompare(b.name, 'en'));
+  const list = (title, rows, body) => rows.length ?
+    `<details class="evidence-group" ${rows.length<=8?'open':''}><summary>${title} · ${rows.length}</summary>${rows.map(body).join('')}</details>` : '';
+  const via = row.via.length ? objectGroup('Placed through', [...new Set(row.via.map(x => x.peer))], {
+    links: row.via.reduce((m, x) => m.set(x.peer, [...(m.get(x.peer) || []), x.link]), new Map())
+  }, row.via.length <= 8) : '';
+  host.innerHTML =
+    `<div class="inspector-scroll">${objectTrail.length?'<button id="object-back" class="finding-back">← Back</button>':''}<div class="badge-row"><span class="badge">${escapeHtml(row.type)}</span><span class="badge">${escapeHtml(row.kbName)}</span>${withdrawnTag(row)}</div><h2>${escapeHtml(row.name)}</h2><p class="desc"><code>${escapeHtml(row.id.slice(row.kb.length+1))}</code></p>${row.text?`<p class="desc">${escapeHtml(row.text)}</p>`:''}<div class="section-label">PLACE IN THE LIBRARY</div><p class="desc">${escapeHtml(STEP_TEXT[row.step])}</p>${via}${list('Stencils',names,s=>`<button class="threat-item" data-stencil="${escapeHtml(s.stencil_id)}">${escapeHtml(s.name)}<small>${escapeHtml(KIND_LABEL[s.dfd_type])}</small></button>`)}${list('Threats',hits,t=>`<button class="threat-item" data-threat="${escapeHtml(t.threat_id)}">${escapeHtml(t.name)}<small>${escapeHtml(t.family)}</small></button>`)}${related.length?`<div class="section-label">RELATED KB OBJECTS</div>${typedGroups(related,{links})}`:''}</div>`;
+  bindObjectGroups();
+  if (objectTrail.length) $('object-back').addEventListener('click', goBack);
+  host.querySelectorAll('[data-threat]').forEach(el => el.addEventListener('click', () => {
+    leaveTrail();
+    findingContext = null;
+    selected = {
+      kind: 'threat',
+      id: el.dataset.threat
+    };
+    renderAll()
+  }));
+  host.querySelectorAll('[data-stencil]').forEach(el => el.addEventListener('click', () => {
+    switchLibrary('stencils');
+    $('search').value = stencils[el.dataset.stencil].name;
+    search = $('search').value.toLowerCase();
+    renderPalette()
+  }));
+}
+
 function paletteItem(row) {
   return `<button class="palette-item" draggable="true" data-id="${escapeHtml(row.stencil_id)}" title="Drag onto canvas"><span class="symbol">${symbol(row)}</span><span class="item-copy">${escapeHtml(row.name)}</span></button>`;
 }
@@ -364,6 +603,10 @@ function paletteItem(row) {
 function renderPalette() {
   if (libraryMode === 'threats') {
     renderThreatPalette();
+    return
+  }
+  if (libraryMode === 'objects') {
+    renderObjectPalette();
     return
   }
   let html = '';
@@ -402,7 +645,8 @@ function renderPalette() {
         `<section class="kind"><button class="kind-title" data-kind="${kind}" aria-expanded="${expanded}"><span class="chev">${expanded?'▾':'▸'}</span>${KIND_LABEL[kind]}<span class="kind-count">${count}</span></button>${expanded?body:''}</section>`
     }
   }
-  $('palette-tree').innerHTML = html || '<p class="inspector-empty">No matching stencils.</p>';
+  $('palette-tree').innerHTML = objectMatches() + (html || '<p class="inspector-empty">No matching stencils.</p>');
+  bindObjectMatches();
   $('palette-count').textContent = `${raw.stencils.length} stencils`;
   $('palette-tree').querySelectorAll('.kind-title').forEach(el => el.addEventListener('click', () => {
     const kind = el.dataset.kind;
@@ -817,37 +1061,129 @@ function attributeEvidence(row, key, value) {
   return `<details class="attr-evidence"><summary>Value evidence · ${escapeHtml(item.kind)}</summary><p>${escapeHtml(row.name)} — ${escapeHtml(row.property_info[key].meaning)}. The selected value describes your model. These sources explain the available choices.</p><ul>${refs}</ul></details>`
 }
 
+const words = key => key.replace(/_/g, ' ');
+const STATUS = {
+  open: 'Unprotected',
+  check: 'Check protection'
+};
+
+function statusTag(status) {
+  return `<span class="status status-${status}">${STATUS[status]}</span>`
+}
+
+/** The DFD conditions of one path, in words. */
+function pathWords(c) {
+  const g = c.graph || {}, out = [];
+  const list = a => Object.entries(a || {}).map(([k, v]) => `${words(k)} = ${[].concat(v).map(words).join(' or ')}`);
+  if (c.scope?.platform) out.push('on a ' + c.scope.platform);
+  out.push(...list(c.attributes));
+  if (c.part) out.push('the element includes ' + stencils[c.part].name);
+  if (c.anchor_role === 'source') out.push('has an outgoing flow');
+  if (c.anchor_role === 'target') out.push('has an incoming flow');
+  if (g.flow) out.push('flow is ' + stencils[g.flow].name);
+  out.push(...list(g.flow_attrs).map(x => 'flow ' + x));
+  for (const side of ['source', 'target']) {
+    if (g[side + '_deployment']) out.push(`${side} deployment = ${words(g[side + '_deployment'])}`);
+    if (g[side + '_kind']) out.push(`${side} is a ${KIND_LABEL[g[side + '_kind']]}`);
+    if (g[side + '_role']) out.push(`${side} is ${stencils[g[side + '_role']].name}`);
+    out.push(...list(g[side + '_attrs']).map(x => side + ' ' + x))
+  }
+  const either = (a, where) => Object.entries(a || {}).map(([k, v]) => `${where}${words(k)} = ${v.map(words).join(' or ')} if stated`);
+  out.push(...either(c.expects?.anchor, ''), ...either(c.expects?.flow, 'flow '));
+  if (c.expects?.flows) out.push('flow is ' + c.expects.flows.map(id => stencils[id].name).join(' or ') + ' if specified');
+  if (g.party) out.push('one end is ' + stencils[g.party].name);
+  if (g.receiver) out.push('the target receives ' + g.receiver);
+  if (g.boundary) out.push('the flow crosses a trust boundary' + (g.crossing ? ' ' + (g.crossing === 'in' ? 'inward' : 'outward') : ''));
+  if (g.interface) out.push('the flow enters or leaves the system');
+  for (const [key, text] of [['before', 'an earlier'], ['after', 'a later']])
+    if (c[key]) out.push(`${text} flow is ${stencils[c[key].flow].name}`);
+  return out.join(', ') || 'the element is in the diagram'
+}
+
+function conditionList(threat) {
+  const groups = new Map();
+  for (const c of threat.conditions) {
+    const text = pathWords(c);
+    if (!groups.has(text)) groups.set(text, {ttps: new Set(), guards: new Set()});
+    c.evidence.forEach(e => groups.get(text).ttps.add(e[0]));
+    c.guards.forEach(g => groups.get(text).guards.add(words(g.key)))
+  }
+  const rows = [...groups].sort((a, b) => b[1].ttps.size - a[1].ttps.size);
+  return `<details class="evidence-group"><summary>Identification conditions · ${rows.length}</summary><p class="desc">One matching condition is enough. A protection that is in place closes the condition.</p><ul class="source-list">${rows.map(([text, x])=>`<li>${escapeHtml(text[0].toUpperCase()+text.slice(1))}<small class="object-path">${x.ttps.size} TTP${x.ttps.size===1?'':'s'}${x.guards.size?' · closed by '+escapeHtml([...x.guards].join(', ')):''}</small></li>`).join('')}</ul></details>`
+}
+
+// Stencils without a threat of the same action share the threat of the related stencil.
+function coveredStencils(threat) {
+  const names = [...new Set((threat.covers || []).map(x => stencils[x.stencil].name))].sort((a, b) => a.localeCompare(b, 'en'));
+  return names.length ?
+    `<details class="evidence-group"><summary>Also applies to · ${names.length}</summary><ul class="source-list">${names.map(n=>`<li>${escapeHtml(n)}</li>`).join('')}</ul></details>` : ''
+}
+
 function renderThreatDetail(threat) {
   const host = $('inspector-body');
-  const records = (title, rows, open = false) => rows?.length ?
-    `<details class="evidence-group" ${open?'open':''}><summary>${escapeHtml(title)} · ${rows.length}</summary><ul class="source-list">${rows.map(x=>`<li>${sourceReference(x.id||x.object_id, x.ttp)}</li>`).join('')}</ul></details>` :
-    '';
-
-  const match = findingContext && findingContext.threatId === threat.threat_id ?
-    `<button id="finding-back" class="finding-back">← Identified threats</button><div class="matched-context"><strong>${escapeHtml(findingContext.instanceName)}</strong><span>${escapeHtml(findingContext.role)}</span>${findingContext.routes.map(r=>'<span>'+escapeHtml(r)+'</span>').join('')}</div>` :
-    !threat.conditions.length ?
-    '<p class="desc">KB reference only. This record does not produce findings.</p>' : '';
-
-  if (findingContext?.threatId === threat.threat_id) {
-    const matched = threat.evidence.filter(e => !e.scope || e.scope === findingContext.platform);
-    const scoped = new Set(matched.map(e => e.ttp));
-    const visible = new Set([...scoped, ...(threat.additional_evidence || [])]);
-    const assets = new Set(matched.map(e => e.asset));
-    const primary = matched.find(e=>e.ttp===threat.basis.id && e.asset===threat.basis.asset) || matched[0];
-    threat = {
-      ...threat,
-      basis: primary ? {...threat.basis,id:primary.ttp,asset:primary.asset} : null,
-      evidence: matched,
-      target_asset_objects: threat.target_asset_objects.filter(r=>assets.has(r.id)),
-      source_ttp_objects: threat.source_ttp_objects.filter(r => visible.has(r.id)),
-      related_context: Object.fromEntries(Object.entries(threat.related_context).map(([key, rows]) => [
-        key, rows.filter(r => scoped.has(r.ttp))
-      ]))
-    };
-
+  const finding = findingContext?.threatId === threat.threat_id ? findingContext : null;
+  const all = new Set(threat.source_ttp_ids);
+  // A finding shows the paths that the model satisfies. The library shows those on the stencil of the threat.
+  threat = {...threat, conditions: finding ? finding.branches :
+    threat.conditions.filter(c => threat.target_stencil_ids.includes(c.stencil_id))};
+  const evidence = threat.conditions.flatMap(c => c.evidence.map(e => ({
+    ttp: e[0], asset: e[1], open: !!finding?.open.has(c)
+  })));
+  const sources = new Set(evidence.map(e => e.ttp)), assets = new Set(evidence.map(e => e.asset));
+  const unset = new Set(), missing = new Set();
+  for (const c of finding ? threat.conditions : [])
+    for (const g of c.guards)(finding.open.has(c) ? missing : unset).add(words(g.key));
+  missing.forEach(x => unset.delete(x));
+  const match = finding ?
+    `<button id="finding-back" class="finding-back">← Identified threats</button><div class="matched-context"><strong>${escapeHtml(finding.instanceName)}</strong><span>${escapeHtml(finding.role)}</span>${finding.routes.map(r=>'<span>'+escapeHtml(r)+'</span>').join('')}</div><p class="desc">${statusTag(finding.status)} ${missing.size?'Set as absent in the model: '+escapeHtml([...missing].join(', '))+'. ':''}${unset.size?'Left open in the model: '+escapeHtml([...unset].join(', '))+'.':''}${missing.size||unset.size?'':'Review the safeguards of this element against the mitigations below.'}</p>` : '';
+  const scope = {
+    threats: new Set(threat.conditions.map(c => c.owner))
+  };
+  const candidates = kbObjects.forThreats(scope.threats);
+  // Objects that only the techniques of other paths lead to stay out of this view.
+  const kept = new Set(candidates.filter(r => sources.has(r.id) || assets.has(r.id)));
+  for (let size = -1; size !== kept.size;) {
+    size = kept.size;
+    for (const r of candidates)
+      if (!all.has(r.id) && r.type !== 'asset' && r.via.some(x => kept.has(x.peer))) kept.add(r)
   }
+  const mapped = candidates.filter(r => kept.has(r) && !sources.has(r.id) && r.type !== 'asset');
+  // Objects linked to a source technique or its equal in another KB come first. The rest arrive through related techniques.
+  const equal = new Set(sources);
+  for (const id of sources) {
+    const row = kbObjects.byId.get(id);
+    for (const x of [...row.links, ...row.back])
+      if (x.link === 'corresponds to' && x.peer.type === 'TTP') equal.add(x.peer.id)
+  }
+  const linked = r => r.via.some(x => equal.has(x.peer.id));
+  // Without a mitigation of its own, a technique takes those of its equal in another KB, then of its broader technique.
+  const wider = [...equal].flatMap(id => kbObjects.byId.get(id).links.filter(x => x.link === 'part of').map(x => x.peer.id));
+  for (const ids of [equal, wider])
+    if (!mapped.some(r => r.type === 'mitigation'))
+      mapped.push(...new Set([...ids].flatMap(id => kbObjects.byId.get(id).back.map(x => x.peer)).filter(r => r.type === 'mitigation')));
+  const group = (title, type, open = false) => {
+    // Countermeasures before detections and references.
+    const later = r => r.via.some(x => ['mitigates', 'addresses', 'protects'].includes(x.link)) ? 0 : 1;
+    const rows = mapped.filter(r => r.type === type);
+    if (type === 'mitigation') rows.sort((a, b) => a.withdrawn - b.withdrawn || later(a) - later(b));
+    const near = rows.filter(linked);
+    const far = rows.filter(r => !linked(r));
+    return objectGroup(title, near, {
+      ...scope,
+      only: equal
+    }, open) + objectGroup(title + ' through related TTPs', far, scope, open && !near.length)
+  };
+  const targets = new Map();
+  for (const e of evidence) {
+    const row = kbObjects.byId.get(e.ttp), text = 'targets: ' + sourceName(e.asset);
+    if (!targets.has(row)) targets.set(row, []);
+    if (!targets.get(row).includes(text)) targets.get(row).push(text)
+  }
+  const byName = ids => [...ids].map(id => kbObjects.byId.get(id)).sort((a, b) => a.name.localeCompare(b.name, 'en'));
   host.innerHTML =
-    `<div class="inspector-scroll">${match}<div class="badge-row"><span class="badge">${escapeHtml(KIND_LABEL[threat.dfd_kind]||'KB reference')}</span></div><h2>${escapeHtml(threat.name)}</h2><p class="desc">${escapeHtml(threat.family)} › ${escapeHtml(threat.mechanism)}</p><p class="desc">${escapeHtml(threat.description)}</p>${evidenceCard(threat)}<details class="evidence-group"><summary>Applicable stencils</summary><p class="desc">${threat.target_stencil_ids.map(id=>escapeHtml(stencils[id].name)).join(' · ')}</p></details><div class="section-label">SOURCES</div>${records('Threat sources',threat.source_ttp_objects,true)}${records('Affected assets',threat.target_asset_objects)}${records('Control definitions',[...new Set(threat.evidence.map(e=>e.control_source).filter(Boolean))].map(id=>({id})))}${records('Related vulnerabilities',threat.related_context.vulnerability)}${records('Related mitigations',threat.related_context.mitigation)}${records('Related threat actors',threat.related_context['threat actor'])}</div>`;
+    `<div class="inspector-scroll">${objectTrail.length?'<button id="object-back" class="finding-back">← Back</button>':''}${match}<div class="badge-row"><span class="badge">${escapeHtml(KIND_LABEL[threat.dfd_kind])}</span><span class="badge">${escapeHtml(threat.family)}</span></div><h2>${escapeHtml(threat.name)}</h2><p class="desc">${escapeHtml(threat.description)}</p><p class="desc">Stencil: ${threat.target_stencil_ids.map(id=>escapeHtml(stencils[id].name)).join(' · ')}</p>${coveredStencils(threat)}${conditionList(threat)}<div class="section-label">SOURCES</div>${objectGroup('TTPs',byName(sources),{links:targets},true)}${group('Mitigations','mitigation',true)||'<p class="desc">Mitigations: the KBs offer none for these TTPs.</p>'}${objectGroup('Affected assets',byName(assets),{links:new Map(byName(assets).map(r=>[r,[r.type]]))})}${objectGroup('Related TTPs',mapped.filter(r=>r.type==='TTP'),scope)}${group('Vulnerabilities','vulnerability')}${group('Threat actors','threat actor')}</div>`;
+  bindObjectGroups();
+  if (objectTrail.length) $('object-back').addEventListener('click', goBack);
   $('finding-back')?.addEventListener('click', () => {
     selectOnly(findingContext.kind, findingContext.instanceId);
     inspectorMode = 'findings';
@@ -864,12 +1200,19 @@ function renderFindings(allHits) {
   const selectedHits = instance ? allHits.filter(hit => hit.instance.id === instance.id || (selected
     .kind === 'edge' && hit.flowIds.has(instance.id))) : [];
   const hits = scoped ? selectedHits : allHits;
-  const distinct = new Set(hits.map(hit=>hit.threat.threat_id)).size;
+  const groups = new Map();
+  for (const hit of [...hits].sort((a, b) => (a.status === 'check') - (b.status === 'check'))) {
+    if (!groups.has(hit.threat)) groups.set(hit.threat, []);
+    groups.get(hit.threat).push(hit)
+  }
+  const distinct = groups.size, open = hits.filter(hit => hit.status === 'open').length;
+  const techniques = list => new Set(list.flatMap(hit => hit.branches.flatMap(b => b.evidence.map(e => e[0])))).size;
+  const item = hit => `<button class="finding-item" data-threat="${escapeHtml(hit.threat.threat_id)}" data-kind="${hit.kind}" data-instance="${escapeHtml(hit.instance.id)}"><strong>${escapeHtml(scoped&&hit.instance.id===instance.id?hit.threat.name:findingLabel(hit))}</strong><small>${statusTag(hit.status)} ${techniques([hit])} TTPs · ${escapeHtml(hitRoles(hit))}</small></button>`;
   const empty = diagram().nodes.length && !diagram().edges.length ?
     'No threats identified from the placed elements alone. Connect a data flow to evaluate source and target roles.' :
     'No threats identified for this scope.';
   host.innerHTML =
-    `<div class="inspector-scroll"><div class="findings-scope"><button data-scope="all" class="${scoped?'':'active'}" aria-pressed="${!scoped}">Entire model · ${allHits.length}</button><button data-scope="selected" class="${scoped?'active':''}" aria-pressed="${scoped}" ${instance?'':'disabled'}>Selected ${selected?.kind==='edge'?'flow':'element'}${instance?' · '+selectedHits.length:''}</button></div><h2>${distinct} threat type${distinct===1?'':'s'} · ${hits.length} match${hits.length===1?'':'es'}</h2><p class="desc">${scoped?'For '+escapeHtml(instance.name)+'. ':''}Each match identifies a scenario for review. Verify safeguards before assessing risk.</p>${hits.map(hit=>`<button class="finding-item" data-threat="${escapeHtml(hit.threat.threat_id)}" data-kind="${hit.kind}" data-instance="${escapeHtml(hit.instance.id)}"><strong>${escapeHtml(hit.threat.name)}</strong><small>${escapeHtml(findingLabel(hit))} · ${escapeHtml(hitRoles(hit))}</small></button>`).join('')||`<p class="inspector-empty">${escapeHtml(empty)}</p>`}</div>`;
+    `<div class="inspector-scroll"><div class="findings-scope"><button data-scope="all" class="${scoped?'':'active'}" aria-pressed="${!scoped}">Entire model · ${allHits.length}</button><button data-scope="selected" class="${scoped?'active':''}" aria-pressed="${scoped}" ${instance?'':'disabled'}>Selected ${selected?.kind==='edge'?'flow':'element'}${instance?' · '+selectedHits.length:''}</button></div><h2>${distinct} threat${distinct===1?'':'s'} · ${hits.length} match${hits.length===1?'':'es'}</h2><p class="desc">${scoped?'For '+escapeHtml(instance.name)+'. ':''}${open} unprotected · ${hits.length-open} to check · ${techniques(hits)} TTPs. “${STATUS.open}” means that the model states the protection as absent. “${STATUS.check}” means that the model leaves it open.</p>${[...groups].map(([t,list])=>scoped?list.map(item).join(''):`<details class="evidence-group finding-group" ${groups.size<=6?'open':''}><summary>${escapeHtml(t.name)} · ${list.length}</summary>${list.map(item).join('')}</details>`).join('')||`<p class="inspector-empty">${escapeHtml(empty)}</p>`}</div>`;
   host.querySelectorAll('.findings-scope button').forEach(el => el.addEventListener('click', () => {
     findingsScope = el.dataset.scope;
     renderAll()
@@ -878,6 +1221,7 @@ function renderFindings(allHits) {
     const match = allHits.find(hit => hit.threat.threat_id === el.dataset.threat && hit.instance
       .id === el.dataset.instance);
     if (!match) return;
+    objectTrail.length = 0;
     findingContext = {
       threatId: match.threat.threat_id,
       kind: match.kind,
@@ -887,7 +1231,9 @@ function renderFindings(allHits) {
         const e=diagram().edges.find(flow=>flow.id===id);
         return nodeById(e.source).name+' → '+nodeById(e.target).name+' · '+e.name;
       }),
-      platform: match.instance.attrs?.platform,
+      status: match.status,
+      branches: match.branches,
+      open: match.open,
       role: hitRoles(match)
     };
     clearSelection();
@@ -1004,6 +1350,7 @@ function renderInspector(allHits = identifyThreats()) {
   const host = $('inspector-body');
   const view = [inspectorMode, selected?.kind, selected?.id, selectionCount() > 1].join('/');
   if (view !== inspectorView) host.scrollTop = 0;
+  objectGroups = [];
   inspectorView = view;
   if (inspectorMode === 'checks') {
     const current = selected?.kind === 'node' ? nodeById(selected.id) : null;
@@ -1051,6 +1398,10 @@ function renderInspector(allHits = identifyThreats()) {
   }
   if (selected?.kind === 'threat') {
     renderThreatDetail(threats[selected.id]);
+    return
+  }
+  if (selected?.kind === 'object') {
+    renderObjectDetail(kbObjects.byId.get(selected.id));
     return
   }
   if (!selected) {
@@ -1106,10 +1457,18 @@ function renderInspector(allHits = identifyThreats()) {
     (previous ?
       `<details class="dfd-warning"><summary>Review migrated values</summary>Previous values are retained for reference only. ${escapeHtml(previous.stencilId)} · ${escapeHtml(JSON.stringify(previous.attrs))}</details>` :
       '');
-  const refs = row.source_objects.map(id => `<li>${sourceReference(id)}</li>`).join('');
+  const own = kbObjects.forStencil(row.stencil_id);
+  const systems = row.level === 'function' ? row.parents : [];
+  const listed = new Set(own);
+  const inherited = kbObjects.placedOn(systems).filter(r => !listed.has(r));
+  const mapped = typedGroups(own, {
+    stencil: row.stencil_id
+  }, ['asset']) + (inherited.length ?
+    `<div class="section-label">MAPPED TO THE SYSTEM STENCIL</div><p class="desc">${systems.map(id=>escapeHtml(stencils[id].name)).join(' · ')}</p>${typedGroups(inherited,{stencils:systems})}` : '');
   host.innerHTML =
-    `<div class="inspector-scroll"><div class="badge-row"><span class="badge">${escapeHtml(KIND_LABEL[row.dfd_type])}</span></div><h2>${escapeHtml(row.name)}</h2><p class="desc">${escapeHtml(row.description)}</p>${evidenceCard(row)}${help}<div class="field"><label for="instance-name">Instance name</label><input id="instance-name" value="${escapeHtml(inst.name)}"></div><div class="section-label">ATTRIBUTE VALUES</div>${productField(inst)}${attrs}<div class="section-label">MAPPED KB OBJECTS</div><ul class="source-list">${refs}</ul><button id="delete-selected" class="delete-btn">Delete ${selected.kind==='edge'?'flow':'element'}</button></div>`;
+    `<div class="inspector-scroll"><div class="badge-row"><span class="badge">${escapeHtml(KIND_LABEL[row.dfd_type])}</span></div><h2>${escapeHtml(row.name)}</h2><p class="desc">${escapeHtml(row.description)}</p>${evidenceCard(row)}${help}<div class="field"><label for="instance-name">Instance name</label><input id="instance-name" value="${escapeHtml(inst.name)}"></div><div class="section-label">ATTRIBUTE VALUES</div>${productField(inst)}${attrs}<div class="section-label">MAPPED KB OBJECTS</div>${mapped}<button id="delete-selected" class="delete-btn">Delete ${selected.kind==='edge'?'flow':'element'}</button></div>`;
   bindProduct(inst);
+  bindObjectGroups();
   $('instance-name').addEventListener('input', e => {
     inst.name = e.target.value;
     save();
@@ -1288,6 +1647,7 @@ $('model-name').value = model.name;
 $('model-name').addEventListener('input', save);
 $('search').addEventListener('input', e => {
   search = e.target.value.trim().toLowerCase();
+  objectFilter.shown = 100;
   renderPalette()
 });
 
@@ -1296,11 +1656,12 @@ function switchLibrary(mode) {
   search = '';
   $('search').value = '';
   $('search').placeholder = mode === 'threats' ? 'Search threats, stencils or sources…' :
-    'Search stencils or KB objects…';
+    mode === 'objects' ? 'Search KB objects by name or ID…' : 'Search stencils or KB objects…';
   $('palette-note').textContent = mode === 'threats' ?
-    'Browse by impact and mechanism, or search by stencil name.' :
+    'Browse by impact and stencil, or search by name or source.' : mode === 'objects' ?
+    'Choose an object to see its stencils, threats and related objects.' :
     'Choose a flow, then click its source and target.';
-  for (const value of ['stencils', 'threats']) {
+  for (const value of ['stencils', 'threats', 'objects']) {
     const button = $('tab-' + value);
     button.classList.toggle('active', value === mode);
     button.setAttribute('aria-pressed', String(value === mode))
@@ -1309,6 +1670,7 @@ function switchLibrary(mode) {
 }
 $('tab-stencils').addEventListener('click', () => switchLibrary('stencils'));
 $('tab-threats').addEventListener('click', () => switchLibrary('threats'));
+$('tab-objects').addEventListener('click', () => switchLibrary('objects'));
 $('dfd-checks').addEventListener('click', () => {
   inspectorMode = 'checks';
   renderAll()
@@ -1390,7 +1752,7 @@ async function refreshStencilsIfChanged() {
   if (Date.now() - lastCatalogCheck < 2000) return;
   lastCatalogCheck = Date.now();
   try {
-    const [next, nextThreats, nextIndex, nextIds] = await Promise.all([
+    const [next, nextThreats, nextIndex, nextIds, nextMap] = await Promise.all([
       fetch(prefix + 'catalog.json', {
         cache: 'no-store'
       }).then(r => r.json()),
@@ -1398,9 +1760,11 @@ async function refreshStencilsIfChanged() {
         cache: 'no-store'
       }).then(r => r.json()),
       fetch('object_name_index.json', {cache:'no-store'}).then(r=>r.json()),
-      fetch('tmt_map.json', {cache:'no-store'}).then(r=>r.json())
+      fetch('tmt_map.json', {cache:'no-store'}).then(r=>r.json()),
+      fetch(prefix + 'object_map.json', {method:'HEAD', cache:'no-store'})
     ]);
-    if (JSON.stringify(next) !== initialCatalog ||
+    if (nextMap.ok && nextMap.headers.get('Last-Modified') !== objectMapDate ||
+      JSON.stringify(next) !== initialCatalog ||
       JSON.stringify(nextIndex) !== JSON.stringify(objectNameIndex) ||
       JSON.stringify(nextIds) !== JSON.stringify(interchange) ||
       JSON.stringify(nextThreats.threats) !== JSON.stringify(threatRaw.threats)) {

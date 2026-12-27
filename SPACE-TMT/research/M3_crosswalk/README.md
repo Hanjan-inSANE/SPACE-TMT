@@ -1,7 +1,14 @@
 # Crosswalks
 
-The [crosswalk workbook](crosswalk_pairs_v1.0.xlsx) groups published mappings by source pair. The [SPARTA to ATT&CK workbook](sparta_attack_mapping_v1.0.xlsx) and [D3FEND artifact workbook](d3fend_artifact_attack_mapping_v1.0.xlsx) focus on specific parts of that network.
+These files show how the publishers relate the concepts of their knowledge bases (KBs) to each other.
 
-Use the [PDF](sparta_mapping_graph.pdf) or [SVG](sparta_mapping_graph.svg) for an overview and [JSON](sparta_mapping_graph.json) for the underlying graph. These files document the crosswalk stage. The [object and relationship tables](../M3_elements/) include later normalization and additional reviewed relationships. Counts depend on the stage and on whether indirect relationships and individual source records are counted.
+[Research workspace](../README.md) · [Object and link tables](../M3_elements/) · [Evidence guide](../../docs/EVIDENCE.md)
 
-To verify why an exchange produces a finding, use the [evidence trace](../../docs/EVIDENCE.md) and match the runtime condition to the model's actual properties and direction.
+| File | Contents |
+|---|---|
+| [crosswalk_pairs_v1.0.xlsx](crosswalk_pairs_v1.0.xlsx) | Published mappings grouped by pair of KBs |
+| [sparta_attack_mapping_v1.0.xlsx](sparta_attack_mapping_v1.0.xlsx) | Mappings between SPARTA and ATT&CK |
+| [d3fend_artifact_attack_mapping_v1.0.xlsx](d3fend_artifact_attack_mapping_v1.0.xlsx) | Mappings between D3FEND artifacts and ATT&CK |
+| [sparta_mapping_graph.pdf](sparta_mapping_graph.pdf), [SVG](sparta_mapping_graph.svg), [JSON](sparta_mapping_graph.json) | Overview graph and its data |
+
+The files describe the crosswalk stage. The [object and link tables](../M3_elements/) hold the later normalized relationships, so the counts of the two stages differ.

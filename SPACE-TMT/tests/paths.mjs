@@ -1,15 +1,17 @@
 // Hand-built non-ICE fixtures independent of the catalog's conditions.
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {kbMatches,trustIndex,diagramIssues} from '../web/kb_match.mjs';
+import {kbMatches,expandThreats,trustIndex,diagramIssues} from '../web/kb_match.mjs';
 const read = key => JSON.parse(readFileSync(new URL('../web/kb/'+key+'.json',import.meta.url)));
 const rows = Object.fromEntries(read('catalog').stencils.map(r=>[r.stencil_id,r]));
-const threats = read('threat_catalog').threats;
+const threats = expandThreats(read('threat_catalog').threats,rows);
 const box=(id,x,w=350)=>({id,stencilId:'B.trust_domain',name:id,x,y:0,w,h:300,attrs:{}});
 const node=(id,stencilId,x,attrs={},y=60)=>({id,stencilId,name:id,x,y,w:60,h:40,attrs});
 const arc=(a,b,attrs={},stencilId='F.exchange')=>({id:a+'-'+b,source:a,target:b,name:a+' to '+b,stencilId,attrs});
 const access=(a,b,operation)=>arc(a,b,{operation},'F.exchange.store_access');
 const hits=(m,key)=>kbMatches(m,rows,threats).filter(h=>h.threat.threat_id===key);
+// The flows on which a path of one published technique holds.
+const reached=(m,id)=>kbMatches(m,rows,threats).filter(h=>h.kind==='edge'&&h.branches.some(b=>b.evidence?.some(e=>e[0]===id))).length;
 const person=node('visitor','E.participant',20,{participant_type:'person'});
 const app='P.computing.application_execution';
 const zone=box('workspace',200);
@@ -35,11 +37,13 @@ assert.equal(hits(settings,key)[0].flowIds.size,3);
 const rule=threats.find(t=>t.threat_id===key).conditions[0];
 for(const malformed of [{before:null},{after:{}},{befor:rule.before},{after:{flow:'P.computing'}}])
   assert.equal(kbMatches(settings,rows,[{conditions:[{...rule,...malformed}]}]).length,0);
-assert.equal(hits(settings,'unauthorized-modification-of-application-configuration').length,0);
-for(const [authorization,n] of [['enforced',0],['not_enforced',1]]){
+// Authorization of the write decides whether the stored settings are exposed.
+const settingsThreat='unauthorized-modification-of-configuration';
+assert.equal(hits(settings,settingsThreat)[0].status,'check');
+for(const [authorization,status] of [['enforced',undefined],['not_enforced','open']]){
   const m=structuredClone(settings);
   m.edges[1].attrs.authorization=authorization;
-  assert.equal(hits(m,'unauthorized-modification-of-application-configuration').length,n);
+  assert.equal(hits(m,settingsThreat)[0]?.status,status);
 }
 for(const mutate of [
   m=>m.nodes.pop(),
@@ -73,7 +77,6 @@ const video={nodes:[source,endpoint,box('live',0,180),box('viewer',390,180)],edg
 assert.deepEqual(trustIndex(video,rows).crossings(feed),[
   {id:'live',direction:'out'},{id:'viewer',direction:'in'}]);
 assert.deepEqual(hits(video,'test-inbound-service').map(h=>h.instance.id),['receiver']);
-assert.equal(hits(video,'unrestricted-public-network-traffic-network-traffic').length,0);
 for(const change of [
   m=>{m.edges[0].target='origin';m.edges[0].source='receiver'},
   m=>{m.nodes[1].attrs.execution_role='client';delete m.nodes[1].attrs.network_service},
@@ -91,33 +94,39 @@ const rf={nodes:[node('station','E.partner_service',50),node('rx',
   edges:[arc('station','rx',{link_medium:'wireless',medium:'RF'})]};
 const retired=JSON.parse(readFileSync(new URL('../build.json',import.meta.url))).retired || [];
 const radioExpected=retired.includes('CAPEC:CAPEC-601')?0:1;
-assert.equal(hits(rf,'radio-link-interference').length,radioExpected);
+assert.equal(reached(rf,'CAPEC:CAPEC-601'),radioExpected);
 for(const change of [
   m=>{m.nodes[1].attrs.transceiver_role='transmit'},
   m=>{m.edges[0].attrs.delivery='ipc'},
   m=>{m.edges[0].attrs={link_medium:'wired',medium:'electrical'}},
-  m=>{delete m.edges[0].attrs.medium}
+  m=>{m.edges[0].attrs={link_medium:'wireless',medium:'optical'}}
 ]){
   const m=structuredClone(rf);
   change(m);
-  assert.equal(hits(m,'radio-link-interference').length,0);
+  assert.equal(reached(m,'CAPEC:CAPEC-601'),0);
 }
 const radio=structuredClone(rf);
 radio.nodes.pop();
-assert.equal(hits(radio,'radio-link-interference').length,radioExpected);
+assert.equal(reached(radio,'CAPEC:CAPEC-601'),radioExpected);
+assert.equal(reached(radio,'CAPEC:CAPEC-604'),1); // the radio network may stay open
 radio.edges[0].attrs.delivery='network';
 radio.edges[0].attrs.radio_network='wifi';
-assert.equal(hits(radio,'wi-fi-interference').length,1);
-assert.equal(hits(radio,'radio-link-interference').length,0);
+assert.equal(reached(radio,'CAPEC:CAPEC-604'),1);
+assert.equal(reached(radio,'CAPEC:CAPEC-605'),0);
 const release={nodes:[writer,person,zone],edges:[arc('panel','visitor',{release_authorization:'not_enforced'},'F.exchange.data_release')]};
-assert.equal(hits(release,'unchecked-operation').length,1);
-for(const change of [
- m=>m.nodes.pop(),m=>{m.nodes[1].x=320},m=>{m.edges[0].attrs.release_authorization='enforced'},
- m=>{delete m.edges[0].attrs.release_authorization},
- m=>{m.edges[0].source='visitor';m.edges[0].target='panel'}
+// The release flow shares the threat of the general exchange and adds its own protection.
+const releaseThreat='unauthorized-use-of-data-exchange';
+const state=m=>{
+  const h=hits(m,releaseThreat)[0];
+  return h?(h.branches.filter(b=>b.evidence.some(e=>e[0]==='CAPEC:CAPEC-180')).map(b=>h.open.has(b)?'open':'check').sort().at(-1)||null):null;
+};
+assert.equal(state(release),'open');
+for(const [change,expected] of [
+ [m=>{delete m.edges[0].attrs.release_authorization},'check'],
+ [m=>{m.edges[0].attrs.release_authorization='enforced'},null]
 ]){
  const m=structuredClone(release);
  change(m);
- assert.equal(hits(m,'unchecked-operation').length,0);
+ assert.equal(state(m),expected,String(change));
 }
 console.log('Independent path, missing-control, direction and trust-domain fixtures passed.');

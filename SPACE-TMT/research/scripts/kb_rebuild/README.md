@@ -1,38 +1,62 @@
-# Reproducing the SPACE TMT release
+# Implementation of the algorithm
 
-For a changed KB, use the [update procedure](UPDATES.md). The command below verifies the frozen release.
+The scripts in this directory implement the [algorithm](../../../docs/METHODOLOGY.md#1-the-algorithm) and rebuild the SPACE-TMT library from the packaged source tables.
 
-Work in the research directory and run python unpack.py first. Use Python 3.11 or later and Node.js 20 or later. Keep the upstream source files and normalized tables in place.
+[Methodology](../../../docs/METHODOLOGY.md) · [Evidence guide](../../../docs/EVIDENCE.md) · [Update procedure](UPDATES.md) · [Research workspace](../../README.md)
+
+## Rebuild the release
+
+Run `python unpack.py` in the research directory once. Then run the following command there with Python 3.11 or newer and Node.js 20 or newer.
 
 ```sh
 python -I -B -X utf8 scripts/kb_rebuild/release.py
 ```
 
-This command rebuilds the frozen research snapshot twice and compares it to the installed library. Add `--install` to replace the two catalogs and build manifest after the staged tests pass. Add `--cached` for a faster verification of all input, compiler and output hashes against the saved manifests. Run `python -B scripts/kb_rebuild/editor_smoke.py` with Playwright and Chromium available to test actual pointer operations and downloads without opening a desktop window.
-
-## Decisions and verification
-
-1. [Source preparation](prepare.py) and [enrichment](enrich.py) read the normalized M3 tables and packaged source extracts. Each clean build starts in an empty directory with the source data and the classification code, including its English vocabulary. The editor, example models, prior catalogs and publication dictionary are excluded from classification.
-2. [Classification](generate.py), [taxonomy](taxonomy.py) and [role definitions](semantics.py) turn the frozen input into roles, value domains, threats and predicates. The mappings include researcher-authored decisions. The [base manifest](../../outputs/kb_rebuild/current/clean_build.json) freezes 24 KBs, 18,634 objects and 941,898 raw relationship rows. The normalized graph retains 69,197 edges. Of 1,855 assets, 233 support stencil roles, 728 support attribute choices and 894 provide context only. A contextual asset supplies no independent stencil by itself.
-3. [Publishing](publish.py) joins the classified objects, source excerpts and reference context. Legacy migrations enter only after classification. [English projection](compile_release.py) uses [display text](english.json) keyed by role or property. Source and asset excerpts shown together must share an evidence row. The controlled properties, roles, values and all 795 base predicates are compared to the isolated output. Product examples are display hints.
-4. [Cross-cutting rules](interactions.py) search the typed attributes for evidence of wireless RF transmission and explicit lack of authorization. The jamming rule requires the reviewed CAPEC-601 → Wireless Link relationship. The authorization interpretation uses CAPEC-180 and CWE-862 on an eligible property. This is a researcher decision. It is not an asserted link between those publishers. Both decisions apply across roles, with 16 radio branches and 39 operation branches. A specialized rule supersedes a general rule only on the same exchange and for the same mechanism. A rule that needs a direction, endpoint type, product-independent fact or boundary transition must observe it on that path.
-5. [Replay](replay.py) changes input order, removes evidence, adds synthetic roles and restores the input. [Release checks](release_checks.py) also withdraw the action link, revoke sources, remove support for an individual control and corrupt evidence. [The release manifest](../../outputs/kb_rebuild/current/release/manifest.json) records the independent projection hashes. The editor is introduced only after compilation. A changed catalog or stale manifest fails verification.
-6. [The editor tests](../../../tests) construct cases for every branch and include separate fixed examples. [The ICE tests](../../../examples/2-502-ice/verify.mjs) compare the source links, domains and system interfaces, then vary control values on copies. The deployed files must match both staged files byte for byte.
-
-## Corrections to the previous release
-
-The earlier eight post-build rules are excluded. No sample name, source diagram, instance ID, geometry or desired result count is a compiler input.
-
-| Previous inference | Current decision |
+| Option | Effect |
 |---|---|
-| A service receiving audio implies a streaming overload | A stream alone does not establish a public endpoint or a disabled rate limit. |
-| A group or preference write followed by a read implies manipulation | Use the recorded authorization status of the corresponding operation. |
-| Reading recorded audio or text implies collection or substitution | A normal write, read and response do not establish altered content or misuse. |
-| A radio gateway must be on the ground and cross a trust perimeter for interference | The observable subject is the wireless RF exchange. Trust placement alone does not change its physical medium. |
-| Separate unchecked updates for membership and transcripts | Apply the same operation-level decision across compatible stores. Preserve more specific findings. |
+| None | Builds the snapshot twice and compares it with the installed library |
+| `--install` | Also replaces the catalogs, the object map and the build manifest after the staged tests pass |
+| `--cached` | Verifies the hashes of inputs, scripts and outputs against the saved manifests |
 
-A trust boundary uses complete geometric containment. Partly covered elements and intersecting non-nested domains are ambiguous. Such geometry cannot satisfy a boundary predicate. For linked whole-model refinements, the editor compares all parent references, interfaces and domain transitions. JSON preserves refinement links. MS-TMT carries the visible diagram and properties.
+## Steps
 
-## Scope
+| Lines of the algorithm | Script | Work |
+|---|---|---|
+| 1–2 | [prepare.py](prepare.py), [enrich.py](enrich.py) | Read the normalized tables and the source extracts, and classify the objects |
+| 3–7 | [relations.py](relations.py) | Give every published link one meaning from a closed list, and grade it as stated by the publisher, typed from the two object classes, or matched in this work |
+| 8–14 | [generate.py](generate.py), [taxonomy.py](taxonomy.py), [semantics.py](semantics.py) | Compare the assets by function, input and output, and derive the stencils and properties |
+| | [interactions.py](interactions.py), [publish.py](publish.py), [compile_release.py](compile_release.py) | Collect the preconditions of the reviewed rules and compile the English stencil catalog |
+| 15–20 | [threats.py](threats.py) | Confirm the action and the target of every technique, and derive the threats, the attack paths and their conditions |
+| 21 | [trace_kb.py](trace_kb.py), [object_map.py](object_map.py) | Pass all 18,634 objects through the algorithm, record where each one arrives, and write the threat catalog and the object map |
 
-The reference snapshot stays immutable. The update procedure validates changes independently and retains snapshots for rollback. Reproduction establishes consistency with the recorded decisions. Estimating precision, recall or agreement requires an independent evaluation. The two diagrams share one source.
+Run `python -X utf8 -I -B scripts/kb_rebuild/object_map.py --check` to compare the object map and the threat catalog with their sources.
+
+## Decision files
+
+These files hold the criteria of this release. A team with other criteria edits them and runs the same steps.
+
+| File | Decision |
+|---|---|
+| [roles.en.txt](roles.en.txt) | Function, input and output of each stencil |
+| [attributes.en.txt](attributes.en.txt) | Meaning of each property |
+| [english.json](english.json) | Display names and descriptions |
+| [readings.tsv](readings.tsv) | Target and action that the definition of an object states |
+| [subsystems.tsv](subsystems.tsv) | Terms that name a spacecraft subsystem. A SPARTA technique applies to a subsystem of its published list when its own text names it. |
+| [group_targets.tsv](group_targets.tsv) | Function of a ground function group that a technique acts on, for the techniques that the publisher lists for the whole group |
+| [target_exclusions.tsv](target_exclusions.tsv) | Published pairs of a technique and an asset that the definition of the technique contradicts, with the reason |
+| [onboard_techniques.tsv](onboard_techniques.tsv) | Techniques whose definition acts on the spacecraft itself, with the words that say so. Their paths apply to elements deployed on the vehicle. |
+
+The readings come from an automated annotation pass, followed by a second automated pass over the action and the target of every technique.
+
+## Verification
+
+| Script | Check |
+|---|---|
+| [clean_build.py](clean_build.py) | Each build starts in an empty directory with the source data and the classification scripts. The [base manifest](../../outputs/kb_rebuild/current/clean_build.json) records the inputs and hashes. |
+| [replay.py](replay.py) | Changed input order, removed evidence, added objects and restored input |
+| [release_checks.py](release_checks.py) | Withdrawn links, revoked sources and corrupted evidence. The [release manifest](../../outputs/kb_rebuild/current/release/manifest.json) records the hashes. |
+| [Editor tests](../../../tests/) | A case for every attack path, and fixed examples |
+| [Example verifier](../../../examples/2-502-ice/verify.mjs) | Source connections, trust domains, interfaces and the effect of controls |
+| [editor_smoke.py](editor_smoke.py) | Pointer operations and downloads in a headless browser with Playwright and Chromium |
+
+The build reads the KB data and the decision files. The example models serve as tests of the finished library.

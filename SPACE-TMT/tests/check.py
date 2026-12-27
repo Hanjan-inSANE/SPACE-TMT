@@ -35,28 +35,42 @@ def check_library():
     threats = {t["threat_id"]: t for t in records}
     sources = {s["source_object"]: s for s in catalog["sources"]}
     sources.update(read("object_name_index.json"))
-    counts = build.get("counts", {"stencils": 210, "threats": 185, "branches": 850})
+    counts = build.get("counts", {"stencils": 210, "threats": 320, "branches": 1008})
     assert len(stencils) == len(catalog["stencils"]) == counts["stencils"] > 0
     assert len(threats) == len(records) == len({t["name"] for t in records}) == counts["threats"] > 0
     assert sum(len(t["conditions"]) for t in records) == counts["branches"] > 0
     assert all(o["name"].strip() for o in sources.values())
     references = set()
+    pairs, covered = set(), set()
     for key, threat in threats.items():
-        assert any(e['asset']==threat['basis']['asset'] and e['ttp']==threat['basis']['id'] for e in threat['evidence'])
         assert re.fullmatch("[a-z0-9]+(-[a-z0-9]+)*", key), key
-        peer = threats[threat["compare_with"]["id"]]
-        assert peer != threat and peer["name"] == threat["compare_with"]["name"]
-        assert peer["mechanism"] == threat["compare_with"]["mechanism"]
-        assert threat["conditions"] and set(threat["target_stencil_ids"]) <= stencils.keys()
-        references.update(threat["source_ttp_ids"] + threat["target_asset_ids"])
-        references.update([threat["basis"]["id"], threat["basis"]["asset"]])
-        for group in threat["related_context"].values():
-            for item in group:
-                references.update([item["object_id"], item["ttp"]])
-    assert threats["unauthorized-file-read"]["name"] == "Unauthorized file read"
+        # One threat holds one action on one stencil.
+        sid, = threat["target_stencil_ids"]
+        assert stencils[sid]["dfd_type"] == threat["dfd_kind"], key
+        assert (threat["action"], sid) not in pairs, key
+        pairs.add((threat["action"], sid))
+        assert threat["conditions"] or threat.get("from"), key
+        for source in threat.get("from", []):
+            other = threats[source["threat"]]
+            assert source["via"] in ("kind", "part", "system") and other["conditions"], key
+            assert other["action"] == threat["action"] and other["dfd_kind"] == threat["dfd_kind"], key
+        for cover in threat.get("covers", []):
+            assert cover["via"] in ("kind", "part", "system") and cover["stencil"] != sid, key
+            assert stencils[cover["stencil"]]["dfd_type"] == threat["dfd_kind"], key
+            covered.add((threat["action"], cover["stencil"]))
+        for path in threat["conditions"]:
+            assert path["stencil_id"] == sid and path["evidence"], key
+            for value in path["evidence"]:
+                references.update(value[:2])
+    # A stencil shares a related threat only while it has none of the same action.
+    assert not pairs & covered
+    # No two threats rest on the same action, techniques and target assets.
+    basis = [(t["action"], frozenset((q, a) for c in t["conditions"] for q, a, _ in c["evidence"])) for t in records if t["conditions"]]
+    assert len(basis) == len(set(basis))
     mappings = read("tmt_map.json")
     assert set(mappings["tmt_ids"]) == stencils.keys()
     assert len(set(mappings["tmt_ids"].values())) == len(stencils)
+    objects = check_objects(build, catalog, stencils, threats)
     template = ET.parse(WEB / "SPACE_CURRENT.tb7").getroot()
     standard = {x.findtext("ID"): x for x in template.find("StandardElements")}
     assert len(standard) == len(stencils) - 1
@@ -88,9 +102,41 @@ def check_library():
             assert len(values) == len(set(values))
             prefix = [] if key in s["fixed"] else ["Not Selected"]
             assert props[key] == prefix + values, (sid, key)
-    assert not (references - sources.keys()), references - sources.keys()
+    missing = references - sources.keys() - objects
+    assert not missing, missing
     print(f"Library OK: {len(stencils)} stencils, {fields} properties, {choices} values, "
           f"{len(threats)} threats, {len(references)} source references")
+
+
+def check_objects(build, catalog, stencils, threats):
+    """Every KB object is present once, and its stencils, threats and path are valid."""
+    assert set(build["maps"]) == {"object_map.json"}
+    raw = (WEB / "kb/object_map.json").read_bytes()
+    assert hashlib.sha256(raw).hexdigest() == build["maps"]["object_map.json"]
+    data = json.loads(raw)
+    assert data["catalogs"] == build["catalogs"], "The object map belongs to another library"
+    assert set(data["stencils"]) == stencils.keys() and set(data["threats"]) == threats.keys()
+    rows = data["objects"]
+    ids = {o[0]: n for n, o in enumerate(rows)}
+    assert len(ids) == len(rows) and ids.keys() >= {s["source_object"] for s in catalog["sources"]}
+    lost = 0
+    for n, (key, name, text, kb, _, status, step, depth, on, hits, via, links) in enumerate(rows):
+        assert name.strip() and key.split(":")[0] == data["kbs"][kb][0], key
+        assert all(0 <= s < len(stencils) for s in on) and all(0 <= t < len(threats) for t in hits)
+        assert len(via) % 2 == len(links) % 2 == 0
+        assert all(0 <= x < len(data["links"]) for x in via[::2] + links[::2])
+        assert all(0 <= x < len(rows) and x != n for x in via[1::2]), key
+        assert on or not hits, key
+        # An object without a target says so. Every other object has a path to a stencil.
+        assert bool(on) != data["steps"][step].startswith(("has no target", "prepares", "concerns")), key
+        assert not on or depth == 0 or via, key
+        lost += not on
+    for number, key in enumerate(data["threats"]):
+        for path in threats[key]["conditions"]:
+            for technique, asset, _ in path["evidence"]:
+                assert number in rows[ids[technique]][9] and number in rows[ids[asset]][9], (key, technique, asset)
+    print(f"Objects OK: {len(rows)} objects, {len(rows) - lost} on a stencil, {lost} without a target")
+    return ids.keys()
 
 
 class QuietHandler(server.Handler):
@@ -188,7 +234,9 @@ if __name__ == "__main__":
     for f in WEB.rglob("*"):
         if f.is_file():
             text = f.read_text(encoding="utf8")
-            assert not re.search(r"[\uac00-\ud7a3]|\bK-[a-f0-9]{16}\b|[A-Za-z]:[\\/]Users[\\/]", text), f
+            # Publisher text in the object map may quote Windows paths.
+            paths = "" if f.name == "object_map.json" else r"|[A-Za-z]:[\\/]Users[\\/]"
+            assert not re.search(r"[\uac00-\ud7a3]|\bK-[a-f0-9]{16}\b" + paths, text), f
     check_library()
     check_server()
     for test in sorted((ROOT / "tests").glob("*.mjs")):

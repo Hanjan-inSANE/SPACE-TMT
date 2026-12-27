@@ -6,11 +6,12 @@ import {
 } from 'node:fs';
 import {
   kbMatches,
+  expandThreats,
   flowIssue
 } from '../web/kb_match.mjs';
 const read = n => JSON.parse(readFileSync(new URL('../web/kb/' + n + '.json', import.meta.url)));
 const rows = Object.fromEntries(read('catalog').stencils.map(x => [x.stencil_id, x]));
-const threats = read('threat_catalog').threats;
+const threats = expandThreats(read('threat_catalog').threats, rows);
 const node = (id, stencilId, attrs, x) => ({
   id,
   stencilId,
@@ -43,7 +44,8 @@ const sat = {
   };
 let checks = 0;
 
-function check(id, expected, s, t, e, ...boxes) {
+// The expected status of a technique on one element, or null when it does not apply there.
+function check(id, where, expected, s, t, e, ...boxes) {
   for (const item of [s, t, e, ...boxes]) {
     const row = rows[item.stencilId];
     for (const k of row.fixed) assert.equal(item.attrs[k], row.attributes[k], row.name + ' / ' + k);
@@ -54,9 +56,9 @@ function check(id, expected, s, t, e, ...boxes) {
     nodes: [s, t, ...boxes],
     edges: [e]
   }, rows, threats);
-  const match = hits.filter(h => h.threat.evidence.some(r => r.ttp === id && (!r.scope || r.scope === h
-    .instance.attrs.platform)));
-  assert.deepEqual(match.map(h => h.instance.id), expected ? [expected] : [], id);
+  const states = hits.filter(h => h.instance.id === where)
+    .flatMap(h => h.branches.filter(b => b.evidence.some(r => r[0] === id)).map(b => h.open.has(b) ? 'open' : 'check'));
+  assert.equal(states.includes('open') ? 'open' : states[0] || null, expected, id);
   checks++;
 }
 const ground = node('sender', 'P.ground_station_as_a_service.command_uplink_gateway', {
@@ -80,16 +82,16 @@ for (const zone of [
     [box(15, 'Command Acceptance Boundary')],
     [box(200)]
   ]) {
-  check('SPARTA:IA-0007.02', 'recipient', ground, onboard, uplink, ...zone);
+  check('SPARTA:IA-0007.02', 'recipient', 'open', ground, onboard, uplink, ...zone);
 }
-check('SPARTA:IA-0007.02', null, ground, {
+check('SPARTA:IA-0007.02', 'recipient', null, ground, {
   ...onboard,
   attrs: {
     ...onboard.attrs,
     command_authorization: 'enforced'
   }
 }, uplink, box(360));
-check('SPARTA:IA-0007.02', null, ground, {
+check('SPARTA:IA-0007.02', 'recipient', 'check', ground, {
   ...onboard,
   attrs: {
     ...sat,
@@ -104,8 +106,8 @@ const ota = node('recipient', 'P.command_and_data_handling.secure_over_the_air_u
 const image = flow('F.exchange.software_update', {
   ...sat
 });
-check('SPARTA:IA-0007.01', 'recipient', ground, ota, image);
-check('SPARTA:IA-0007.01', null, ground, {
+check('SPARTA:IA-0007.01', 'recipient', 'open', ground, ota, image);
+check('SPARTA:IA-0007.01', 'recipient', null, ground, {
   ...ota,
   attrs: {
     ...ota.attrs,
@@ -125,26 +127,26 @@ const data = flow('F.exchange.data_release', {
   data_class: 'pilot_identity',
   release_authorization: 'not_enforced'
 });
-check('A38:SRV-PIL', 'sender', cloud, recipient, data, box(10));
-check('A38:SRV-PIL', null, cloud, recipient, data, box(360));
-check('A38:SRV-PIL', null, cloud, recipient, data, {
+check('A38:SRV-PIL', 'sender', 'open', cloud, recipient, data, box(10));
+check('A38:SRV-PIL', 'sender', null, cloud, recipient, data, box(360));
+check('A38:SRV-PIL', 'sender', null, cloud, recipient, data, {
   ...box(10),
   w: 550
 });
-check('A38:SRV-PIL', null, cloud, recipient, data, box(200));
-check('A38:SRV-PIL', null, cloud, recipient, data);
-check('A38:SRV-PIL', null, cloud, recipient, {
+check('A38:SRV-PIL', 'sender', null, cloud, recipient, data, box(200));
+check('A38:SRV-PIL', 'sender', null, cloud, recipient, data);
+check('A38:SRV-PIL', 'sender', null, cloud, recipient, {
   ...data,
   attrs: {
     ...data.attrs,
     release_authorization: 'enforced'
   }
 }, box(10));
-check('A38:SRV-LL', null, cloud, recipient, data, box(10));
+check('A38:SRV-LL', 'sender', null, cloud, recipient, data, box(10));
 // Partially overlapping domains give no reliable crossing. Nested ones do.
-check('A38:SRV-PIL', null, cloud, recipient, data, box(10), box(30));
-check('A38:SRV-PIL', 'sender', cloud, recipient, data, box(10), {...box(30),w:120});
-check('A38:SRV-PIL', null, cloud, recipient, data, box(55));
+check('A38:SRV-PIL', 'sender', null, cloud, recipient, data, box(10), box(30));
+check('A38:SRV-PIL', 'sender', 'open', cloud, recipient, data, box(10), {...box(30),w:120});
+check('A38:SRV-PIL', 'sender', null, cloud, recipient, data, box(55));
 const partner = node('sender', 'E.partner_service', {
   ...sat
 }, 40);
@@ -157,10 +159,11 @@ const call = flow('F.exchange.scheduling_request', {
   ...sat,
   credential_scope: 'shared'
 });
-check('SPARTA:IA-0009', 'recipient', partner, scheduler, call, box(360));
-check('SPARTA:IA-0009', null, partner, scheduler, call, box(10));
-check('SPARTA:IA-0009', null, ground, scheduler, call, box(360));
-check('SPARTA:IA-0009', null, partner, scheduler, {
+check('SPARTA:IA-0009', 'recipient', 'open', partner, scheduler, call, box(360));
+check('SPARTA:IA-0009', 'recipient', null, partner, scheduler, call, box(10));
+// The trusted third party may reach the interface through any element of another trust domain.
+check('SPARTA:IA-0009', 'recipient', 'open', ground, scheduler, call, box(360));
+check('SPARTA:IA-0009', 'recipient', null, partner, scheduler, {
   ...call,
   attrs: {
     ...call.attrs,
@@ -179,9 +182,9 @@ const management = flow('F.exchange.management_request', {
   managed_resource: 'cloud_instance',
   authorization: 'not_enforced'
 });
-check('ATTACK:T1578.003', 'recipient', partner, host, management);
-check('ATTACK:T1578.002', null, partner, host, management);
-check('ATTACK:T1578.003', null, partner, host, {
+check('ATTACK:T1578.003', 'recipient', 'open', partner, host, management);
+check('ATTACK:T1578.002', 'recipient', null, partner, host, management);
+check('ATTACK:T1578.003', 'recipient', null, partner, host, {
   ...management,
   attrs: {
     ...management.attrs,
@@ -207,8 +210,8 @@ for (const population of [undefined, 'single', 'multiple']) {
         ['ATTACK:T1110.001', 'single'],
         ['ATTACK:T1110.003', 'multiple']
       ]) {
-      check(id, limit === 'disabled' && population === scope ? 'recipient' : null, partner, auth, request);
-      check(id, null, partner, auth, {
+      check(id, 'recipient', population && population !== scope || limit === 'enabled' ? null : limit === 'disabled' ? 'open' : 'check', partner, auth, request);
+      check(id, 'recipient', null, partner, auth, {
         ...request,
         source: 'recipient',
         target: 'sender'
@@ -224,8 +227,8 @@ for (const authorization of ['not_enforced', 'enforced', null]) {
   if (authorization) attrs.authorization = authorization;
   const transfer = flow('F.exchange.store_access', attrs);
   const hits = kbMatches({ nodes: [repository, reader], edges: [transfer] }, rows, threats);
-  assert.equal(hits.some(hit => hit.threat.threat_id === 'unauthorized-file-read'),
-    authorization === 'not_enforced');
+  assert.equal(hits.find(hit => hit.threat.threat_id === 'information-disclosure-from-file-and-volume-repository')?.status,
+    { not_enforced: 'open', enforced: undefined }[authorization] ?? (authorization ? undefined : 'check'));
   checks++;
 }
 console.log(JSON.stringify({

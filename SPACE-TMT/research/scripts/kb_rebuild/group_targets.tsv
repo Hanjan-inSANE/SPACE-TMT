@@ -1,0 +1,78 @@
+technique	function	action	named_object
+ATTACK:T0809	AEROGND:GF:Facility Management/Industrial Control Systems (ICS) / Operational Technology (OT)	disrupts	files of a control system
+ATTACK:T0814	AEROGND:GF:Facility Management/Industrial Control Systems (ICS) / Operational Technology (OT)	disrupts	functions of a control device
+ATTACK:T0815	AEROGND:GF:Facility Management/Industrial Control Systems (ICS) / Operational Technology (OT)	disrupts	operator oversight of a control system
+ATTACK:T0820	AEROGND:GF:Facility Management/Industrial Control Systems (ICS) / Operational Technology (OT)	disrupts	software of a control system
+ATTACK:T0832	AEROGND:GF:Engineering Operations/Operator Console Management	impersonates	information reported to operators
+ATTACK:T0832	AEROGND:GF:Engineering Operations/Telemetry Trending and Visualization	impersonates	information reported to operators
+ATTACK:T0868	AEROGND:GF:Facility Management/Industrial Control Systems (ICS) / Operational Technology (OT)	discloses	operating mode of a controller
+ATTACK:T1003	AEROGND:GF:MOC Security Services/Cyber Access Control	discloses	account credentials
+ATTACK:T1005	AEROGND:GF:Data Processing/Telemetry & Mission Data Archival	discloses	local data stores
+ATTACK:T1005	AEROGND:GF:Network Storage Services/Mission Storage Services (e.g., NAS/SAN)	discloses	local data stores
+ATTACK:T1021.001	AEROGND:GF:Management Network/Out-of-Band Access Control	misuses	remote desktop sessions
+ATTACK:T1021.002	AEROGND:GF:External Connectivity Services/Enterprise IT Integration	misuses	network file shares
+ATTACK:T1021.002	AEROGND:GF:Network Storage Services/Mission Storage Services (e.g., NAS/SAN)	misuses	network file shares
+ATTACK:T1021.004	AEROGND:GF:Management Network/Out-of-Band Access Control	misuses	remote shells
+ATTACK:T1036	AEROGND:GF:Defensive Cyber Ops (DCO)/Intrusion Detection / Anomaly Detection	impersonates	security tools
+ATTACK:T1036	AEROGND:GF:Incident Response & Management/Malware and Artifact Analysis	impersonates	security tools
+ATTACK:T1036	AEROGND:GF:MOC Security Services/Host Monitoring	impersonates	security tools
+ATTACK:T1040	AEROGND:GF:Network Access Control Services/Routing and Switching Operations	discloses	network traffic
+ATTACK:T1070	AEROGND:GF:Command and Control/Command History Logging and Playback	modifies	records of activity
+ATTACK:T1070	AEROGND:GF:MOC Security Services/Audit Logging & Centralized Log Management	modifies	records of activity
+ATTACK:T1071.004	AEROGND:GF:IP Address & Name Services/IPs and DNS	misuses	Domain Name System
+ATTACK:T1078	AEROGND:GF:Access Scheduling Interface/Scheduling API Access	misuses	existing accounts
+ATTACK:T1078	AEROGND:GF:Launch Security Services/Access Control	misuses	access controls
+ATTACK:T1078	AEROGND:GF:MOC Security Services/Cyber Access Control	misuses	access controls
+ATTACK:T1078	AEROGND:GF:MOC Security Services/Remote Access Security & Session Management	misuses	remote access
+ATTACK:T1098	AEROGND:GF:Access & Credential Management/API Credential and Token Management	modifies	credentials of an account
+ATTACK:T1110	AEROGND:GF:Access Scheduling Interface/Scheduling API Access	misuses	account logins
+ATTACK:T1110	AEROGND:GF:MOC Security Services/Cyber Access Control	misuses	account logins
+ATTACK:T1190	AEROGND:GF:Access Scheduling Interface/Scheduling API Access	modifies	Internet-facing application
+ATTACK:T1190	AEROGND:GF:Command and Telemetry Gateways/Command Uplink Gateway	modifies	Internet-facing application
+ATTACK:T1190	AEROGND:GF:Command and Telemetry Gateways/Telemetry Downlink Gateway	modifies	Internet-facing application
+ATTACK:T1190	AEROGND:GF:Data Processing/Data Distribution Services	modifies	Internet-facing application
+ATTACK:T1195	AEROGND:GF:Engineering Operations/Patch and Update Management	modifies	update and delivery mechanisms
+ATTACK:T1195	AEROGND:GF:MOC Security Services/Patch and Vulnerability Management	modifies	update and delivery mechanisms
+ATTACK:T1199	AEROGND:GF:External Connectivity Services/Mission Partner Integration	misuses	trusted third-party access
+ATTACK:T1211	AEROGND:GF:Defensive Cyber Ops (DCO)/Intrusion Detection / Anomaly Detection	disrupts	detection and logging
+ATTACK:T1211	AEROGND:GF:Network Monitoring and Visibility/Network Traffic Monitoring	disrupts	detection and logging
+ATTACK:T1213	AEROGND:GF:Command and Control/Command & Telemetry Dictionary Management	discloses	information repositories
+ATTACK:T1213	AEROGND:GF:Data Processing/Data Distribution Services	discloses	information repositories
+ATTACK:T1213	AEROGND:GF:Data Processing/Telemetry & Mission Data Archival	discloses	information repositories
+ATTACK:T1484	AEROGND:GF:MOC Security Services/Cyber Access Control	modifies	identity policy
+ATTACK:T1485	AEROGND:GF:Data Processing/Telemetry & Mission Data Archival	disrupts	stored data
+ATTACK:T1485	AEROGND:GF:Network Storage Services/Mission Storage Services (e.g., NAS/SAN)	disrupts	stored data
+ATTACK:T1486	AEROGND:GF:Data Processing/Telemetry & Mission Data Archival	disrupts	stored data
+ATTACK:T1491	AEROGND:GF:Launch Monitoring Systems/Launch Visualization	modifies	visual content
+ATTACK:T1497	AEROGND:GF:Incident Response & Management/Malware and Artifact Analysis	discloses	analysis environments
+ATTACK:T1498	AEROGND:GF:IP Address & Name Services/IPs and DNS	disrupts	Domain Name System
+ATTACK:T1498	AEROGND:GF:Network Access Control Services/Routing and Switching Operations	disrupts	network bandwidth
+ATTACK:T1499	AEROGND:GF:Access Scheduling Interface/Scheduling API Access	disrupts	services offered to users
+ATTACK:T1499	AEROGND:GF:Data Processing/Data Distribution Services	disrupts	services offered to users
+ATTACK:T1530	AEROGND:GF:Command and Telemetry Gateways/Telemetry Downlink Gateway	discloses	cloud storage
+ATTACK:T1539	AEROGND:GF:Access & Credential Management/API Credential and Token Management	discloses	session cookies of web services
+ATTACK:T1548	AEROGND:GF:MOC Security Services/Cyber Access Control	misuses	privilege controls
+ATTACK:T1550	AEROGND:GF:Access & Credential Management/API Credential and Token Management	misuses	application access tokens
+ATTACK:T1550	AEROGND:GF:Launch Security Services/Access Control	misuses	access controls
+ATTACK:T1550	AEROGND:GF:MOC Security Services/Cyber Access Control	misuses	access controls
+ATTACK:T1552	AEROGND:GF:Access & Credential Management/API Credential and Token Management	discloses	insecurely stored credentials
+ATTACK:T1552	AEROGND:GF:MOC Security Services/Cyber Access Control	discloses	insecurely stored credentials
+ATTACK:T1552.004	AEROGND:GF:Encryption & Network Security/GaaS Link Encryption	discloses	private cryptographic keys
+ATTACK:T1552.004	AEROGND:GF:Launch Security Services/Cryptographic Services	discloses	private cryptographic keys
+ATTACK:T1552.004	AEROGND:GF:Network Access Control Services/Transport/Network-Layer Encryption	discloses	private cryptographic keys
+ATTACK:T1555	AEROGND:GF:Access & Credential Management/API Credential and Token Management	discloses	stored passwords
+ATTACK:T1556	AEROGND:GF:MOC Security Services/Cyber Access Control	modifies	authentication mechanisms
+ATTACK:T1557	AEROGND:GF:Network Access Control Services/Routing and Switching Operations	impersonates	networked devices
+ATTACK:T1557.001	AEROGND:GF:IP Address & Name Services/IPs and DNS	impersonates	name resolution
+ATTACK:T1557.002	AEROGND:GF:Network Access Control Services/Routing and Switching Operations	impersonates	address resolution
+ATTACK:T1563	AEROGND:GF:MOC Security Services/Remote Access Security & Session Management	misuses	sessions of remote services
+ATTACK:T1565	AEROGND:GF:Command and Control/Command & Telemetry Dictionary Management	modifies	stored data
+ATTACK:T1565	AEROGND:GF:Command and Control/Command History Logging and Playback	modifies	stored data
+ATTACK:T1565	AEROGND:GF:Data Processing/Telemetry & Mission Data Archival	modifies	stored data
+ATTACK:T1565.001	AEROGND:GF:Network Storage Services/Mission Storage Services (e.g., NAS/SAN)	modifies	data at rest
+ATTACK:T1565.002	AEROGND:GF:Network Access Control Services/Routing and Traffic Integrity	modifies	data in transit
+ATTACK:T1566	AEROGND:GF:External Connectivity Services/Enterprise IT Integration	impersonates	email
+ATTACK:T1600.002	AEROGND:GF:Encryption & Network Security/GaaS Link Encryption	disrupts	hardware encryption
+ATTACK:T1600.002	AEROGND:GF:Launch Security Services/Cryptographic Services	disrupts	hardware encryption
+ATTACK:T1602	AEROGND:GF:MOC Security Services/Secure Configuration Management	discloses	configuration repositories
+ATTACK:T1648	AEROGND:GF:Defensive Cyber Ops (DCO)/SOC Automation & Orchestration (SOAR)	misuses	integration and automation services

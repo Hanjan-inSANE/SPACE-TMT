@@ -5,14 +5,20 @@ from tempfile import TemporaryDirectory
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 from update_input import APP, BASE, ROOT, HERE, apply, classify, digest, encode, normalize, read, require, run, validate, write
 from update_native import project
+import object_map
 
 STORE=BASE.parent/'updates'
 RAW=('generate.py','taxonomy.py','semantics.py','roles.en.txt','attributes.en.txt')
+THREATS=('threats.py','trace_kb.py','object_map.py','relations.py','labels.py',
+         'readings.tsv','subsystems.tsv','group_targets.tsv','target_exclusions.tsv','onboard_techniques.tsv')
 DISPLAY=('publish.py','audit_fixtures.json','compile_release.py','interactions.py','english.json')
 FILES=('web/tmt_map.json','web/object_name_index.json','resources/model_skeleton.xml',
-       'web/SPACE_CURRENT.tb7','web/kb/threat_catalog.json','web/kb/catalog.json','build.json')
+       'web/SPACE_CURRENT.tb7','web/kb/threat_catalog.json','web/kb/catalog.json','web/kb/object_map.json','build.json')
 def fingerprint(d):return hashlib.sha256(encode(d)).hexdigest()
 def hashes(app):return {f:digest(app/f) for f in FILES}
+def counts(app):
+    threats=read(app/'web/kb/threat_catalog.json')['threats']
+    return dict(stencils=len(read(app/'web/kb/catalog.json')['stencils']),threats=len(threats),branches=sum(len(t['conditions']) for t in threats))
 def difference(app,target):
     report={}
     for name,group,key in [('catalog','stencils','stencil_id'),('threat_catalog','threats','threat_id')]:
@@ -83,7 +89,7 @@ def prepare(tmp,data,source_hashes=None):
     decisions=read(one/'assets.json')
     for i,j in aliases.items():
         require(decisions[i]['stencil'] and all(decisions[i][k]==decisions[j][k] for k in ('stencil','attributes')),i+': inconsistent alias mapping')
-    methods={n:digest(HERE/n) for n in (*RAW,*DISPLAY,'update.py','update_input.py','update_native.py')}
+    methods={n:digest(HERE/n) for n in (*RAW,*DISPLAY,*THREATS,'update.py','update_input.py','update_native.py')}
     provenance={'snapshot':digest(one/'input.json'),'methods':methods,'source_files':source_hashes or {},
                 'aliases':aliases,'changed':sorted(changed),'removed':sorted(baseline['objects'].keys()-data['objects'].keys())}
     return one,provenance
@@ -93,22 +99,22 @@ def stage(app,work,runpath,provenance,base_files):
     shutil.copytree(app,target,ignore=shutil.ignore_patterns('research','examples','.git','__pycache__','.venv','node_modules'))
     copyset(base_files,target)
     data=read(runpath/'input.json')
-    for n in ('catalog.json','threat_catalog.json'):
-        shutil.copyfile(runpath/'release'/n,target/'web/kb'/n)
+    known=read(target/'build.json')
+    shutil.copyfile(runpath/'release/catalog.json',target/'web/kb/catalog.json')
+    threat_hash,map_hash=object_map.write(runpath,target/'web/kb')
     cat=read(target/'web/kb/catalog.json')
     threats=read(target/'web/kb/threat_catalog.json')['threats']
-    approved=read(BASE/'release/manifest.json')['outputs']
-    catalogs={n:digest(target/'web/kb'/n) for n in approved}
+    catalogs={'catalog.json':digest(target/'web/kb/catalog.json'),'threat_catalog.json':threat_hash}
     if provenance['snapshot']==digest(BASE/'input.json'):
-        require(approved==catalogs,'Base release was not reproduced')
+        require(known['catalogs']==catalogs and known['maps']=={'object_map.json':map_hash},'Base release was not reproduced')
         return target
-    project(target,cat,data)
-    counts=dict(stencils=len(cat['stencils']),threats=len(threats),branches=sum(len(t['conditions']) for t in threats))
+    project(target,cat,data,runpath/'release')
     retired=sorted(i for i in provenance['changed'] if data['objects'][i]['status'] in {'revoked','deprecated','obsolete'})
-    active=set(i for t in threats for i in t['source_ttp_ids']+t['target_asset_ids'])
+    active=set(i for t in threats for c in t['conditions'] for e in c['evidence'] for i in e[:2])
     require(not active.intersection(retired),'Retired evidence is still active')
     retired.extend(provenance['removed'])
-    stamp=dict(inputs=provenance['snapshot'],method=fingerprint(provenance['methods']),catalogs=catalogs,counts=counts,
+    stamp=dict(inputs=provenance['snapshot'],method=fingerprint(provenance['methods']),catalogs=catalogs,counts=counts(target),
+               maps={'object_map.json':map_hash},
                retired=sorted(set(retired)),resources={n:digest(target/n) for n in FILES[:4]})
     stamp['revision']=fingerprint(stamp)
     write(target/'build.json',stamp)
@@ -175,8 +181,8 @@ def update(*,app=APP,store=STORE,delta=None,m3=None,restore=None,install=False,i
     build=read(app/'build.json')
     current=build.get('revision','base')
     if current=='base':
-        approved=read(BASE/'release/manifest.json')['outputs']
-        require(build['catalogs']==approved and all(digest(app/'web/kb'/n)==h for n,h in approved.items()),'Unrecognized baseline')
+        approved=read(BASE/'release/manifest.json')['outputs']['catalog.json']
+        require(build['catalogs']['catalog.json']==approved and all(digest(app/'web/kb'/n)==h for n,h in (build['catalogs']|build['maps']).items()),'Unrecognized baseline')
         source=BASE
         base_files=app
     else:
@@ -211,7 +217,7 @@ def update(*,app=APP,store=STORE,delta=None,m3=None,restore=None,install=False,i
             deploy(app,target,before)
         return dict(previous=current,revision=new,installed=install,difference=changes,changed_files=[n for n in FILES if digest(target/n)!=before[n]],
                     changes=meta.get('changed',[]),removed=meta.get('removed',[]),aliases=meta.get('aliases',{}),
-                    counts=read(target/'build.json').get('counts',dict(stencils=210,threats=185,branches=850)))
+                    counts=counts(target))
 
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)

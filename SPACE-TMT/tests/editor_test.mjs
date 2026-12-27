@@ -290,6 +290,10 @@ assert.equal(saved().edges[0].attrs.product, 'Example protocol stack');
 assert.equal(saved().nodes.at(-2).attrs.product, 'Windows 7');
 assert.equal(Number(el('findings-count').textContent), before);
 select('operation', 'other');
+assert(Number(el('findings-count').textContent) <= before);
+// Protections against a forged and a replayed command remove that threat.
+select('source_authentication', 'present');
+select('message_freshness', 'verified');
 assert(Number(el('findings-count').textContent) < before);
 canvas.events.pointerdown(pointer(0, 0));
 canvas.events.pointermove(pointer(740, 350));
@@ -330,16 +334,21 @@ assert(menu.includes('Information disclosure') && menu.includes('Loss of integri
 assert.equal((menu.match(/data-threat="/g) || []).length, read('kb/threat_catalog.json').threats.length);
 const cards = el('palette-tree').buttons;
 assert.equal(cards.length, read('kb/threat_catalog.json').threats.length);
+// These TTPs come from a KB without mitigations and have no equal in another KB.
+const unmitigated = [];
 for (const button of cards) {
   button.events.click();
   const view = el('inspector-body').innerHTML;
-  assert(view.includes('Classification and comparison') && view.includes('Applicable stencils'));
+  assert(view.includes('Identification conditions') && view.includes('Stencil: '), button.dataset.threat);
+  assert(/Mitigations/.test(view) && /TTPs/.test(view), button.dataset.threat);
+  if (view.includes('the KBs offer none')) unmitigated.push(button.dataset.threat);
   assert(!/Unknown source|undefined|\[object Object\]|relationship--|\bK-[a-f0-9]{16}\b/.test(view), button.dataset.threat);
-  if (button.dataset.threat === 'unauthorized-file-read') {
-    assert(view.includes('Unauthorized file read'));
-    assert(view.includes('File and volume repository'));
+  if (button.dataset.threat === 'information-disclosure-from-file-and-volume-repository') {
+    assert(view.includes('File and volume repository') && /authorization/i.test(view));
   }
 }
+if (!read('../build.json').revision) assert.deepEqual(unmitigated.sort(), ['disruption-of-credential-storage',
+]);
 console.log('All '+cards.length+' threat detail views rendered with resolved references.');
 el('tab-stencils').events.click();
 el('search').events.input({

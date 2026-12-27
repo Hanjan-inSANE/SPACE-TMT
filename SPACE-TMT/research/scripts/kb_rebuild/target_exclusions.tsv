@@ -1,0 +1,78 @@
+technique	asset	reason
+A38:GCS-SE	A38:4.2.3	The definition names another target: User.
+A38:SW-BO	D3FEND:NetworkTraffic	The definition names another target: Application.
+AERO:SV-AV-2	D3FEND:TimeRecord	The target is the clock.
+ATTACK:T0809	D3FEND:OTEmbeddedComputer	The definition names another target: File.
+ATTACK:T0819	D3FEND:NetworkTraffic	The definition names another target: Network Service Application Process.
+ATTACK:T0820	ATTACK:A0006	The technique acts on the historian host. The stencil holds its records.
+ATTACK:T0823	D3FEND:HMIApplicationProcess	The definition names another target: Graphical User Interface.
+ATTACK:T0830	ATTACK:A0006	The technique acts on the historian host. The stencil holds its records.
+ATTACK:T0848	ATTACK:A0006	The technique acts on the historian host. The stencil holds its records.
+ATTACK:T0849	ATTACK:A0006	The technique acts on the historian host. The stencil holds its records.
+ATTACK:T0851	ATTACK:A0006	The technique acts on the historian host. The stencil holds its records.
+ATTACK:T0862	ATTACK:A0006	The technique acts on the historian host. The stencil holds its records.
+ATTACK:T0872	ATTACK:A0006	The technique acts on the historian host. The stencil holds its records.
+ATTACK:T0874	ATTACK:A0006	The technique acts on the historian host. The stencil holds its records.
+ATTACK:T0881	ATTACK:A0006	The technique acts on the historian host. The stencil holds its records.
+ATTACK:T0884	ATTACK:A0006	The technique acts on the historian host. The stencil holds its records.
+ATTACK:T0894	D3FEND:Process	The definition names another target: Executable Binary.
+ATTACK:T0894	D3FEND:Software	The definition names another target: Executable Binary.
+ATTACK:T0894	D3FEND:SystemConfigurationDatabase	The definition names another target: Executable Binary.
+ATTACK:T1055.001	D3FEND:SharedLibraryFile	The definition names another target: Process.
+ATTACK:T1055.002	D3FEND:ObjectFile	The definition names another target: Process.
+ATTACK:T1055.003	D3FEND:ExecutableBinary	The definition names another target: Process.
+ATTACK:T1055.009	D3FEND:OperatingSystemFile	The definition names another target: Process.
+ATTACK:T1055.014	D3FEND:SharedLibraryFile	The definition names another target: Process.
+ATTACK:T1072	D3FEND:File	The definition names another target: Software Deployment Tool.
+ATTACK:T1072	D3FEND:Software	The definition names another target: Software Deployment Tool.
+ATTACK:T1110.004	D3FEND:IntranetAdministrativeNetworkTraffic	The definition names another target: Authentication Service.
+ATTACK:T1190	D3FEND:NetworkTraffic	The definition names another target: Network Service Application Process.
+ATTACK:T1207	D3FEND:SystemConfigurationDatabase	The definition names another target: Directory Service.
+ATTACK:T1548.003	D3FEND:EventLog	The definition names another target: Operating System Configuration File.
+ATTACK:T1548.004	D3FEND:SystemConfigurationDatabase	The definition names another target: Operating System.
+ATTACK:T1548.005	D3FEND:AccessControlConfiguration	The technique obtains a role from the authorization function.
+ATTACK:T1564.006	D3FEND:Directory	The definition names another target: Virtualization Software.
+ATTACK:T1564.006	D3FEND:File	The definition names another target: Virtualization Software.
+ATTACK:T1574.005	D3FEND:ServiceApplication	The definition names another target: Executable File.
+ATTACK:T1604	D3FEND:ProxyServer	The definition names another target: Computer Platform.
+ATTACK:T1662	D3FEND:RemoteSession	The definition names another target: File.
+ATTACK:T1675	D3FEND:RemoteCommand	The definition names another target: Virtualization Software.
+ATTACK:T1694	ATTACK:A0006	The technique acts on the historian host. The stencil holds its records.
+ATTACK:T1694.001	ATTACK:A0006	The technique acts on the historian host. The stencil holds its records.
+ATTACK:T1695	ATTACK:A0006	The technique acts on the historian host. The stencil holds its records.
+ATTACK:T1695.002	ATTACK:A0006	The technique acts on the historian host. The stencil holds its records.
+ATTACK:T1695.003	ATTACK:A0006	The technique acts on the historian host. The stencil holds its records.
+ATTACK:T1701	ATTACK:A0006	The technique acts on the historian host. The stencil holds its records.
+ATTACK:T1701.001	ATTACK:A0006	The technique acts on the historian host. The stencil holds its records.
+ATTACK:T1701.002	ATTACK:A0006	The technique acts on the historian host. The stencil holds its records.
+ATTACK:T1701.003	ATTACK:A0006	The technique acts on the historian host. The stencil holds its records.
+ATTACK:T1701.004	ATTACK:A0006	The technique acts on the historian host. The stencil holds its records.
+ATTACK:T1701.005	ATTACK:A0006	The technique acts on the historian host. The stencil holds its records.
+ATTACK:T1701.006	ATTACK:A0006	The technique acts on the historian host. The stencil holds its records.
+CAPEC:CAPEC-102	D3FEND:Session	The definition names another target: Authentication Service.
+CAPEC:CAPEC-248	D3FEND:Command	The text names commands of a program interpreter.
+CAPEC:CAPEC-604	SPARTA:SD-0.0_3.0_9.0	The definition names another target: Wireless Link.
+CAPEC:CAPEC-605	SPARTA:SD-0.0_3.0_9.0	The definition names another target: Wireless Link.
+SPARTA:DE-0003.12	D3FEND:FlightSoftware	The definition names another target: File.
+SPARTA:DE-0009	D3FEND:Spacecraft	The definition names another target: Sensor.
+SPARTA:DE-0009.03	D3FEND:Spacecraft	The definition names another target: Sensor.
+SPARTA:DE-0010	SPARTA:SD-0.0_2.0_7.0_2.0	The target is the onboard log.
+SPARTA:EX-0005.01	SPARTA:SD-0.0_1.0_1.0_14.0_12.0	The text names privileged states of the hardware design.
+SPARTA:EX-0006	SPARTA:SD-0.0_1.0_2.0_2.0	The target is the encryption function.
+SPARTA:EX-0009.02	SPARTA:SD-0.0_1.0_1.0_3.0	The text names unpatched kernel vulnerabilities.
+SPARTA:EX-0010.01	SPARTA:SD-0.0_1.0_2.0_1.0	The technique encrypts files. The encryption function is its tool.
+SPARTA:EX-0010.01	SPARTA:SD-0.0_2.0	Payload data handling holds the encrypted data.
+SPARTA:EX-0010.01	SPARTA:SD-0.0_2.0_7.0_2.0	The technique encrypts stored data. The downlink carries the result.
+SPARTA:EX-0012.02	SPARTA:SD-0.0_1.0_1.0_7.0_10.0	The text names message IDs of routing tables.
+SPARTA:EX-0012.06	SPARTA:SD-0.0_2.0	The SPARTA relation names payload data handling.
+SPARTA:EX-0012.06	SPARTA:SD-0.0_2.0_7.0_2.0	The target is the stored payload data.
+SPARTA:EX-0012.07	SPARTA:SD-0.0_1.0_9.0	The target is the propulsion subsystem.
+SPARTA:EX-0012.08	SPARTA:SD-0.0_1.0_9.0_2.0	The SPARTA relation names the whole subsystem.
+SPARTA:EX-0012.13	D3FEND:FlightSoftware	The definition names another target: File.
+SPARTA:EX-0013.01	SPARTA:SD-0.0_1.0_1.0_5.0	The target is the command path.
+SPARTA:EX-0016.02	SPARTA:SD-0.0_1.0_1.0_15.0_1.0	The target is the antenna of the ground terminal.
+SPARTA:EXF-0006	SPARTA:SD-0.0_2.0_2.0	The target is the link configuration.
+SPARTA:EXF-0008	SPARTA:SD-0.0_1.0_1.0_5.0	The target is the developer site.
+SPARTA:EXF-0010	SPARTA:SD-0.0_2.0	The definition names another target: Wireless Link.
+SPARTA:IA-0001.02	SPARTA:SD-0.0_2.0	The text names malicious software payloads.
+SPARTA:IA-0008.02	SPARTA:SD-0.0_2.0	The payload belongs to the attacker.

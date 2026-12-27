@@ -1,20 +1,24 @@
-# Updating the SPACE TMT library
+# Update procedure
 
-Run from the SPACE-TMT/research directory after running python unpack.py with Python 3.11 or later, Node.js 20 or later and the dependencies used to prepare the sources. Keep the reference snapshot and the revision archive together. The standalone editor only needs the published files.
+This procedure applies the algorithm to a changed knowledge base (KB), shows the difference and installs the new library.
+
+[Implementation](README.md) · [Methodology](../../../docs/METHODOLOGY.md) · [Research workspace](../../README.md)
+
+Run the commands in the research directory after `python unpack.py`, with Python 3.11 or newer, Node.js 20 or newer and the packages in [requirements.txt](../../requirements.txt).
 
 | Operation | Command |
 |---|---|
-| Rebuild from the current M0/M3 source tables and inspect the differences | `python -B scripts/kb_rebuild/update.py --from-sources` |
+| Rebuild from the M0 and M3 tables and show the difference | `python -B scripts/kb_rebuild/update.py --from-sources` |
 | Install the complete source snapshot | `python -B scripts/kb_rebuild/update.py --from-sources --install` |
-| Preview a change against the installed snapshot | `python -B scripts/kb_rebuild/update.py --delta change.json` |
-| Validate again, archive and install | `python -B scripts/kb_rebuild/update.py --delta change.json --install` |
+| Preview a change to the installed snapshot | `python -B scripts/kb_rebuild/update.py --delta change.json` |
+| Validate, archive and install the change | `python -B scripts/kb_rebuild/update.py --delta change.json --install` |
 | Restore the reference release | `python -B scripts/kb_rebuild/update.py --restore base --install` |
 
-A full source refresh replaces the active input, including any earlier local additions absent from M3. Pass a delta alongside `--from-sources` to include local changes. A delta alone starts from the installed snapshot. For a prior revision substitute its full revision key for `base`. The CLI prints additions, removals, edited definitions and changes to value domains. Reload the editor after publication. Save any open models before retiring roles or values they use. The updater does not rewrite user diagrams.
+A rebuild from the sources replaces the active input. To keep local additions, pass their delta together with `--from-sources`. To restore another revision, use its key in place of `base`. The command prints the added, removed and changed stencils, threats and values. Save open models before an installation and reload the editor after it.
 
-## Input contract
+## Describe a change
 
-The following record illustrates a new mission function. It is synthetic. Supply the publisher's identity, version, status, definition and source relationships. An analyst or classifier may provide explicit input and output descriptions.
+The following synthetic record adds a mission function. Supply the identity, version, status, definition and relationships of the publisher. `input` and `output` describe the interface that the stencil step compares.
 
 ```json
 {
@@ -35,20 +39,23 @@ The following record illustrates a new mission function. It is synthetic. Supply
 }
 ```
 
-- Existing objects accept partial edits keyed by `element_id`. An explicit `same_as` must refer to an active compatible asset. The classifier retains original names and definitions for publication. Context-only assets remain traceable in the audit.
-- Each `edges` row contains seven strings in order — table, link ID, subject, predicate, object, source location and detail. A new direct action needs source support for both the action and its target. The input guard uses the English phrases and aliases in [update_input.py](update_input.py). It is a conservative consistency check, not a general semantic entailment model.
-- `remove_edges` contains pairs of table and link ID. `parents` and `remove_parents` contain child and parent asset IDs. `remove_objects` drops named objects and their incident links and parent pairs. Use a status edit for a publisher revocation. Unresolved group, alias and replacement references block publication.
-- Independently meaningful functions need a parent and a supported interface. The adapter recognizes a small set of explicit English transformations. Otherwise supply both `input` and `output`. New property meanings can be supplied as `property_meaning`. A new source format, DFD predicate or mechanism outside the compiler vocabulary requires an adapter or a reviewed compiler change. A source relationship alone never authorizes an invented condition.
+| Field | Content |
+|---|---|
+| `objects` | New objects, or partial edits keyed by `element_id`. `same_as` names an equivalent active asset. `property_meaning` describes a new property. |
+| `edges` | Seven strings in order, namely table, link ID, subject, predicate, object, source location and detail |
+| `remove_edges` | Pairs of table and link ID |
+| `parents`, `remove_parents` | Pairs of child and parent asset ID |
+| `remove_objects` | Object IDs to delete with their links. For a revocation by the publisher, edit `status` instead. |
 
-## Release invariants
+A new action link needs a source text that supports the action and the target. [update_input.py](update_input.py) checks this with the English terms and aliases of the two objects. A new function needs a parent, an input and an output. A reference to an unknown object stops the update. A new source format or a new kind of DFD condition needs a change to the scripts.
 
-The build checks the input against the frozen snapshot, derives the classification twice in isolated directories, checks evidence and compares the outputs. The editor and native prototypes enter after classification. A single property domain feeds the web library, TB7 template and TM7 knowledge base. Tests exercise the staged editor, affected references, positive and negative branches, model exports and both linked example diagrams.
+## Installation
 
-Installing creates verified revisions in `outputs/kb_rebuild/updates/` with the normalized input, asset decisions, TTP audit, provenance and seven synchronized files. The installer checks the active files again before replacement and restores previously replaced files on a caught failure. Keep a single publisher and avoid exporting during the brief file replacement window. Each file is replaced individually. The revision archive is local to the research workspace.
+The build derives the library twice in isolated directories, compares the results and runs the staged tests of the editor, the exports and the example diagrams. One property list feeds the editor, the TB7 template and the TM7 files.
 
-## Reproduce the trials
+An installation creates a revision in `outputs/kb_rebuild/updates/` with the input, the asset decisions, the TTP audit and the synchronized files. The archive is local to the research workspace. If a replacement fails, the installer restores the previous files. Run one installation at a time and pause exports while it replaces the files.
 
-Run these tests with the reference library installed. The integration trials install only in temporary copies.
+## Test the procedure
 
 ```sh
 python -B scripts/kb_rebuild/test_update_input.py -v
@@ -57,4 +64,4 @@ python -B scripts/kb_rebuild/test_update_flow.py --editor
 python -B scripts/kb_rebuild/test_update_native.py --microsoft
 ```
 
-The editor trial uses headless Chromium through Playwright. The optional Microsoft check requires the installed Windows MS-TMT assemblies. Set MS_TMT_HOME to the installation directory containing ThreatModeling.Model.dll. The native check verifies serialization of the library and models. The SPACE matching engine evaluates the detection predicates.
+The tests use temporary copies of the installed reference library. `--editor` needs Playwright with Chromium. `--microsoft` needs an installed MS-TMT, with `MS_TMT_HOME` set to the directory that contains `ThreatModeling.Model.dll`.

@@ -7,13 +7,14 @@ import {
 } from '../web/kb_upgrade.mjs';
 import {
   flowIssue,
+  expandThreats,
   kbMatches
 } from '../web/kb_match.mjs';
 const folder = '../web/kb/';
 const read = n => JSON.parse(readFileSync(new URL(folder + n + '.json', import.meta.url)));
-const raw = read('catalog'),
-  T = read('threat_catalog').threats;
+const raw = read('catalog');
 const rows = Object.fromEntries(raw.stencils.map(s => [s.stencil_id, s]));
+const T = expandThreats(read('threat_catalog').threats, rows);
 const prior = Object.entries(raw.conversions).map(([stencil_id, r]) => ({
   stencil_id,
   name: r.name,
@@ -167,7 +168,7 @@ const flow = (stencilId, attrs) => ({
 const hits = (e, id) => kbMatches({
   nodes: [a, b],
   edges: [e]
-}, rows, T).filter(h => h.threat.source_ttp_ids.includes(id)).length;
+}, rows, T).some(h => h.branches.some(b => b.evidence.some(r => r[0] === id)));
 const route = {
     path: 'uplink',
     medium: 'RF'
@@ -179,23 +180,27 @@ const command = flow('F.exchange.command', {
   ...route,
   ...op
 });
-assert.equal(hits(command, 'SPARTA:EX-0012.07'), 1);
+assert.equal(hits(command, 'SPARTA:EX-0012.07'), true);
 assert.equal(hits(flow('F.exchange', {
   ...route,
   ...op
-}), 'SPARTA:EX-0012.07'), 0);
-assert.equal(hits(flow('F.exchange.command', op), 'SPARTA:EX-0012.07'), 0);
-assert.equal(hits(flow('F.exchange.software_update', route), 'SPARTA:EX-0012.07'), 0);
-assert.equal(hits(flow('F.exchange.software_update', route), 'SPARTA:EX-0016.01'), 1);
+}), 'SPARTA:EX-0012.07'), true); // the kind of exchange and the channel may stay open
+assert.equal(hits(flow('F.exchange.command', op), 'SPARTA:EX-0012.07'), true);
+assert.equal(hits(flow('F.exchange.command', {
+  ...route,
+  operation: 'other'
+}), 'SPARTA:EX-0012.07'), false);
+assert.equal(hits(flow('F.exchange.software_update', route), 'SPARTA:EX-0012.07'), false);
+assert.equal(hits(flow('F.exchange.software_update', route), 'SPARTA:EX-0016.01'), true);
 assert.equal(hits(flow('F.exchange.software_update', {
   ...route,
   medium: 'optical'
-}), 'SPARTA:EX-0016.01'), 0);
+}), 'SPARTA:EX-0016.01'), false);
 assert.equal(hits(flow('F.exchange.command', {
   ...route,
   delivery: 'network',
   radio_network: 'wifi'
-}), 'CAPEC:CAPEC-604'), 1);
+}), 'CAPEC:CAPEC-604'), true);
 for (const attrs of [{
     path: 'downlink'
   }, {

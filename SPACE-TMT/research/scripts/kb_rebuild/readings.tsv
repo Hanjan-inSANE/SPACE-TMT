@@ -1,0 +1,2223 @@
+object_id	target_objects	action	basis
+A38:GCS-DE		discloses	definition
+A38:GCS-PB		discloses	definition
+A38:GCS-RA		misuses	definition
+A38:GCS-RE		discloses	definition
+A38:GCS-SE	D3FEND:User	impersonates	definition
+A38:HW-J	D3FEND:WirelessLink	disrupts	definition
+A38:HW-J/A		disrupts	definition
+A38:HW-J/OS		disrupts	definition
+A38:HW-S	A38:4.2.4|D3FEND:WirelessCommand|SPARTA:SD-0.0_2.0_7.0_1.0|D3FEND:GNSSSignal	impersonates	definition
+A38:HW-S/ADSB-ID		impersonates	definition
+A38:HW-S/ADSB-ID#2		impersonates	definition
+A38:HW-S/OS		impersonates	definition
+A38:HW-SCA		modifies	definition
+A38:NL-BH/GH		disrupts	definition
+A38:NL-D		disrupts	definition
+A38:NL-F		disrupts	definition
+A38:NL-M		impersonates	definition
+A38:NL-PB		discloses	definition
+A38:NL-PBJam		disrupts	definition
+A38:NL-PitM		impersonates|discloses	definition
+A38:NL-RelayA		impersonates	definition
+A38:NL-ReplayA		impersonates	definition
+A38:NL-Sink		impersonates	definition
+A38:NL-Syb		impersonates	definition
+A38:NL-W		impersonates	definition
+A38:SRV-DL		discloses	definition
+A38:SRV-LL		discloses	definition
+A38:SRV-PIL		discloses	definition
+A38:SW-BD		disrupts	definition
+A38:SW-BO	D3FEND:Application	modifies	definition
+A38:SW-CI		modifies	definition
+A38:SW-DI		modifies	definition
+A38:SW-MI		modifies	definition
+AERO:SV-AC-1	D3FEND:AccessMediator|D3FEND:AuthenticationService	misuses	definition
+AERO:SV-AC-2	D3FEND:WirelessCommand|D3FEND:BusNetworkTraffic	impersonates	definition
+AERO:SV-AC-3	D3FEND:CryptographicKey|SPARTA:SD-0.0_1.0_2.0_4.0	discloses	definition
+AERO:SV-AC-4	D3FEND:AuthenticationService|D3FEND:User	impersonates	definition
+AERO:SV-AC-5	D3FEND:Spacecraft	misuses	definition
+AERO:SV-AC-6	D3FEND:BusNetworkTraffic|D3FEND:HardwareDevice	modifies	definition
+AERO:SV-AC-7	D3FEND:WirelessLink|D3FEND:NetworkTraffic	discloses	definition
+AERO:SV-AC-8	SPARTA:SD-0.0_1.0_1.0|SPARTA:SD-0.0_2.0_7.0_4.0	misuses	definition
+AERO:SV-AV-1	D3FEND:WirelessLink	disrupts	definition
+AERO:SV-AV-2	D3FEND:Clock|SPARTA:SD-0.0_1.0_1.0_12.0|D3FEND:GNSSSignal	disrupts	definition
+AERO:SV-AV-3	SPARTA:SD-0.0_1.0_1.0|SPARTA:SD-0.0_1.0_1.0_7.0	disrupts	definition
+AERO:SV-AV-4	D3FEND:JobSchedule|SPARTA:SD-0.0_1.0_1.0	modifies	definition
+AERO:SV-AV-5	SPARTA:SD-0.0_1.0_1.0_7.0|SPARTA:SD-0.0_1.0_1.0_7.0_6.0	misuses	definition
+AERO:SV-AV-6	D3FEND:RAM|D3FEND:FlightSoftware	modifies	definition
+AERO:SV-AV-7	D3FEND:HardwareDevice|D3FEND:Spacecraft	disrupts	definition
+AERO:SV-AV-8	D3FEND:Clock|D3FEND:BusNetworkTraffic	impersonates	definition
+AERO:SV-CF-1	D3FEND:WirelessLink|D3FEND:NetworkTraffic|D3FEND:BusNetworkTraffic	discloses	definition
+AERO:SV-CF-2	D3FEND:WirelessCommand|SPARTA:SD-0.0_2.0_7.0_2.0|SPARTA:SD-0.0_2.0_8.0|D3FEND:WirelessLink	discloses	definition
+AERO:SV-CF-3	D3FEND:DocumentFile	discloses	definition
+AERO:SV-CF-4	SPARTA:SD-0.0_2.0_7.0_1.0|SPARTA:SD-0.0_1.0_1.0_7.0_6.0	discloses	definition
+AERO:SV-DCO-1	D3FEND:EndpointSensor	disrupts	definition
+AERO:SV-IT-1	D3FEND:WirelessLink|D3FEND:GNSSSignal|D3FEND:WirelessCommand	impersonates	definition
+AERO:SV-IT-2	D3FEND:File	modifies	definition
+AERO:SV-IT-3	D3FEND:BootLoader	modifies	definition
+AERO:SV-IT-4	D3FEND:RAM	modifies	definition
+AERO:SV-IT-5	SPARTA:SD-0.0_1.0_1.0_10.0	misuses	definition
+AERO:SV-MA-1	D3FEND:Spacecraft	disrupts	definition
+AERO:SV-MA-2	SPARTA:SD-0.0_1.0_5.0|SPARTA:SD-0.0_1.0_8.0	modifies	definition
+AERO:SV-MA-3	SPARTA:SD-0.0_1.0_9.0|D3FEND:FlightSoftware	disrupts	definition
+AERO:SV-MA-4		none	definition
+AERO:SV-MA-5	D3FEND:Spacecraft	disrupts	definition
+AERO:SV-MA-6	D3FEND:Spacecraft	modifies	definition
+AERO:SV-MA-7	AEROGND:GA:Ground Station	misuses	definition
+AERO:SV-MA-8	SPARTA:SD-0.0_2.0|SPARTA:SD-0.0_1.0_4.0	disrupts	definition
+AERO:SV-SP-1	D3FEND:FlightSoftware	modifies	definition
+AERO:SV-SP-10	D3FEND:CodeRepository	modifies	definition
+AERO:SV-SP-11	D3FEND:Software-definedRadio	modifies	definition
+AERO:SV-SP-2	D3FEND:Spacecraft	modifies	definition
+AERO:SV-SP-3	D3FEND:FlightSoftware|D3FEND:Software	modifies	definition
+AERO:SV-SP-4	D3FEND:Software|D3FEND:HardwareDevice	modifies	definition
+AERO:SV-SP-5	D3FEND:HardwareDevice	modifies	definition
+AERO:SV-SP-6	D3FEND:Software	modifies	definition
+AERO:SV-SP-7	D3FEND:Software|D3FEND:OperatingSystem	modifies	definition
+AERO:SV-SP-9	SPARTA:SD-0.0_1.0_1.0_3.0|AEROGND:GF:Engineering Operations/Patch and Update Management	modifies	definition
+ATTACK:AN1868	ATTACK:T1064		definition
+ATTACK:AN1892	ATTACK:T1059		definition
+ATTACK:C0009	ATTACK:A0002		definition
+ATTACK:DC0001	D3FEND:ScheduledJob		name
+ATTACK:DC0002	D3FEND:AuthenticationService		name
+ATTACK:DC0003	D3FEND:File		name
+ATTACK:DC0004	D3FEND:SystemFirmware		name
+ATTACK:DC0005	D3FEND:ScheduledJob		name
+ATTACK:DC0006	D3FEND:Credential		name
+ATTACK:DC0007	D3FEND:Credential		name
+ATTACK:DC0008	D3FEND:ApplicationConfiguration		name
+ATTACK:DC0009	D3FEND:UserAccount		name
+ATTACK:DC0010	D3FEND:UserAccount		name
+ATTACK:DC0011	D3FEND:File		name
+ATTACK:DC0012	D3FEND:ScheduledJob		name
+ATTACK:DC0013	D3FEND:UserAccount		name
+ATTACK:DC0014	D3FEND:UserAccount		name
+ATTACK:DC0015	D3FEND:VMImage		name
+ATTACK:DC0016	D3FEND:SharedLibraryFile		name
+ATTACK:DC0017	D3FEND:CloudStorage		name
+ATTACK:DC0018	D3FEND:ComputerPlatform		name
+ATTACK:DC0019	D3FEND:ContainerProcess		name
+ATTACK:DC0020	D3FEND:Process		name
+ATTACK:DC0021	D3FEND:OperatingSystem		name
+ATTACK:DC0022	D3FEND:CloudStorage		name
+ATTACK:DC0023	D3FEND:CloudStorage		name
+ATTACK:DC0024	D3FEND:CloudStorage		name
+ATTACK:DC0025	D3FEND:CloudStorage		name
+ATTACK:DC0026	D3FEND:VMImage		name
+ATTACK:DC0027	D3FEND:CloudStorage		name
+ATTACK:DC0028	D3FEND:VMImage		name
+ATTACK:DC0029	D3FEND:Process		name
+ATTACK:DC0030	D3FEND:ContainerProcess		name
+ATTACK:DC0031	D3FEND:Kernel		name
+ATTACK:DC0032	D3FEND:Process		name
+ATTACK:DC0033	D3FEND:Process		name
+ATTACK:DC0034	D3FEND:Process		name
+ATTACK:DC0035	D3FEND:Process		name
+ATTACK:DC0036	D3FEND:VMImage		name
+ATTACK:DC0037	D3FEND:ContainerProcess		name
+ATTACK:DC0038	D3FEND:EventLog		name
+ATTACK:DC0039	D3FEND:File		name
+ATTACK:DC0040	D3FEND:File		name
+ATTACK:DC0041	D3FEND:SystemServiceSoftware		name
+ATTACK:DC0042	D3FEND:Volume		name
+ATTACK:DC0043	D3FEND:Firewall		name
+ATTACK:DC0044	D3FEND:Firewall		name
+ATTACK:DC0045	D3FEND:ApplicationConfiguration		name
+ATTACK:DC0046	D3FEND:Volume		name
+ATTACK:DC0047	D3FEND:VolumeSnapshot		name
+ATTACK:DC0048	D3FEND:InterprocessCommunication		name
+ATTACK:DC0049	D3FEND:VolumeSnapshot		name
+ATTACK:DC0050	D3FEND:ApplicationConfiguration		name
+ATTACK:DC0051	D3FEND:Firewall		name
+ATTACK:DC0052	D3FEND:UserAccount		name
+ATTACK:DC0053	D3FEND:Firewall		name
+ATTACK:DC0054	D3FEND:Volume		name
+ATTACK:DC0055	D3FEND:File		name
+ATTACK:DC0056	D3FEND:ApplicationConfiguration		name
+ATTACK:DC0057	D3FEND:VolumeSnapshot		name
+ATTACK:DC0058	D3FEND:VolumeSnapshot		name
+ATTACK:DC0059	D3FEND:File		name
+ATTACK:DC0060	D3FEND:SystemServiceSoftware		name
+ATTACK:DC0061	D3FEND:File		name
+ATTACK:DC0062	D3FEND:VolumeSnapshot		name
+ATTACK:DC0063	D3FEND:ApplicationConfiguration		name
+ATTACK:DC0064	D3FEND:Command		name
+ATTACK:DC0065	D3FEND:SystemServiceSoftware		name
+ATTACK:DC0066	D3FEND:UserAccount		name
+ATTACK:DC0067	D3FEND:Session		name
+ATTACK:DC0068	D3FEND:UserAccount		name
+ATTACK:DC0069	D3FEND:CloudConfiguration		name
+ATTACK:DC0070	D3FEND:CloudConfiguration		name
+ATTACK:DC0071	D3FEND:UserAccount		name
+ATTACK:DC0072	D3FEND:ContainerProcess		name
+ATTACK:DC0073	D3FEND:CloudConfiguration		name
+ATTACK:DC0074	D3FEND:HardwareDriver		name
+ATTACK:DC0075	D3FEND:CloudConfiguration		name
+ATTACK:DC0076	D3FEND:CloudConfiguration		name
+ATTACK:DC0077	D3FEND:ContainerProcess		name
+ATTACK:DC0078	D3FEND:NetworkTraffic		name
+ATTACK:DC0079	D3FEND:HardwareDriver		name
+ATTACK:DC0080	D3FEND:CloudConfiguration		name
+ATTACK:DC0081	D3FEND:CloudConfiguration		name
+ATTACK:DC0082	D3FEND:NetworkTraffic		name
+ATTACK:DC0083	D3FEND:CloudConfiguration		name
+ATTACK:DC0084	D3FEND:KerberosTicket		name
+ATTACK:DC0085	D3FEND:NetworkTraffic		name
+ATTACK:DC0086	D3FEND:CloudConfiguration		name
+ATTACK:DC0087	D3FEND:UserAccount		name
+ATTACK:DC0088	D3FEND:Session		name
+ATTACK:DC0089	D3FEND:CloudConfiguration		name
+ATTACK:DC0090	D3FEND:CloudConfiguration		name
+ATTACK:DC0091	D3FEND:ContainerProcess		name
+ATTACK:DC0092	D3FEND:Volume		name
+ATTACK:DC0093	D3FEND:Certificate		name
+ATTACK:DC0094	D3FEND:AccessControlGroup		name
+ATTACK:DC0095	D3FEND:Volume		name
+ATTACK:DC0096	D3FEND:DNSNetworkTraffic		name
+ATTACK:DC0097	D3FEND:Volume		name
+ATTACK:DC0098	D3FEND:Volume		name
+ATTACK:DC0099	D3FEND:AccessControlGroup		name
+ATTACK:DC0100	D3FEND:Volume		name
+ATTACK:DC0101	D3FEND:DNSRecord		name
+ATTACK:DC0102	D3FEND:NetworkFileShareResource		name
+ATTACK:DC0103	D3FEND:DNSNetworkTraffic		name
+ATTACK:DC0104	D3FEND:NetworkTraffic		name
+ATTACK:DC0105	D3FEND:AccessControlGroup		name
+ATTACK:DC0106	D3FEND:NetworkTraffic		name
+ATTACK:DC0107	ATTACK:A0006		name
+ATTACK:DC0108	D3FEND:OTAlarmMessage		name
+ATTACK:DC0109	D3FEND:OTAlarmMessage		name
+ATTACK:DC0110	D3FEND:AssetInventoryAgent		name
+ATTACK:DC0111	D3FEND:Application		name
+ATTACK:DC0112	D3FEND:Application		name
+ATTACK:DC0113	D3FEND:NetworkTraffic		name
+ATTACK:DC0114	D3FEND:Application		name
+ATTACK:DC0115	D3FEND:ApplicationConfiguration		name
+ATTACK:DC0116	D3FEND:Application		name
+ATTACK:DC0117	D3FEND:DigitalMessage		name
+ATTACK:DC0118	D3FEND:ApplicationConfiguration		name
+ATTACK:DC0119	D3FEND:Application		name
+ATTACK:DC0120	D3FEND:CloudConfiguration		name
+ATTACK:DC0121	D3FEND:ContainerProcess		name
+ATTACK:DC0122	D3FEND:ContainerProcess		name
+ATTACK:DC0123	D3FEND:Application		name
+ATTACK:DET0735	ATTACK:T1064		name
+ATTACK:DET0760	ATTACK:T1059		name
+ATTACK:DS0001	D3FEND:SystemFirmware		name
+ATTACK:DS0002	D3FEND:UserAccount		name
+ATTACK:DS0003	D3FEND:ScheduledJob		name
+ATTACK:DS0004	D3FEND:File		name
+ATTACK:DS0005	D3FEND:ApplicationConfiguration		name
+ATTACK:DS0006	D3FEND:Credential		name
+ATTACK:DS0007	D3FEND:VMImage		name
+ATTACK:DS0008	D3FEND:Kernel		name
+ATTACK:DS0009	D3FEND:Process		name
+ATTACK:DS0010	D3FEND:CloudStorage		name
+ATTACK:DS0011	D3FEND:SharedLibraryFile		name
+ATTACK:DS0012	D3FEND:Process		name
+ATTACK:DS0013	D3FEND:EndpointSensor		name
+ATTACK:DS0014	D3FEND:ContainerProcess		name
+ATTACK:DS0015	D3FEND:EventLog		name
+ATTACK:DS0016	D3FEND:Volume		name
+ATTACK:DS0017	D3FEND:Command		name
+ATTACK:DS0018	D3FEND:Firewall		name
+ATTACK:DS0019	D3FEND:SystemServiceSoftware		name
+ATTACK:DS0020	D3FEND:VolumeSnapshot		name
+ATTACK:DS0021	D3FEND:UserAccount		name
+ATTACK:DS0022	D3FEND:File		name
+ATTACK:DS0023	D3FEND:InterprocessCommunication		name
+ATTACK:DS0024	D3FEND:ApplicationConfiguration		name
+ATTACK:DS0025	D3FEND:CloudConfiguration		name
+ATTACK:DS0026	D3FEND:UserAccount		name
+ATTACK:DS0027	D3FEND:HardwareDriver		name
+ATTACK:DS0028	D3FEND:Session		name
+ATTACK:DS0029	D3FEND:NetworkTraffic		name
+ATTACK:DS0030	D3FEND:CloudConfiguration		name
+ATTACK:DS0031	D3FEND:CloudConfiguration		name
+ATTACK:DS0032	D3FEND:ContainerProcess		name
+ATTACK:DS0033	D3FEND:NetworkFileShareResource		name
+ATTACK:DS0034	D3FEND:Volume		name
+ATTACK:DS0035	D3FEND:NetworkNode		name
+ATTACK:DS0036	D3FEND:AccessControlGroup		name
+ATTACK:DS0037	D3FEND:Certificate		name
+ATTACK:DS0038	D3FEND:DNSRecord		name
+ATTACK:DS0039	D3FEND:OTController		name
+ATTACK:DS0040	ATTACK:A0006		name
+ATTACK:DS0041	D3FEND:Application		name
+ATTACK:DS0042	D3FEND:GraphicalUserInterface		name
+ATTACK:G0014	ATTACK:C0002		definition
+ATTACK:G0031	ATTACK:C0016		definition
+ATTACK:G0072	ATTACK:C0006		definition
+ATTACK:G0101	ATTACK:C0001		definition
+ATTACK:G0104	ATTACK:C0013		definition
+ATTACK:G0116	ATTACK:C0014		definition
+ATTACK:G0132	ATTACK:C0004		definition
+ATTACK:G0141	ATTACK:S0666		definition
+ATTACK:M1007	ATTACK:T1626.001		definition
+ATTACK:S0609	ATTACK:S1009		definition
+ATTACK:S1005	ATTACK:S0607		definition
+ATTACK:T0804		disrupts	definition
+ATTACK:T0806		modifies	definition
+ATTACK:T0808	D3FEND:OTController	discloses	definition
+ATTACK:T0809	D3FEND:File	disrupts	definition
+ATTACK:T0810	ATTACK:A0006	misuses	definition
+ATTACK:T0815	ATTACK:A0002	disrupts	definition
+ATTACK:T0818	ATTACK:A0001	misuses	definition
+ATTACK:T0819	D3FEND:NetworkServiceApplicationProcess	modifies	definition
+ATTACK:T0820		disrupts	definition
+ATTACK:T0823	D3FEND:GraphicalUserInterface	misuses	definition
+ATTACK:T0824	D3FEND:OTIOModule	discloses	definition
+ATTACK:T0825	D3FEND:OTController|D3FEND:Spacecraft	discloses	definition
+ATTACK:T0826	D3FEND:ComputerPlatform	disrupts	definition
+ATTACK:T0827	D3FEND:OTController	disrupts	definition
+ATTACK:T0828	D3FEND:ComputerPlatform	disrupts	definition
+ATTACK:T0829	ATTACK:A0002	disrupts	definition
+ATTACK:T0830		impersonates|modifies	definition
+ATTACK:T0831	D3FEND:OTController|D3FEND:OTProtocolMessage	modifies	definition
+ATTACK:T0832	ATTACK:A0002	impersonates	definition
+ATTACK:T0833	D3FEND:OTControlProgram	modifies	definition
+ATTACK:T0837	ATTACK:A0010	disrupts	definition
+ATTACK:T0841	D3FEND:Server|D3FEND:NetworkNode	discloses	definition
+ATTACK:T0844	D3FEND:OTControlProgram	modifies	definition
+ATTACK:T0846	D3FEND:Host	discloses	definition
+ATTACK:T0847	D3FEND:RemovableMediaDevice	modifies	definition
+ATTACK:T0848		impersonates	definition
+ATTACK:T0849		impersonates	definition
+ATTACK:T0849	D3FEND:File	impersonates	definition
+ATTACK:T0850	D3FEND:OTController	discloses	definition
+ATTACK:T0851		modifies	definition
+ATTACK:T0852		discloses	definition
+ATTACK:T0854	D3FEND:BusNetworkTraffic	discloses	definition
+ATTACK:T0855		impersonates	definition
+ATTACK:T0859	D3FEND:UserAccount|D3FEND:AuthenticationService	misuses	definition
+ATTACK:T0860		misuses	definition
+ATTACK:T0860	D3FEND:WirelessLink	misuses	definition
+ATTACK:T0862		modifies	definition
+ATTACK:T0863	D3FEND:Application	misuses	definition
+ATTACK:T0863	D3FEND:User	impersonates	definition
+ATTACK:T0865	D3FEND:User|D3FEND:Email	impersonates	definition
+ATTACK:T0867		modifies	definition
+ATTACK:T0868		discloses	definition
+ATTACK:T0869	D3FEND:NetworkTraffic	misuses	definition
+ATTACK:T0870	D3FEND:OTControlProgram	discloses	definition
+ATTACK:T0872		modifies	definition
+ATTACK:T0874		modifies	definition
+ATTACK:T0875	D3FEND:OTControlProgram	modifies	definition
+ATTACK:T0879	D3FEND:OTController	disrupts	definition
+ATTACK:T0880	ATTACK:A0010	disrupts	definition
+ATTACK:T0881		disrupts	definition
+ATTACK:T0882	ATTACK:A0006	discloses	definition
+ATTACK:T0883		misuses	definition
+ATTACK:T0884		misuses	definition
+ATTACK:T0885	D3FEND:NetworkTraffic	misuses	definition
+ATTACK:T0888	D3FEND:Host	discloses	definition
+ATTACK:T0893		discloses	definition
+ATTACK:T0894	D3FEND:ExecutableBinary	misuses	definition
+ATTACK:T0895	D3FEND:OperatingSystem	misuses	definition
+ATTACK:T1001	D3FEND:OutboundInternetNetworkTraffic	misuses	definition
+ATTACK:T1003	D3FEND:Credential	discloses	definition
+ATTACK:T1003.002		discloses	definition
+ATTACK:T1003.004		discloses	definition
+ATTACK:T1007	D3FEND:SystemServiceSoftware	discloses	definition
+ATTACK:T1008	D3FEND:OutboundInternetNetworkTraffic	misuses	definition
+ATTACK:T1010	D3FEND:GraphicalUserInterface	discloses	definition
+ATTACK:T1011	D3FEND:InternetNetworkTraffic	discloses	definition
+ATTACK:T1014		modifies	definition
+ATTACK:T1015		modifies	definition
+ATTACK:T1016	D3FEND:OperatingSystemConfiguration	discloses	definition
+ATTACK:T1016.001		discloses	definition
+ATTACK:T1016.002		discloses	definition
+ATTACK:T1018	D3FEND:Host	discloses	definition
+ATTACK:T1020	D3FEND:InternetNetworkTraffic	discloses	definition
+ATTACK:T1020.001	D3FEND:NetworkTraffic	discloses	definition
+ATTACK:T1021	D3FEND:IntranetNetworkTraffic	misuses	definition
+ATTACK:T1021	D3FEND:SSHSession|D3FEND:RDPSession|D3FEND:RemoteLoginSession	misuses	definition
+ATTACK:T1023		modifies	definition
+ATTACK:T1026	D3FEND:NetworkTraffic	misuses	definition
+ATTACK:T1027	D3FEND:File	modifies	definition
+ATTACK:T1027.003	D3FEND:File	modifies	definition
+ATTACK:T1027.005	D3FEND:Software	modifies	definition
+ATTACK:T1027.007		modifies	definition
+ATTACK:T1027.008		modifies	definition
+ATTACK:T1027.009	D3FEND:File	modifies	definition
+ATTACK:T1027.010		modifies	definition
+ATTACK:T1027.011	D3FEND:SystemConfigurationDatabase	modifies	definition
+ATTACK:T1027.012		modifies	definition
+ATTACK:T1027.013		modifies	definition
+ATTACK:T1027.014		modifies	definition
+ATTACK:T1027.015		modifies	definition
+ATTACK:T1027.016		modifies	definition
+ATTACK:T1027.017		modifies	definition
+ATTACK:T1027.018		modifies	definition
+ATTACK:T1028	D3FEND:RemoteSession	misuses	definition
+ATTACK:T1029	D3FEND:InternetNetworkTraffic	discloses	definition
+ATTACK:T1030	D3FEND:InternetNetworkTraffic	discloses	definition
+ATTACK:T1033		discloses	definition
+ATTACK:T1035	D3FEND:SystemServiceSoftware	misuses	definition
+ATTACK:T1036	D3FEND:File	impersonates	definition
+ATTACK:T1036.001		impersonates	definition
+ATTACK:T1036.002		impersonates	definition
+ATTACK:T1036.003		impersonates	definition
+ATTACK:T1036.004		impersonates	definition
+ATTACK:T1036.005		impersonates	definition
+ATTACK:T1036.006		impersonates	definition
+ATTACK:T1036.007		impersonates	definition
+ATTACK:T1036.008		impersonates	definition
+ATTACK:T1036.009	D3FEND:Process	impersonates	definition
+ATTACK:T1036.010	D3FEND:UserAccount	modifies	definition
+ATTACK:T1036.011	D3FEND:Process	impersonates	definition
+ATTACK:T1036.012	D3FEND:OutboundInternetWebTraffic	impersonates	definition
+ATTACK:T1037	D3FEND:InitScript	modifies	definition
+ATTACK:T1038		modifies	definition
+ATTACK:T1040	D3FEND:NetworkTraffic	discloses	definition
+ATTACK:T1041	D3FEND:InternetNetworkTraffic	discloses	definition
+ATTACK:T1046	D3FEND:Server	discloses	definition
+ATTACK:T1047		misuses	definition
+ATTACK:T1047	D3FEND:SystemServiceSoftware	misuses	definition
+ATTACK:T1048	D3FEND:InternetNetworkTraffic	discloses	definition
+ATTACK:T1048.001	D3FEND:OutboundInternetEncryptedTraffic	discloses	definition
+ATTACK:T1048.002	D3FEND:OutboundInternetEncryptedTraffic	discloses	definition
+ATTACK:T1048.003	D3FEND:OutboundInternetNetworkTraffic	discloses	definition
+ATTACK:T1049	D3FEND:OperatingSystem	discloses	definition
+ATTACK:T1051	D3FEND:WebScriptFile	modifies	definition
+ATTACK:T1052	D3FEND:RemovableMediaDevice	discloses	definition
+ATTACK:T1052.001		discloses	definition
+ATTACK:T1053.005	D3FEND:ScheduledJob	modifies	definition
+ATTACK:T1055	D3FEND:Process	modifies	definition
+ATTACK:T1055.001	D3FEND:Process	modifies	definition
+ATTACK:T1055.002	D3FEND:Process	modifies	definition
+ATTACK:T1055.003	D3FEND:Process	modifies	definition
+ATTACK:T1055.004	D3FEND:Process	modifies	definition
+ATTACK:T1055.005	D3FEND:Process	modifies	definition
+ATTACK:T1055.008	D3FEND:Process	modifies	definition
+ATTACK:T1055.009	D3FEND:Process	modifies	definition
+ATTACK:T1055.011	D3FEND:Process	modifies	definition
+ATTACK:T1055.013	D3FEND:Process	modifies	definition
+ATTACK:T1055.014	D3FEND:Process	modifies	definition
+ATTACK:T1055.015	D3FEND:Process	modifies	definition
+ATTACK:T1056	D3FEND:User|D3FEND:Credential	discloses	definition
+ATTACK:T1056.002	D3FEND:Credential|D3FEND:User	discloses	definition
+ATTACK:T1057	D3FEND:Process	discloses	definition
+ATTACK:T1059	D3FEND:CommandLineInterface|D3FEND:OperatingSystem	misuses	definition
+ATTACK:T1060		modifies	definition
+ATTACK:T1062		modifies	definition
+ATTACK:T1063		discloses	definition
+ATTACK:T1066	D3FEND:Application	modifies	definition
+ATTACK:T1067		modifies	definition
+ATTACK:T1069	D3FEND:AccessControlGroup|D3FEND:UserGroup	discloses	definition
+ATTACK:T1070	D3FEND:EventLog	modifies	definition
+ATTACK:T1070.006		modifies	definition
+ATTACK:T1070.007		modifies	definition
+ATTACK:T1070.008	D3FEND:Email	modifies	definition
+ATTACK:T1070.009	D3FEND:OperatingSystemConfiguration|D3FEND:File	modifies	definition
+ATTACK:T1070.010	D3FEND:File	modifies	definition
+ATTACK:T1071	D3FEND:OutboundInternetNetworkTraffic	misuses	definition
+ATTACK:T1071.001	D3FEND:OutboundInternetWebTraffic	misuses	definition
+ATTACK:T1071.002	D3FEND:OutboundInternetFileTransferTraffic	misuses	definition
+ATTACK:T1071.003	D3FEND:OutboundInternetMailTraffic	misuses	definition
+ATTACK:T1071.004	D3FEND:OutboundInternetDNSLookupTraffic	misuses	definition
+ATTACK:T1072	D3FEND:SoftwareDeploymentTool	misuses	definition
+ATTACK:T1073		modifies	definition
+ATTACK:T1075	D3FEND:Credential	impersonates	definition
+ATTACK:T1078	D3FEND:UserAccount|D3FEND:AuthenticationService	misuses	definition
+ATTACK:T1078.001	D3FEND:DefaultUserAccount|D3FEND:AuthenticationService	misuses	definition
+ATTACK:T1078.002	D3FEND:DomainUserAccount|D3FEND:AuthenticationService	misuses	definition
+ATTACK:T1078.003	D3FEND:LocalUserAccount|D3FEND:AuthenticationService	misuses	definition
+ATTACK:T1078.004	D3FEND:CloudUserAccount|D3FEND:AuthenticationService	misuses	definition
+ATTACK:T1082		discloses	definition
+ATTACK:T1082	D3FEND:OperatingSystem	discloses	definition
+ATTACK:T1086	D3FEND:CommandLineInterface	misuses	definition
+ATTACK:T1087	D3FEND:UserAccount	discloses	definition
+ATTACK:T1090	D3FEND:OutboundInternetNetworkTraffic	misuses	definition
+ATTACK:T1090.001	D3FEND:IntranetNetworkTraffic	misuses	definition
+ATTACK:T1090.002	D3FEND:OutboundInternetNetworkTraffic	misuses	definition
+ATTACK:T1090.003	D3FEND:OutboundInternetNetworkTraffic	misuses	definition
+ATTACK:T1090.004	D3FEND:OutboundInternetEncryptedWebTraffic	misuses	definition
+ATTACK:T1091	D3FEND:RemovableMediaDevice	modifies	definition
+ATTACK:T1092		misuses	definition
+ATTACK:T1095	D3FEND:OutboundInternetNetworkTraffic	misuses	definition
+ATTACK:T1098.007	D3FEND:UserGroup	modifies	definition
+ATTACK:T1102	D3FEND:OutboundInternetWebTraffic	misuses	definition
+ATTACK:T1104	D3FEND:OutboundInternetNetworkTraffic	misuses	definition
+ATTACK:T1105	D3FEND:File	modifies	definition
+ATTACK:T1105	D3FEND:OutboundInternetNetworkTraffic	misuses	definition
+ATTACK:T1106	D3FEND:OperatingSystem	misuses	definition
+ATTACK:T1110	D3FEND:AuthenticationService	misuses	definition
+ATTACK:T1110.001	D3FEND:AuthenticationService	misuses	definition
+ATTACK:T1110.003	D3FEND:AuthenticationService	misuses	definition
+ATTACK:T1110.004	D3FEND:AuthenticationService	misuses	definition
+ATTACK:T1111		discloses	definition
+ATTACK:T1113		discloses	definition
+ATTACK:T1114	D3FEND:Email	discloses	definition
+ATTACK:T1116	D3FEND:Certificate	impersonates	definition
+ATTACK:T1117	D3FEND:ExecutableFile	misuses	definition
+ATTACK:T1118	D3FEND:ExecutableFile	misuses	definition
+ATTACK:T1120	D3FEND:HardwareDevice	discloses	definition
+ATTACK:T1121	D3FEND:ExecutableFile	misuses	definition
+ATTACK:T1124	D3FEND:Clock	discloses	definition
+ATTACK:T1127	D3FEND:DeveloperApplication	misuses	definition
+ATTACK:T1127.002	D3FEND:Application	misuses	definition
+ATTACK:T1127.003	D3FEND:Process	misuses	definition
+ATTACK:T1129	D3FEND:SharedLibraryFile	misuses	definition
+ATTACK:T1132	D3FEND:OutboundInternetNetworkTraffic	misuses	definition
+ATTACK:T1133	D3FEND:NetworkSession|ATTACK:A0011	misuses	definition
+ATTACK:T1134	D3FEND:AccessToken	modifies	definition
+ATTACK:T1134	D3FEND:OperatingSystem	misuses	definition
+ATTACK:T1134.001	D3FEND:OperatingSystem	misuses	definition
+ATTACK:T1134.002	D3FEND:OperatingSystem	misuses	definition
+ATTACK:T1134.003	D3FEND:OperatingSystem	misuses	definition
+ATTACK:T1134.004	D3FEND:Process	impersonates	definition
+ATTACK:T1135	D3FEND:NetworkFileShareResource	discloses	definition
+ATTACK:T1137	D3FEND:OfficeApplicationFile	modifies	definition
+ATTACK:T1143		modifies	definition
+ATTACK:T1149	D3FEND:ExecutableFile	modifies	definition
+ATTACK:T1152	D3FEND:SystemServiceSoftware	misuses	definition
+ATTACK:T1153	D3FEND:CommandLineInterface	misuses	definition
+ATTACK:T1155	D3FEND:CommandLineInterface	misuses	definition
+ATTACK:T1157		modifies	definition
+ATTACK:T1173	D3FEND:InterprocessCommunication	misuses	definition
+ATTACK:T1176.002	D3FEND:DeveloperApplication	modifies	definition
+ATTACK:T1179		modifies	definition
+ATTACK:T1185	D3FEND:Browser	misuses	definition
+ATTACK:T1185	D3FEND:WebNetworkTraffic	discloses	definition
+ATTACK:T1185	D3FEND:WebNetworkTraffic	modifies	definition
+ATTACK:T1187	D3FEND:Credential	discloses	definition
+ATTACK:T1190	D3FEND:NetworkServiceApplicationProcess	modifies	definition
+ATTACK:T1197	D3FEND:OperatingSystem|D3FEND:OutboundInternetWebTraffic	misuses	definition
+ATTACK:T1200	D3FEND:HardwareDevice	modifies	definition
+ATTACK:T1201	D3FEND:ApplicationConfiguration	discloses	definition
+ATTACK:T1202	D3FEND:OperatingSystem	misuses	definition
+ATTACK:T1204	D3FEND:Application	misuses	definition
+ATTACK:T1204.002	D3FEND:Application	misuses	definition
+ATTACK:T1204.003		misuses	definition
+ATTACK:T1204.004		misuses	definition
+ATTACK:T1204.005		misuses	definition
+ATTACK:T1205	D3FEND:NetworkTraffic	misuses	definition
+ATTACK:T1205.001	D3FEND:NetworkTraffic	misuses	definition
+ATTACK:T1207	D3FEND:DirectoryService	modifies	definition
+ATTACK:T1211	D3FEND:Process	modifies	definition
+ATTACK:T1212		discloses	definition
+ATTACK:T1213	D3FEND:DocumentFile	discloses	definition
+ATTACK:T1213.004	D3FEND:Application	discloses	definition
+ATTACK:T1213.005	D3FEND:DigitalText	discloses	definition
+ATTACK:T1213.006	D3FEND:Database	discloses	definition
+ATTACK:T1216	D3FEND:OperatingSystem	misuses	definition
+ATTACK:T1216.001		misuses	definition
+ATTACK:T1216.002		misuses	definition
+ATTACK:T1217	D3FEND:Browser	discloses	definition
+ATTACK:T1218	D3FEND:ExecutableFile	misuses	definition
+ATTACK:T1218.001	D3FEND:OperatingSystem	misuses	definition
+ATTACK:T1218.002	D3FEND:ExecutableFile	misuses	definition
+ATTACK:T1218.003	D3FEND:OperatingSystem	misuses	definition
+ATTACK:T1218.005	D3FEND:OperatingSystem	misuses	definition
+ATTACK:T1218.011	D3FEND:ExecutableFile	misuses	definition
+ATTACK:T1218.014	D3FEND:ExecutableFile	misuses	definition
+ATTACK:T1219	D3FEND:OutboundInternetNetworkTraffic	misuses	definition
+ATTACK:T1221	D3FEND:DocumentFile	modifies	definition
+ATTACK:T1398	D3FEND:InitScript	modifies	definition
+ATTACK:T1399	D3FEND:OperatingSystem	modifies	definition
+ATTACK:T1400	D3FEND:OperatingSystemFile	modifies	definition
+ATTACK:T1402	D3FEND:InterprocessCommunication	misuses	definition
+ATTACK:T1403	D3FEND:ExecutableFile	modifies	definition
+ATTACK:T1404	D3FEND:OperatingSystem	misuses	definition
+ATTACK:T1405	D3FEND:OperatingSystem	misuses	definition
+ATTACK:T1406	D3FEND:File	modifies	definition
+ATTACK:T1407	D3FEND:Application	misuses	definition
+ATTACK:T1408	D3FEND:OperatingSystem	modifies	definition
+ATTACK:T1409	D3FEND:File	discloses	definition
+ATTACK:T1411	D3FEND:GraphicalUserInterface	impersonates	definition
+ATTACK:T1412	D3FEND:DigitalMessage	discloses	definition
+ATTACK:T1413	D3FEND:EventLog	discloses	definition
+ATTACK:T1414	D3FEND:Clipboard	discloses	definition
+ATTACK:T1415	D3FEND:Application	impersonates	definition
+ATTACK:T1416	D3FEND:Application	impersonates	definition
+ATTACK:T1417	D3FEND:User|D3FEND:Credential	discloses	definition
+ATTACK:T1418	D3FEND:Application	discloses	definition
+ATTACK:T1420	D3FEND:FileSystem	discloses	definition
+ATTACK:T1421	D3FEND:NetworkTraffic	discloses	definition
+ATTACK:T1422	D3FEND:ApplicationConfiguration	discloses	definition
+ATTACK:T1423	D3FEND:Server	discloses	definition
+ATTACK:T1424	D3FEND:Process	discloses	definition
+ATTACK:T1426	D3FEND:OperatingSystem	discloses	definition
+ATTACK:T1427	D3FEND:ComputerPlatform	impersonates	definition
+ATTACK:T1428	D3FEND:Server	misuses	definition
+ATTACK:T1429	D3FEND:AudioInputDevice	discloses	definition
+ATTACK:T1430	D3FEND:ComputerPlatform	discloses	definition
+ATTACK:T1432	D3FEND:File	discloses	definition
+ATTACK:T1433	D3FEND:File	discloses	definition
+ATTACK:T1435	D3FEND:File	discloses	definition
+ATTACK:T1436	D3FEND:NetworkTraffic	misuses	definition
+ATTACK:T1437	D3FEND:NetworkTraffic	misuses	definition
+ATTACK:T1438	D3FEND:NetworkTraffic	discloses	definition
+ATTACK:T1440	D3FEND:Process	misuses	name
+ATTACK:T1441	D3FEND:CryptographicKey	discloses	name
+ATTACK:T1442		prepares	name
+ATTACK:T1443	D3FEND:Application	misuses	name
+ATTACK:T1444	D3FEND:Application	impersonates	definition
+ATTACK:T1446	D3FEND:ComputerPlatform	disrupts	definition
+ATTACK:T1447	D3FEND:File	disrupts	definition
+ATTACK:T1449	D3FEND:DigitalMessage	modifies|discloses	definition
+ATTACK:T1450	D3FEND:NetworkTraffic	discloses	definition
+ATTACK:T1451	D3FEND:ServiceProvider	impersonates	definition
+ATTACK:T1453	D3FEND:GraphicalUserInterface	discloses	definition
+ATTACK:T1454	D3FEND:DigitalMessage	impersonates	definition
+ATTACK:T1456	D3FEND:Browser	misuses	definition
+ATTACK:T1458	D3FEND:RemovableMediaDevice	misuses	definition
+ATTACK:T1458	D3FEND:ComputerPlatform	modifies	definition
+ATTACK:T1461	D3FEND:AuthenticationService	misuses	definition
+ATTACK:T1464	D3FEND:NetworkTraffic	disrupts	definition
+ATTACK:T1468	D3FEND:ComputerPlatform	discloses	definition
+ATTACK:T1469	D3FEND:File	disrupts	definition
+ATTACK:T1470	D3FEND:CloudStorage	discloses	definition
+ATTACK:T1471	D3FEND:File	disrupts	definition
+ATTACK:T1474	D3FEND:SoftwarePackage	modifies	definition
+ATTACK:T1474.002	D3FEND:HardwareDevice	modifies	definition
+ATTACK:T1476	D3FEND:Application	impersonates	definition
+ATTACK:T1477	D3FEND:WirelessLink	misuses	definition
+ATTACK:T1478	D3FEND:ApplicationConfiguration	modifies	definition
+ATTACK:T1480	D3FEND:OperatingSystem	discloses	definition
+ATTACK:T1481	D3FEND:WebNetworkTraffic	misuses	definition
+ATTACK:T1482	D3FEND:ApplicationConfiguration	discloses	definition
+ATTACK:T1484.002	D3FEND:AccessControlConfiguration	modifies	definition
+ATTACK:T1485	D3FEND:File	disrupts	definition
+ATTACK:T1485.001	D3FEND:CloudStorage	disrupts	definition
+ATTACK:T1490	D3FEND:VolumeSnapshot	disrupts	definition
+ATTACK:T1491	D3FEND:WebFileResource	modifies	definition
+ATTACK:T1491.002	D3FEND:WebFileResource	modifies	definition
+ATTACK:T1493		modifies	definition
+ATTACK:T1494		modifies	definition
+ATTACK:T1495	D3FEND:Firmware	modifies	definition
+ATTACK:T1496	D3FEND:Server	disrupts	definition
+ATTACK:T1496	D3FEND:Server	misuses	definition
+ATTACK:T1496.002	D3FEND:NetworkTraffic	misuses	definition
+ATTACK:T1497	D3FEND:OperatingSystem	discloses	definition
+ATTACK:T1497.001		misuses	definition
+ATTACK:T1497.002		misuses	definition
+ATTACK:T1497.003		misuses	definition
+ATTACK:T1498	D3FEND:NetworkTraffic	disrupts	definition
+ATTACK:T1498.001		disrupts	definition
+ATTACK:T1498.002	D3FEND:NetworkTraffic|D3FEND:Server	disrupts	definition
+ATTACK:T1499	D3FEND:Server	disrupts	definition
+ATTACK:T1499.001	D3FEND:OperatingSystem	disrupts	definition
+ATTACK:T1499.002	D3FEND:Server	disrupts	definition
+ATTACK:T1499.003	D3FEND:Application	disrupts	definition
+ATTACK:T1499.004	D3FEND:Application	disrupts	definition
+ATTACK:T1501		modifies	definition
+ATTACK:T1505	D3FEND:Server	modifies	definition
+ATTACK:T1505.005	D3FEND:SharedLibraryFile	modifies	definition
+ATTACK:T1508	D3FEND:Application	modifies	definition
+ATTACK:T1509	D3FEND:NetworkTraffic	misuses	definition
+ATTACK:T1510	D3FEND:Clipboard	modifies	definition
+ATTACK:T1512	D3FEND:DigitalCamera	discloses	definition
+ATTACK:T1513	D3FEND:GraphicalUserInterface	discloses	definition
+ATTACK:T1516	D3FEND:GraphicalUserInterface	misuses	definition
+ATTACK:T1517	D3FEND:DigitalMessage	discloses	definition
+ATTACK:T1518	D3FEND:Application	discloses	definition
+ATTACK:T1520	D3FEND:DNSNetworkTraffic	misuses	definition
+ATTACK:T1521	D3FEND:NetworkTraffic	misuses	definition
+ATTACK:T1523	D3FEND:Process	misuses	definition
+ATTACK:T1529	D3FEND:OperatingSystem	disrupts	definition
+ATTACK:T1530	D3FEND:CloudStorage	discloses	definition
+ATTACK:T1531		disrupts	definition
+ATTACK:T1532	D3FEND:ArchiveFile	discloses	definition
+ATTACK:T1533	D3FEND:File|D3FEND:Database	discloses	definition
+ATTACK:T1534	D3FEND:User|D3FEND:Email	impersonates	definition
+ATTACK:T1535	D3FEND:CloudConfiguration	modifies	definition
+ATTACK:T1537	D3FEND:CloudStorage	discloses	definition
+ATTACK:T1540	D3FEND:Process	modifies	definition
+ATTACK:T1541	D3FEND:Application	misuses	definition
+ATTACK:T1542	D3FEND:BootLoader|D3FEND:SystemFirmware	modifies	definition
+ATTACK:T1542.005	D3FEND:OperatingSystem	modifies	definition
+ATTACK:T1543	D3FEND:SystemServiceSoftware	modifies	definition
+ATTACK:T1543.002		modifies	definition
+ATTACK:T1543.005		modifies	definition
+ATTACK:T1544	D3FEND:File	modifies	definition
+ATTACK:T1546	D3FEND:OperatingSystemConfiguration	modifies	definition
+ATTACK:T1546.008		modifies	definition
+ATTACK:T1546.016	D3FEND:SoftwarePackage	modifies	definition
+ATTACK:T1546.017		modifies	definition
+ATTACK:T1546.018		modifies	definition
+ATTACK:T1547	D3FEND:ApplicationConfiguration	modifies	definition
+ATTACK:T1548	D3FEND:OperatingSystem	misuses	definition
+ATTACK:T1548.003	D3FEND:OperatingSystemConfigurationFile	modifies	definition
+ATTACK:T1548.004	D3FEND:OperatingSystem	misuses	definition
+ATTACK:T1548.006		misuses	definition
+ATTACK:T1550		misuses	definition
+ATTACK:T1550.001	D3FEND:AccessToken|D3FEND:AuthenticationService	misuses	definition
+ATTACK:T1550.003	D3FEND:KerberosTicket|D3FEND:AuthenticationService	misuses	definition
+ATTACK:T1550.004		misuses	definition
+ATTACK:T1553	D3FEND:CertificateTrustStore	modifies	definition
+ATTACK:T1553.002	D3FEND:ExecutableFile	impersonates	definition
+ATTACK:T1553.005	D3FEND:FileSystemMetadata	modifies	definition
+ATTACK:T1553.006	D3FEND:OperatingSystemConfiguration	modifies	definition
+ATTACK:T1557	D3FEND:NetworkTraffic	discloses	definition
+ATTACK:T1557	D3FEND:NetworkTraffic	impersonates	definition
+ATTACK:T1557	D3FEND:NetworkTraffic	modifies	definition
+ATTACK:T1557.001	D3FEND:IntranetMulticastNetworkTraffic	impersonates	definition
+ATTACK:T1557.002		impersonates	definition
+ATTACK:T1557.003		impersonates	definition
+ATTACK:T1558		impersonates|discloses	definition
+ATTACK:T1558	D3FEND:KerberosTicket	impersonates	definition
+ATTACK:T1558.002	D3FEND:KerberosTicket	impersonates	definition
+ATTACK:T1558.003	D3FEND:KerberosTicket	discloses	definition
+ATTACK:T1558.004		discloses	definition
+ATTACK:T1558.005		discloses	definition
+ATTACK:T1559	D3FEND:InterprocessCommunication	misuses	definition
+ATTACK:T1561	D3FEND:SecondaryStorage	disrupts	definition
+ATTACK:T1561.001		disrupts	definition
+ATTACK:T1561.002		disrupts	definition
+ATTACK:T1562.002		disrupts	definition
+ATTACK:T1562.011		impersonates	definition
+ATTACK:T1563		misuses	definition
+ATTACK:T1563.001		misuses	definition
+ATTACK:T1563.002		misuses	definition
+ATTACK:T1564	D3FEND:File	modifies	definition
+ATTACK:T1564.002	D3FEND:LocalUserAccount	modifies	definition
+ATTACK:T1564.003		modifies	definition
+ATTACK:T1564.006	D3FEND:VirtualizationSoftware	misuses	definition
+ATTACK:T1564.009		modifies	definition
+ATTACK:T1564.010	D3FEND:Process	modifies	definition
+ATTACK:T1564.011	D3FEND:Process	modifies	definition
+ATTACK:T1564.012		modifies	definition
+ATTACK:T1564.013	D3FEND:FileSystem	modifies	definition
+ATTACK:T1564.014	D3FEND:FileSystemMetadata	modifies	definition
+ATTACK:T1565	D3FEND:File|D3FEND:NetworkTraffic	modifies	definition
+ATTACK:T1565.002		modifies	definition
+ATTACK:T1565.003		modifies	definition
+ATTACK:T1566	D3FEND:User	impersonates	definition
+ATTACK:T1566.001	D3FEND:User|D3FEND:Email	impersonates	definition
+ATTACK:T1566.002	D3FEND:User|D3FEND:Email	impersonates	definition
+ATTACK:T1566.003	D3FEND:User	impersonates	definition
+ATTACK:T1566.004		impersonates	definition
+ATTACK:T1567	D3FEND:OutboundInternetWebTraffic	discloses	definition
+ATTACK:T1567.001	D3FEND:OutboundInternetEncryptedRemoteTerminalTraffic|D3FEND:OutboundInternetEncryptedWebTraffic	discloses	definition
+ATTACK:T1567.002	D3FEND:OutboundInternetEncryptedWebTraffic	discloses	definition
+ATTACK:T1568	D3FEND:OutboundInternetDNSLookupTraffic	misuses	definition
+ATTACK:T1569	D3FEND:SystemServiceSoftware	misuses	definition
+ATTACK:T1569.002	D3FEND:SystemServiceSoftware	misuses	definition
+ATTACK:T1570	D3FEND:File	modifies	definition
+ATTACK:T1570	D3FEND:IntranetFileTransferTraffic	misuses	definition
+ATTACK:T1571	D3FEND:OutboundInternetNetworkTraffic	misuses	definition
+ATTACK:T1572	D3FEND:OutboundInternetNetworkTraffic	misuses	definition
+ATTACK:T1573	D3FEND:OutboundInternetEncryptedTraffic	misuses	definition
+ATTACK:T1574	D3FEND:SharedLibraryFile	modifies	definition
+ATTACK:T1574.005	D3FEND:ExecutableFile	modifies	definition
+ATTACK:T1574.006	D3FEND:ProcessEnvironmentVariable	modifies	definition
+ATTACK:T1574.007	D3FEND:ProcessEnvironmentVariable	modifies	definition
+ATTACK:T1574.013	D3FEND:Process	modifies	definition
+ATTACK:T1575	D3FEND:OperatingSystem	misuses	definition
+ATTACK:T1576	D3FEND:Application	disrupts	definition
+ATTACK:T1577	D3FEND:Application	modifies	definition
+ATTACK:T1578	D3FEND:CloudConfiguration	modifies	definition
+ATTACK:T1579	D3FEND:Credential	discloses	definition
+ATTACK:T1580	D3FEND:CloudConfiguration	discloses	definition
+ATTACK:T1581	D3FEND:Application	misuses	definition
+ATTACK:T1582	D3FEND:DigitalMessage	modifies	definition
+ATTACK:T1583		prepares	definition
+ATTACK:T1584		prepares	definition
+ATTACK:T1584.001		misuses	definition
+ATTACK:T1584.002		prepares	definition
+ATTACK:T1584.003		misuses	definition
+ATTACK:T1584.004		misuses	definition
+ATTACK:T1584.005		misuses	definition
+ATTACK:T1584.006		misuses	definition
+ATTACK:T1584.007		misuses	definition
+ATTACK:T1584.008		misuses	definition
+ATTACK:T1585		prepares	definition
+ATTACK:T1586		prepares	definition
+ATTACK:T1586.001		prepares	definition
+ATTACK:T1586.002		prepares	definition
+ATTACK:T1586.003		prepares	definition
+ATTACK:T1587		prepares	definition
+ATTACK:T1587.001		prepares	definition
+ATTACK:T1587.002	D3FEND:Certificate	prepares	definition
+ATTACK:T1587.003	D3FEND:Certificate	prepares	definition
+ATTACK:T1587.004		prepares	definition
+ATTACK:T1588		prepares	definition
+ATTACK:T1588.003		prepares	definition
+ATTACK:T1588.004		prepares	definition
+ATTACK:T1588.005		prepares	definition
+ATTACK:T1589	D3FEND:User	discloses	definition
+ATTACK:T1589.001	D3FEND:Credential	discloses	definition
+ATTACK:T1590	D3FEND:NetworkNode	discloses	definition
+ATTACK:T1591	D3FEND:Organization	discloses	definition
+ATTACK:T1591.002	D3FEND:Organization	discloses	definition
+ATTACK:T1592	D3FEND:ComputerPlatform	discloses	definition
+ATTACK:T1592.001	D3FEND:HardwareDevice	discloses	definition
+ATTACK:T1592.002	D3FEND:Software	discloses	definition
+ATTACK:T1592.003	D3FEND:Firmware	discloses	definition
+ATTACK:T1592.004		discloses	definition
+ATTACK:T1593		prepares	definition
+ATTACK:T1593.001		prepares	definition
+ATTACK:T1593.002		prepares	definition
+ATTACK:T1593.003		prepares	definition
+ATTACK:T1594	D3FEND:WebScriptFile	discloses	definition
+ATTACK:T1595	D3FEND:NetworkNode	discloses	definition
+ATTACK:T1596		prepares	definition
+ATTACK:T1596.001		prepares	definition
+ATTACK:T1596.002		prepares	definition
+ATTACK:T1596.003		prepares	definition
+ATTACK:T1596.004		prepares	definition
+ATTACK:T1596.005		prepares	definition
+ATTACK:T1597		prepares	definition
+ATTACK:T1597.001		prepares	definition
+ATTACK:T1597.002		prepares	definition
+ATTACK:T1598	D3FEND:User	discloses	definition
+ATTACK:T1599	D3FEND:Router	modifies	definition
+ATTACK:T1600	D3FEND:Router	modifies	definition
+ATTACK:T1600.001		modifies	definition
+ATTACK:T1600.002	D3FEND:Router	disrupts	definition
+ATTACK:T1601	D3FEND:OperatingSystem	modifies	definition
+ATTACK:T1601.001		modifies	definition
+ATTACK:T1601.002		modifies	definition
+ATTACK:T1602	D3FEND:ConfigurationResource	discloses	definition
+ATTACK:T1602.001		discloses	definition
+ATTACK:T1602.002		discloses	definition
+ATTACK:T1603	D3FEND:ScheduledJob	modifies	definition
+ATTACK:T1604	D3FEND:ComputerPlatform	misuses	definition
+ATTACK:T1605	D3FEND:CommandLineInterface	misuses	definition
+ATTACK:T1608		prepares	definition
+ATTACK:T1608.001		prepares	definition
+ATTACK:T1608.002		prepares	definition
+ATTACK:T1609	D3FEND:ContainerProcess	misuses	definition
+ATTACK:T1610	D3FEND:ContainerProcess	modifies	definition
+ATTACK:T1611	D3FEND:OperatingSystem	misuses	definition
+ATTACK:T1612	D3FEND:ContainerImage	modifies	definition
+ATTACK:T1613	D3FEND:ContainerProcess	discloses	definition
+ATTACK:T1616	D3FEND:MobilePhone	misuses	definition
+ATTACK:T1617	D3FEND:OperatingSystem	modifies	definition
+ATTACK:T1618	D3FEND:Process	misuses	definition
+ATTACK:T1622	D3FEND:Process	misuses	definition
+ATTACK:T1623	D3FEND:CommandLineInterface	misuses	definition
+ATTACK:T1624	D3FEND:ApplicationConfiguration	modifies	definition
+ATTACK:T1625	D3FEND:SharedLibraryFile	modifies	definition
+ATTACK:T1626	D3FEND:OperatingSystem	misuses	definition
+ATTACK:T1627	D3FEND:Process	misuses	definition
+ATTACK:T1627.001	D3FEND:OperatingSystem	discloses	definition
+ATTACK:T1628	D3FEND:File	modifies	definition
+ATTACK:T1628.001	D3FEND:GraphicalUserInterface	modifies	definition
+ATTACK:T1628.002	D3FEND:Application	modifies	definition
+ATTACK:T1629	D3FEND:EndpointSensor	disrupts	definition
+ATTACK:T1629.002	D3FEND:ComputerPlatform	disrupts	definition
+ATTACK:T1630	D3FEND:File|D3FEND:EventLog	modifies	definition
+ATTACK:T1631	D3FEND:Process	modifies	definition
+ATTACK:T1632	D3FEND:CertificateTrustStore	modifies	definition
+ATTACK:T1632.001	D3FEND:OperatingSystemConfiguration	modifies	definition
+ATTACK:T1633	D3FEND:ComputerPlatform	misuses	definition
+ATTACK:T1634	D3FEND:Credential	discloses	definition
+ATTACK:T1635	D3FEND:AccessToken	discloses	definition
+ATTACK:T1636	D3FEND:File	discloses	definition
+ATTACK:T1637	D3FEND:DNSNetworkTraffic	misuses	definition
+ATTACK:T1638	D3FEND:NetworkTraffic	impersonates	definition
+ATTACK:T1639	D3FEND:NetworkTraffic	discloses	definition
+ATTACK:T1640	D3FEND:UserAccount	disrupts	definition
+ATTACK:T1641	D3FEND:File	modifies	definition
+ATTACK:T1641.001	D3FEND:NetworkTraffic	modifies	definition
+ATTACK:T1642	D3FEND:ComputerPlatform	disrupts	definition
+ATTACK:T1643	D3FEND:NetworkTraffic	misuses	definition
+ATTACK:T1644	D3FEND:WirelessLink	misuses	definition
+ATTACK:T1645	D3FEND:OperatingSystemExecutableFile	modifies	definition
+ATTACK:T1646	D3FEND:NetworkTraffic	discloses	definition
+ATTACK:T1647	D3FEND:PropertyListFile	modifies	definition
+ATTACK:T1648	D3FEND:Application	misuses	definition
+ATTACK:T1650		prepares	definition
+ATTACK:T1651	D3FEND:Server	misuses	definition
+ATTACK:T1652	D3FEND:HardwareDriver	discloses	definition
+ATTACK:T1653	D3FEND:ApplicationConfiguration	modifies	definition
+ATTACK:T1654	D3FEND:EventLog	discloses	definition
+ATTACK:T1655	D3FEND:Application	impersonates	definition
+ATTACK:T1655.001	D3FEND:File	impersonates	definition
+ATTACK:T1657	D3FEND:User	misuses	definition
+ATTACK:T1658	D3FEND:Application	misuses	definition
+ATTACK:T1659	D3FEND:InboundInternetNetworkTraffic	modifies	definition
+ATTACK:T1660	D3FEND:User	impersonates	definition
+ATTACK:T1661	D3FEND:Application	modifies	definition
+ATTACK:T1662	D3FEND:File	disrupts	definition
+ATTACK:T1663	D3FEND:OperatingSystem	misuses	definition
+ATTACK:T1664	D3FEND:Application|D3FEND:OperatingSystem	misuses	definition
+ATTACK:T1665	D3FEND:NetworkTraffic	impersonates	definition
+ATTACK:T1667	D3FEND:Email	disrupts	definition
+ATTACK:T1668	D3FEND:OperatingSystem	modifies	definition
+ATTACK:T1669	D3FEND:WirelessAccessPoint	misuses	definition
+ATTACK:T1670	D3FEND:ComputerPlatform	misuses	definition
+ATTACK:T1671	D3FEND:AuthorizationService	misuses	definition
+ATTACK:T1673	D3FEND:ComputerPlatform	discloses	definition
+ATTACK:T1674	D3FEND:GraphicalUserInterface	misuses	definition
+ATTACK:T1675	D3FEND:VirtualizationSoftware	misuses	definition
+ATTACK:T1676	D3FEND:UserAccount	misuses	definition
+ATTACK:T1677	D3FEND:CodeRepository	modifies	definition
+ATTACK:T1678	D3FEND:Process	misuses	definition
+ATTACK:T1679	D3FEND:File	disrupts	definition
+ATTACK:T1680	D3FEND:Volume	discloses	definition
+ATTACK:T1681		prepares	definition
+ATTACK:T1682		prepares	definition
+ATTACK:T1683		prepares	definition
+ATTACK:T1684	D3FEND:User	impersonates	definition
+ATTACK:T1684.001	D3FEND:User	impersonates	definition
+ATTACK:T1684.002	D3FEND:Email	impersonates	definition
+ATTACK:T1685	D3FEND:EndpointSensor	disrupts	definition
+ATTACK:T1685.001	D3FEND:EventLog	disrupts	definition
+ATTACK:T1685.002	D3FEND:EventLog	disrupts	definition
+ATTACK:T1685.003	D3FEND:GraphicalUserInterface	impersonates	definition
+ATTACK:T1685.004	D3FEND:EventLog	disrupts	definition
+ATTACK:T1685.005	D3FEND:EventLog	modifies	definition
+ATTACK:T1685.006	D3FEND:EventLog	modifies	definition
+ATTACK:T1686	D3FEND:Firewall	modifies	definition
+ATTACK:T1687	D3FEND:EndpointSensor	disrupts	definition
+ATTACK:T1688	D3FEND:EndpointSensor	disrupts	definition
+ATTACK:T1689	D3FEND:OperatingSystem	modifies	definition
+ATTACK:T1690	D3FEND:CommandHistoryLog	disrupts	definition
+ATTACK:T1691		disrupts	definition
+ATTACK:T1691	D3FEND:OTControlCommand|D3FEND:OTProcessDataCommand	disrupts	definition
+ATTACK:T1691.001		disrupts	definition
+ATTACK:T1691.001	D3FEND:OTControlCommand	disrupts	definition
+ATTACK:T1691.002		disrupts	definition
+ATTACK:T1691.002	D3FEND:OTProcessDataCommand|D3FEND:OTAlarmMessage|D3FEND:OTDiagnosticsMessage	disrupts	definition
+ATTACK:T1692		impersonates	definition
+ATTACK:T1692.001		impersonates	definition
+ATTACK:T1692.002		impersonates	definition
+ATTACK:T1693		modifies	definition
+ATTACK:T1693	D3FEND:Firmware	modifies	definition
+ATTACK:T1693.001		modifies	definition
+ATTACK:T1693.001	D3FEND:SystemFirmware	modifies	definition
+ATTACK:T1693.002		modifies	definition
+ATTACK:T1693.002	D3FEND:Firmware	modifies	definition
+ATTACK:T1694		misuses	definition
+ATTACK:T1694.001		misuses	definition
+ATTACK:T1694.002		misuses	definition
+ATTACK:T1694.002	D3FEND:AuthenticationService	misuses	definition
+ATTACK:T1695		disrupts	definition
+ATTACK:T1695	D3FEND:OTNetworkTraffic	disrupts	definition
+ATTACK:T1695.001		disrupts	definition
+ATTACK:T1695.001	D3FEND:PhysicalLink	disrupts	definition
+ATTACK:T1695.002		disrupts	definition
+ATTACK:T1695.002	D3FEND:OTNetworkTraffic	disrupts	definition
+ATTACK:T1695.003		disrupts	definition
+ATTACK:T1695.003	D3FEND:WirelessLink	disrupts	definition
+ATTACK:T1696	D3FEND:AuthenticationService	misuses	definition
+ATTACK:T1697	D3FEND:Credential	discloses	definition
+ATTACK:T1698	D3FEND:Application	modifies	definition
+ATTACK:T1699	D3FEND:Application	modifies	definition
+ATTACK:T1700	D3FEND:Application	discloses	definition
+ATTACK:T1701		misuses	definition
+ATTACK:T1701.001		misuses	definition
+ATTACK:T1701.002		misuses	definition
+ATTACK:T1701.003		misuses	definition
+ATTACK:T1701.004		misuses	definition
+ATTACK:T1701.005		misuses	definition
+ATTACK:T1701.006		misuses	definition
+ATTACK:course-of-action--160af6af-e733-4b6a-a04a-71c620ac0930	ATTACK:T1072		definition
+ATTACK:course-of-action--1c0b39f9-a0c5-42b2-abd8-dc8f1eb74e67	ATTACK:T1217		definition
+ATTACK:course-of-action--37a3f3f5-76e6-43fe-b935-f1f494c95725	ATTACK:T1211		definition
+ATTACK:course-of-action--399d9038-b100-43ef-b28d-a5065106b935	ATTACK:T1095		definition
+ATTACK:course-of-action--4f170666-7edb-4489-85c2-9affa28a72e0	ATTACK:T1546.004		definition
+ATTACK:course-of-action--51048ba0-a5aa-41e7-bf5d-993cd217dfb2	ATTACK:T1216		definition
+ATTACK:course-of-action--54246e2e-683f-4bf2-be4c-d7d5a60e7d22	ATTACK:T1557.001		definition
+ATTACK:course-of-action--902286b2-96cc-4dd7-931f-e7340c9961da	ATTACK:T1006		definition
+ATTACK:course-of-action--92c28497-2820-445e-9f3e-a03dd77dc0c8	ATTACK:T1041		definition
+ATTACK:course-of-action--94f6b4f5-b528-4f50-91d5-f66457c2f8f7	ATTACK:T1185		definition
+ATTACK:course-of-action--9ab7de33-99b2-4d8d-8cf3-182fa0015cc2	ATTACK:T1037		definition
+ATTACK:course-of-action--aeff5887-8f9e-48d5-a523-9b395e2ce80a	ATTACK:T1003		definition
+ATTACK:course-of-action--b70627f7-3b43-4c6f-8fc0-c918c41f8f72	ATTACK:T1207		definition
+ATTACK:course-of-action--cdecc44a-1dbf-4c1f-881c-f21e3f47272a	ATTACK:T1105		definition
+ATTACK:course-of-action--cfd2cd3b-93e7-4b3e-ab46-f8bcafdbdfcf	ATTACK:T1129		definition
+ATTACK:course-of-action--e8d22ec6-2236-48de-954b-974d17492782	ATTACK:T1111		definition
+ATTACK:malware--9e3c9495-5fbd-4676-b3ac-ddecceb57b8f	ATTACK:S0605		definition
+CAPEC:CAPEC-1	D3FEND:AccessMediator	misuses	definition
+CAPEC:CAPEC-10	D3FEND:Application	modifies	definition
+CAPEC:CAPEC-100	D3FEND:Application	modifies	definition
+CAPEC:CAPEC-101	D3FEND:Application	modifies	definition
+CAPEC:CAPEC-102	D3FEND:AuthenticationService	impersonates	definition
+CAPEC:CAPEC-102	D3FEND:NetworkTraffic	discloses	definition
+CAPEC:CAPEC-104	D3FEND:Browser	modifies	definition
+CAPEC:CAPEC-105	D3FEND:WebNetworkTraffic	modifies	definition
+CAPEC:CAPEC-107	D3FEND:Session	discloses	definition
+CAPEC:CAPEC-108	D3FEND:DatabaseQuery	modifies	definition
+CAPEC:CAPEC-109	D3FEND:DatabaseQuery	modifies	definition
+CAPEC:CAPEC-11	D3FEND:WebFileResource	impersonates	definition
+CAPEC:CAPEC-110	D3FEND:DatabaseQuery	modifies	definition
+CAPEC:CAPEC-111	D3FEND:WebNetworkTraffic	discloses	definition
+CAPEC:CAPEC-112	D3FEND:AuthenticationService	misuses	definition
+CAPEC:CAPEC-113	D3FEND:Application	misuses	definition
+CAPEC:CAPEC-114	D3FEND:AuthenticationService	misuses	definition
+CAPEC:CAPEC-115	D3FEND:AuthenticationService	misuses	definition
+CAPEC:CAPEC-116	D3FEND:Application	discloses	definition
+CAPEC:CAPEC-117	D3FEND:NetworkTraffic	discloses	definition
+CAPEC:CAPEC-12	D3FEND:NetworkTraffic	discloses	definition
+CAPEC:CAPEC-120		modifies	definition
+CAPEC:CAPEC-121	D3FEND:Application	misuses	definition
+CAPEC:CAPEC-122	D3FEND:AccessMediator	misuses	definition
+CAPEC:CAPEC-123	D3FEND:Application	modifies	definition
+CAPEC:CAPEC-124	D3FEND:RAM	modifies	definition
+CAPEC:CAPEC-125	D3FEND:InboundInternetNetworkTraffic|D3FEND:Server	disrupts	definition
+CAPEC:CAPEC-126	D3FEND:File	discloses	definition
+CAPEC:CAPEC-127	D3FEND:Directory	discloses	definition
+CAPEC:CAPEC-129	D3FEND:RAM	modifies	definition
+CAPEC:CAPEC-13	D3FEND:ProcessEnvironmentVariable	modifies	definition
+CAPEC:CAPEC-130	D3FEND:Server	disrupts	definition
+CAPEC:CAPEC-131	D3FEND:Server	disrupts	definition
+CAPEC:CAPEC-132	D3FEND:File	modifies	definition
+CAPEC:CAPEC-134	D3FEND:Email	modifies	definition
+CAPEC:CAPEC-135	D3FEND:Application	modifies	definition
+CAPEC:CAPEC-136	D3FEND:DirectoryService	modifies	definition
+CAPEC:CAPEC-137	D3FEND:WebNetworkTraffic	modifies	definition
+CAPEC:CAPEC-138	D3FEND:Application	modifies	definition
+CAPEC:CAPEC-139	D3FEND:File	discloses	definition
+CAPEC:CAPEC-14	D3FEND:Application	modifies	definition
+CAPEC:CAPEC-141	D3FEND:Server	modifies	definition
+CAPEC:CAPEC-142	D3FEND:DNSRecord	impersonates	definition
+CAPEC:CAPEC-143	D3FEND:WebScriptFile	discloses	definition
+CAPEC:CAPEC-144	D3FEND:Server	discloses	definition
+CAPEC:CAPEC-145	D3FEND:DigitalMessage	impersonates	definition
+CAPEC:CAPEC-146	D3FEND:DocumentFile	modifies	definition
+CAPEC:CAPEC-147	D3FEND:Server	disrupts	definition
+CAPEC:CAPEC-148	D3FEND:WebFileResource	impersonates	definition
+CAPEC:CAPEC-149	D3FEND:File	discloses	definition
+CAPEC:CAPEC-15	D3FEND:Application	modifies	definition
+CAPEC:CAPEC-150	D3FEND:File	discloses	definition
+CAPEC:CAPEC-151	D3FEND:User	impersonates	definition
+CAPEC:CAPEC-153	D3FEND:Application	modifies	definition
+CAPEC:CAPEC-154	D3FEND:Application	impersonates	definition
+CAPEC:CAPEC-155	D3FEND:File	discloses	definition
+CAPEC:CAPEC-158	D3FEND:NetworkTraffic	discloses	definition
+CAPEC:CAPEC-159	D3FEND:SharedLibraryFile	modifies	definition
+CAPEC:CAPEC-16	D3FEND:UserAccount	misuses	definition
+CAPEC:CAPEC-161	D3FEND:NetworkNode	misuses	definition
+CAPEC:CAPEC-162		modifies	definition
+CAPEC:CAPEC-163	D3FEND:User|D3FEND:Email	impersonates	definition
+CAPEC:CAPEC-164	D3FEND:User	impersonates	definition
+CAPEC:CAPEC-165	D3FEND:File	modifies	definition
+CAPEC:CAPEC-166	D3FEND:Application	modifies	definition
+CAPEC:CAPEC-168	D3FEND:File	modifies	definition
+CAPEC:CAPEC-169	D3FEND:NetworkNode	discloses	definition
+CAPEC:CAPEC-17	D3FEND:ExecutableFile	modifies	definition
+CAPEC:CAPEC-170	D3FEND:Server	discloses	definition
+CAPEC:CAPEC-171		modifies	definition
+CAPEC:CAPEC-173	D3FEND:GraphicalUserInterface	impersonates	definition
+CAPEC:CAPEC-174	D3FEND:Application	modifies	definition
+CAPEC:CAPEC-175	D3FEND:Application	modifies	definition
+CAPEC:CAPEC-176	D3FEND:ApplicationConfiguration	modifies	definition
+CAPEC:CAPEC-177		modifies	definition
+CAPEC:CAPEC-178	D3FEND:Browser	modifies	definition
+CAPEC:CAPEC-18	D3FEND:Browser	modifies	definition
+CAPEC:CAPEC-180	D3FEND:AccessMediator	misuses	definition
+CAPEC:CAPEC-181	D3FEND:GraphicalUserInterface	impersonates	definition
+CAPEC:CAPEC-182	D3FEND:Browser	modifies	definition
+CAPEC:CAPEC-183	D3FEND:Application	modifies	definition
+CAPEC:CAPEC-184	D3FEND:SoftwarePackage	modifies	definition
+CAPEC:CAPEC-186	D3FEND:SoftwarePackage|AEROGND:GF:Engineering Operations/Patch and Update Management	modifies	definition
+CAPEC:CAPEC-187	D3FEND:SoftwarePackage|AEROGND:GF:Engineering Operations/Patch and Update Management	modifies	definition
+CAPEC:CAPEC-188	D3FEND:Application	discloses	definition
+CAPEC:CAPEC-19	D3FEND:Application	modifies	definition
+CAPEC:CAPEC-190	D3FEND:ExecutableFile	discloses	definition
+CAPEC:CAPEC-191	D3FEND:ExecutableFile	discloses	definition
+CAPEC:CAPEC-192	D3FEND:NetworkTraffic	discloses	definition
+CAPEC:CAPEC-193	D3FEND:Application	modifies	definition
+CAPEC:CAPEC-196	D3FEND:SessionCookie|D3FEND:AuthenticationService	impersonates	definition
+CAPEC:CAPEC-197		disrupts	definition
+CAPEC:CAPEC-198		modifies	definition
+CAPEC:CAPEC-199	D3FEND:Browser	modifies	definition
+CAPEC:CAPEC-2	D3FEND:UserAccount|D3FEND:AuthenticationService	disrupts	definition
+CAPEC:CAPEC-20	D3FEND:CryptographicKey	discloses	definition
+CAPEC:CAPEC-200	D3FEND:Application	modifies	definition
+CAPEC:CAPEC-201	D3FEND:Application	misuses	definition
+CAPEC:CAPEC-202		impersonates	definition
+CAPEC:CAPEC-203	D3FEND:SystemConfigurationDatabase	modifies	definition
+CAPEC:CAPEC-204	D3FEND:File	discloses	definition
+CAPEC:CAPEC-205	D3FEND:Credential	discloses	definition
+CAPEC:CAPEC-206	D3FEND:SoftwarePackage	impersonates	definition
+CAPEC:CAPEC-207		modifies	definition
+CAPEC:CAPEC-208	D3FEND:Application	modifies	definition
+CAPEC:CAPEC-209		modifies	definition
+CAPEC:CAPEC-21	D3FEND:SessionCookie|D3FEND:AccessToken|D3FEND:AuthenticationService	misuses	definition
+CAPEC:CAPEC-211	D3FEND:Browser	modifies	definition
+CAPEC:CAPEC-212	D3FEND:Application	misuses	definition
+CAPEC:CAPEC-213		discloses	definition
+CAPEC:CAPEC-215	D3FEND:Application	discloses	definition
+CAPEC:CAPEC-216	D3FEND:NetworkLink	modifies	definition
+CAPEC:CAPEC-217	D3FEND:NetworkTraffic	discloses	definition
+CAPEC:CAPEC-218	D3FEND:DigitalMessage	impersonates	definition
+CAPEC:CAPEC-219	D3FEND:NetworkTraffic	modifies	definition
+CAPEC:CAPEC-22	D3FEND:AuthenticationService	impersonates	definition
+CAPEC:CAPEC-221	D3FEND:Application	disrupts	definition
+CAPEC:CAPEC-222	D3FEND:GraphicalUserInterface	impersonates	definition
+CAPEC:CAPEC-224	D3FEND:Server	discloses	definition
+CAPEC:CAPEC-226		impersonates	definition
+CAPEC:CAPEC-227	D3FEND:Server	disrupts	definition
+CAPEC:CAPEC-228	D3FEND:Application	modifies	definition
+CAPEC:CAPEC-229		disrupts	definition
+CAPEC:CAPEC-23	D3FEND:File	modifies	definition
+CAPEC:CAPEC-230	D3FEND:Application	disrupts	definition
+CAPEC:CAPEC-231	D3FEND:Application	disrupts	definition
+CAPEC:CAPEC-233	D3FEND:OperatingSystem	misuses	definition
+CAPEC:CAPEC-234	D3FEND:Process	misuses	definition
+CAPEC:CAPEC-235	D3FEND:Process	misuses	definition
+CAPEC:CAPEC-236		misuses	definition
+CAPEC:CAPEC-237	D3FEND:Application	misuses	definition
+CAPEC:CAPEC-238	D3FEND:Application	misuses	definition
+CAPEC:CAPEC-239	D3FEND:Application	misuses	definition
+CAPEC:CAPEC-24	D3FEND:Firewall	disrupts	definition
+CAPEC:CAPEC-240	D3FEND:Application	modifies	definition
+CAPEC:CAPEC-241	D3FEND:Application	modifies	definition
+CAPEC:CAPEC-242	D3FEND:Application	modifies	definition
+CAPEC:CAPEC-243		modifies	definition
+CAPEC:CAPEC-244	D3FEND:Browser	modifies	definition
+CAPEC:CAPEC-245		modifies	definition
+CAPEC:CAPEC-246		modifies	definition
+CAPEC:CAPEC-247		modifies	definition
+CAPEC:CAPEC-248	D3FEND:Application	modifies	definition
+CAPEC:CAPEC-249		modifies	definition
+CAPEC:CAPEC-25	D3FEND:Process	disrupts	definition
+CAPEC:CAPEC-250	D3FEND:DatabaseQuery	modifies	definition
+CAPEC:CAPEC-251	D3FEND:Application	modifies	definition
+CAPEC:CAPEC-252		modifies	definition
+CAPEC:CAPEC-256		disrupts	definition
+CAPEC:CAPEC-257	D3FEND:Application	modifies	definition
+CAPEC:CAPEC-258	D3FEND:NetworkTraffic	discloses	definition
+CAPEC:CAPEC-259	D3FEND:NetworkTraffic	discloses	definition
+CAPEC:CAPEC-26	D3FEND:Process	modifies	definition
+CAPEC:CAPEC-260	D3FEND:NetworkTraffic	discloses	definition
+CAPEC:CAPEC-261	D3FEND:Application	discloses	definition
+CAPEC:CAPEC-263		modifies	definition
+CAPEC:CAPEC-264		modifies	definition
+CAPEC:CAPEC-265		modifies	definition
+CAPEC:CAPEC-266	D3FEND:File	modifies	definition
+CAPEC:CAPEC-267	D3FEND:Application	modifies	definition
+CAPEC:CAPEC-268	D3FEND:EventLog	modifies	definition
+CAPEC:CAPEC-269	D3FEND:ApplicationConfiguration	modifies	definition
+CAPEC:CAPEC-27	D3FEND:File	modifies	definition
+CAPEC:CAPEC-270	D3FEND:SystemConfigurationDatabase	modifies	definition
+CAPEC:CAPEC-272	D3FEND:NetworkTraffic	modifies	definition
+CAPEC:CAPEC-273	D3FEND:WebNetworkTraffic	modifies	definition
+CAPEC:CAPEC-274	D3FEND:WebNetworkTraffic	modifies	definition
+CAPEC:CAPEC-275	D3FEND:DNSNetworkTraffic	impersonates	definition
+CAPEC:CAPEC-279	D3FEND:WebNetworkTraffic	modifies	definition
+CAPEC:CAPEC-28	D3FEND:Application	discloses	definition
+CAPEC:CAPEC-280		modifies	definition
+CAPEC:CAPEC-285	D3FEND:ComputerPlatform	discloses	definition
+CAPEC:CAPEC-289	D3FEND:NetworkNode	discloses	definition
+CAPEC:CAPEC-29	D3FEND:File	modifies	definition
+CAPEC:CAPEC-290	D3FEND:DNSRecord	discloses	definition
+CAPEC:CAPEC-291	D3FEND:DNSRecord	discloses	definition
+CAPEC:CAPEC-292	D3FEND:NetworkNode	discloses	definition
+CAPEC:CAPEC-293	D3FEND:NetworkNode	discloses	definition
+CAPEC:CAPEC-294	D3FEND:NetworkNode	discloses	definition
+CAPEC:CAPEC-295	D3FEND:Clock	discloses	definition
+CAPEC:CAPEC-296	D3FEND:ComputerPlatform	discloses	definition
+CAPEC:CAPEC-297	D3FEND:ComputerPlatform	discloses	definition
+CAPEC:CAPEC-298	D3FEND:ComputerPlatform	discloses	definition
+CAPEC:CAPEC-299	D3FEND:ComputerPlatform	discloses	definition
+CAPEC:CAPEC-3		modifies	definition
+CAPEC:CAPEC-30	D3FEND:Process	modifies	definition
+CAPEC:CAPEC-300	D3FEND:Server	discloses	definition
+CAPEC:CAPEC-309	D3FEND:NetworkNode	discloses	definition
+CAPEC:CAPEC-31	D3FEND:SessionCookie	discloses	definition
+CAPEC:CAPEC-31	D3FEND:SessionCookie	modifies	definition
+CAPEC:CAPEC-310	D3FEND:Server	discloses	definition
+CAPEC:CAPEC-311	D3FEND:OperatingSystem	discloses	definition
+CAPEC:CAPEC-312	D3FEND:OperatingSystem	discloses	definition
+CAPEC:CAPEC-313	D3FEND:OperatingSystem	discloses	definition
+CAPEC:CAPEC-314	D3FEND:OperatingSystem	discloses	definition
+CAPEC:CAPEC-315	D3FEND:OperatingSystem	discloses	definition
+CAPEC:CAPEC-316	D3FEND:OperatingSystem	discloses	definition
+CAPEC:CAPEC-317	D3FEND:OperatingSystem	discloses	definition
+CAPEC:CAPEC-318	D3FEND:OperatingSystem	discloses	definition
+CAPEC:CAPEC-319	D3FEND:OperatingSystem	discloses	definition
+CAPEC:CAPEC-32	D3FEND:Browser	modifies	definition
+CAPEC:CAPEC-320	D3FEND:OperatingSystem	discloses	definition
+CAPEC:CAPEC-321	D3FEND:OperatingSystem	discloses	definition
+CAPEC:CAPEC-322	D3FEND:OperatingSystem	discloses	definition
+CAPEC:CAPEC-323	D3FEND:OperatingSystem	discloses	definition
+CAPEC:CAPEC-324	D3FEND:OperatingSystem	discloses	definition
+CAPEC:CAPEC-325	D3FEND:OperatingSystem	discloses	definition
+CAPEC:CAPEC-326	D3FEND:OperatingSystem	discloses	definition
+CAPEC:CAPEC-327	D3FEND:OperatingSystem	discloses	definition
+CAPEC:CAPEC-328	D3FEND:OperatingSystem	discloses	definition
+CAPEC:CAPEC-329	D3FEND:OperatingSystem	discloses	definition
+CAPEC:CAPEC-33	D3FEND:WebNetworkTraffic	modifies	definition
+CAPEC:CAPEC-330	D3FEND:OperatingSystem	discloses	definition
+CAPEC:CAPEC-331	D3FEND:OperatingSystem	discloses	definition
+CAPEC:CAPEC-332	D3FEND:OperatingSystem	discloses	definition
+CAPEC:CAPEC-34	D3FEND:WebNetworkTraffic	modifies	definition
+CAPEC:CAPEC-35	D3FEND:File	modifies	definition
+CAPEC:CAPEC-37	D3FEND:File	discloses	definition
+CAPEC:CAPEC-38	D3FEND:ApplicationConfiguration	modifies	definition
+CAPEC:CAPEC-383	D3FEND:Application	discloses	definition
+CAPEC:CAPEC-384	D3FEND:WebNetworkTraffic	modifies	definition
+CAPEC:CAPEC-386	D3FEND:WebNetworkTraffic	modifies	definition
+CAPEC:CAPEC-39		modifies	definition
+CAPEC:CAPEC-390	D3FEND:DigitalAccessBadge	misuses	definition
+CAPEC:CAPEC-392	D3FEND:HardwareDevice	misuses	definition
+CAPEC:CAPEC-393	D3FEND:HardwareDevice	misuses	definition
+CAPEC:CAPEC-394	D3FEND:HardwareDevice	misuses	definition
+CAPEC:CAPEC-396	D3FEND:DigitalAccessBadge	misuses	definition
+CAPEC:CAPEC-397	D3FEND:DigitalAccessBadge	impersonates	definition
+CAPEC:CAPEC-398	D3FEND:DigitalAccessBadge	impersonates	definition
+CAPEC:CAPEC-399	D3FEND:DigitalAccessBadge	impersonates	definition
+CAPEC:CAPEC-4		modifies	definition
+CAPEC:CAPEC-40	D3FEND:CommandLineInterface	modifies	definition
+CAPEC:CAPEC-400	D3FEND:DigitalAccessBadge	disrupts	definition
+CAPEC:CAPEC-401		modifies	definition
+CAPEC:CAPEC-402	D3FEND:SecondaryStorage	misuses	definition
+CAPEC:CAPEC-404	D3FEND:User	discloses	definition
+CAPEC:CAPEC-405	D3FEND:User	discloses	definition
+CAPEC:CAPEC-406	D3FEND:Organization	discloses	definition
+CAPEC:CAPEC-407	D3FEND:User	discloses	definition
+CAPEC:CAPEC-408	D3FEND:User	discloses	definition
+CAPEC:CAPEC-409	D3FEND:User	discloses	definition
+CAPEC:CAPEC-41	D3FEND:Application	modifies	definition
+CAPEC:CAPEC-410	D3FEND:User	discloses	definition
+CAPEC:CAPEC-411	D3FEND:User	impersonates	definition
+CAPEC:CAPEC-412	D3FEND:User	impersonates	definition
+CAPEC:CAPEC-413	D3FEND:User	impersonates	definition
+CAPEC:CAPEC-414	D3FEND:User	impersonates	definition
+CAPEC:CAPEC-415	D3FEND:User	impersonates	definition
+CAPEC:CAPEC-416	D3FEND:User	impersonates	definition
+CAPEC:CAPEC-418	D3FEND:User	impersonates	definition
+CAPEC:CAPEC-419	D3FEND:User	impersonates	definition
+CAPEC:CAPEC-42	D3FEND:Application	modifies	definition
+CAPEC:CAPEC-420	D3FEND:User	impersonates	definition
+CAPEC:CAPEC-421	D3FEND:User	impersonates	definition
+CAPEC:CAPEC-422	D3FEND:User	impersonates	definition
+CAPEC:CAPEC-423	D3FEND:User	impersonates	definition
+CAPEC:CAPEC-424	D3FEND:User	impersonates	definition
+CAPEC:CAPEC-428	D3FEND:User	impersonates	definition
+CAPEC:CAPEC-429	D3FEND:User	discloses	definition
+CAPEC:CAPEC-43		modifies	definition
+CAPEC:CAPEC-430	D3FEND:User	impersonates	definition
+CAPEC:CAPEC-431	D3FEND:User	impersonates	definition
+CAPEC:CAPEC-432	D3FEND:User	impersonates	definition
+CAPEC:CAPEC-433	D3FEND:User	impersonates	definition
+CAPEC:CAPEC-434	D3FEND:User	impersonates	name
+CAPEC:CAPEC-435	D3FEND:User	impersonates	name
+CAPEC:CAPEC-438	D3FEND:HardwareDevice|D3FEND:Software	modifies	definition
+CAPEC:CAPEC-439	D3FEND:HardwareDevice|D3FEND:Software	modifies	definition
+CAPEC:CAPEC-44	D3FEND:Application	modifies	definition
+CAPEC:CAPEC-440	D3FEND:HardwareDevice	modifies	definition
+CAPEC:CAPEC-441	D3FEND:Software|D3FEND:HardwareDevice	modifies	definition
+CAPEC:CAPEC-442	D3FEND:Software	modifies	definition
+CAPEC:CAPEC-443	D3FEND:Software	modifies	definition
+CAPEC:CAPEC-444	D3FEND:Software|D3FEND:HardwareDevice	modifies	definition
+CAPEC:CAPEC-445	D3FEND:SoftwarePackage	modifies	definition
+CAPEC:CAPEC-446	D3FEND:SoftwarePackage	modifies	definition
+CAPEC:CAPEC-447	D3FEND:HardwareDevice	modifies	definition
+CAPEC:CAPEC-448	D3FEND:SharedLibraryFile	modifies	definition
+CAPEC:CAPEC-449		modifies	definition
+CAPEC:CAPEC-45	D3FEND:Application	modifies	definition
+CAPEC:CAPEC-450		modifies	definition
+CAPEC:CAPEC-451		modifies	definition
+CAPEC:CAPEC-452	D3FEND:HardwareDevice	modifies	definition
+CAPEC:CAPEC-453		modifies	definition
+CAPEC:CAPEC-454		modifies	definition
+CAPEC:CAPEC-455	D3FEND:HardwareDevice	modifies	definition
+CAPEC:CAPEC-456	D3FEND:RAM	modifies	definition
+CAPEC:CAPEC-457	D3FEND:RemovableMediaDevice	modifies	definition
+CAPEC:CAPEC-458	D3FEND:FlashMemory	modifies	definition
+CAPEC:CAPEC-459	D3FEND:Certificate	impersonates	definition
+CAPEC:CAPEC-46	D3FEND:Application	modifies	definition
+CAPEC:CAPEC-460		modifies	definition
+CAPEC:CAPEC-461	D3FEND:WebNetworkTraffic	impersonates	definition
+CAPEC:CAPEC-462	D3FEND:Server	discloses	definition
+CAPEC:CAPEC-463	D3FEND:Application	discloses	definition
+CAPEC:CAPEC-464	D3FEND:SessionCookie	modifies	definition
+CAPEC:CAPEC-465	D3FEND:ProxyServer	misuses	definition
+CAPEC:CAPEC-466	D3FEND:WebNetworkTraffic	modifies	definition
+CAPEC:CAPEC-467	D3FEND:Browser	discloses	definition
+CAPEC:CAPEC-468	D3FEND:Browser	discloses	definition
+CAPEC:CAPEC-469	D3FEND:Server	disrupts	definition
+CAPEC:CAPEC-47	D3FEND:Application	modifies	definition
+CAPEC:CAPEC-470	D3FEND:OperatingSystem	misuses	definition
+CAPEC:CAPEC-471	D3FEND:SharedLibraryFile	modifies	definition
+CAPEC:CAPEC-472	D3FEND:Browser	discloses	definition
+CAPEC:CAPEC-473	D3FEND:DigitalMessage	impersonates	definition
+CAPEC:CAPEC-474	D3FEND:PrivateKey	discloses	definition
+CAPEC:CAPEC-474	D3FEND:DigitalMessage	impersonates	definition
+CAPEC:CAPEC-475	D3FEND:DigitalMessage	impersonates	definition
+CAPEC:CAPEC-476	D3FEND:DigitalMessage	impersonates	definition
+CAPEC:CAPEC-477	D3FEND:DigitalMessage	impersonates	definition
+CAPEC:CAPEC-478	D3FEND:SystemServiceSoftware	modifies	definition
+CAPEC:CAPEC-479	D3FEND:CertificateTrustStore	modifies	definition
+CAPEC:CAPEC-48	D3FEND:Browser	misuses	definition
+CAPEC:CAPEC-48	D3FEND:File	discloses	definition
+CAPEC:CAPEC-480	D3FEND:OperatingSystem	misuses	definition
+CAPEC:CAPEC-481	D3FEND:WebNetworkTraffic	impersonates	definition
+CAPEC:CAPEC-482	D3FEND:InboundInternetNetworkTraffic|D3FEND:Server	disrupts	definition
+CAPEC:CAPEC-484		modifies	definition
+CAPEC:CAPEC-485	D3FEND:PrivateKey	discloses	definition
+CAPEC:CAPEC-485	D3FEND:DigitalMessage	impersonates	definition
+CAPEC:CAPEC-486	D3FEND:Server	disrupts	definition
+CAPEC:CAPEC-487	D3FEND:Server	disrupts	definition
+CAPEC:CAPEC-488	D3FEND:InboundInternetNetworkTraffic|D3FEND:Server	disrupts	definition
+CAPEC:CAPEC-489	D3FEND:InboundInternetNetworkTraffic|D3FEND:Server	disrupts	definition
+CAPEC:CAPEC-49	D3FEND:AuthenticationService	misuses	definition
+CAPEC:CAPEC-490	D3FEND:InboundInternetNetworkTraffic|D3FEND:Server	disrupts	definition
+CAPEC:CAPEC-491		disrupts	definition
+CAPEC:CAPEC-494	D3FEND:Firewall	misuses	definition
+CAPEC:CAPEC-497	D3FEND:Directory|D3FEND:File	discloses	definition
+CAPEC:CAPEC-498	D3FEND:DigitalImage	discloses	definition
+CAPEC:CAPEC-499	D3FEND:InterprocessCommunication	discloses	definition
+CAPEC:CAPEC-5	D3FEND:NetworkTraffic	misuses	definition
+CAPEC:CAPEC-50	D3FEND:AuthenticationService	misuses	definition
+CAPEC:CAPEC-500	D3FEND:Browser	modifies	definition
+CAPEC:CAPEC-502	D3FEND:InterprocessCommunication	impersonates	definition
+CAPEC:CAPEC-503	D3FEND:Application	misuses	definition
+CAPEC:CAPEC-504	D3FEND:User	impersonates	definition
+CAPEC:CAPEC-505	D3FEND:Application	impersonates	definition
+CAPEC:CAPEC-507	D3FEND:HardwareDevice	misuses	definition
+CAPEC:CAPEC-508	D3FEND:User	discloses	definition
+CAPEC:CAPEC-509	D3FEND:KerberosTicket	discloses	definition
+CAPEC:CAPEC-51	D3FEND:Application	modifies	definition
+CAPEC:CAPEC-510	D3FEND:Session	misuses	definition
+CAPEC:CAPEC-511	D3FEND:DeveloperApplication	modifies	definition
+CAPEC:CAPEC-516	D3FEND:HardwareDevice	modifies	definition
+CAPEC:CAPEC-517		modifies	definition
+CAPEC:CAPEC-518		modifies	definition
+CAPEC:CAPEC-519		modifies	definition
+CAPEC:CAPEC-52	D3FEND:Application	modifies	definition
+CAPEC:CAPEC-520	D3FEND:HardwareDevice	modifies	definition
+CAPEC:CAPEC-521		modifies	definition
+CAPEC:CAPEC-522	D3FEND:HardwareDevice	modifies	definition
+CAPEC:CAPEC-523	D3FEND:Software	modifies	definition
+CAPEC:CAPEC-524	D3FEND:HardwareDevice	modifies	definition
+CAPEC:CAPEC-528	D3FEND:InboundInternetNetworkTraffic|D3FEND:Server	disrupts	definition
+CAPEC:CAPEC-529	D3FEND:NetworkNode	discloses	definition
+CAPEC:CAPEC-53		modifies	definition
+CAPEC:CAPEC-530	D3FEND:HardwareDevice	modifies	definition
+CAPEC:CAPEC-531	D3FEND:HardwareDevice	modifies	definition
+CAPEC:CAPEC-532	D3FEND:SystemFirmware	modifies	definition
+CAPEC:CAPEC-533	D3FEND:SoftwarePackage|AEROGND:GF:Engineering Operations/Patch and Update Management	modifies	definition
+CAPEC:CAPEC-534		modifies	definition
+CAPEC:CAPEC-535	D3FEND:HardwareDevice	modifies	definition
+CAPEC:CAPEC-537	D3FEND:HardwareDevice	modifies	definition
+CAPEC:CAPEC-538	D3FEND:SoftwareLibrary	modifies	definition
+CAPEC:CAPEC-539	D3FEND:HardwareDevice	modifies	definition
+CAPEC:CAPEC-540	D3FEND:Application	discloses	definition
+CAPEC:CAPEC-542		modifies	definition
+CAPEC:CAPEC-543	D3FEND:User	impersonates	definition
+CAPEC:CAPEC-544	D3FEND:Organization	impersonates	definition
+CAPEC:CAPEC-545	D3FEND:File	discloses	definition
+CAPEC:CAPEC-546	D3FEND:CloudStorage	discloses	definition
+CAPEC:CAPEC-547	D3FEND:HardwareDevice	disrupts	definition
+CAPEC:CAPEC-548	D3FEND:ComputerPlatform	modifies	definition
+CAPEC:CAPEC-549	D3FEND:OperatingSystem	misuses	definition
+CAPEC:CAPEC-55	D3FEND:Password	discloses	definition
+CAPEC:CAPEC-550	D3FEND:SystemServiceSoftware	modifies	definition
+CAPEC:CAPEC-551	D3FEND:SystemServiceSoftware	modifies	definition
+CAPEC:CAPEC-552	D3FEND:Kernel|D3FEND:BootSector|D3FEND:Firmware	modifies	definition
+CAPEC:CAPEC-554	D3FEND:Application	misuses	definition
+CAPEC:CAPEC-555	D3FEND:SSHSession|D3FEND:RDPSession|D3FEND:RemoteLoginSession|D3FEND:AuthenticationService	misuses	definition
+CAPEC:CAPEC-556	D3FEND:SystemConfigurationDatabase	modifies	definition
+CAPEC:CAPEC-557	D3FEND:ScheduledJob	modifies	definition
+CAPEC:CAPEC-558	D3FEND:ExecutableFile	modifies	definition
+CAPEC:CAPEC-56	D3FEND:Application	modifies	definition
+CAPEC:CAPEC-560	D3FEND:UserAccount|D3FEND:AuthenticationService	misuses	definition
+CAPEC:CAPEC-562	D3FEND:NetworkFileShareResource	modifies	definition
+CAPEC:CAPEC-563		modifies	definition
+CAPEC:CAPEC-564	D3FEND:InitScript	modifies	definition
+CAPEC:CAPEC-565	D3FEND:AuthenticationService	misuses	definition
+CAPEC:CAPEC-566	D3FEND:Credential	discloses	definition
+CAPEC:CAPEC-567	D3FEND:File	discloses	definition
+CAPEC:CAPEC-568	D3FEND:KeyboardInputDevice	discloses	definition
+CAPEC:CAPEC-569	D3FEND:User	discloses	definition
+CAPEC:CAPEC-57	D3FEND:NetworkTraffic	discloses	definition
+CAPEC:CAPEC-570	D3FEND:Application	modifies	definition
+CAPEC:CAPEC-571	D3FEND:EventLog|D3FEND:EndpointSensor	disrupts	definition
+CAPEC:CAPEC-572	D3FEND:ExecutableFile	modifies	definition
+CAPEC:CAPEC-573	D3FEND:Process	discloses	definition
+CAPEC:CAPEC-574	D3FEND:SystemServiceSoftware	discloses	definition
+CAPEC:CAPEC-575	D3FEND:UserAccount	discloses	definition
+CAPEC:CAPEC-576	D3FEND:AccessControlGroup|D3FEND:UserGroup	discloses	definition
+CAPEC:CAPEC-577	D3FEND:UserAccount	discloses	definition
+CAPEC:CAPEC-578	D3FEND:EndpointSensor	disrupts	definition
+CAPEC:CAPEC-579	D3FEND:SystemConfigurationDatabase	modifies	definition
+CAPEC:CAPEC-58	D3FEND:WebServerApplication	misuses	definition
+CAPEC:CAPEC-580	D3FEND:ComputerPlatform	discloses	definition
+CAPEC:CAPEC-581	D3FEND:OperatingSystemConfiguration	discloses	definition
+CAPEC:CAPEC-583	D3FEND:NetworkNode	disrupts	definition
+CAPEC:CAPEC-584	D3FEND:Router	disrupts	definition
+CAPEC:CAPEC-585	D3FEND:DNSRecord	disrupts	definition
+CAPEC:CAPEC-586	D3FEND:Application	modifies	definition
+CAPEC:CAPEC-587	D3FEND:Browser	impersonates	definition
+CAPEC:CAPEC-588	D3FEND:Browser	modifies	definition
+CAPEC:CAPEC-589	D3FEND:DNSNetworkTraffic	disrupts	definition
+CAPEC:CAPEC-59		impersonates	definition
+CAPEC:CAPEC-590	D3FEND:NetworkNode	disrupts	definition
+CAPEC:CAPEC-591	D3FEND:Browser	modifies	definition
+CAPEC:CAPEC-592	D3FEND:Browser	modifies	definition
+CAPEC:CAPEC-593	D3FEND:Session|D3FEND:SessionCookie	misuses	definition
+CAPEC:CAPEC-594	D3FEND:NetworkTraffic	modifies	definition
+CAPEC:CAPEC-595	D3FEND:NetworkSession	disrupts	definition
+CAPEC:CAPEC-596	D3FEND:NetworkTraffic	disrupts	definition
+CAPEC:CAPEC-597	D3FEND:File	discloses	definition
+CAPEC:CAPEC-598	D3FEND:DNSNetworkTraffic	impersonates	definition
+CAPEC:CAPEC-6	D3FEND:Application	modifies	definition
+CAPEC:CAPEC-60	D3FEND:SessionCookie|D3FEND:AuthenticationService	misuses	definition
+CAPEC:CAPEC-600	D3FEND:AuthenticationService	misuses	definition
+CAPEC:CAPEC-602	D3FEND:ComputerPlatform	disrupts	definition
+CAPEC:CAPEC-603	D3FEND:WirelessLink|D3FEND:NetworkTraffic	disrupts	definition
+CAPEC:CAPEC-604	D3FEND:WirelessLink	disrupts	definition
+CAPEC:CAPEC-605	D3FEND:WirelessLink	disrupts	definition
+CAPEC:CAPEC-606	D3FEND:WirelessLink	modifies	definition
+CAPEC:CAPEC-607	D3FEND:NetworkTraffic	disrupts	definition
+CAPEC:CAPEC-608	D3FEND:NetworkTraffic	discloses	definition
+CAPEC:CAPEC-609	D3FEND:WirelessLink	discloses	definition
+CAPEC:CAPEC-61	D3FEND:Session	impersonates	definition
+CAPEC:CAPEC-610	D3FEND:NetworkTraffic	modifies	definition
+CAPEC:CAPEC-611	D3FEND:User	impersonates	definition
+CAPEC:CAPEC-612	D3FEND:WirelessLink	discloses	definition
+CAPEC:CAPEC-613	D3FEND:WirelessLink	discloses	definition
+CAPEC:CAPEC-614	D3FEND:HardwareDevice	modifies	definition
+CAPEC:CAPEC-615	D3FEND:WirelessAccessPoint	impersonates	definition
+CAPEC:CAPEC-616	D3FEND:User	impersonates	definition
+CAPEC:CAPEC-617	D3FEND:Transceiver	impersonates	definition
+CAPEC:CAPEC-618	D3FEND:WirelessLink	discloses	definition
+CAPEC:CAPEC-619	D3FEND:WirelessLink	discloses	definition
+CAPEC:CAPEC-62	D3FEND:Session	impersonates	definition
+CAPEC:CAPEC-620	D3FEND:NetworkTraffic	modifies	definition
+CAPEC:CAPEC-621	D3FEND:NetworkTraffic	discloses	definition
+CAPEC:CAPEC-622	D3FEND:HardwareDevice	discloses	definition
+CAPEC:CAPEC-623	D3FEND:HardwareDevice	discloses	definition
+CAPEC:CAPEC-624	D3FEND:HardwareDevice	disrupts	definition
+CAPEC:CAPEC-625		disrupts	definition
+CAPEC:CAPEC-626	D3FEND:GraphicalUserInterface	discloses	definition
+CAPEC:CAPEC-629	D3FEND:ComputerPlatform	misuses	definition
+CAPEC:CAPEC-63	D3FEND:Browser	modifies	definition
+CAPEC:CAPEC-630	D3FEND:User	impersonates	definition
+CAPEC:CAPEC-631	D3FEND:User	impersonates	definition
+CAPEC:CAPEC-632	D3FEND:User	impersonates	definition
+CAPEC:CAPEC-633	D3FEND:AccessToken	impersonates	definition
+CAPEC:CAPEC-634	D3FEND:AudioInputDevice|D3FEND:DigitalCamera	discloses	definition
+CAPEC:CAPEC-635	D3FEND:File	impersonates	definition
+CAPEC:CAPEC-636	D3FEND:File	modifies	definition
+CAPEC:CAPEC-637	D3FEND:Clipboard	discloses	definition
+CAPEC:CAPEC-639	D3FEND:File	discloses	definition
+CAPEC:CAPEC-64	D3FEND:Application	modifies	definition
+CAPEC:CAPEC-640	D3FEND:Process	modifies	definition
+CAPEC:CAPEC-641	D3FEND:SharedLibraryFile	modifies	definition
+CAPEC:CAPEC-642	D3FEND:ExecutableFile	modifies	definition
+CAPEC:CAPEC-643	D3FEND:NetworkFileShareResource	discloses	definition
+CAPEC:CAPEC-645	D3FEND:KerberosTicket	impersonates	definition
+CAPEC:CAPEC-646	D3FEND:HardwareDevice	discloses	definition
+CAPEC:CAPEC-647	D3FEND:SystemConfigurationDatabase	discloses	definition
+CAPEC:CAPEC-648	D3FEND:GraphicalUserInterface	discloses	definition
+CAPEC:CAPEC-649	D3FEND:File	impersonates	definition
+CAPEC:CAPEC-65	D3FEND:NetworkTraffic	discloses	definition
+CAPEC:CAPEC-650	D3FEND:WebFileResource	modifies	definition
+CAPEC:CAPEC-651	D3FEND:WirelessLink|D3FEND:NetworkTraffic	discloses	definition
+CAPEC:CAPEC-652	D3FEND:KerberosTicket|D3FEND:AuthenticationService	misuses	definition
+CAPEC:CAPEC-653	D3FEND:UserAccount	misuses	definition
+CAPEC:CAPEC-654	D3FEND:User|D3FEND:AuthenticationService	impersonates	definition
+CAPEC:CAPEC-655	D3FEND:ExecutableFile	modifies	definition
+CAPEC:CAPEC-656	D3FEND:User	impersonates	definition
+CAPEC:CAPEC-657	D3FEND:SoftwarePackage|AEROGND:GF:Engineering Operations/Patch and Update Management	impersonates	definition
+CAPEC:CAPEC-66	D3FEND:DatabaseQuery	modifies	definition
+CAPEC:CAPEC-660	D3FEND:Application	modifies	definition
+CAPEC:CAPEC-661	D3FEND:Application	modifies	definition
+CAPEC:CAPEC-662	D3FEND:WebNetworkTraffic	modifies	definition
+CAPEC:CAPEC-663	D3FEND:HardwareDevice	discloses	definition
+CAPEC:CAPEC-664	D3FEND:Server	misuses	definition
+CAPEC:CAPEC-665	D3FEND:Firmware	modifies	definition
+CAPEC:CAPEC-666	D3FEND:WirelessLink	disrupts	definition
+CAPEC:CAPEC-667	D3FEND:WirelessLink	impersonates	definition
+CAPEC:CAPEC-668	D3FEND:WirelessLink	discloses	definition
+CAPEC:CAPEC-668	D3FEND:WirelessLink	modifies	definition
+CAPEC:CAPEC-669	D3FEND:SoftwarePackage|AEROGND:GF:Engineering Operations/Patch and Update Management	modifies	definition
+CAPEC:CAPEC-67	D3FEND:Application	modifies	definition
+CAPEC:CAPEC-670	D3FEND:DeveloperApplication	modifies	definition
+CAPEC:CAPEC-671	D3FEND:HardwareDevice	modifies	definition
+CAPEC:CAPEC-672	D3FEND:HardwareDevice	modifies	definition
+CAPEC:CAPEC-673	D3FEND:SoftwarePackage	modifies	definition
+CAPEC:CAPEC-674	D3FEND:HardwareDevice	modifies	definition
+CAPEC:CAPEC-675	D3FEND:SecondaryStorage	discloses	definition
+CAPEC:CAPEC-676	D3FEND:DatabaseQuery	modifies	definition
+CAPEC:CAPEC-677	D3FEND:Firmware|D3FEND:HardwareDevice	modifies	definition
+CAPEC:CAPEC-678	D3FEND:Software	modifies	definition
+CAPEC:CAPEC-679	D3FEND:RAM	discloses	definition
+CAPEC:CAPEC-679	D3FEND:RAM	modifies	definition
+CAPEC:CAPEC-68	D3FEND:SoftwarePackage	impersonates	definition
+CAPEC:CAPEC-680	D3FEND:ProcessorRegister	discloses	definition
+CAPEC:CAPEC-680	D3FEND:ProcessorRegister	modifies	definition
+CAPEC:CAPEC-681	D3FEND:HardwareDevice	misuses	definition
+CAPEC:CAPEC-682	D3FEND:Firmware	modifies	definition
+CAPEC:CAPEC-69	D3FEND:OperatingSystem	misuses	definition
+CAPEC:CAPEC-690	D3FEND:SoftwarePackage	impersonates	definition
+CAPEC:CAPEC-691	D3FEND:SoftwarePackage	impersonates	definition
+CAPEC:CAPEC-692	D3FEND:CodeRepository	impersonates	definition
+CAPEC:CAPEC-693	D3FEND:SoftwarePackage	impersonates	definition
+CAPEC:CAPEC-694	D3FEND:ConfigurationResource	discloses	definition
+CAPEC:CAPEC-695	D3FEND:CodeRepository	impersonates	definition
+CAPEC:CAPEC-696	D3FEND:HardwareDevice	discloses	definition
+CAPEC:CAPEC-697	D3FEND:DHCPNetworkTraffic	impersonates	definition
+CAPEC:CAPEC-698	D3FEND:Application	modifies	definition
+CAPEC:CAPEC-699	D3FEND:GraphicalUserInterface	discloses	definition
+CAPEC:CAPEC-7	D3FEND:DatabaseQuery	modifies	definition
+CAPEC:CAPEC-70	D3FEND:DefaultUserAccount|D3FEND:AuthenticationService	misuses	definition
+CAPEC:CAPEC-700	D3FEND:Router	modifies	definition
+CAPEC:CAPEC-701	D3FEND:Session	impersonates	definition
+CAPEC:CAPEC-702	D3FEND:HardwareDevice	misuses	definition
+CAPEC:CAPEC-71	D3FEND:Application	modifies	definition
+CAPEC:CAPEC-72	D3FEND:Application	modifies	definition
+CAPEC:CAPEC-73	D3FEND:Application	modifies	definition
+CAPEC:CAPEC-74	D3FEND:Application	modifies	definition
+CAPEC:CAPEC-76		modifies	definition
+CAPEC:CAPEC-77	D3FEND:Application	modifies	definition
+CAPEC:CAPEC-78	D3FEND:Application	modifies	definition
+CAPEC:CAPEC-79	D3FEND:Application	modifies	definition
+CAPEC:CAPEC-8	D3FEND:Application	modifies	definition
+CAPEC:CAPEC-80	D3FEND:Application	modifies	definition
+CAPEC:CAPEC-81	D3FEND:EventLog	modifies	definition
+CAPEC:CAPEC-83	D3FEND:DatabaseQuery	modifies	definition
+CAPEC:CAPEC-84	D3FEND:DatabaseQuery	modifies	definition
+CAPEC:CAPEC-85	D3FEND:Application	discloses	definition
+CAPEC:CAPEC-86	D3FEND:Browser	modifies	definition
+CAPEC:CAPEC-87	D3FEND:WebScriptFile	misuses	definition
+CAPEC:CAPEC-88	D3FEND:OperatingSystem	modifies	definition
+CAPEC:CAPEC-9	D3FEND:CommandLineInterface	modifies	definition
+CAPEC:CAPEC-91		modifies	definition
+CAPEC:CAPEC-92	D3FEND:Application	modifies	definition
+CAPEC:CAPEC-93	D3FEND:EventLog	modifies	definition
+CAPEC:CAPEC-94	D3FEND:NetworkTraffic	discloses	definition
+CAPEC:CAPEC-94	D3FEND:NetworkTraffic	impersonates	definition
+CAPEC:CAPEC-94	D3FEND:NetworkTraffic	modifies	definition
+CAPEC:CAPEC-95	D3FEND:Server	discloses	definition
+CAPEC:CAPEC-96	D3FEND:SharedLibraryFile	disrupts	definition
+CAPEC:CAPEC-98	D3FEND:User	impersonates	definition
+CAPEC:CAPEC-99		disrupts	definition
+CAR:CAR-2014-05-001	D3FEND:NetworkTraffic		name
+CAR:CAR-2015-04-001	ATTACK:T1053.002		name
+CAR:CAR-2020-04-001	ATTACK:T1490		name
+CAR:CAR-2020-05-001	ATTACK:T1003.001		name
+CAR:CAR-2020-05-003	ATTACK:T1218		name
+CAR:CAR-2020-08-001	ATTACK:T1564.004		name
+CAR:CAR-2020-09-001	ATTACK:T1053.005		name
+CAR:CAR-2020-09-002	ATTACK:T1546.015		name
+CAR:CAR-2020-09-003	ATTACK:T1562.006		name
+CAR:CAR-2020-09-004	ATTACK:T1552.001|ATTACK:T1552.002		name
+CAR:CAR-2020-09-005	ATTACK:T1546.010		name
+CAR:CAR-2020-11-001	ATTACK:T1037.001		name
+CAR:CAR-2020-11-002	ATTACK:T1040		name
+CAR:CAR-2020-11-003	ATTACK:T1055.001		name
+CAR:CAR-2020-11-004	D3FEND:Process		name
+CAR:CAR-2020-11-005	ATTACK:T1070.003		name
+CAR:CAR-2020-11-006	ATTACK:T1069.001		name
+CAR:CAR-2020-11-007	ATTACK:T1070.005		name
+CAR:CAR-2020-11-008	ATTACK:T1127.001|ATTACK:T1220		name
+CAR:CAR-2020-11-009	ATTACK:T1218.001		name
+CAR:CAR-2020-11-010	ATTACK:T1218.003		name
+CAR:CAR-2020-11-011	ATTACK:T1546.002		name
+CAR:CAR-2021-01-002	D3FEND:Command		name
+CAR:CAR-2021-01-003	ATTACK:T1070.001		name
+CAR:CAR-2021-01-004	D3FEND:Process		name
+CAR:CAR-2021-01-006	ATTACK:T1559.002		name
+CAR:CAR-2021-01-007	ATTACK:T1562.001		name
+CAR:CAR-2021-01-008	ATTACK:T1548.002		name
+CAR:CAR-2021-01-009	ATTACK:T1490		name
+CAR:CAR-2021-02-001	ATTACK:T1505.003		name
+CAR:CAR-2021-02-002	ATTACK:T1134		name
+CAR:CAR-2021-04-001	ATTACK:T1036		name
+CAR:CAR-2021-05-001	ATTACK:T1553.004		name
+CAR:CAR-2021-05-002	D3FEND:File		name
+CAR:CAR-2021-05-003	ATTACK:T1490		name
+CAR:CAR-2021-05-004	ATTACK:T1197		name
+CAR:CAR-2021-05-005	ATTACK:T1197		name
+CAR:CAR-2021-05-006	ATTACK:T1105		name
+CAR:CAR-2021-05-007	ATTACK:T1105		name
+CAR:CAR-2021-05-008	ATTACK:T1552.004		name
+CAR:CAR-2021-05-009	ATTACK:T1140		name
+CAR:CAR-2021-05-010	ATTACK:T1136.001		name
+CAR:CAR-2021-05-011	ATTACK:T1055|ATTACK:T1003.001		name
+D3FEND:ActivityDependency	D3FEND:Application		definition
+D3FEND:AddressSpace	D3FEND:RAM		definition
+D3FEND:ApplicationRuntimeVariable	D3FEND:Process		definition
+D3FEND:Authenication	D3FEND:AuthenticationService		name
+D3FEND:Authroization	D3FEND:AuthorizationService		name
+D3FEND:CallStack	D3FEND:RAM		definition
+D3FEND:ComputerCabinet	D3FEND:HardwareDevice		definition
+D3FEND:ComputerCase	D3FEND:HardwareDevice		definition
+D3FEND:ComputerEnclosure	D3FEND:HardwareDevice		definition
+D3FEND:DataDependency	D3FEND:Application		definition
+D3FEND:DecoyArtifact	D3FEND:File		definition
+D3FEND:Dependency	D3FEND:Application		definition
+D3FEND:DigitalInformationBearer	D3FEND:File		definition
+D3FEND:Hardware	D3FEND:HardwareDevice		name
+D3FEND:InternetPersona	D3FEND:UserAccount		definition
+D3FEND:Intra_Network_Traffic	D3FEND:IntranetNetworkTraffic		name
+D3FEND:LocalResource	D3FEND:File		definition
+D3FEND:Local_Access_Resource	D3FEND:File		name
+D3FEND:MemoryAddressSpace	D3FEND:RAM		definition
+D3FEND:MemoryExtent	D3FEND:Process		definition
+D3FEND:Nearly_all_D3FEND_Artifacts_apply_to_Ground_	AEROGND:GA:Ground Station		name
+D3FEND:NetworkResource	D3FEND:NetworkFileShareResource		definition
+D3FEND:OTControlVariable	D3FEND:OTController		definition
+D3FEND:OTControllerOperatingMode	D3FEND:OTController		definition
+D3FEND:OTLogicVariable	D3FEND:OTController		definition
+D3FEND:OTProcessVariable	D3FEND:OTController		definition
+D3FEND:OperatingMode	SPARTA:SD-0.0_1.0_1.0		definition
+D3FEND:PhysicalArtifact	D3FEND:HardwareDevice		name
+D3FEND:ProcessCodeSegment	D3FEND:Process		definition
+D3FEND:ProcessSegment	D3FEND:Process		definition
+D3FEND:ProcessTree	D3FEND:Process		definition
+D3FEND:Reference-ApproachesForSecuringAnInternetEndpointUsingFine-grainedOperatingSystemVirtualization_Bromium,Inc.	D3FEND:OperatingSystem		name
+D3FEND:Reference-CAR-2014-05-001%3ARPCActivity_MITRE	D3FEND:NetworkTraffic		name
+D3FEND:Reference-CAR-2015-04-001%3ARemotelyScheduledTasksViaAT_MITRE	ATTACK:T1053.002		name
+D3FEND:Reference-CAR-2020-04-001%3AShadowCopyDeletion_MITRE	ATTACK:T1490		name
+D3FEND:Reference-CAR-2020-05-001%3AMiniDumpOfLSASS_MITRE	ATTACK:T1003.001		name
+D3FEND:Reference-CAR-2020-05-003%3ARareLolBASCommandLines_MITRE	ATTACK:T1218		name
+D3FEND:Reference-CAR-2020-08-001%3ANTFSAlternateDataStreamExecution-SystemUtilities_MITRE	ATTACK:T1564.004		name
+D3FEND:Reference-CAR-2020-09-001%3AScheduledTask-FileAccess_MITRE	ATTACK:T1053.005		name
+D3FEND:Reference-CAR-2020-09-002%3AComponentObjectModelHijacking_MITRE	ATTACK:T1546.015		name
+D3FEND:Reference-CAR-2020-09-003%3AIndicatorBlocking-DriverUnloaded_MITRE	ATTACK:T1562.006		name
+D3FEND:Reference-CAR-2020-09-004%3ACredentialsInFiles%26Registry_MITRE	ATTACK:T1552.001|ATTACK:T1552.002		name
+D3FEND:Reference-CAR-2020-09-005%3AAppInitDLLs_MITRE	ATTACK:T1546.010		name
+D3FEND:Reference-CAR-2020-11-001%3ABootOrLogonInitializationScripts_MITRE	ATTACK:T1037.001		name
+D3FEND:Reference-CAR-2020-11-002%3ALocalNetworkSniffing_MITRE	ATTACK:T1040		name
+D3FEND:Reference-CAR-2020-11-003%3ADLLInjectionWithMavinject_MITRE	ATTACK:T1055.001		name
+D3FEND:Reference-CAR-2020-11-004%3AProcessesStartedFromIrregularParent_MITRE	D3FEND:Process		name
+D3FEND:Reference-CAR-2020-11-005%3AClearPowershellConsoleCommandHistory_MITRE	ATTACK:T1070.003		name
+D3FEND:Reference-CAR-2020-11-006%3ALocalPermissionGroupDiscovery_MITRE	ATTACK:T1069.001		name
+D3FEND:Reference-CAR-2020-11-007%3ANetworkShareConnectionRemoval_MITRE	ATTACK:T1070.005		name
+D3FEND:Reference-CAR-2020-11-008%3AMSBuildAndMsxsl_MITRE	ATTACK:T1127.001|ATTACK:T1220		name
+D3FEND:Reference-CAR-2020-11-009%3ACompiledHTMLAccess_MITRE	ATTACK:T1218.001		name
+D3FEND:Reference-CAR-2020-11-010%3ACMSTP_MITRE	ATTACK:T1218.003		name
+D3FEND:Reference-CAR-2020-11-011%3ARegistryEditFromScreensaver	ATTACK:T1546.002		name
+D3FEND:Reference-CAR-2021-01-002%3AUnusuallyLongCommandLineStrings_MITRE	D3FEND:Command		name
+D3FEND:Reference-CAR-2021-01-003%3AClearingWindowsLogsWithWevtutil_MITRE	ATTACK:T1070.001		name
+D3FEND:Reference-CAR-2021-01-004%3AUnusualChildProcessForSpoolsv.ExeOrConnhost.Exe_MITRE	D3FEND:Process		name
+D3FEND:Reference-CAR-2021-01-006%3AUnusualChildProcessSpawnedUsingDDEExploit_MITRE	ATTACK:T1559.002		name
+D3FEND:Reference-CAR-2021-01-007%3ADetectingTamperingOfWindowsDefenderCommandPrompt_MITRE	ATTACK:T1562.001		name
+D3FEND:Reference-CAR-2021-01-008%3ADisableUAC_MITRE	ATTACK:T1548.002		name
+D3FEND:Reference-CAR-2021-01-009%3ADetectingShadowCopyDeletionViaVssadmin.exe_MITRE	ATTACK:T1490		name
+D3FEND:Reference-CAR-2021-02-001%3AWebshell-IndicativeProcessTree_MITRE	ATTACK:T1505.003		name
+D3FEND:Reference-CAR-2021-02-002%3AGetSystemElevation_MITRE	ATTACK:T1134		name
+D3FEND:Reference-CAR-2021-04-001%3ACommonWindowsProcessMasquerading_MITRE	ATTACK:T1036		name
+D3FEND:Reference-CAR-2021-05-001%3AAttemptToAddCertificateToUntrustedStore_MITRE	ATTACK:T1553.004		name
+D3FEND:Reference-CAR-2021-05-002%3ABatchFileWriteToSystem32_MITRE	D3FEND:File		name
+D3FEND:Reference-CAR-2021-05-003%3ABCDEditFailureRecoveryModification_MITRE	ATTACK:T1490		name
+D3FEND:Reference-CAR-2021-05-004%3ABITSJobPersistence_MITRE	ATTACK:T1197		name
+D3FEND:Reference-CAR-2021-05-005%3ABITSAdminDownloadFile_MITRE	ATTACK:T1197		name
+D3FEND:Reference-CAR-2021-05-006%3ACertUtilDownloadWithURLCacheAndSplitArguments_MITRE	ATTACK:T1105		name
+D3FEND:Reference-CAR-2021-05-007%3ACertUtilDownloadWithVerifyCtlAndSplitArguments_MITRE	ATTACK:T1105		name
+D3FEND:Reference-CAR-2021-05-008%3ACertutilExeCertificateExtraction_MITRE	ATTACK:T1552.004		name
+D3FEND:Reference-CAR-2021-05-009%3ACertUtilWithDecodeArgument_MITRE	ATTACK:T1140		name
+D3FEND:Reference-CAR-2021-05-010%3ACreateLocalAdminAccountsUsingNetExe_MITRE	ATTACK:T1136.001		name
+D3FEND:Reference-CAR-2021-05-011%3ACreateRemoteThreadIntoLSASS_MITRE	ATTACK:T1055|ATTACK:T1003.001		name
+D3FEND:Reference-ComputingApparatusWithAutomaticIntegrityReferenceGenerationAndMaintenance_Tripwire,Inc.	D3FEND:File		name
+D3FEND:Reference-ContentExtractorAndAnalysisSystem_Bit9Inc,CarbonBlackInc	D3FEND:File		name
+D3FEND:Reference-ContinuousAuthenticationByAnalysisOfKeyboardTypingCharacteristics_BradfordUniv.,UK	D3FEND:UserAccount		name
+D3FEND:Reference-DecoyAndDeceptiveDataObjectTechnology_Cymmetria,Inc.	D3FEND:File		name
+D3FEND:Reference-EvictionGuidanceforNetworksAffectedbytheSolarWindsandActiveDirectory/M365Compromise-CISA	D3FEND:Credential		name
+D3FEND:Reference-IdentifyingADenial-of-serviceAttackInACloud-basedProxyService-CloudfareInc.	D3FEND:NetworkTraffic		name
+D3FEND:Reference-IsolationOfApplicationsWithinAVirtualMachine_Bromium,Inc.	D3FEND:OperatingSystem		name
+D3FEND:Reference-MethodAndApparatusForUtilizingATokenForResourceAccess_RsaSecurityInc.	D3FEND:AccessToken		name
+D3FEND:Reference-ProtectingAgainstDistributedDenialOfServiceAttacks-CiscoTechnologyInc.	D3FEND:NetworkTraffic		name
+D3FEND:Reference-ProtectingAgainstDistributedNetworkFloodAttacks-JuniperNetworksInc.	D3FEND:NetworkTraffic		name
+D3FEND:Reference-Remembranceofdatapassed:Astudyofdisksanitizationpractices	D3FEND:SecondaryStorage		name
+D3FEND:Reference-SupplyChainCyber-deception_Cymmetria,Inc.	D3FEND:HardwareDevice		name
+D3FEND:Reference-System,Method,AndComputerProgramProductForDetectingAndAssessingSecurityRisksInANetwork_ExabeamInc	D3FEND:UserAccount		name
+D3FEND:Reference-TPM2.0LibrarySpecification_TrustedComputingGroup,Incorporated	D3FEND:CryptographicKey		name
+D3FEND:ResourceFork	D3FEND:File		definition
+D3FEND:RuntimeVariable	D3FEND:Process		definition
+D3FEND:SavedInstructionPointer	D3FEND:RAM		definition
+D3FEND:ServiceDependency	D3FEND:ServiceApplication		definition
+D3FEND:Service_Depedency	D3FEND:ServiceApplication		name
+D3FEND:ShadowStack	D3FEND:RAM		definition
+D3FEND:Shim	D3FEND:OperatingSystem		definition
+D3FEND:SpacecraftSafeMode	SPARTA:SD-0.0_1.0_1.0_7.0_6.0		definition
+D3FEND:StackComponent	D3FEND:RAM		definition
+D3FEND:StackFrame	D3FEND:Process		definition
+D3FEND:StackFrameCanary	D3FEND:RAM		definition
+D3FEND:SystemCall	D3FEND:OperatingSystem		definition
+D3FEND:SystemDependency	D3FEND:ComputerPlatform		definition
+D3FEND:SystemPlatformVariable	SPARTA:SD-0.0_1.0_1.0		definition
+D3FEND:SystemTime	D3FEND:Clock		definition
+D3FEND:Task_Schedule	D3FEND:JobSchedule		name
+D3FEND:UserBehavior	D3FEND:User		definition
+D3FEND:VehicleOperatingMode	SPARTA:SD-0.0_1.0_1.0_7.0_6.0		definition
+D3FEND:WatchdogTimer	SPARTA:SD-0.0_1.0_1.0_7.0_2.0		definition
+D3FEND:Web_Resource_Acesss	D3FEND:WebFileResource		name
+D3FEND:_Dependency	D3FEND:Application		name
+D3FEND:_File	D3FEND:File		name
+ESTM:EST000001	D3FEND:ComputerPlatform	modifies	definition
+ESTM:EST000002	D3FEND:HardwareDevice	modifies	definition
+ESTM:EST000003	D3FEND:RemovableMediaDevice	misuses	definition
+ESTM:EST000004	D3FEND:HardwareDevice|D3FEND:Software	modifies	definition
+ESTM:EST000005	D3FEND:LoginSession	misuses	definition
+ESTM:EST000006	D3FEND:UserAccount	misuses	definition
+ESTM:EST000007	D3FEND:WirelessLink	misuses	definition
+ESTM:EST000008	D3FEND:ApplicationConfiguration	modifies	definition
+ESTM:EST000009	D3FEND:HardwareDevice	misuses	definition
+ESTM:EST000010	D3FEND:RAM	modifies	definition
+ESTM:EST000011	D3FEND:Application	impersonates	definition
+ESTM:EST000012	ATTACK:A0001	misuses	definition
+ESTM:EST000013	D3FEND:ComputerPlatform	misuses	definition
+ESTM:EST000014	D3FEND:ComputerPlatform	misuses	definition
+ESTM:EST000015	D3FEND:NetworkTraffic	modifies	definition
+ESTM:EST000016	D3FEND:CommandLineInterface	misuses	definition
+ESTM:EST000017	D3FEND:File	modifies	definition
+ESTM:EST000018	D3FEND:GraphicalUserInterface	misuses	definition
+ESTM:EST000019	D3FEND:ScheduledJob	modifies	definition
+ESTM:EST000020	D3FEND:SystemServiceSoftware	misuses	definition
+ESTM:EST000021	D3FEND:BuildTool	misuses	definition
+ESTM:EST000022	D3FEND:OTController	modifies	definition
+ESTM:EST000023	D3FEND:Application	misuses	definition
+ESTM:EST000024	D3FEND:NetworkTraffic	impersonates	definition
+ESTM:EST000025	D3FEND:ScheduledJob	modifies	definition
+ESTM:EST000026	D3FEND:RAM	modifies	definition
+ESTM:EST000027	D3FEND:ComputerPlatform	misuses	definition
+ESTM:EST000028	D3FEND:GNSSSignal	discloses	definition
+ESTM:EST000029	D3FEND:Process	misuses	definition
+ESTM:EST000030	D3FEND:Sensor	misuses	definition
+ESTM:EST000031	D3FEND:Sensor	misuses	definition
+ESTM:EST000032	D3FEND:HardwareDevice	modifies	definition
+ESTM:EST000033	D3FEND:Transceiver	modifies	definition
+ESTM:EST000034	D3FEND:UserAccount	modifies	definition
+ESTM:EST000035	D3FEND:BootLoader|D3FEND:BootSector	modifies	definition
+ESTM:EST000036	D3FEND:SystemFirmware	modifies	definition
+ESTM:EST000037	D3FEND:UserAccount	modifies	definition
+ESTM:EST000038	D3FEND:RDPSession|D3FEND:RemoteLoginSession|D3FEND:SSHSession	misuses	definition
+ESTM:EST000039	D3FEND:ExecutableFile	modifies	definition
+ESTM:EST000040	D3FEND:FileSystemMetadata	modifies	definition
+ESTM:EST000041	D3FEND:Process	modifies	definition
+ESTM:EST000042	D3FEND:OperatingSystem	modifies	definition
+ESTM:EST000043	D3FEND:KernelModule	modifies	definition
+ESTM:EST000044	D3FEND:ScheduledJob	modifies	definition
+ESTM:EST000045	D3FEND:SystemServiceSoftware	modifies	definition
+ESTM:EST000046	D3FEND:SystemServiceSoftware	modifies	definition
+ESTM:EST000047	D3FEND:ExecutableFile	modifies	definition
+ESTM:EST000048	D3FEND:BusNetworkTraffic	misuses	definition
+ESTM:EST000049	D3FEND:BusNetworkTraffic	misuses	definition
+ESTM:EST000050	D3FEND:RemoteSession	misuses	definition
+ESTM:EST000051	D3FEND:File	modifies	definition
+ESTM:EST000052	D3FEND:SystemFirmware	modifies	definition
+ESTM:EST000053	D3FEND:SystemConfigurationDatabase	modifies	definition
+ESTM:EST000054	D3FEND:UserAccount	misuses	definition
+ESTM:EST000055	D3FEND:Kernel	modifies	definition
+ESTM:EST000056	D3FEND:OperatingSystemFile	modifies	definition
+ESTM:EST000057	D3FEND:OperatingSystem	modifies	definition
+ESTM:EST000058	D3FEND:FlashMemory	modifies	definition
+ESTM:EST000059	D3FEND:SharedLibraryFile	modifies	definition
+ESTM:EST000060	D3FEND:SystemFirmware	modifies	definition
+ESTM:EST000061	D3FEND:File	modifies	definition
+ESTM:EST000062	D3FEND:OperatingSystem	misuses	definition
+ESTM:EST000063	D3FEND:GraphicalUserInterface	misuses	definition
+ESTM:EST000064	D3FEND:Application	misuses	definition
+ESTM:EST000065	D3FEND:ApplicationConfiguration	modifies	definition
+ESTM:EST000066	D3FEND:SoftwarePackage	modifies	definition
+ESTM:EST000067	D3FEND:HardwareDevice	discloses	definition
+ESTM:EST000068	D3FEND:HardwareDevice	disrupts	definition
+ESTM:EST000069	D3FEND:ExecutableFile	modifies	definition
+ESTM:EST000070	D3FEND:ExecutableFile	impersonates	definition
+ESTM:EST000071	D3FEND:ExecutableFile	modifies	definition
+ESTM:EST000072	D3FEND:Firmware	modifies	definition
+ESTM:EST000073	D3FEND:ProxyServer	misuses	definition
+ESTM:EST000074	D3FEND:File	modifies	definition
+ESTM:EST000075	D3FEND:EndpointSensor	disrupts	definition
+ESTM:EST000076	D3FEND:Process	misuses	definition
+ESTM:EST000077	D3FEND:EndpointSensor	disrupts	definition
+ESTM:EST000078	D3FEND:File	disrupts	definition
+ESTM:EST000079	D3FEND:EventLog	disrupts	definition
+ESTM:EST000080	D3FEND:Application	modifies	definition
+ESTM:EST000081	D3FEND:EventLog	modifies	definition
+ESTM:EST000082	D3FEND:CertificateTrustStore	modifies	definition
+ESTM:EST000083	D3FEND:BusNetworkTraffic	impersonates	definition
+ESTM:EST000084	D3FEND:Process	impersonates	definition
+ESTM:EST000085	D3FEND:BusNetworkTraffic	impersonates	definition
+ESTM:EST000086	D3FEND:File	modifies	definition
+ESTM:EST000087	D3FEND:NetworkTraffic	misuses	definition
+ESTM:EST000088	D3FEND:Process	modifies	definition
+ESTM:EST000089	D3FEND:Process	modifies	definition
+ESTM:EST000090	D3FEND:RemoteSession	misuses	definition
+ESTM:EST000091	D3FEND:OperatingSystem	modifies	definition
+ESTM:EST000092	D3FEND:CommandLineInterface	misuses	definition
+ESTM:EST000093	D3FEND:FileSystemMetadata	modifies	definition
+ESTM:EST000094	D3FEND:BuildTool	misuses	definition
+ESTM:EST000095	D3FEND:ComputerPlatform	disrupts	definition
+ESTM:EST000096	D3FEND:Process	misuses	definition
+ESTM:EST000097	D3FEND:GraphicalUserInterface	misuses	definition
+ESTM:EST000098	D3FEND:Kernel	modifies	definition
+ESTM:EST000099	D3FEND:OperatingSystem	modifies	definition
+ESTM:EST000101	D3FEND:ContainerProcess	misuses	definition
+ESTM:EST000102	D3FEND:OperatingSystem	misuses	definition
+ESTM:EST000103	D3FEND:BusNetworkTraffic	impersonates	definition
+ESTM:EST000104	D3FEND:OTAlarmMessage	impersonates	definition
+ESTM:EST000105	D3FEND:OTController	modifies	definition
+ESTM:EST000106	D3FEND:File	modifies	definition
+ESTM:EST000107	D3FEND:HardwareDevice	modifies	definition
+ESTM:EST000108	D3FEND:AuthenticationService	misuses	definition
+ESTM:EST000109	D3FEND:Credential	discloses	definition
+ESTM:EST000110	D3FEND:File	discloses	definition
+ESTM:EST000111	D3FEND:Credential	discloses	definition
+ESTM:EST000112	D3FEND:Credential	discloses	definition
+ESTM:EST000113	D3FEND:User|D3FEND:Credential	discloses	definition
+ESTM:EST000114	D3FEND:NetworkTraffic|D3FEND:Credential	discloses	definition
+ESTM:EST000115	D3FEND:PrivateKey	discloses	definition
+ESTM:EST000116	D3FEND:Credential	discloses	definition
+ESTM:EST000117	D3FEND:Credential	discloses	definition
+ESTM:EST000118	D3FEND:UserAccount	discloses	definition
+ESTM:EST000119	D3FEND:Directory	discloses	definition
+ESTM:EST000120	D3FEND:Server	discloses	definition
+ESTM:EST000121	D3FEND:NetworkTraffic	discloses	definition
+ESTM:EST000122	D3FEND:HardwareDevice	discloses	definition
+ESTM:EST000123	D3FEND:Process	discloses	definition
+ESTM:EST000124	D3FEND:NetworkNode	discloses	definition
+ESTM:EST000125	D3FEND:Software	discloses	definition
+ESTM:EST000126	D3FEND:Application	discloses	definition
+ESTM:EST000127	D3FEND:OperatingSystem	discloses	definition
+ESTM:EST000128	D3FEND:UserAccount	discloses	definition
+ESTM:EST000129	D3FEND:Clock	discloses	definition
+ESTM:EST000130	D3FEND:ComputerPlatform	discloses	definition
+ESTM:EST000131	D3FEND:SoftwarePackage	modifies	definition
+ESTM:EST000132	D3FEND:ComputerPlatform	misuses	definition
+ESTM:EST000133	D3FEND:Credential	impersonates	definition
+ESTM:EST000134	D3FEND:File	modifies	definition
+ESTM:EST000135	D3FEND:SSHSession|D3FEND:RDPSession|D3FEND:RemoteLoginSession	misuses	definition
+ESTM:EST000136	D3FEND:RemovableMediaDevice	misuses	definition
+ESTM:EST000137	D3FEND:NetworkFileShareResource	modifies	definition
+ESTM:EST000138	D3FEND:Application	misuses	definition
+ESTM:EST000139	D3FEND:DefaultUserAccount|D3FEND:AuthenticationService	misuses	definition
+ESTM:EST000140	D3FEND:BusNetworkTraffic	misuses	definition
+ESTM:EST000141	D3FEND:WirelessLink	misuses	definition
+ESTM:EST000142	D3FEND:ComputerPlatform	misuses	definition
+ESTM:EST000143	D3FEND:BusNetworkTraffic	misuses	definition
+ESTM:EST000144	D3FEND:ComputerPlatform	modifies	definition
+ESTM:EST000145	D3FEND:AudioInputDevice	discloses	definition
+ESTM:EST000146	D3FEND:File	discloses	definition
+ESTM:EST000147	D3FEND:FileSystem	discloses	definition
+ESTM:EST000148	D3FEND:OTController	discloses	definition
+ESTM:EST000149	D3FEND:RemovableMediaDevice	discloses	definition
+ESTM:EST000150	D3FEND:File	discloses	definition
+ESTM:EST000151	D3FEND:User|D3FEND:Credential	discloses	definition
+ESTM:EST000152	D3FEND:GraphicalUserInterface	discloses	definition
+ESTM:EST000153	D3FEND:DigitalCamera	discloses	definition
+ESTM:EST000154	D3FEND:File	discloses	definition
+ESTM:EST000155	D3FEND:DigitalCamera	discloses	definition
+ESTM:EST000156	D3FEND:NetworkNode	discloses	definition
+ESTM:EST000157	D3FEND:NetworkTraffic	discloses	definition
+ESTM:EST000158	D3FEND:OTController	discloses	definition
+ESTM:EST000159	D3FEND:Process	discloses	definition
+ESTM:EST000160	D3FEND:OTControlProgram	discloses	definition
+ESTM:EST000161	D3FEND:OTController	discloses	definition
+ESTM:EST000162	D3FEND:OTController	discloses	definition
+ESTM:EST000163	D3FEND:ComputerPlatform	discloses	definition
+ESTM:EST000164	D3FEND:BusNetworkTraffic	discloses	definition
+ESTM:EST000165	D3FEND:Sensor	discloses	definition
+ESTM:EST000166	D3FEND:RemovableMediaDevice	misuses	definition
+ESTM:EST000167	D3FEND:ProxyServer	misuses	definition
+ESTM:EST000168	D3FEND:NetworkTraffic	misuses	definition
+ESTM:EST000169	D3FEND:NetworkTraffic	misuses	definition
+ESTM:EST000170	D3FEND:OutboundInternetNetworkTraffic	misuses	definition
+ESTM:EST000171	D3FEND:OutboundInternetNetworkTraffic	misuses	definition
+ESTM:EST000172	D3FEND:NetworkTraffic	misuses	definition
+ESTM:EST000173	D3FEND:WirelessLink	misuses	definition
+ESTM:EST000174	D3FEND:WirelessLink	misuses	definition
+ESTM:EST000175	D3FEND:BusNetworkTraffic	misuses	definition
+ESTM:EST000176	D3FEND:NetworkTraffic	misuses	definition
+ESTM:EST000177	D3FEND:ArchiveFile	discloses	definition
+ESTM:EST000178	D3FEND:ArchiveFile	discloses	definition
+ESTM:EST000179	D3FEND:InternetNetworkTraffic	discloses	definition
+ESTM:EST000180	D3FEND:InternetNetworkTraffic	discloses	definition
+ESTM:EST000181	D3FEND:NetworkTraffic	discloses	definition
+ESTM:EST000182	D3FEND:InternetNetworkTraffic	discloses	definition
+ESTM:EST000183	D3FEND:RemovableMediaDevice	discloses	definition
+ESTM:EST000184	D3FEND:InternetNetworkTraffic	discloses	definition
+ESTM:EST000185	D3FEND:NetworkTraffic	discloses	definition
+ESTM:EST000186	D3FEND:NetworkTraffic	discloses	definition
+ESTM:EST000187	D3FEND:EmbeddedComputer	discloses	definition
+ESTM:EST000188	D3FEND:OTController	disrupts	definition
+ESTM:EST000189	D3FEND:NetworkNode	discloses	definition
+ESTM:EST000190	D3FEND:OTController|D3FEND:OTAlarmMessage	disrupts	definition
+ESTM:EST000191	D3FEND:Command	disrupts	definition
+ESTM:EST000192	D3FEND:OTAlarmMessage	disrupts	definition
+ESTM:EST000193	D3FEND:File	modifies	definition
+ESTM:EST000194	D3FEND:ComputerPlatform	disrupts	definition
+ESTM:EST000195	D3FEND:ComputerPlatform	disrupts	definition
+ESTM:EST000196	ATTACK:A0002	modifies	definition
+ESTM:EST000197	D3FEND:OTController	modifies	definition
+ESTM:EST000198	D3FEND:OTControlLogicProcess	modifies	definition
+ESTM:EST000199	D3FEND:OTControlProgram	modifies	definition
+ESTM:EST000200	D3FEND:OperatingSystem	modifies	definition
+ESTM:EST000201	D3FEND:SystemFirmware	modifies	definition
+ESTM:EST000202	D3FEND:OTController	disrupts	definition
+ESTM:EST000204	D3FEND:ScheduledJob	modifies	definition
+ESTM:EST000205	D3FEND:ComputerPlatform	impersonates	definition
+ESTM:EST000206	D3FEND:Process	impersonates	definition
+ESTM:EST000207	D3FEND:Process	impersonates	definition
+ESTM:EST000208	D3FEND:OTControlLogicProcess	modifies	definition
+ESTM:EST000209	D3FEND:OTController	modifies	definition
+ESTM:EST000210	D3FEND:SystemFirmware	modifies	definition
+ESTM:EST000211	D3FEND:OTControlProgram	modifies	definition
+ESTM:EST000212	D3FEND:BusNetworkTraffic	impersonates	definition
+ESTM:EST000213	D3FEND:SystemServiceSoftware	disrupts	definition
+ESTM:EST000214	D3FEND:OTAlarmMessage	impersonates	definition
+ESTM:EST000215	D3FEND:Command	impersonates	definition
+MITRE-OG0067:M1	D3FEND:NetworkTraffic		name
+MITRE-OG0067:M10	D3FEND:Vehicle		name
+MITRE-OG0067:M2	D3FEND:File		name
+MITRE-OG0067:M3	D3FEND:IntrusionDetectionSystem		name
+MITRE-OG0067:M4	D3FEND:SoftwarePackage		name
+MITRE-OG0067:M5	D3FEND:Application		name
+MITRE-OG0067:M6	D3FEND:Application|D3FEND:HardwareDevice		name
+MITRE-OG0067:M7	D3FEND:EventLog		name
+MITRE-OG0067:M8	D3FEND:UserAccount		name
+MITRE-OG0067:M9	D3FEND:Command		name
+NASA-UAM:III.A	D3FEND:NetworkTraffic	discloses	definition
+NASA-UAM:III.B	D3FEND:NetworkTraffic	impersonates	definition
+NASA-UAM:III.C	D3FEND:User	impersonates	definition
+NASA-UAM:III.D	D3FEND:Server	disrupts	definition
+NASA-UAM:V.A	D3FEND:NetworkTraffic		definition
+SPACESHIELD:(empty in source)	D3FEND:Transceiver	disrupts	name
+SPACESHIELD:M2005	D3FEND:WirelessLink		definition
+SPACESHIELD:M2011	SPARTA:SD-0.0_1.0_9.0_2.0_1.0_3.0		definition
+SPACESHIELD:M2013	D3FEND:WirelessLink		definition
+SPACESHIELD:M2018	D3FEND:Certificate		definition
+SPACESHIELD:M2026	D3FEND:EventLog		definition
+SPACESHIELD:M2027	SPARTA:SD-0.0_1.0_1.0		definition
+SPACESHIELD:M2036	D3FEND:Spacecraft		name
+SPACESHIELD:T1007	D3FEND:OperatingSystem	discloses	definition
+SPACESHIELD:T1070	D3FEND:EventLog	modifies	definition
+SPACESHIELD:T1070.001	D3FEND:CommandHistoryLog	modifies	definition
+SPACESHIELD:T1106	D3FEND:OperatingSystem	misuses	definition
+SPACESHIELD:T1195	D3FEND:Software|D3FEND:HardwareDevice	modifies	definition
+SPACESHIELD:T1195.001	D3FEND:Software	modifies	definition
+SPACESHIELD:T1195.002	D3FEND:Software	modifies	definition
+SPACESHIELD:T1195.003	D3FEND:HardwareDevice	modifies	definition
+SPACESHIELD:T1489	D3FEND:SystemServiceSoftware	disrupts	definition
+SPACESHIELD:T1489.001	AEROGND:GA:Ground Station	disrupts	definition
+SPACESHIELD:T1489.002	SPARTA:SD-0.0_2.0	disrupts	definition
+SPACESHIELD:T1496	D3FEND:Spacecraft	misuses	definition
+SPACESHIELD:T1542	D3FEND:BootLoader	modifies	definition
+SPACESHIELD:T1557	D3FEND:NetworkTraffic	impersonates	definition
+SPACESHIELD:T1557.001	D3FEND:NetworkNode	impersonates	definition
+SPACESHIELD:T1557.002	D3FEND:AuthenticationService	impersonates	definition
+SPACESHIELD:T1562	D3FEND:EndpointSensor	disrupts	definition
+SPACESHIELD:T1562.001	SPARTA:SD-0.0_2.0_7.0_4.0	misuses	definition
+SPACESHIELD:T1583		prepares	definition
+SPACESHIELD:T1583.001		prepares	definition
+SPACESHIELD:T1583.003		prepares	definition
+SPACESHIELD:T1583.005		prepares	definition
+SPACESHIELD:T1584	AEROGND:GA:Ground Station	misuses	definition
+SPACESHIELD:T1584.001	AEROGND:GA:Ground Station	misuses	definition
+SPACESHIELD:T1584.002	D3FEND:Spacecraft	misuses	definition
+SPACESHIELD:T1591	D3FEND:Organization	discloses	definition
+SPACESHIELD:T1591.005		prepares	definition
+SPACESHIELD:T1591.006		prepares	definition
+SPACESHIELD:T1591.007	D3FEND:User	discloses	definition
+SPACESHIELD:T1598	D3FEND:User	impersonates	definition
+SPACESHIELD:T1598.001	D3FEND:User	impersonates	definition
+SPACESHIELD:T1598.002	D3FEND:User	impersonates	definition
+SPACESHIELD:T1611	D3FEND:OperatingSystem	misuses	definition
+SPACESHIELD:T1611.001	D3FEND:OperatingSystem	misuses	definition
+SPACESHIELD:T2001	D3FEND:WirelessLink	discloses	definition
+SPACESHIELD:T2001.001	D3FEND:WirelessCommand	discloses	definition
+SPACESHIELD:T2001.002	SPARTA:SD-0.0_2.0_7.0_2.0	discloses	definition
+SPACESHIELD:T2001.003	D3FEND:WirelessLink	discloses	definition
+SPACESHIELD:T2001.004	D3FEND:FlightSoftware	discloses	definition
+SPACESHIELD:T2002	D3FEND:Organization	discloses	definition
+SPACESHIELD:T2002.009		prepares	definition
+SPACESHIELD:T2002.010	D3FEND:User	discloses	definition
+SPACESHIELD:T2002.011		prepares	definition
+SPACESHIELD:T2004	D3FEND:WirelessLink	discloses	definition
+SPACESHIELD:T2007		prepares	definition
+SPACESHIELD:T2007.002		prepares	definition
+SPACESHIELD:T2007.003		prepares	definition
+SPACESHIELD:T2007.004		prepares	definition
+SPACESHIELD:T2007.005		prepares	definition
+SPACESHIELD:T2007.006		prepares	definition
+SPACESHIELD:T2007.007		prepares	definition
+SPACESHIELD:T2007.008		prepares	definition
+SPACESHIELD:T2007.009		prepares	definition
+SPACESHIELD:T2007.010		prepares	definition
+SPACESHIELD:T2007.011	D3FEND:CryptographicKey	discloses	definition
+SPACESHIELD:T2008	D3FEND:WirelessLink	misuses	definition
+SPACESHIELD:T2008.004	SPARTA:SD-0.0_1.0_1.0_7.0_6.0|SPARTA:SD-0.0_2.0_7.0_4.0	misuses	definition
+SPACESHIELD:T2008.006	D3FEND:WirelessCommand|SPARTA:SD-0.0_2.0_7.0_2.0	impersonates	definition
+SPACESHIELD:T2009	D3FEND:Credential|D3FEND:AuthenticationService	misuses	definition
+SPACESHIELD:T2009.001	D3FEND:CryptographicKey	discloses	definition
+SPACESHIELD:T2009.002	D3FEND:Certificate	impersonates	definition
+SPACESHIELD:T2009.003	SPARTA:SD-0.0_2.0_7.0_4.0	misuses	definition
+SPACESHIELD:T2010	D3FEND:FlightSoftware|SPARTA:SD-0.0_1.0_1.0_10.0	modifies	definition
+SPACESHIELD:T2012	SPARTA:SD-0.0_2.0	misuses	definition
+SPACESHIELD:T2013	SPARTA:SD-0.0_1.0_2.0_4.0	modifies	definition
+SPACESHIELD:T2013.001	D3FEND:CryptographicKey	modifies	definition
+SPACESHIELD:T2013.002	D3FEND:CryptographicKey	modifies	definition
+SPACESHIELD:T2014	D3FEND:FlightSoftware	modifies	definition
+SPACESHIELD:T2014.001	D3FEND:Credential	modifies	definition
+SPACESHIELD:T2014.002	D3FEND:HardwareDevice	modifies	definition
+SPACESHIELD:T2014.003	D3FEND:FlightSoftware	modifies	definition
+SPACESHIELD:T2014.004	D3FEND:Transceiver	modifies	definition
+SPACESHIELD:T2014.005	SPARTA:SD-0.0_2.0	modifies	definition
+SPACESHIELD:T2015	D3FEND:CryptographicKey|SPARTA:SD-0.0_1.0_2.0_4.0	discloses	definition
+SPACESHIELD:T2015.001	D3FEND:CredentialManagementSystem	misuses	definition
+SPACESHIELD:T2015.002	D3FEND:CryptographicKey	discloses	definition
+SPACESHIELD:T2015.003	D3FEND:CryptographicKey|D3FEND:NetworkTraffic	discloses	definition
+SPACESHIELD:T2016	D3FEND:BusNetworkTraffic	misuses	definition
+SPACESHIELD:T2017	D3FEND:Process	modifies	definition
+SPACESHIELD:T2018	D3FEND:WirelessLink	discloses	definition
+SPACESHIELD:T2018.001	D3FEND:WirelessLink	discloses	definition
+SPACESHIELD:T2018.002	D3FEND:WirelessLink	discloses	definition
+SPACESHIELD:T2018.003	D3FEND:WirelessCommand|SPARTA:SD-0.0_2.0_7.0_2.0	discloses	definition
+SPACESHIELD:T2019	D3FEND:WirelessCommand|SPARTA:SD-0.0_2.0_7.0_4.0	misuses	definition
+SPACESHIELD:T2019.004	D3FEND:Command	impersonates	definition
+SPACESHIELD:T2019.005	D3FEND:WirelessCommand	impersonates	definition
+SPACESHIELD:T2019.006	D3FEND:WirelessCommand|SPARTA:SD-0.0_2.0_7.0_4.0	misuses	definition
+SPACESHIELD:T2021	D3FEND:WirelessLink	discloses	definition
+SPACESHIELD:T2022	SPARTA:SD-0.0_1.0_1.0_7.0_8.0	discloses	definition
+SPACESHIELD:T2024	D3FEND:WirelessLink	modifies	definition
+SPACESHIELD:T2026	SPARTA:SD-0.0_2.0_7.0_4.0	disrupts	definition
+SPACESHIELD:T2026.001	D3FEND:CryptographicKey|SPARTA:SD-0.0_1.0_2.0_4.0	modifies	definition
+SPACESHIELD:T2027	SPARTA:SD-0.0_2.0_7.0_4.0	disrupts	definition
+SPACESHIELD:T2027.001	D3FEND:CryptographicKey|SPARTA:SD-0.0_1.0_2.0_4.0	modifies	definition
+SPACESHIELD:T2028	D3FEND:Spacecraft	disrupts	definition
+SPACESHIELD:T2028.004	D3FEND:Spacecraft	disrupts	definition
+SPACESHIELD:T2028.005	D3FEND:Spacecraft	disrupts	definition
+SPACESHIELD:T2028.009	D3FEND:Sensor	disrupts	definition
+SPACESHIELD:T2028.010	D3FEND:Receiver	disrupts	definition
+SPACESHIELD:T2028.012	D3FEND:Spacecraft	disrupts	definition
+SPACESHIELD:T2029	D3FEND:Spacecraft	discloses	definition
+SPACESHIELD:T2029.001	D3FEND:Spacecraft	discloses	definition
+SPACESHIELD:T2029.002	D3FEND:Spacecraft	discloses	definition
+SPACESHIELD:T2029.003	SPARTA:SD-0.0_1.0_1.0_7.0_8.0	discloses	definition
+SPACESHIELD:T2029.004	SPARTA:SD-0.0_2.0_7.0_4.0	discloses	definition
+SPACESHIELD:T2029.005	D3FEND:WirelessLink	discloses	definition
+SPACESHIELD:T2029.006	D3FEND:NetworkFlow	discloses	definition
+SPACESHIELD:T2030	AEROGND:GA:Ground Station	misuses	definition
+SPACESHIELD:T2030.001	AEROGND:GA:Ground Station	misuses	definition
+SPACESHIELD:T2030.002	AEROGND:GA:Ground Station	misuses	definition
+SPACESHIELD:T2031	D3FEND:BusNetworkTraffic	impersonates	definition
+SPACESHIELD:T2032	SPARTA:SD-0.0_1.0_2.0_4.0	discloses	definition
+SPACESHIELD:T2033	D3FEND:Organization	discloses	definition
+SPACESHIELD:T2034	D3FEND:Spacecraft	discloses	definition
+SPACESHIELD:T2035	D3FEND:Spacecraft	discloses	definition
+SPACESHIELD:T2036	D3FEND:Transceiver	modifies	definition
+SPACESHIELD:T2037	D3FEND:Transceiver	modifies	definition
+SPACESHIELD:T2038	D3FEND:CryptographicKey|D3FEND:AuthenticationService	misuses	definition
+SPACESHIELD:T2038.001	SPARTA:SD-0.0_2.0_7.0_4.0|D3FEND:AuthenticationService	misuses	definition
+SPACESHIELD:T2039	AEROGND:GF:External Connectivity Services/Mission Partner Integration	misuses	definition
+SPACESHIELD:T2039.001	AEROGND:GF:External Connectivity Services/Mission Partner Integration	misuses	definition
+SPACESHIELD:T2039.002	AEROGND:GF:External Connectivity Services/Mission Partner Integration	misuses	definition
+SPACESHIELD:T2039.003	SPARTA:SD-0.0_2.0_8.0	misuses	definition
+SPACESHIELD:T2040	D3FEND:File	impersonates	definition
+SPACESHIELD:T2041	D3FEND:BootLoader	modifies	definition
+SPACESHIELD:T2042	D3FEND:NetworkTraffic	impersonates	definition
+SPACESHIELD:T2042.001	D3FEND:WirelessLink	discloses	definition
+SPACESHIELD:T2043	SPARTA:SD-0.0_2.0_7.0_4.0	misuses	definition
+SPACESHIELD:T2043.001	SPARTA:SD-0.0_2.0_7.0_4.0	misuses	definition
+SPACESHIELD:T2044	D3FEND:NetworkTraffic	discloses	definition
+SPACESHIELD:T2045	SPARTA:SD-0.0_2.0	misuses	definition
+SPACESHIELD:T2046	D3FEND:Spacecraft	misuses	definition
+SPACESHIELD:T2046.001	D3FEND:Process	modifies	definition
+SPACESHIELD:T2046.002	D3FEND:Application	modifies	definition
+SPACESHIELD:T2047	D3FEND:NetworkTraffic	misuses	definition
+SPACESHIELD:T2048	D3FEND:WirelessLink	misuses	definition
+SPACESHIELD:T2049.001	D3FEND:Receiver	disrupts	definition
+SPACESHIELD:T2049.002	D3FEND:WirelessLink|D3FEND:Sensor	disrupts	definition
+SPACESHIELD:T2049.003	D3FEND:Software-definedRadio	disrupts	definition
+SPACESHIELD:T2050.001	D3FEND:WirelessLink	disrupts	definition
+SPACESHIELD:T2052	SPARTA:SD-0.0_2.0_8.0	disrupts	definition
+SPACESHIELD:T2052.001	SPARTA:SD-0.0_2.0_8.0	disrupts	definition
+SPACESHIELD:T2053	SPARTA:SD-0.0_1.0_4.0|SPARTA:SD-0.0_1.0_1.0	disrupts	definition
+SPACESHIELD:T2053.001	D3FEND:Transceiver	disrupts	definition
+SPACESHIELD:T2053.002	D3FEND:BusNetworkTraffic	disrupts	definition
+SPACESHIELD:T2053.003	SPARTA:SD-0.0_1.0_1.0	disrupts	name
+SPACESHIELD:T2053.004	SPARTA:SD-0.0_1.0_4.0	disrupts	definition
+SPACESHIELD:T2053.005	SPARTA:SD-0.0_1.0_5.0	disrupts	definition
+SPACESHIELD:T2053.006	D3FEND:Real-timeOperatingSystem	disrupts	definition
+SPACESHIELD:T2053.007	D3FEND:VirtualizationSoftware	disrupts	definition
+SPACESHIELD:T2054	D3FEND:File	modifies	definition
+SPACESHIELD:T2054.001	D3FEND:File|SPARTA:SD-0.0_1.0_1.0_9.0	modifies	definition
+SPACESHIELD:T2054.002	D3FEND:WirelessLink	modifies	definition
+SPACESHIELD:T2054.003	D3FEND:RAM	modifies	definition
+SPACESHIELD:T2055	D3FEND:WirelessCommand	disrupts	definition
+SPACESHIELD:T2055.001	D3FEND:CryptographicKey|SPARTA:SD-0.0_1.0_2.0_4.0	modifies	definition
+SPARTA:DE-0001	SPARTA:SD-0.0_1.0_1.0_7.0	modifies	definition
+SPARTA:DE-0002	SPARTA:SD-0.0_2.0_7.0_1.0|SPARTA:SD-0.0_2.0_7.0_2.0	disrupts	definition
+SPARTA:DE-0002.01	AEROGND:GA:Ground Station	disrupts	definition
+SPARTA:DE-0002.02	SPARTA:SD-0.0_2.0_7.0_2.0	disrupts	definition
+SPARTA:DE-0002.03	SPARTA:SD-0.0_2.0_7.0_1.0	disrupts	definition
+SPARTA:DE-0003	SPARTA:SD-0.0_1.0_1.0	modifies	definition
+SPARTA:DE-0003.07	SPARTA:SD-0.0_1.0_2.0	modifies	definition
+SPARTA:DE-0003.10	D3FEND:GNSSSignal	impersonates	definition
+SPARTA:DE-0003.12	D3FEND:File	modifies	definition
+SPARTA:DE-0003.13	D3FEND:EndpointSensor|SPARTA:SD-0.0_2.0_7.0_1.0	disrupts	definition
+SPARTA:DE-0004	D3FEND:WirelessCommand|SPARTA:SD-0.0_2.0_7.0_4.0	impersonates	definition
+SPARTA:DE-0008	D3FEND:BootLoader	modifies	definition
+SPARTA:DE-0009	D3FEND:Sensor	impersonates	definition
+SPARTA:DE-0009.01	D3FEND:Spacecraft	impersonates	definition
+SPARTA:DE-0009.02	D3FEND:Spacecraft	impersonates	definition
+SPARTA:DE-0009.03	D3FEND:Sensor	impersonates	definition
+SPARTA:DE-0009.04	D3FEND:Sensor	impersonates	definition
+SPARTA:DE-0009.05	AEROGND:GA:Ground Station	disrupts	definition
+SPARTA:DE-0010		disrupts	definition
+SPARTA:DE-0011	D3FEND:Credential|D3FEND:AuthenticationService	misuses	definition
+SPARTA:DE-0012	D3FEND:FlightSoftware	modifies	definition
+SPARTA:EX-0001	D3FEND:Command	impersonates	definition
+SPARTA:EX-0001.01	D3FEND:WirelessCommand|SPARTA:SD-0.0_2.0_7.0_4.0	impersonates	definition
+SPARTA:EX-0001.02	D3FEND:BusNetworkTraffic	impersonates	definition
+SPARTA:EX-0002		misuses	definition
+SPARTA:EX-0005	D3FEND:Firmware|D3FEND:HardwareDevice	modifies	definition
+SPARTA:EX-0005.01	D3FEND:HardwareDevice	modifies	definition
+SPARTA:EX-0005.02	SPARTA:SD-0.0_1.0_1.0|D3FEND:OTProtocolMessage	misuses	definition
+SPARTA:EX-0006	SPARTA:SD-0.0_1.0_2.0	disrupts	definition
+SPARTA:EX-0007	D3FEND:RAM	disrupts|modifies	definition
+SPARTA:EX-0008	D3FEND:JobSchedule|SPARTA:SD-0.0_1.0_1.0_12.0	modifies	definition
+SPARTA:EX-0008.01	D3FEND:JobSchedule|SPARTA:SD-0.0_1.0_1.0_12.0	modifies	definition
+SPARTA:EX-0008.02	D3FEND:JobSchedule|SPARTA:SD-0.0_1.0_1.0_12.0	modifies	definition
+SPARTA:EX-0009	D3FEND:FlightSoftware	modifies	definition
+SPARTA:EX-0009.03	D3FEND:Software	modifies	definition
+SPARTA:EX-0010	D3FEND:FlightSoftware	modifies	definition
+SPARTA:EX-0010.01		disrupts	definition
+SPARTA:EX-0010.02		disrupts	definition
+SPARTA:EX-0010.03	D3FEND:OperatingSystem	modifies	definition
+SPARTA:EX-0010.05	D3FEND:Process	modifies	definition
+SPARTA:EX-0011	SPARTA:SD-0.0_1.0_1.0_7.0_6.0|SPARTA:SD-0.0_2.0_7.0_4.0	misuses	definition
+SPARTA:EX-0012	SPARTA:SD-0.0_1.0_1.0	modifies	definition
+SPARTA:EX-0012.01	D3FEND:ProcessorRegister	modifies	definition
+SPARTA:EX-0012.02	D3FEND:Router	modifies	definition
+SPARTA:EX-0012.03	D3FEND:RAM|D3FEND:FlightSoftware	modifies	definition
+SPARTA:EX-0012.04	D3FEND:ApplicationConfiguration	modifies	definition
+SPARTA:EX-0012.05	D3FEND:ScheduledJob	modifies	definition
+SPARTA:EX-0012.10	SPARTA:SD-0.0_1.0_1.0	modifies	definition
+SPARTA:EX-0012.13	D3FEND:File	modifies	definition
+SPARTA:EX-0013	D3FEND:WirelessLink|D3FEND:BusNetworkTraffic|SPARTA:SD-0.0_2.0_7.0_4.0	disrupts	definition
+SPARTA:EX-0013.01	D3FEND:WirelessCommand|D3FEND:BusNetworkTraffic|SPARTA:SD-0.0_2.0_7.0_4.0	disrupts	definition
+SPARTA:EX-0013.02	D3FEND:WirelessLink|D3FEND:Receiver	disrupts	definition
+SPARTA:EX-0014	D3FEND:Command|SPARTA:SD-0.0_1.0_1.0_7.0_8.0|D3FEND:TimeRecord|D3FEND:Sensor|D3FEND:BusNetworkTraffic|D3FEND:GNSSSignal	impersonates	definition
+SPARTA:EX-0014.03	D3FEND:Sensor	impersonates	definition
+SPARTA:EX-0014.05	D3FEND:Sensor	impersonates	definition
+SPARTA:EX-0015	D3FEND:Spacecraft	discloses	definition
+SPARTA:EX-0016	D3FEND:WirelessLink	disrupts	definition
+SPARTA:EX-0017	D3FEND:Spacecraft	disrupts	definition
+SPARTA:EX-0017.01	D3FEND:Spacecraft	disrupts	definition
+SPARTA:EX-0017.02	D3FEND:Spacecraft	disrupts	definition
+SPARTA:EX-0018	D3FEND:Spacecraft	disrupts	definition
+SPARTA:EX-0018.01	D3FEND:Spacecraft	disrupts	definition
+SPARTA:EX-0018.02	D3FEND:Spacecraft	disrupts	definition
+SPARTA:EX-0018.03	D3FEND:Spacecraft	disrupts	definition
+SPARTA:EXF-0001	D3FEND:WirelessCommand	impersonates	definition
+SPARTA:EXF-0001	SPARTA:SD-0.0_2.0_7.0_2.0	discloses	definition
+SPARTA:EXF-0002	D3FEND:Spacecraft	discloses	definition
+SPARTA:EXF-0002.01	D3FEND:Spacecraft	discloses	definition
+SPARTA:EXF-0002.02	D3FEND:Spacecraft	discloses	definition
+SPARTA:EXF-0002.03	D3FEND:Spacecraft|D3FEND:NetworkFlow	discloses	definition
+SPARTA:EXF-0002.04	D3FEND:Spacecraft	discloses	definition
+SPARTA:EXF-0002.05	D3FEND:Spacecraft	discloses	definition
+SPARTA:EXF-0003	D3FEND:WirelessLink	discloses	definition
+SPARTA:EXF-0003.01	D3FEND:WirelessCommand	discloses	definition
+SPARTA:EXF-0003.02	SPARTA:SD-0.0_2.0_7.0_2.0	discloses	definition
+SPARTA:EXF-0004	D3FEND:WirelessLink	discloses	definition
+SPARTA:EXF-0005	D3FEND:Spacecraft	discloses	definition
+SPARTA:EXF-0006	D3FEND:Transceiver	modifies	definition
+SPARTA:EXF-0007	AEROGND:GA:Ground Station	discloses	definition
+SPARTA:EXF-0008	D3FEND:CodeRepository	discloses	definition
+SPARTA:EXF-0009	AEROGND:GF:External Connectivity Services/Mission Partner Integration	discloses	definition
+SPARTA:EXF-0010	D3FEND:WirelessLink	discloses	definition
+SPARTA:IA-0001	D3FEND:Software|D3FEND:HardwareDevice	modifies	definition
+SPARTA:IA-0001.01	D3FEND:DeveloperApplication|D3FEND:Software	modifies	definition
+SPARTA:IA-0001.02	D3FEND:SoftwarePackage|AEROGND:GF:Engineering Operations/Patch and Update Management	modifies	definition
+SPARTA:IA-0001.03	D3FEND:HardwareDevice	modifies	definition
+SPARTA:IA-0003	D3FEND:WirelessLink	misuses	definition
+SPARTA:IA-0004	D3FEND:WirelessLink	misuses	definition
+SPARTA:IA-0004.01	AEROGND:GA:Ground Station	misuses	definition
+SPARTA:IA-0004.02	D3FEND:Transceiver	misuses	definition
+SPARTA:IA-0005	D3FEND:Spacecraft	misuses	definition
+SPARTA:IA-0005.01	D3FEND:Spacecraft	discloses	definition
+SPARTA:IA-0005.02	D3FEND:Spacecraft	misuses	definition
+SPARTA:IA-0005.03	D3FEND:Spacecraft	misuses	definition
+SPARTA:IA-0006	SPARTA:SD-0.0_2.0	misuses	definition
+SPARTA:IA-0007	AEROGND:GA:Ground Station	misuses	definition
+SPARTA:IA-0007.01	SPARTA:SD-0.0_1.0_1.0_3.0|AEROGND:GF:Engineering Operations/Patch and Update Management	modifies	definition
+SPARTA:IA-0007.02	D3FEND:WirelessCommand|SPARTA:SD-0.0_2.0_7.0_4.0|AEROGND:GA:Ground Station	misuses	definition
+SPARTA:IA-0008	D3FEND:WirelessCommand|SPARTA:SD-0.0_2.0_7.0_4.0	impersonates	definition
+SPARTA:IA-0008.01	D3FEND:WirelessCommand|SPARTA:SD-0.0_2.0_7.0_4.0	impersonates	definition
+SPARTA:IA-0008.02	SPARTA:SD-0.0_2.0_8.0|D3FEND:WirelessCommand	impersonates	definition
+SPARTA:IA-0008.03	D3FEND:Spacecraft	disrupts	definition
+SPARTA:IA-0009	AEROGND:GF:External Connectivity Services/Mission Partner Integration|AEROGND:GF:Access Scheduling Interface/Scheduling API Access	misuses	definition
+SPARTA:IA-0009.01	AEROGND:GF:External Connectivity Services/Mission Partner Integration	misuses	definition
+SPARTA:IA-0009.02	AEROGND:GF:External Connectivity Services/Mission Partner Integration|AEROGND:GF:Engineering Operations/Patch and Update Management	misuses	definition
+SPARTA:IA-0009.03	D3FEND:User|SPARTA:SD-0.0_2.0	misuses	definition
+SPARTA:IA-0010	SPARTA:SD-0.0_1.0_1.0_7.0_6.0|SPARTA:SD-0.0_2.0_7.0_4.0	misuses	definition
+SPARTA:IA-0011	D3FEND:RemovableMediaDevice	modifies	definition
+SPARTA:IA-0012	D3FEND:Spacecraft	modifies	definition
+SPARTA:IA-0013	D3FEND:Spacecraft	misuses	definition
+SPARTA:IMP-0001	D3FEND:Spacecraft	impersonates	definition
+SPARTA:IMP-0002	D3FEND:Spacecraft	disrupts	definition
+SPARTA:IMP-0003	D3FEND:Spacecraft	disrupts	definition
+SPARTA:IMP-0004	D3FEND:Spacecraft	disrupts	definition
+SPARTA:IMP-0005	D3FEND:Spacecraft	disrupts	definition
+SPARTA:IMP-0006	D3FEND:Spacecraft	discloses	definition
+SPARTA:IMP-0007	D3FEND:Spacecraft	misuses	definition
+SPARTA:IMP-0008	SPARTA:SD-0.0_1.0_1.0	modifies	definition
+SPARTA:IMP-0009	D3FEND:ApplicationConfiguration	modifies	definition
+SPARTA:IMP-0010	D3FEND:File|D3FEND:Sensor	modifies	definition
+SPARTA:IMP-0011	D3FEND:Command|SPARTA:SD-0.0_1.0_1.0_7.0_8.0	modifies	definition
+SPARTA:IMP-0012	D3FEND:FlightSoftware|D3FEND:Firmware	modifies	definition
+SPARTA:IMP-0013	SPARTA:SD-0.0_1.0_1.0	disrupts	definition
+SPARTA:IMP-0014	D3FEND:Clock	modifies	definition
+SPARTA:LM-0001	SPARTA:SD-0.0_2.0	misuses	definition
+SPARTA:LM-0002	D3FEND:BusNetworkTraffic	impersonates	definition
+SPARTA:LM-0003	D3FEND:WirelessLink	misuses	definition
+SPARTA:LM-0004	D3FEND:Spacecraft	misuses	definition
+SPARTA:LM-0005	D3FEND:OperatingSystem	misuses	definition
+SPARTA:LM-0006	D3FEND:Spacecraft	misuses	definition
+SPARTA:LM-0006.01	SPARTA:SD-0.0_2.0	misuses	definition
+SPARTA:LM-0007	D3FEND:RDPSession|D3FEND:RemoteLoginSession|D3FEND:SSHSession|D3FEND:Credential|D3FEND:AuthenticationService	misuses	definition
+SPARTA:PER-0001	D3FEND:BootLoader|D3FEND:FlashMemory	modifies	definition
+SPARTA:PER-0002	D3FEND:FlightSoftware	modifies	definition
+SPARTA:PER-0002.01	D3FEND:HardwareDevice	modifies	definition
+SPARTA:PER-0002.02	D3FEND:Software|D3FEND:FlightSoftware	modifies	definition
+SPARTA:PER-0003	AEROGND:GA:Ground Station	misuses	definition
+SPARTA:PER-0005	D3FEND:Credential|D3FEND:AuthenticationService	misuses	definition
+SPARTA:RD-0001		prepares	definition
+SPARTA:RD-0001.01		prepares	definition
+SPARTA:RD-0001.02		prepares	definition
+SPARTA:RD-0001.03		prepares	definition
+SPARTA:RD-0002	AEROGND:GA:Ground Station	misuses	definition
+SPARTA:RD-0002.01	AEROGND:GA:Ground Station|AEROGND:GA:Mission Operations Center	misuses	definition
+SPARTA:RD-0002.02	AEROGND:GA:Ground Station	misuses	definition
+SPARTA:RD-0002.03	D3FEND:Spacecraft	misuses	definition
+SPARTA:RD-0003		prepares	definition
+SPARTA:RD-0003.01		prepares	definition
+SPARTA:RD-0003.02	D3FEND:CryptographicKey|SPARTA:SD-0.0_1.0_2.0_4.0	discloses	definition
+SPARTA:RD-0004		prepares	definition
+SPARTA:RD-0004.01		prepares	definition
+SPARTA:RD-0004.02		prepares	definition
+SPARTA:RD-0005		prepares	definition
+SPARTA:RD-0005.03		prepares	definition
+SPARTA:REC-0001	D3FEND:Organization|D3FEND:Spacecraft	discloses	definition
+SPARTA:REC-0001.01	D3FEND:FlightSoftware	discloses	definition
+SPARTA:REC-0001.02	D3FEND:SystemFirmware	discloses	definition
+SPARTA:REC-0001.03	D3FEND:Organization|SPARTA:SD-0.0_1.0_2.0	discloses	definition
+SPARTA:REC-0001.04	D3FEND:BusNetworkTraffic	discloses	definition
+SPARTA:REC-0001.05	SPARTA:SD-0.0_1.0_8.0	discloses	definition
+SPARTA:REC-0001.06	SPARTA:SD-0.0_1.0_5.0|SPARTA:SD-0.0_1.0_9.0	discloses	definition
+SPARTA:REC-0001.07	SPARTA:SD-0.0_2.0	discloses	definition
+SPARTA:REC-0001.08	SPARTA:SD-0.0_1.0_4.0	discloses	definition
+SPARTA:REC-0001.09	SPARTA:SD-0.0_1.0_1.0_7.0	discloses	definition
+SPARTA:REC-0002	D3FEND:Spacecraft	discloses	definition
+SPARTA:REC-0002.01	D3FEND:Organization|D3FEND:Spacecraft	discloses	definition
+SPARTA:REC-0002.02	D3FEND:Organization	discloses	definition
+SPARTA:REC-0002.03	D3FEND:Organization	discloses	definition
+SPARTA:REC-0003	D3FEND:Organization|D3FEND:WirelessLink|D3FEND:Transceiver	discloses	definition
+SPARTA:REC-0003.01	D3FEND:Transceiver	discloses	definition
+SPARTA:REC-0003.02	D3FEND:Command	discloses	definition
+SPARTA:REC-0003.03	D3FEND:WirelessLink	discloses	definition
+SPARTA:REC-0003.04	D3FEND:Credential	discloses	definition
+SPARTA:REC-0004	D3FEND:Organization	discloses	definition
+SPARTA:REC-0004.01	SPARTA:SD-0.0_1.0_3.0	discloses	definition
+SPARTA:REC-0005	D3FEND:WirelessLink|D3FEND:NetworkTraffic	discloses	definition
+SPARTA:REC-0005.01	D3FEND:WirelessCommand	discloses	definition
+SPARTA:REC-0005.02	SPARTA:SD-0.0_2.0_7.0_2.0	discloses	definition
+SPARTA:REC-0005.03	D3FEND:BusNetworkTraffic|D3FEND:WirelessLink	discloses	definition
+SPARTA:REC-0005.04	D3FEND:WirelessLink	discloses	definition
+SPARTA:REC-0006	D3FEND:Organization|D3FEND:CodeRepository	discloses	definition
+SPARTA:REC-0006.01	D3FEND:DeveloperApplication	discloses	definition
+SPARTA:REC-0006.02	D3FEND:Organization	discloses	definition
+SPARTA:REC-0007	SPARTA:SD-0.0_1.0_1.0_7.0_6.0	discloses	definition
+SPARTA:REC-0008	D3FEND:Organization	discloses	definition
+SPARTA:REC-0008.01	D3FEND:HardwareDevice	discloses	definition
+SPARTA:REC-0008.02	D3FEND:FlightSoftware|D3FEND:CodeRepository	discloses	definition
+SPARTA:REC-0008.03	D3FEND:FlightSoftware	discloses	definition
+SPARTA:REC-0008.04	D3FEND:Organization	discloses	definition
+SPARTA:REC-0009	D3FEND:Spacecraft	discloses	definition
+SPARTA:SPR-470	D3FEND:HardwareDevice|SPARTA:SD-0.0_1.0_4.0|D3FEND:Transceiver		name

@@ -1,9 +1,10 @@
 /** Use the very same validity checks for the editor and the rule evaluator. */
 const allowedGraphKeys = new Set(['flow', 'flow_attrs', 'source_deployment', 'target_deployment',
   'source_kind', 'target_kind', 'source_role', 'target_role', 'source_attrs', 'target_attrs',
-  'boundary', 'crossing', 'party', 'receiver'
+  'boundary', 'crossing', 'party', 'receiver', 'interface'
 ]);
-const branchKeys = new Set(['anchor_role','stencil_id','attributes','graph','before','after']);
+const branchKeys = new Set(['anchor_role','stencil_id','attributes','graph','before','after',
+  'scope','expects','guards','evidence','owner','via','part','assumes']);
 const storeRead = new Set(['read', 'enumerate', 'export']);
 const compatible = (...elements) => new Set(elements.map(e => e.attrs?.platform).filter(Boolean)).size <= 1;
 const inside = (n, b) => n.x >= b.x && n.y >= b.y && n.x+n.w <= b.x+b.w && n.y+n.h <= b.y+b.h;
@@ -191,162 +192,175 @@ export function diagramIssues(model, rows) {
   return issues;
 }
 
-// The order of keys in a KB record has no semantic significance. Preserve the
-// position of each predicate (e.g. source vs target, prior vs subsequent leg).
-function predicateKey(value) {
-  return JSON.stringify(value, (_,v)=>v && typeof v==='object' && !Array.isArray(v)
-    ? Object.fromEntries(Object.keys(v).sort().map(k=>[k,v[k]])) : v);
-}
-
-function summarizes(specific, general) {
-  const a=specific.branch.attributes || {}, b=general.branch.attributes || {};
-  return Object.keys(a).length>Object.keys(b).length &&
-    Object.entries(b).every(([key,value])=>a[key]===value);
-}
-
-// Keep the original evidence and its exact scope without mutating either
-// catalog entry or implying that the generic source proves the narrower fact.
-function retainEvidence(hit, {owner,branch,path}) {
-  if (hit===owner) return;
-  let evidence=hit.coveredThreats.find(x=>x.threat===owner.threat && x.branch===branch);
-  if (!evidence) {
-    evidence={threat:owner.threat,branch,flowIds:new Set()};
-    hit.coveredThreats.push(evidence);
+// The paths of a threat on a stencil that is related to its own:
+//   kind    a narrower flow keeps the paths of the general exchange that fit it
+//   part    a system keeps the paths of its functions
+//   system  a function keeps the paths of its system for flows that enter from outside
+function relatedPaths(source, target, {via, guards: known = {}}) {
+  const paths = [];
+  const offers = (k, v) => target.attributes[k]?.split('|').includes(v);
+  for (const c of source.conditions) {
+    const own = Object.entries(c.attributes), kept = own.filter(([k, v]) => offers(k, v));
+    if (via !== 'part' && kept.length < own.length) continue;
+    // A fixed attribute of the receiving stencil can rule out a path of the related one.
+    if (target.fixed.some(k => c.expects?.anchor?.[k] && !c.expects.anchor[k].includes(target.attributes[k]))) continue;
+    const path = {...c, stencil_id: target.stencil_id, owner: source.threat_id, via,
+      ...(via === 'part' ? {part: c.stencil_id} : {}),
+      // The broader stencil cannot state these preconditions, so the path stays one to check.
+      ...(kept.length < own.length ? {assumes: Object.fromEntries(own.filter(([k, v]) => !offers(k, v)))} : {}),
+      attributes: Object.fromEntries(kept),
+      guards: c.guards.filter(g => g.on === 'flow' || offers(g.key, g.weak)),
+      graph: via === 'system' ? {...c.graph, interface: true} : c.graph};
+    const groups = new Map();
+    for (const e of c.evidence) {
+      // Protections that only the narrower flow can state.
+      const guards = !path.guards.length && known[e[0]] || path.guards, key = JSON.stringify(guards);
+      if (!groups.has(key)) groups.set(key, {...path, guards, evidence: []});
+      groups.get(key).evidence.push(e);
+    }
+    paths.push(...groups.values());
   }
-  for (const edge of path) evidence.flowIds.add(edge.id);
+  return paths;
 }
 
+// The catalog stores each path once. A threat adds the paths of the threats in 'from',
+// and it applies to every stencil in 'covers', which has no threat of the same action.
+export function expandThreats(records, rows) {
+  const byId = new Map(records.map(t => [t.threat_id, t]));
+  return records.map(t => {
+    const target = rows[t.target_stencil_ids[0]];
+    const conditions = t.conditions.map(c => ({...c, owner: t.threat_id}));
+    for (const link of t.from || []) conditions.push(...relatedPaths(byId.get(link.threat), target, link));
+    for (const link of t.covers || []) conditions.push(...relatedPaths(t, rows[link.stencil], link));
+    const list = n => [...new Set(conditions.flatMap(c => c.evidence.map(e => e[n])))].sort();
+    return {...t, conditions, source_ttp_ids: list(0), target_asset_ids: list(1)};
+  });
+}
+
+// The channel of a vehicle link already says that it is wireless, and a wireless link is never local IPC.
+const LINKS = new Set(['uplink', 'downlink', 'crosslink']);
+function valueOf(n, key) {
+  const a = n.attrs || {};
+  if (a[key]) return a[key];
+  if (key === 'link_medium' && (a.medium === 'RF' || !a.medium && LINKS.has(a.path))) return 'wireless';
+  if (key === 'delivery' && (LINKS.has(a.path) || a.medium === 'RF' || a.link_medium === 'wireless')) return 'network';
+}
+
+// A precondition may stay open in the model. Another stated value rules the path out.
+function contradicts(expects, instance, flow) {
+  const other = (n, wanted) => Object.entries(wanted || {}).some(([k, v]) => n?.attrs?.[k] && !v.includes(n.attrs[k]));
+  return !!expects && (other(instance, expects.anchor) || !!flow && (other(flow, expects.flow) ||
+    !!expects.flows && flow.stencilId !== 'F.exchange' && !expects.flows.includes(flow.stencilId)));
+}
+
+/** 'closed' when a protection is in place, 'open' when all are known to be absent. */
+function exposure(branch, instance, flow) {
+  let open = !!branch.guards?.length && !branch.assumes;
+  for (const {on, key, weak} of branch.guards || []) {
+    const value = (on === 'flow' ? flow : instance)?.attrs?.[key];
+    if (value && value !== weak) return 'closed';
+    if (!value) open = false;
+  }
+  return open ? 'open' : 'check';
+}
+
+/**
+ * Threats of a model. A path matches when the stencil, its attributes and the connected
+ * flow satisfy the preconditions of the techniques. Protections decide only the status:
+ * 'open' when the model states that they are absent, 'check' when it does not say.
+ * A threat whose every path is closed is left out.
+ */
 export function kbMatches(model, rows, threats) {
   const nodes = new Map(model.nodes.map(n => [n.id, n]));
   const kind = n => rows[n?.stencilId]?.dfd_type;
+  const includes = (k, v, id) => rows[id]?.attributes[k]?.split('|').includes(v);
   const attrs = (n, a) => Object.entries(a || {}).every(([k, v]) =>
-    v === n.attrs?.[k] && rows[n.stencilId]?.attributes[k]?.split('|').includes(v));
+    (Array.isArray(v) ? v : [v]).some(x => x === valueOf(n, k) && includes(k, x, n.stencilId)));
+  const plays = (n, role) => n.stencilId === role || rows[role]?.parents.includes(n.stencilId);
   const valid = model.edges.filter(e => !flowIssue(e, nodes.get(e.source), nodes.get(e.target), rows));
-  const trust=trustIndex(model,rows);
-  const incoming=new Map(), outgoing=new Map();
-  for(const e of valid) for(const [map,id] of [[incoming,e.target],[outgoing,e.source]]) {
-    if(!map.has(id)) map.set(id,[]);
+  const trust = trustIndex(model, rows);
+  const incoming = new Map(), outgoing = new Map();
+  for (const e of valid) for (const [map, id] of [[incoming, e.target], [outgoing, e.source]]) {
+    if (!map.has(id)) map.set(id, []);
     map.get(id).push(e);
   }
-
+  // Techniques of a spacecraft or UAV knowledge base need an element on that vehicle.
+  function inScope(platform, instance, flow) {
+    if (!platform) return true;
+    const near = flow ? [flow, nodes.get(flow.source), nodes.get(flow.target)] : [instance];
+    const known = near.map(n => n.attrs?.platform).filter(Boolean);
+    if (known.length) return known.includes(platform);
+    const sites = near.map(n => n.attrs?.deployment).filter(Boolean);
+    return !sites.length || sites.includes('vehicle') || !!flow && sites.length < 2;
+  }
   function witness(e, g) {
-    if (!g || Object.keys(g).some(k=>!allowedGraphKeys.has(k))) return false;
-    const s = nodes.get(e.source),
-      t = nodes.get(e.target);
-    if (g.flow && e.stencilId !== g.flow || !attrs(e, g.flow_attrs) || !attrs(s, g.source_attrs) || !attrs(
-        t, g.target_attrs) ||
+    if (!g || Object.keys(g).some(k => !allowedGraphKeys.has(k))) return false;
+    const s = nodes.get(e.source), t = nodes.get(e.target);
+    if (g.flow && e.stencilId !== g.flow || !attrs(e, g.flow_attrs) || !attrs(s, g.source_attrs) || !attrs(t, g.target_attrs) ||
       g.source_deployment && s.attrs?.deployment !== g.source_deployment ||
       g.target_deployment && t.attrs?.deployment !== g.target_deployment ||
-      g.source_kind && kind(s) !== g.source_kind || g.source_role && s.stencilId !== g.source_role ||
-      g.target_kind && kind(t) !== g.target_kind || g.target_role && t.stencilId !== g.target_role ||
+      g.source_kind && kind(s) !== g.source_kind || g.source_role && !plays(s, g.source_role) ||
+      g.target_kind && kind(t) !== g.target_kind || g.target_role && !plays(t, g.target_role) ||
       g.receiver && (g.receiver !== 'GNSS' || !receivesNavigation(t, rows)) ||
       g.party && ![s, t].some(n => n.stencilId === g.party)) return false;
     if (g.crossing && (!g.boundary || !['in', 'out'].includes(g.crossing))) return false;
-    if (g.boundary && (g.boundary !== true || !trust.crossings(e)?.some(c=>!g.crossing || c.direction===g.crossing))) return false;
-    return true;
+    if (g.boundary && (g.boundary !== true || !trust.crossings(e)?.some(c => !g.crossing || c.direction === g.crossing))) return false;
+    // Two functions of one system exchange data inside it.
+    return !g.interface || !!e.refParentFlowId || !s.parentNodeId || s.parentNodeId !== t.parentNodeId;
+  }
+  const wellFormed = branch => ['node', 'flow', 'source', 'target'].includes(branch.anchor_role) &&
+    Object.keys(branch).every(k => branchKeys.has(k)) &&
+    ['before', 'after'].every(k => !Object.hasOwn(branch, k) ||
+      branch.anchor_role !== 'node' && rows[branch[k]?.flow]?.dfd_type === 'DATA FLOW') &&
+    Object.keys(branch.graph || {}).every(k => allowedGraphKeys.has(k)) &&
+    (branch.anchor_role !== 'node' || !Object.keys(branch.graph || {}).length);
+  const placed = new Map();
+  for (const n of [...model.nodes, ...valid]) {
+    if (!placed.has(n.stencilId)) placed.set(n.stencilId, []);
+    placed.get(n.stencilId).push(n);
   }
   const hits = [];
   for (const threat of threats) {
     const matched = new Map();
     for (const branch of threat.conditions) {
-      const g = branch.graph || {},
-        role = branch.anchor_role;
-      if (!['node', 'flow', 'source', 'target'].includes(role) ||
-        Object.keys(branch).some(k=>!branchKeys.has(k)) ||
-        ['before','after'].some(k=>Object.hasOwn(branch,k) &&
-          (role==='node'||rows[branch[k]?.flow]?.dfd_type!=='DATA FLOW')) ||
-        Object.keys(g).some(k => !allowedGraphKeys.has(k))) continue;
-      for (const instance of role === 'flow' ? valid : model.nodes) {
-        if (instance.stencilId !== branch.stencil_id || !attrs(instance, branch.attributes)) continue;
+      if (!placed.has(branch.stencil_id) || !wellFormed(branch)) continue;
+      const g = branch.graph || {}, role = branch.anchor_role;
+      for (const instance of placed.get(branch.stencil_id)) {
+        if ((kind(instance) === 'DATA FLOW') !== (role === 'flow') || !attrs(instance, branch.attributes)) continue;
+        const flows = role === 'node' ? [null] : role === 'flow' ? [instance] :
+          (role === 'source' ? outgoing : incoming).get(instance.id) || [];
         const paths = [];
-        if (role === 'node') {
-          if (Object.keys(g).length) continue
-          paths.push([]);
-        } else {
-          const anchors=role==='flow'?[instance]:(role==='source'?outgoing:incoming).get(instance.id) || [];
+        for (const e of flows) {
+          if (!inScope(branch.scope?.platform, instance, role === 'flow' ? e : null) || e && !witness(e, g) ||
+            contradicts(branch.expects, instance, e)) continue;
           // Optional adjacent legs must join the exact same directed path.
           // Never combine a write on one store with a read on another.
-          for (const e of anchors) {
-            if(!witness(e,g)) continue;
-            const prior=branch.before?(incoming.get(e.source)||[]).filter(x=>x!==e&&witness(x,branch.before)):[];
-            const next=branch.after?(outgoing.get(e.target)||[]).filter(x=>x!==e&&witness(x,branch.after)):[];
-            if ((branch.before&&!prior.length)||(branch.after&&!next.length)) continue;
-            paths.push([e,...prior,...next]);
-          }
-          if (!paths.length) continue;
+          const prior = branch.before ? (incoming.get(e.source) || []).filter(x => x !== e && witness(x, branch.before)) : [];
+          const next = branch.after ? (outgoing.get(e.target) || []).filter(x => x !== e && witness(x, branch.after)) : [];
+          if (branch.before && !prior.length || branch.after && !next.length) continue;
+          const state = exposure(branch, instance, e);
+          if (state !== 'closed') paths.push({state, flows: e ? [e, ...prior, ...next] : []});
         }
-        if (!matched.has(instance.id)) {
-          const hit = {
-            threat,
-            instance,
-            branch,
-            branches: [],
-            paths: [],
-            coveredThreats: [],
-            flowIds: new Set(),
-            kind: role === 'flow' ? 'edge' : 'node'
-          };
+        if (!paths.length) continue;
+        let hit = matched.get(instance.id);
+        if (!hit) {
+          hit = {threat, instance, branch, branches: [], open: new Set(), status: 'check', flowIds: new Set(),
+            kind: role === 'flow' ? 'edge' : 'node'};
           matched.set(instance.id, hit);
           hits.push(hit);
         }
-        const hit = matched.get(instance.id);
-        for (const path of paths) hit.paths.push({owner:hit,branch,path});
+        hit.branches.push(branch);
+        for (const path of paths) {
+          for (const e of path.flows) hit.flowIds.add(e.id);
+          if (path.state === 'open') {
+            hit.open.add(branch);
+            hit.status = 'open';
+          }
+        }
       }
     }
   }
-  // A specialized finding covers only the same mechanism on the very same
-  // exchange. Another operation on this node is evaluated independently.
-  const groups = new Map();
-  for (const hit of hits) for (const item of hit.paths) {
-    const t=hit.threat, b=item.branch;
-    // Only specialize the affected asset. Keep distinct graph requirements,
-    // directions, mechanisms and adjacent legs independent.
-    if (t.fallback || !t.family || !t.mechanism || !t.action) continue;
-    const key=predicateKey([hit.instance.id,item.path[0]?.id,t.family,t.mechanism,
-      t.action,t.action_relation,t.specific_for,b.anchor_role,b.stencil_id,b.graph||{},b.before,b.after]);
-    if (!groups.has(key)) groups.set(key,[]);
-    groups.get(key).push(item);
-  }
-  for (const group of groups.values()) {
-    if (group.length<2) continue;
-    const winners=group.filter(item=>!group.some(other=>summarizes(other,item)));
-    for (const item of group) for (const winner of winners)
-      if (winner.owner!==item.owner && summarizes(winner,item)) {
-        item.subsumed=true;
-        retainEvidence(winner.owner,item);
-      }
-  }
-  const covered = new Map();
-  for (const hit of hits) {
-    const key=hit.threat.specific_for;
-    if (!key) continue;
-    if (!covered.has(key)) covered.set(key,new Map());
-    const byFlow=covered.get(key);
-    for (const {path,subsumed} of hit.paths) {
-      // An adjacent leg is evidence, not the operation covered by this rule.
-      if (subsumed || !path.length) continue;
-      const id=path[0].id;
-      if (!byFlow.has(id)) byFlow.set(id,new Set());
-      byFlow.get(id).add(hit);
-    }
-  }
-  for (const hit of hits) {
-    const winners=hit.kind==='edge' && covered.get(hit.threat.fallback)?.get(hit.instance.id);
-    if (winners) {
-      for (const winner of winners) for (const item of hit.paths) retainEvidence(winner,item);
-      delete hit.paths;
-      hit.branch=undefined;
-      continue;
-    }
-    for (const {branch,path,subsumed} of hit.paths) {
-      if (subsumed) continue;
-      if (!hit.branches.includes(branch)) hit.branches.push(branch);
-      for (const e of path) hit.flowIds.add(e.id);
-    }
-    delete hit.paths;
-    hit.branch=hit.branches[0];
-  }
-  return hits.filter(hit=>hit.branch);
+  return hits;
 }
 
 // Collapse a linked full-model refinement to its parent interfaces. The

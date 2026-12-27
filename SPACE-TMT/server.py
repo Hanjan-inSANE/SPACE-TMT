@@ -32,6 +32,9 @@ def verify_library():
     for filename in ("catalog.json", "threat_catalog.json"):
         if hashlib.sha256((HERE / "kb" / filename).read_bytes()).hexdigest() != manifest.get(filename):
             raise ValueError(f"Library verification failed for {filename}. Restore the matching build files.")
+    for filename, digest in build.get("maps", {}).items():
+        if hashlib.sha256((HERE / "kb" / filename).read_bytes()).hexdigest() != digest:
+            raise ValueError(f"Library verification failed for {filename}. Restore the matching build files.")
     if "revision" in build:
         for name in ("web/tmt_map.json", "web/object_name_index.json", "resources/model_skeleton.xml", "web/SPACE_CURRENT.tb7"):
             if hashlib.sha256((ROOT / name).read_bytes()).hexdigest() != build["resources"].get(name):
@@ -550,7 +553,7 @@ class Handler(SimpleHTTPRequestHandler):
 def main():
     import argparse
 
-    parser = argparse.ArgumentParser(description="Run the SPACE TMT editor on localhost.")
+    parser = argparse.ArgumentParser(description="Run the SPACE-TMT editor on localhost.")
     parser.add_argument("--port", type=int, default=8765, help="Local port (default 8765)")
     args = parser.parse_args()
     if not 1 <= args.port <= 65535:
@@ -558,7 +561,7 @@ def main():
     ThreadingHTTPServer.allow_reuse_address = False
     try:
         with ThreadingHTTPServer(("127.0.0.1", args.port), Handler) as server:
-            print(f"SPACE TMT is ready at http://127.0.0.1:{args.port}/", flush=True)
+            print(f"SPACE-TMT is ready at http://127.0.0.1:{args.port}/", flush=True)
             try:
                 server.serve_forever()
             except KeyboardInterrupt:

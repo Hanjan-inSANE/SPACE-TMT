@@ -1,1609 +1,1328 @@
 # Loss of integrity
 
-[Index](README.md) · [Executable rules](../../web/kb/threat_catalog.json) · [Predicate semantics](../METHODOLOGY.md)
+[Index](README.md) · [Executable rules](../../web/kb/threat_catalog.json) · [Method](../METHODOLOGY.md)
 
-## Boot image tampering
+## Data flow
 
-<a id="unverified-pre-os-image-boot-loading"></a>
+<a id="tampering-with-control-command"></a>
 
-### Unverified pre-OS image · Boot loading
+### Tampering with control command
 
-Unverified code may run before the operating system starts.
+An attacker may alter the content of the control command in transit.
 
-Compare with Unverified UAV firmware delivery · Computing. A modified software or firmware image may be installed without adequate verification.
+**Stencil** · [Control command](stencils-data-flow.md#f-exchange-command)
 
-| Alternative | Affected role | Required observations |
-|---:|---|---|
-| 1 | target · [Boot loading](stencils-process.md#p-computing-boot-loading) | <code>attributes.deployment = vehicle</code><br><code>attributes.image_verification = not_enforced</code><br><code>attributes.platform = satellite</code><br>graph.flow = [Software update](stencils-data-flow.md#f-exchange-software-update)<br><code>graph.flow_attrs.platform = satellite</code><br><code>graph.target_deployment = vehicle</code> |
+| Affected role | Conditions | Protections | Source TTP → affected asset |
+|---|---|---|---|
+| flow | satellite element | <code>source_authentication</code> | <code>SPARTA:IMP-0011</code> → <code>D3FEND:Command</code> (source text) |
 
-**Evidence**
+**Paths from the general flow** · [Tampering with data exchange](threats-loss-of-integrity.md#tampering-with-data-exchange)
 
-- <code>SPARTA:EX-0010.04</code> → <code>AEROGND:GF:Engineering Operations/Patch and Update Management</code> (definition). The pre-OS loader accepts a replaceable image without verification.
-- <code>SPARTA:EX-0010.04</code> → <code>SPARTA:SD-0.0_1.0_1.0_3.0</code> (definition). The pre-OS loader accepts a replaceable image without verification.
-- <code>SPARTA:EX-0010.04</code> → <code>D3FEND:BootLoader</code> (definition). The pre-OS loader accepts a replaceable image without verification.
+<a id="tampering-with-database-query"></a>
 
-## Cloud instance lifecycle abuse
+### Tampering with database query
 
-<a id="unauthorized-cloud-instance-creation-computing"></a>
+An attacker may alter the content of the database query in transit.
 
-### Unauthorized cloud instance creation · Computing
+**Stencil** · [Database query](stencils-data-flow.md#f-exchange-database-query)
 
-A management operation may change the state of a cloud instance without permission.
+| Affected role | Conditions | Protections | Source TTP → affected asset |
+|---|---|---|---|
+| flow | <code>access_scope = remote</code><br>UAV element | <code>source_authentication</code> | <code>A38:SW-DI</code> → <code>D3FEND:RemoteDatabaseQuery</code> (published relation) |
+| flow | Any instance | <code>query_binding</code> | <code>CAPEC:CAPEC-108</code> → <code>D3FEND:DatabaseQuery</code> (source text)<br><code>CAPEC:CAPEC-110</code> → <code>D3FEND:DatabaseQuery</code> (source text)<br><code>CAPEC:CAPEC-250</code> → <code>D3FEND:DatabaseQuery</code> (source text)<br><code>CAPEC:CAPEC-66</code> → <code>D3FEND:DatabaseQuery</code> (source text)<br><code>CAPEC:CAPEC-676</code> → <code>D3FEND:DatabaseQuery</code> (source text)<br><code>CAPEC:CAPEC-7</code> → <code>D3FEND:DatabaseQuery</code> (source text)<br><code>CAPEC:CAPEC-84</code> → <code>D3FEND:DatabaseQuery</code> (source text) |
+| flow | Any instance | <code>source_authentication</code> | <code>ATTACK:T1190</code> → <code>D3FEND:DatabaseQuery</code> (published relation)<br><code>CAPEC:CAPEC-109</code> → <code>D3FEND:DatabaseQuery</code> (source text)<br><code>CAPEC:CAPEC-83</code> → <code>D3FEND:DatabaseQuery</code> (source text) |
 
-Compare with Unauthorized cloud instance deletion · Computing. This case concerns create. The other concerns delete.
+**Paths from the general flow** · [Tampering with data exchange](threats-loss-of-integrity.md#tampering-with-data-exchange)
 
-| Alternative | Affected role | Required observations |
-|---:|---|---|
-| 1 | target · [Computing](stencils-process.md#p-computing) | <code>attributes.compute_role = host</code><br><code>attributes.deployment = cloud</code><br>graph.flow = [Management request](stencils-data-flow.md#f-exchange-management-request)<br><code>graph.flow_attrs.authorization = not_enforced</code><br><code>graph.flow_attrs.managed_resource = cloud_instance</code><br><code>graph.flow_attrs.operation = create</code> |
+<a id="tampering-with-data-exchange"></a>
 
-**Evidence**
+### Tampering with data exchange
 
-- <code>ATTACK:T1578.002</code> → <code>D3FEND:Host</code> (definition). A cloud management request changes the instance itself and lacks authorization.
+An attacker may alter the content of the data exchange in transit.
 
-<a id="unauthorized-cloud-instance-deletion-computing"></a>
+**Stencil** · [Generic flow](stencils-data-flow.md#f-exchange)
 
-### Unauthorized cloud instance deletion · Computing
+| Affected role | Conditions | Protections | Source TTP → affected asset |
+|---|---|---|---|
+| flow | <code>delivery = network</code><br><code>network_scope = internet</code><br><code>perimeter_direction = inbound</code> | <code>source_authentication</code> | <code>ATTACK:T1659</code> → <code>D3FEND:InboundInternetNetworkTraffic</code> (source text) |
+| flow | <code>delivery = network</code><br><code>protocol_layer = network</code> | <code>source_authentication</code> | <code>CAPEC:CAPEC-216</code> → <code>D3FEND:NetworkLink</code> (source text) |
+| flow | <code>delivery = network</code><br><code>service = web</code> | <code>source_authentication</code> | <code>ATTACK:T1185</code> → <code>D3FEND:WebNetworkTraffic</code> (source text)<br><code>CAPEC:CAPEC-105</code> → <code>D3FEND:WebNetworkTraffic</code> (source text)<br><code>CAPEC:CAPEC-137</code> → <code>D3FEND:WebNetworkTraffic</code> (source text)<br><code>CAPEC:CAPEC-273</code> → <code>D3FEND:WebNetworkTraffic</code> (source text)<br><code>CAPEC:CAPEC-274</code> → <code>D3FEND:WebNetworkTraffic</code> (source text)<br><code>CAPEC:CAPEC-279</code> → <code>D3FEND:WebNetworkTraffic</code> (source text)<br><code>CAPEC:CAPEC-33</code> → <code>D3FEND:WebNetworkTraffic</code> (source text)<br><code>CAPEC:CAPEC-34</code> → <code>D3FEND:WebNetworkTraffic</code> (source text)<br><code>CAPEC:CAPEC-384</code> → <code>D3FEND:WebNetworkTraffic</code> (source text)<br><code>CAPEC:CAPEC-385</code> → <code>D3FEND:WebNetworkTraffic</code> (common object)<br><code>CAPEC:CAPEC-386</code> → <code>D3FEND:WebNetworkTraffic</code> (source text)<br><code>CAPEC:CAPEC-387</code> → <code>D3FEND:WebNetworkTraffic</code> (common object)<br><code>CAPEC:CAPEC-388</code> → <code>D3FEND:WebNetworkTraffic</code> (common object)<br><code>CAPEC:CAPEC-389</code> → <code>D3FEND:WebNetworkTraffic</code> (common object)<br><code>CAPEC:CAPEC-466</code> → <code>D3FEND:WebNetworkTraffic</code> (source text)<br><code>CAPEC:CAPEC-662</code> → <code>D3FEND:WebNetworkTraffic</code> (source text) |
+| flow | <code>delivery = network</code> | <code>source_authentication</code> | <code>ATTACK:T0830</code> → <code>D3FEND:NetworkTraffic</code> (published relation)<br><code>ATTACK:T1557</code> → <code>D3FEND:NetworkTraffic</code> (source text)<br><code>ATTACK:T1557.004</code> → <code>D3FEND:NetworkTraffic</code> (common object)<br><code>ATTACK:T1565</code> → <code>D3FEND:NetworkTraffic</code> (source text)<br><code>ATTACK:T1565.002</code> → <code>D3FEND:NetworkTraffic</code> (published relation)<br><code>ATTACK:T1641.001</code> → <code>D3FEND:NetworkTraffic</code> (source text)<br><code>CAPEC:CAPEC-219</code> → <code>D3FEND:NetworkTraffic</code> (source text)<br><code>CAPEC:CAPEC-220</code> → <code>D3FEND:NetworkTraffic</code> (common object)<br><code>CAPEC:CAPEC-272</code> → <code>D3FEND:NetworkTraffic</code> (source text)<br><code>CAPEC:CAPEC-276</code> → <code>D3FEND:NetworkTraffic</code> (common object)<br><code>CAPEC:CAPEC-277</code> → <code>D3FEND:NetworkTraffic</code> (common object)<br><code>CAPEC:CAPEC-278</code> → <code>D3FEND:NetworkTraffic</code> (common object)<br><code>CAPEC:CAPEC-594</code> → <code>D3FEND:NetworkTraffic</code> (source text)<br><code>CAPEC:CAPEC-610</code> → <code>D3FEND:NetworkTraffic</code> (source text)<br><code>CAPEC:CAPEC-620</code> → <code>D3FEND:NetworkTraffic</code> (source text)<br><code>CAPEC:CAPEC-90</code> → <code>D3FEND:NetworkTraffic</code> (common object)<br><code>CAPEC:CAPEC-94</code> → <code>D3FEND:NetworkTraffic</code> (source text)<br><code>ESTM:EST000015</code> → <code>D3FEND:NetworkTraffic</code> (source text) |
+| flow | <code>link_medium = wireless</code><br>satellite element | <code>source_authentication</code> | <code>SPACESHIELD:T2024</code> → <code>D3FEND:WirelessLink</code> (source text)<br><code>SPACESHIELD:T2054.002</code> → <code>D3FEND:WirelessLink</code> (source text) |
+| flow | <code>link_medium = wireless</code> | <code>source_authentication</code> | <code>CAPEC:CAPEC-606</code> → <code>D3FEND:WirelessLink</code> (source text)<br><code>CAPEC:CAPEC-668</code> → <code>D3FEND:WirelessLink</code> (source text) |
+| flow | <code>path = bus_transfer</code><br>satellite element | <code>source_authentication</code> | <code>AERO:SV-AC-6</code> → <code>D3FEND:BusNetworkTraffic</code> (source text) |
+| flow | Any instance | <code>source_authentication</code> | <code>ATTACK:T1582</code> → <code>D3FEND:DigitalMessage</code> (source text)<br><code>NISTMTC:APP-16</code> → <code>D3FEND:DigitalMessage</code> (common object)<br><code>NISTMTC:CEL-41</code> → <code>D3FEND:DigitalMessage</code> (common object) |
 
-A management operation may change the state of a cloud instance without permission.
+**Also applies to** · [Actuator command](stencils-data-flow.md#f-exchange-actuator-command), [Authentication request](stencils-data-flow.md#f-exchange-authentication-request), [Data release](stencils-data-flow.md#f-exchange-data-release), [Identification broadcast](stencils-data-flow.md#f-exchange-identification-broadcast), [Maintenance request](stencils-data-flow.md#f-exchange-maintenance-request), [Management request](stencils-data-flow.md#f-exchange-management-request), [Mission data](stencils-data-flow.md#f-exchange-mission-data), [Navigation reference](stencils-data-flow.md#f-exchange-navigation-reference), [Parameter file](stencils-data-flow.md#f-exchange-parameter-file), [Routing advertisement](stencils-data-flow.md#f-exchange-routing-advertisement), [Scheduling request](stencils-data-flow.md#f-exchange-scheduling-request), [Sensor observation](stencils-data-flow.md#f-exchange-sensor-observation), [Session](stencils-data-flow.md#f-exchange-session), [Software update](stencils-data-flow.md#f-exchange-software-update), [Time synchronization](stencils-data-flow.md#f-exchange-time-synchronization)
 
-Compare with Unauthorized cloud instance creation · Computing. This case concerns delete. The other concerns create.
+<a id="tampering-with-industrial-message"></a>
 
-| Alternative | Affected role | Required observations |
-|---:|---|---|
-| 1 | target · [Computing](stencils-process.md#p-computing) | <code>attributes.compute_role = host</code><br><code>attributes.deployment = cloud</code><br>graph.flow = [Management request](stencils-data-flow.md#f-exchange-management-request)<br><code>graph.flow_attrs.authorization = not_enforced</code><br><code>graph.flow_attrs.managed_resource = cloud_instance</code><br><code>graph.flow_attrs.operation = delete</code> |
+### Tampering with industrial message
 
-**Evidence**
+An attacker may alter the content of the industrial message in transit.
 
-- <code>ATTACK:T1578.003</code> → <code>D3FEND:Host</code> (definition). A cloud management request changes the instance itself and lacks authorization.
+**Stencil** · [Industrial message](stencils-data-flow.md#f-exchange-industrial-message)
 
-<a id="unauthorized-cloud-instance-restoration-computing"></a>
+| Affected role | Conditions | Protections | Source TTP → affected asset |
+|---|---|---|---|
+| flow | <code>industrial_operation = device_firmware</code> | <code>source_authentication</code> | <code>ATTACK:T0800</code> → <code>D3FEND:OTDeviceFirmwareCommand</code> (published relation) |
+| flow | <code>industrial_operation = modify_device_operating_mode</code> | <code>source_authentication</code> | <code>ATTACK:T0858</code> → <code>D3FEND:OTModifyDeviceOperatingModeCommand</code> (published relation)<br><code>ESTM:EST000022</code> → <code>D3FEND:OTModifyDeviceOperatingModeCommand</code> (published relation) |
+| flow | <code>industrial_operation = protocol</code> | <code>source_authentication</code> | <code>ATTACK:T0831</code> → <code>D3FEND:OTProtocolMessage</code> (source text) |
+| flow | <code>industrial_operation = write</code> | <code>authorization</code><br><code>source_authentication</code> | <code>ATTACK:T0836</code> → <code>D3FEND:OTWriteCommand</code> (published relation)<br><code>ESTM:EST000209</code> → <code>D3FEND:OTWriteCommand</code> (published relation) |
+| flow | <code>industrial_operation = write</code> | <code>source_authentication</code> | <code>ATTACK:T0806</code> → <code>D3FEND:OTWriteCommand</code> (published relation) |
 
-### Unauthorized cloud instance restoration · Computing
+**Paths from the general flow** · [Tampering with data exchange](threats-loss-of-integrity.md#tampering-with-data-exchange)
 
-A management operation may change the state of a cloud instance without permission.
+<a id="tampering-with-vehicle-telemetry"></a>
 
-Compare with Unauthorized cloud instance creation · Computing. This case concerns restore. The other concerns create.
+### Tampering with vehicle telemetry
 
-| Alternative | Affected role | Required observations |
-|---:|---|---|
-| 1 | target · [Computing](stencils-process.md#p-computing) | <code>attributes.compute_role = host</code><br><code>attributes.deployment = cloud</code><br>graph.flow = [Management request](stencils-data-flow.md#f-exchange-management-request)<br><code>graph.flow_attrs.authorization = not_enforced</code><br><code>graph.flow_attrs.managed_resource = cloud_instance</code><br><code>graph.flow_attrs.operation = restore</code> |
+An attacker may alter the content of the vehicle telemetry in transit.
 
-**Evidence**
+**Stencil** · [Vehicle telemetry](stencils-data-flow.md#f-exchange-telemetry)
 
-- <code>ATTACK:T1578.004</code> → <code>D3FEND:Host</code> (definition). A cloud management request changes the instance itself and lacks authorization.
+| Affected role | Conditions | Protections | Source TTP → affected asset |
+|---|---|---|---|
+| flow | <code>path = downlink</code><br>satellite element | <code>source_authentication</code> | <code>SPARTA:DE-0003</code> → <code>SPARTA:SD-0.0_2.0_7.0_2.0</code> (published list)<br><code>SPARTA:DE-0003.06</code> → <code>SPARTA:SD-0.0_2.0_7.0_2.0</code> (published list) |
+| flow | <code>telemetry_kind = fault</code><br>satellite element | <code>source_authentication</code> | <code>SPARTA:IMP-0011</code> → <code>SPARTA:SD-0.0_1.0_1.0_7.0_8.0</code> (source text) |
 
-## Industrial control tampering
+**Paths from the general flow** · [Tampering with data exchange](threats-loss-of-integrity.md#tampering-with-data-exchange)
 
-<a id="unauthorized-firmware-mode-command-industrial-controller-operation"></a>
+## Data store
 
-### Unauthorized firmware mode command · Industrial controller operation
+<a id="unauthorized-modification-of-configuration"></a>
 
-The controller may accept unauthorized parameter writes or mode changes.
+### Unauthorized modification of configuration
 
-This scenario concerns OT Device Firmware Command. The related scenario “Unauthorized operating mode change · Industrial controller operation” concerns OT Modify Device Operating Mode Command.
+An attacker may change or add records in the configuration.
 
-| Alternative | Affected role | Required observations |
-|---:|---|---|
-| 1 | target · [Industrial controller operation](stencils-process.md#p-industrial-control-process-control) | graph.flow = [Industrial message](stencils-data-flow.md#f-exchange-industrial-message)<br><code>graph.flow_attrs.authorization = not_enforced</code><br><code>graph.flow_attrs.industrial_operation = device_firmware</code> |
+**Stencil** · [Configuration](stencils-data-store.md#s-data-storage-configuration)
 
-**Evidence**
-
-- <code>ATTACK:T0800</code> → <code>D3FEND:OTDeviceFirmwareCommand</code> (definition). A controller receives the specified operation without checking authorization.
-- <code>ATTACK:T0800</code> → <code>D3FEND:OTController</code> (definition). A controller receives the specified operation without checking authorization.
-
-<a id="unauthorized-logic-parameter-write-industrial-controller-operation"></a>
-
-### Unauthorized logic parameter write · Industrial controller operation
-
-The controller may accept unauthorized parameter writes or mode changes.
-
-This scenario concerns OT Write Command. The related scenario “Unauthorized firmware mode command · Industrial controller operation” concerns OT Device Firmware Command.
-
-| Alternative | Affected role | Required observations |
-|---:|---|---|
-| 1 | target · [Industrial controller operation](stencils-process.md#p-industrial-control-process-control) | graph.flow = [Industrial message](stencils-data-flow.md#f-exchange-industrial-message)<br><code>graph.flow_attrs.authorization = not_enforced</code><br><code>graph.flow_attrs.industrial_operation = write</code> |
-
-**Evidence**
-
-- <code>ATTACK:T0836</code> → <code>D3FEND:OTWriteCommand</code> (definition). A controller receives the specified operation without checking authorization.
-- <code>ATTACK:T0836</code> → <code>D3FEND:OTController</code> (definition). A controller receives the specified operation without checking authorization.
-- <code>ESTM:EST000209</code> → <code>D3FEND:OTWriteCommand</code> (definition). A controller receives the specified operation without checking authorization.
-- <code>ESTM:EST000209</code> → <code>D3FEND:OTController</code> (definition). A controller receives the specified operation without checking authorization.
-
-<a id="unauthorized-operating-mode-change-industrial-controller-operation"></a>
-
-### Unauthorized operating mode change · Industrial controller operation
-
-The controller may accept unauthorized parameter writes or mode changes.
-
-This scenario concerns OT Modify Device Operating Mode Command. The related scenario “Unauthorized firmware mode command · Industrial controller operation” concerns OT Device Firmware Command.
-
-| Alternative | Affected role | Required observations |
-|---:|---|---|
-| 1 | target · [Industrial controller operation](stencils-process.md#p-industrial-control-process-control) | graph.flow = [Industrial message](stencils-data-flow.md#f-exchange-industrial-message)<br><code>graph.flow_attrs.authorization = not_enforced</code><br><code>graph.flow_attrs.industrial_operation = modify_device_operating_mode</code> |
-
-**Evidence**
-
-- <code>ATTACK:T0858</code> → <code>D3FEND:OTModifyDeviceOperatingModeCommand</code> (definition). A controller receives the specified operation without checking authorization.
-- <code>ATTACK:T0858</code> → <code>D3FEND:OTController</code> (definition). A controller receives the specified operation without checking authorization.
-- <code>ESTM:EST000022</code> → <code>D3FEND:OTModifyDeviceOperatingModeCommand</code> (definition). A controller receives the specified operation without checking authorization.
-- <code>ESTM:EST000022</code> → <code>D3FEND:OTController</code> (definition). A controller receives the specified operation without checking authorization.
-
-<a id="unverified-industrial-command-industrial-controller-operation"></a>
-
-### Unverified industrial command · Industrial controller operation
-
-The controller may accept unauthorized parameter writes or mode changes.
-
-This scenario concerns OT Control Command. The related scenario “Unauthorized firmware mode command · Industrial controller operation” concerns OT Device Firmware Command.
-
-| Alternative | Affected role | Required observations |
-|---:|---|---|
-| 1 | target · [Industrial controller operation](stencils-process.md#p-industrial-control-process-control) | graph.flow = [Industrial message](stencils-data-flow.md#f-exchange-industrial-message)<br><code>graph.flow_attrs.authorization = not_enforced</code><br><code>graph.flow_attrs.industrial_operation = control</code> |
-
-**Evidence**
-
-- <code>ATTACK:T1692.001</code> → <code>D3FEND:OTControlCommand</code> (definition). The receiver accepts an industrial control command with no authorization check.
-- <code>ATTACK:T1692.001</code> → <code>D3FEND:OTController</code> (definition). The receiver accepts an industrial control command with no authorization check.
-- <code>ESTM:EST000215</code> → <code>D3FEND:OTControlCommand</code> (definition). The receiver accepts an industrial control command with no authorization check.
-- <code>ESTM:EST000215</code> → <code>D3FEND:OTController</code> (definition). The receiver accepts an industrial control command with no authorization check.
-
-## Managed resource tampering
-
-<a id="unauthorized-change-to-accepted-command-count-command-acceptance"></a>
-
-### Unauthorized change to accepted command count · Command acceptance
-
-An unchecked management request may change the accepted command count.
-
-Compare with Unauthorized change to rejected command count · Command acceptance. An unchecked management request may change the rejected command count.
-
-| Alternative | Affected role | Required observations |
-|---:|---|---|
-| 1 | target · [Command acceptance](stencils-process.md#p-command-and-data-handling-receiving-commands) | <code>attributes.deployment = vehicle</code><br><code>attributes.platform = satellite</code><br>graph.flow = [Management request](stencils-data-flow.md#f-exchange-management-request)<br><code>graph.flow_attrs.authorization = not_enforced</code><br><code>graph.flow_attrs.managed_resource = accepted_command_counter</code><br><code>graph.flow_attrs.operation = set_value</code><br><code>graph.flow_attrs.platform = satellite</code> |
-
-**Evidence**
-
-- <code>SPARTA:DE-0003.01</code> → <code>D3FEND:Host</code> (definition). A management write specifically addresses accepted_command_counter at the onboard owner without an authorization check.
-- <code>SPARTA:DE-0003.01</code> → <code>SPARTA:SD-0.0_2.0_7.0_4.0</code> (definition). A management write specifically addresses accepted_command_counter at the onboard owner without an authorization check.
-
-<a id="unauthorized-change-to-message-subscriptions-protocol-handling"></a>
-
-### Unauthorized change to message subscriptions · Protocol handling
-
-An unchecked management request may change the message subscriptions.
-
-Compare with Unauthorized change to science data · Payload data handling. An unchecked management request may change the science data.
-
-| Alternative | Affected role | Required observations |
-|---:|---|---|
-| 1 | target · [Protocol handling](stencils-process.md#p-command-and-data-handling-protocol-handling) | <code>attributes.deployment = vehicle</code><br><code>attributes.platform = satellite</code><br>graph.flow = [Management request](stencils-data-flow.md#f-exchange-management-request)<br><code>graph.flow_attrs.authorization = not_enforced</code><br><code>graph.flow_attrs.managed_resource = subscription_table</code><br><code>graph.flow_attrs.operation = set_value</code><br><code>graph.flow_attrs.platform = satellite</code> |
-
-**Evidence**
-
-- <code>SPARTA:EX-0012.04</code> → <code>D3FEND:Host</code> (definition). A management write specifically addresses subscription_table at the onboard owner without an authorization check.
-- <code>SPARTA:EX-0012.04</code> → <code>SPARTA:SD-0.0_1.0_1.0_13.0</code> (definition). A management write specifically addresses subscription_table at the onboard owner without an authorization check.
-
-<a id="unauthorized-change-to-onboard-memory-region-flight-software-execution"></a>
-
-### Unauthorized change to onboard memory region · Flight software execution
-
-An unchecked management request may change the onboard memory region.
-
-Compare with Unauthorized change to processor register · Flight software execution. An unchecked management request may change the processor register.
-
-| Alternative | Affected role | Required observations |
-|---:|---|---|
-| 1 | target · [Flight software execution](stencils-process.md#p-computing-flight-software-execution) | <code>attributes.deployment = vehicle</code><br><code>attributes.platform = satellite</code><br>graph.flow = [Management request](stencils-data-flow.md#f-exchange-management-request)<br><code>graph.flow_attrs.authorization = not_enforced</code><br><code>graph.flow_attrs.managed_resource = memory_region</code><br><code>graph.flow_attrs.operation = set_value</code><br><code>graph.flow_attrs.platform = satellite</code> |
-
-**Evidence**
-
-- <code>SPARTA:EX-0012.03</code> → <code>D3FEND:Host</code> (definition). A management write specifically addresses memory_region at the onboard owner without an authorization check.
-- <code>SPARTA:EX-0012.03</code> → <code>SPARTA:SD-0.0_1.0_1.0_2.0</code> (definition). A management write specifically addresses memory_region at the onboard owner without an authorization check.
-
-<a id="unauthorized-change-to-onboard-routing-table-routing"></a>
-
-### Unauthorized change to onboard routing table · Routing
-
-An unchecked management request may change the onboard routing table.
-
-Compare with Unauthorized change to onboard memory region · Flight software execution. An unchecked management request may change the onboard memory region.
-
-| Alternative | Affected role | Required observations |
-|---:|---|---|
-| 1 | target · [Routing](stencils-process.md#p-networking-routing) | <code>attributes.deployment = vehicle</code><br><code>attributes.platform = satellite</code><br>graph.flow = [Management request](stencils-data-flow.md#f-exchange-management-request)<br><code>graph.flow_attrs.authorization = not_enforced</code><br><code>graph.flow_attrs.managed_resource = routing_table</code><br><code>graph.flow_attrs.operation = set_value</code><br><code>graph.flow_attrs.platform = satellite</code> |
-
-**Evidence**
-
-- <code>SPARTA:EX-0012.02</code> → <code>D3FEND:Host</code> (definition). A management write specifically addresses routing_table at the onboard owner without an authorization check.
-- <code>SPARTA:EX-0012.02</code> → <code>ATTACK:A0014</code> (definition). A management write specifically addresses routing_table at the onboard owner without an authorization check.
-- <code>SPARTA:EX-0012.02</code> → <code>D3FEND:Router</code> (definition). A management write specifically addresses routing_table at the onboard owner without an authorization check.
-
-<a id="unauthorized-change-to-processor-register-flight-software-execution"></a>
-
-### Unauthorized change to processor register · Flight software execution
-
-An unchecked management request may change the processor register.
-
-Compare with Unauthorized change to onboard memory region · Flight software execution. An unchecked management request may change the onboard memory region.
-
-| Alternative | Affected role | Required observations |
-|---:|---|---|
-| 1 | target · [Flight software execution](stencils-process.md#p-computing-flight-software-execution) | <code>attributes.deployment = vehicle</code><br><code>attributes.platform = satellite</code><br>graph.flow = [Management request](stencils-data-flow.md#f-exchange-management-request)<br><code>graph.flow_attrs.authorization = not_enforced</code><br><code>graph.flow_attrs.managed_resource = processor_register</code><br><code>graph.flow_attrs.operation = set_value</code><br><code>graph.flow_attrs.platform = satellite</code> |
-
-**Evidence**
-
-- <code>SPARTA:EX-0012.01</code> → <code>D3FEND:Host</code> (definition). A management write specifically addresses processor_register at the onboard owner without an authorization check.
-- <code>SPARTA:EX-0012.01</code> → <code>SPARTA:SD-0.0_1.0_1.0_2.0</code> (definition). A management write specifically addresses processor_register at the onboard owner without an authorization check.
-
-<a id="unauthorized-change-to-protection-mode-cryptographic-processing"></a>
-
-### Unauthorized change to protection mode · Cryptographic processing
-
-An unchecked management request may change the protection mode.
-
-Compare with Unauthorized change to telemetry delivery mode · Telemetry collection. An unchecked management request may change the telemetry delivery mode.
-
-| Alternative | Affected role | Required observations |
-|---:|---|---|
-| 1 | target · [Cryptographic processing](stencils-process.md#p-cryptographic-processing) | <code>attributes.deployment = vehicle</code><br><code>attributes.platform = satellite</code><br>graph.flow = [Management request](stencils-data-flow.md#f-exchange-management-request)<br><code>graph.flow_attrs.authorization = not_enforced</code><br><code>graph.flow_attrs.managed_resource = cryptographic_mode</code><br><code>graph.flow_attrs.operation = set_value</code><br><code>graph.flow_attrs.platform = satellite</code> |
-
-**Evidence**
-
-- <code>SPARTA:DE-0003.07</code> → <code>D3FEND:Host</code> (definition). A management write specifically addresses cryptographic_mode at the onboard owner without an authorization check.
-- <code>SPARTA:DE-0003.07</code> → <code>SPARTA:SD-0.0_1.0_2.0</code> (definition). A management write specifically addresses cryptographic_mode at the onboard owner without an authorization check.
-
-<a id="unauthorized-change-to-receiver-enable-state-transmission-and-reception"></a>
-
-### Unauthorized change to receiver enable state · Transmission and reception
-
-An unchecked management request may change the receiver enable state.
-
-Compare with Unauthorized change to receiver lock status · Transmission and reception. An unchecked management request may change the receiver lock status.
-
-| Alternative | Affected role | Required observations |
-|---:|---|---|
-| 1 | target · [Transmission and reception](stencils-process.md#p-communications-transmission-and-reception) | <code>attributes.carrier = RF</code><br><code>attributes.deployment = vehicle</code><br><code>attributes.platform = satellite</code><br>graph.flow = [Management request](stencils-data-flow.md#f-exchange-management-request)<br><code>graph.flow_attrs.authorization = not_enforced</code><br><code>graph.flow_attrs.managed_resource = receiver_enable</code><br><code>graph.flow_attrs.operation = set_value</code><br><code>graph.flow_attrs.platform = satellite</code> |
-
-**Evidence**
-
-- <code>SPARTA:DE-0003.03</code> → <code>D3FEND:Host</code> (definition). A management write specifically addresses receiver_enable at the onboard owner without an authorization check.
-- <code>SPARTA:DE-0003.03</code> → <code>D3FEND:Receiver</code> (definition). A management write specifically addresses receiver_enable at the onboard owner without an authorization check.
-- <code>SPARTA:DE-0003.03</code> → <code>D3FEND:Transceiver</code> (definition). A management write specifically addresses receiver_enable at the onboard owner without an authorization check.
-
-<a id="unauthorized-change-to-receiver-lock-status-transmission-and-reception"></a>
-
-### Unauthorized change to receiver lock status · Transmission and reception
-
-An unchecked management request may change the receiver lock status.
-
-Compare with Unauthorized change to receiver enable state · Transmission and reception. An unchecked management request may change the receiver enable state.
-
-| Alternative | Affected role | Required observations |
-|---:|---|---|
-| 1 | target · [Transmission and reception](stencils-process.md#p-communications-transmission-and-reception) | <code>attributes.carrier = RF</code><br><code>attributes.deployment = vehicle</code><br><code>attributes.platform = satellite</code><br>graph.flow = [Management request](stencils-data-flow.md#f-exchange-management-request)<br><code>graph.flow_attrs.authorization = not_enforced</code><br><code>graph.flow_attrs.managed_resource = receiver_lock</code><br><code>graph.flow_attrs.operation = set_value</code><br><code>graph.flow_attrs.platform = satellite</code> |
-
-**Evidence**
-
-- <code>SPARTA:DE-0003.05</code> → <code>D3FEND:Host</code> (definition). A management write specifically addresses receiver_lock at the onboard owner without an authorization check.
-- <code>SPARTA:DE-0003.05</code> → <code>D3FEND:Receiver</code> (definition). A management write specifically addresses receiver_lock at the onboard owner without an authorization check.
-- <code>SPARTA:DE-0003.05</code> → <code>D3FEND:Transceiver</code> (definition). A management write specifically addresses receiver_lock at the onboard owner without an authorization check.
-
-<a id="unauthorized-change-to-rejected-command-count-command-acceptance"></a>
-
-### Unauthorized change to rejected command count · Command acceptance
-
-An unchecked management request may change the rejected command count.
-
-Compare with Unauthorized change to accepted command count · Command acceptance. An unchecked management request may change the accepted command count.
-
-| Alternative | Affected role | Required observations |
-|---:|---|---|
-| 1 | target · [Command acceptance](stencils-process.md#p-command-and-data-handling-receiving-commands) | <code>attributes.deployment = vehicle</code><br><code>attributes.platform = satellite</code><br>graph.flow = [Management request](stencils-data-flow.md#f-exchange-management-request)<br><code>graph.flow_attrs.authorization = not_enforced</code><br><code>graph.flow_attrs.managed_resource = rejected_command_counter</code><br><code>graph.flow_attrs.operation = set_value</code><br><code>graph.flow_attrs.platform = satellite</code> |
-
-**Evidence**
-
-- <code>SPARTA:DE-0003.02</code> → <code>D3FEND:Host</code> (definition). A management write specifically addresses rejected_command_counter at the onboard owner without an authorization check.
-- <code>SPARTA:DE-0003.02</code> → <code>SPARTA:SD-0.0_2.0_7.0_4.0</code> (definition). A management write specifically addresses rejected_command_counter at the onboard owner without an authorization check.
-
-<a id="unauthorized-change-to-reported-signal-strength-transmission-and-reception"></a>
-
-### Unauthorized change to reported signal strength · Transmission and reception
-
-An unchecked management request may change the reported signal strength.
-
-Compare with Unauthorized change to receiver enable state · Transmission and reception. An unchecked management request may change the receiver enable state.
-
-| Alternative | Affected role | Required observations |
-|---:|---|---|
-| 1 | target · [Transmission and reception](stencils-process.md#p-communications-transmission-and-reception) | <code>attributes.carrier = RF</code><br><code>attributes.deployment = vehicle</code><br><code>attributes.platform = satellite</code><br>graph.flow = [Management request](stencils-data-flow.md#f-exchange-management-request)<br><code>graph.flow_attrs.authorization = not_enforced</code><br><code>graph.flow_attrs.managed_resource = receiver_signal_strength</code><br><code>graph.flow_attrs.operation = set_value</code><br><code>graph.flow_attrs.platform = satellite</code> |
-
-**Evidence**
-
-- <code>SPARTA:DE-0003.04</code> → <code>D3FEND:Host</code> (definition). A management write specifically addresses receiver_signal_strength at the onboard owner without an authorization check.
-- <code>SPARTA:DE-0003.04</code> → <code>D3FEND:Receiver</code> (definition). A management write specifically addresses receiver_signal_strength at the onboard owner without an authorization check.
-- <code>SPARTA:DE-0003.04</code> → <code>D3FEND:Transceiver</code> (definition). A management write specifically addresses receiver_signal_strength at the onboard owner without an authorization check.
-
-<a id="unauthorized-change-to-science-data-payload-data-handling"></a>
-
-### Unauthorized change to science data · Payload data handling
-
-An unchecked management request may change the science data.
-
-Compare with Unauthorized change to message subscriptions · Protocol handling. An unchecked management request may change the message subscriptions.
-
-| Alternative | Affected role | Required observations |
-|---:|---|---|
-| 1 | target · [Payload data handling](stencils-process.md#p-payload-payload-data-handling) | <code>attributes.deployment = vehicle</code><br><code>attributes.platform = satellite</code><br>graph.flow = [Management request](stencils-data-flow.md#f-exchange-management-request)<br><code>graph.flow_attrs.authorization = not_enforced</code><br><code>graph.flow_attrs.managed_resource = payload_product</code><br><code>graph.flow_attrs.operation = set_value</code><br><code>graph.flow_attrs.platform = satellite</code> |
-
-**Evidence**
-
-- <code>SPARTA:EX-0012.06</code> → <code>D3FEND:Host</code> (definition). A management write specifically addresses payload_product at the onboard owner without an authorization check.
-- <code>SPARTA:EX-0012.06</code> → <code>SPARTA:SD-0.0_2.0_2.0</code> (definition). A management write specifically addresses payload_product at the onboard owner without an authorization check.
-
-<a id="unauthorized-change-to-spacecraft-clock-timekeeping"></a>
-
-### Unauthorized change to spacecraft clock · Timekeeping
-
-An unchecked management request may change the spacecraft clock.
-
-Compare with Unauthorized change to accepted command count · Command acceptance. An unchecked management request may change the accepted command count.
-
-| Alternative | Affected role | Required observations |
-|---:|---|---|
-| 1 | target · [Timekeeping](stencils-process.md#p-shared-timekeeping) | <code>attributes.deployment = vehicle</code><br><code>attributes.platform = satellite</code><br>graph.flow = [Management request](stencils-data-flow.md#f-exchange-management-request)<br><code>graph.flow_attrs.authorization = not_enforced</code><br><code>graph.flow_attrs.managed_resource = system_clock</code><br><code>graph.flow_attrs.operation = set_value</code><br><code>graph.flow_attrs.platform = satellite</code> |
-
-**Evidence**
-
-- <code>SPARTA:DE-0003.09</code> → <code>D3FEND:Host</code> (definition). A management write specifically addresses system_clock at the onboard owner without an authorization check.
-- <code>SPARTA:DE-0003.09</code> → <code>SPARTA:SD-0.0_1.0_1.0_12.0</code> (definition). A management write specifically addresses system_clock at the onboard owner without an authorization check.
-- <code>SPARTA:DE-0003.09</code> → <code>SPARTA:SD-0.0_1.0_9.0_3.0</code> (definition). A management write specifically addresses system_clock at the onboard owner without an authorization check.
-- <code>SPARTA:EX-0012.12</code> → <code>D3FEND:Host</code> (definition). A management write specifically addresses system_clock at the onboard owner without an authorization check.
-- <code>SPARTA:EX-0012.12</code> → <code>SPARTA:SD-0.0_1.0_1.0_12.0</code> (definition). A management write specifically addresses system_clock at the onboard owner without an authorization check.
-- <code>SPARTA:EX-0012.12</code> → <code>SPARTA:SD-0.0_1.0_9.0_3.0</code> (definition). A management write specifically addresses system_clock at the onboard owner without an authorization check.
-
-<a id="unauthorized-change-to-task-scheduling-policy-task-scheduling"></a>
-
-### Unauthorized change to task scheduling policy · Task scheduling
-
-An unchecked management request may change the task scheduling policy.
-
-Compare with Unauthorized change to accepted command count · Command acceptance. An unchecked management request may change the accepted command count.
-
-| Alternative | Affected role | Required observations |
-|---:|---|---|
-| 1 | target · [Task scheduling](stencils-process.md#p-computing-task-scheduling) | <code>attributes.deployment = vehicle</code><br><code>attributes.platform = satellite</code><br>graph.flow = [Management request](stencils-data-flow.md#f-exchange-management-request)<br><code>graph.flow_attrs.authorization = not_enforced</code><br><code>graph.flow_attrs.managed_resource = scheduling_policy</code><br><code>graph.flow_attrs.operation = set_value</code><br><code>graph.flow_attrs.platform = satellite</code> |
-
-**Evidence**
-
-- <code>SPARTA:EX-0012.05</code> → <code>D3FEND:Host</code> (definition). A management write specifically addresses scheduling_policy at the onboard owner without an authorization check.
-- <code>SPARTA:EX-0012.05</code> → <code>D3FEND:JobSchedulerSoftware</code> (definition). A management write specifically addresses scheduling_policy at the onboard owner without an authorization check.
-- <code>SPARTA:EX-0012.05</code> → <code>D3FEND:ScheduledJob</code> (definition). A management write specifically addresses scheduling_policy at the onboard owner without an authorization check.
-
-<a id="unauthorized-change-to-telemetry-delivery-mode-telemetry-collection"></a>
-
-### Unauthorized change to telemetry delivery mode · Telemetry collection
-
-An unchecked management request may change the telemetry delivery mode.
-
-Compare with Unauthorized change to protection mode · Cryptographic processing. An unchecked management request may change the protection mode.
-
-| Alternative | Affected role | Required observations |
-|---:|---|---|
-| 1 | target · [Telemetry collection](stencils-process.md#p-shared-telemetry-collection) | <code>attributes.deployment = vehicle</code><br><code>attributes.platform = satellite</code><br>graph.flow = [Management request](stencils-data-flow.md#f-exchange-management-request)<br><code>graph.flow_attrs.authorization = not_enforced</code><br><code>graph.flow_attrs.managed_resource = downlink_mode</code><br><code>graph.flow_attrs.operation = set_value</code><br><code>graph.flow_attrs.platform = satellite</code> |
-
-**Evidence**
-
-- <code>SPARTA:DE-0003.06</code> → <code>D3FEND:Host</code> (definition). A management write specifically addresses downlink_mode at the onboard owner without an authorization check.
-- <code>SPARTA:DE-0003.06</code> → <code>SPARTA:SD-0.0_1.0_1.0_5.0</code> (definition). A management write specifically addresses downlink_mode at the onboard owner without an authorization check.
-- <code>SPARTA:DE-0003.06</code> → <code>SPARTA:SD-0.0_2.0_7.0_1.0</code> (definition). A management write specifically addresses downlink_mode at the onboard owner without an authorization check.
-
-<a id="unauthorized-change-to-watchdog-timeout-fault-detection-and-recovery"></a>
-
-### Unauthorized change to watchdog timeout · Fault detection and recovery
-
-An unchecked management request may change the watchdog timeout.
-
-Compare with Unauthorized change to accepted command count · Command acceptance. An unchecked management request may change the accepted command count.
-
-| Alternative | Affected role | Required observations |
-|---:|---|---|
-| 1 | target · [Fault detection and recovery](stencils-process.md#p-shared-fault-detection-and-recovery) | <code>attributes.deployment = vehicle</code><br><code>attributes.platform = satellite</code><br>graph.flow = [Management request](stencils-data-flow.md#f-exchange-management-request)<br><code>graph.flow_attrs.authorization = not_enforced</code><br><code>graph.flow_attrs.managed_resource = watchdog_timeout</code><br><code>graph.flow_attrs.operation = set_value</code><br><code>graph.flow_attrs.platform = satellite</code> |
-
-**Evidence**
-
-- <code>SPARTA:DE-0003.11</code> → <code>D3FEND:Host</code> (definition). A management write specifically addresses watchdog_timeout at the onboard owner without an authorization check.
-- <code>SPARTA:DE-0003.11</code> → <code>SPARTA:SD-0.0_1.0_1.0_7.0</code> (definition). A management write specifically addresses watchdog_timeout at the onboard owner without an authorization check.
-- <code>SPARTA:DE-0003.11</code> → <code>SPARTA:SD-0.0_1.0_4.0_9.0</code> (definition). A management write specifically addresses watchdog_timeout at the onboard owner without an authorization check.
-- <code>SPARTA:EX-0012.11</code> → <code>D3FEND:Host</code> (definition). A management write specifically addresses watchdog_timeout at the onboard owner without an authorization check.
-- <code>SPARTA:EX-0012.11</code> → <code>SPARTA:SD-0.0_1.0_1.0_7.0</code> (definition). A management write specifically addresses watchdog_timeout at the onboard owner without an authorization check.
-- <code>SPARTA:EX-0012.11</code> → <code>SPARTA:SD-0.0_1.0_4.0_9.0</code> (definition). A management write specifically addresses watchdog_timeout at the onboard owner without an authorization check.
-
-## Measurement distortion
-
-<a id="interference-with-sensor-input-sensing"></a>
-
-### Interference with sensor input · Sensing
-
-A disturbed physical input may produce misleading measurements.
-
-Compare with Unvalidated sensor measurement · Sensing. A control decision may use an implausible sensor value.
-
-| Alternative | Affected role | Required observations |
-|---:|---|---|
-| 1 | target · [Sensing](stencils-process.md#p-sensors-and-actuators-sensing) | <code>attributes.deployment = vehicle</code><br><code>attributes.platform = UAV</code><br>graph.flow = [Sensor observation](stencils-data-flow.md#f-exchange-sensor-observation)<br><code>graph.flow_attrs.platform = UAV</code><br><code>graph.flow_attrs.stimulus = acoustic</code><br><code>graph.source_kind = EXTERNAL ENTITY</code><br>graph.source_role = [Measurement source](stencils-external-entity.md#e-measurement-source) |
-| 2 | target · [Sensing](stencils-process.md#p-sensors-and-actuators-sensing) | <code>attributes.deployment = vehicle</code><br><code>attributes.platform = UAV</code><br>graph.flow = [Sensor observation](stencils-data-flow.md#f-exchange-sensor-observation)<br><code>graph.flow_attrs.platform = UAV</code><br><code>graph.flow_attrs.stimulus = optical</code><br><code>graph.source_kind = EXTERNAL ENTITY</code><br>graph.source_role = [Measurement source](stencils-external-entity.md#e-measurement-source) |
-| 3 | target · [Sensing](stencils-process.md#p-sensors-and-actuators-sensing) | <code>attributes.deployment = vehicle</code><br><code>attributes.platform = UAV</code><br>graph.flow = [Sensor observation](stencils-data-flow.md#f-exchange-sensor-observation)<br><code>graph.flow_attrs.platform = UAV</code><br><code>graph.flow_attrs.stimulus = electromagnetic</code><br><code>graph.source_kind = EXTERNAL ENTITY</code><br>graph.source_role = [Measurement source](stencils-external-entity.md#e-measurement-source) |
-
-**Evidence**
-
-- <code>A38:HW-J/OS</code> → <code>A38:HW/Other Sensors</code> (definition). The onboard sensor relies on an externally supplied physical measurement.
-
-## Missing input validation
-
-<a id="unvalidated-public-service-input-application-execution"></a>
-
-### Unvalidated public service input · Application execution
-
-A handler may accept data outside the expected format or range.
-
-This scenario concerns Network Service Application Process. The related scenario “Unvalidated UAV command input · Flight software execution” concerns Wireless Command.
-
-| Alternative | Affected role | Required observations |
-|---:|---|---|
-| 1 | target · [Application execution](stencils-process.md#p-computing-application-execution) | <code>attributes.execution_role = service</code><br><code>attributes.input_validation = not_validated</code><br><code>attributes.network_service = present</code><br><code>graph.boundary = True</code><br><code>graph.crossing = in</code><br>graph.flow = [Generic flow](stencils-data-flow.md#f-exchange)<br><code>graph.flow_attrs.audience = public</code><br><code>graph.flow_attrs.delivery = network</code><br><code>graph.flow_attrs.exposure = external</code> |
-
-**Evidence**
-
-- <code>ATTACK:T1190</code> → <code>D3FEND:NetworkTraffic</code> (definition). Internet-facing input reaches a service without validation across an enclave boundary.
-- <code>ATTACK:T1190</code> → <code>D3FEND:NetworkServiceApplicationProcess</code> (definition). Internet-facing input reaches a service without validation across an enclave boundary.
-- <code>ATTACK:T0819</code> → <code>D3FEND:NetworkTraffic</code> (definition). Internet-facing input reaches a service without validation across an enclave boundary.
-- <code>ATTACK:T0819</code> → <code>D3FEND:NetworkServiceApplicationProcess</code> (definition). Internet-facing input reaches a service without validation across an enclave boundary.
-
-<a id="unvalidated-uav-command-input-flight-software-execution"></a>
-
-### Unvalidated UAV command input · Flight software execution
-
-A handler may accept data outside the expected format or range.
-
-This scenario concerns Wireless Command. The related scenario “Unvalidated public service input · Application execution” concerns Network Service Application Process.
-
-| Alternative | Affected role | Required observations |
-|---:|---|---|
-| 1 | target · [Flight software execution](stencils-process.md#p-computing-flight-software-execution) | <code>attributes.input_validation = not_validated</code><br><code>attributes.platform = UAV</code><br>graph.flow = [Control command](stencils-data-flow.md#f-exchange-command)<br><code>graph.flow_attrs.path = uplink</code><br><code>graph.flow_attrs.platform = UAV</code><br><code>graph.flow_attrs.rate_limiting = disabled</code> |
-
-**Evidence**
-
-- <code>A38:NL-F</code> → <code>D3FEND:WirelessCommand</code> (definition). The onboard handler accepts repeated commands without input validation or rate limits.
-- <code>A38:NL-F</code> → <code>D3FEND:FlightSoftware</code> (definition). The onboard handler accepts repeated commands without input validation or rate limits.
-- <code>A38:NL-F</code> → <code>SPARTA:SD-0.0_1.0_1.0_2.0</code> (definition). The onboard handler accepts repeated commands without input validation or rate limits.
-
-## Missing length checks
-
-<a id="unchecked-length-of-input-to-a-uav-application-application-execution"></a>
-
-### Unchecked length of input to a UAV application · Application execution
-
-An application may process input beyond its expected size.
-
-Compare with Unvalidated public service input · Application execution. A handler may accept data outside the expected format or range.
-
-| Alternative | Affected role | Required observations |
-|---:|---|---|
-| 1 | target · [Application execution](stencils-process.md#p-computing-application-execution) | <code>attributes.bounds_checking = not_enforced</code><br><code>attributes.deployment = vehicle</code><br><code>attributes.platform = UAV</code><br><code>graph.boundary = True</code><br><code>graph.crossing = in</code><br>graph.flow = [Generic flow](stencils-data-flow.md#f-exchange)<br><code>graph.flow_attrs.delivery = network</code><br><code>graph.flow_attrs.platform = UAV</code> |
-| 2 | target · [Application execution](stencils-process.md#p-computing-application-execution) | <code>attributes.bounds_checking = not_enforced</code><br><code>attributes.deployment = vehicle</code><br><code>attributes.platform = UAV</code><br><code>graph.boundary = True</code><br><code>graph.crossing = in</code><br>graph.flow = [Authentication request](stencils-data-flow.md#f-exchange-authentication-request)<br><code>graph.flow_attrs.delivery = network</code><br><code>graph.flow_attrs.platform = UAV</code> |
-| 3 | target · [Application execution](stencils-process.md#p-computing-application-execution) | <code>attributes.bounds_checking = not_enforced</code><br><code>attributes.deployment = vehicle</code><br><code>attributes.platform = UAV</code><br><code>graph.boundary = True</code><br><code>graph.crossing = in</code><br>graph.flow = [Control command](stencils-data-flow.md#f-exchange-command)<br><code>graph.flow_attrs.delivery = network</code><br><code>graph.flow_attrs.platform = UAV</code> |
-| 4 | target · [Application execution](stencils-process.md#p-computing-application-execution) | <code>attributes.bounds_checking = not_enforced</code><br><code>attributes.deployment = vehicle</code><br><code>attributes.platform = UAV</code><br><code>graph.boundary = True</code><br><code>graph.crossing = in</code><br>graph.flow = [Data release](stencils-data-flow.md#f-exchange-data-release)<br><code>graph.flow_attrs.delivery = network</code><br><code>graph.flow_attrs.platform = UAV</code> |
-| 5 | target · [Application execution](stencils-process.md#p-computing-application-execution) | <code>attributes.bounds_checking = not_enforced</code><br><code>attributes.deployment = vehicle</code><br><code>attributes.platform = UAV</code><br><code>graph.boundary = True</code><br><code>graph.crossing = in</code><br>graph.flow = [Database query](stencils-data-flow.md#f-exchange-database-query)<br><code>graph.flow_attrs.delivery = network</code><br><code>graph.flow_attrs.platform = UAV</code> |
-| 6 | target · [Application execution](stencils-process.md#p-computing-application-execution) | <code>attributes.bounds_checking = not_enforced</code><br><code>attributes.deployment = vehicle</code><br><code>attributes.platform = UAV</code><br><code>graph.boundary = True</code><br><code>graph.crossing = in</code><br>graph.flow = [Industrial message](stencils-data-flow.md#f-exchange-industrial-message)<br><code>graph.flow_attrs.delivery = network</code><br><code>graph.flow_attrs.platform = UAV</code> |
-| 7 | target · [Application execution](stencils-process.md#p-computing-application-execution) | <code>attributes.bounds_checking = not_enforced</code><br><code>attributes.deployment = vehicle</code><br><code>attributes.platform = UAV</code><br><code>graph.boundary = True</code><br><code>graph.crossing = in</code><br>graph.flow = [Maintenance request](stencils-data-flow.md#f-exchange-maintenance-request)<br><code>graph.flow_attrs.delivery = network</code><br><code>graph.flow_attrs.platform = UAV</code> |
-| 8 | target · [Application execution](stencils-process.md#p-computing-application-execution) | <code>attributes.bounds_checking = not_enforced</code><br><code>attributes.deployment = vehicle</code><br><code>attributes.platform = UAV</code><br><code>graph.boundary = True</code><br><code>graph.crossing = in</code><br>graph.flow = [Management request](stencils-data-flow.md#f-exchange-management-request)<br><code>graph.flow_attrs.delivery = network</code><br><code>graph.flow_attrs.platform = UAV</code> |
-| 9 | target · [Application execution](stencils-process.md#p-computing-application-execution) | <code>attributes.bounds_checking = not_enforced</code><br><code>attributes.deployment = vehicle</code><br><code>attributes.platform = UAV</code><br><code>graph.boundary = True</code><br><code>graph.crossing = in</code><br>graph.flow = [Mission data](stencils-data-flow.md#f-exchange-mission-data)<br><code>graph.flow_attrs.delivery = network</code><br><code>graph.flow_attrs.platform = UAV</code> |
-| 10 | target · [Application execution](stencils-process.md#p-computing-application-execution) | <code>attributes.bounds_checking = not_enforced</code><br><code>attributes.deployment = vehicle</code><br><code>attributes.platform = UAV</code><br><code>graph.boundary = True</code><br><code>graph.crossing = in</code><br>graph.flow = [Parameter file](stencils-data-flow.md#f-exchange-parameter-file)<br><code>graph.flow_attrs.delivery = network</code><br><code>graph.flow_attrs.platform = UAV</code> |
-| 11 | target · [Application execution](stencils-process.md#p-computing-application-execution) | <code>attributes.bounds_checking = not_enforced</code><br><code>attributes.deployment = vehicle</code><br><code>attributes.platform = UAV</code><br><code>graph.boundary = True</code><br><code>graph.crossing = in</code><br>graph.flow = [Routing advertisement](stencils-data-flow.md#f-exchange-routing-advertisement)<br><code>graph.flow_attrs.delivery = network</code><br><code>graph.flow_attrs.platform = UAV</code> |
-| 12 | target · [Application execution](stencils-process.md#p-computing-application-execution) | <code>attributes.bounds_checking = not_enforced</code><br><code>attributes.deployment = vehicle</code><br><code>attributes.platform = UAV</code><br><code>graph.boundary = True</code><br><code>graph.crossing = in</code><br>graph.flow = [Scheduling request](stencils-data-flow.md#f-exchange-scheduling-request)<br><code>graph.flow_attrs.delivery = network</code><br><code>graph.flow_attrs.platform = UAV</code> |
-| 13 | target · [Application execution](stencils-process.md#p-computing-application-execution) | <code>attributes.bounds_checking = not_enforced</code><br><code>attributes.deployment = vehicle</code><br><code>attributes.platform = UAV</code><br><code>graph.boundary = True</code><br><code>graph.crossing = in</code><br>graph.flow = [Session](stencils-data-flow.md#f-exchange-session)<br><code>graph.flow_attrs.delivery = network</code><br><code>graph.flow_attrs.platform = UAV</code> |
-| 14 | target · [Application execution](stencils-process.md#p-computing-application-execution) | <code>attributes.bounds_checking = not_enforced</code><br><code>attributes.deployment = vehicle</code><br><code>attributes.platform = UAV</code><br><code>graph.boundary = True</code><br><code>graph.crossing = in</code><br>graph.flow = [Software update](stencils-data-flow.md#f-exchange-software-update)<br><code>graph.flow_attrs.delivery = network</code><br><code>graph.flow_attrs.platform = UAV</code> |
-| 15 | target · [Application execution](stencils-process.md#p-computing-application-execution) | <code>attributes.bounds_checking = not_enforced</code><br><code>attributes.deployment = vehicle</code><br><code>attributes.platform = UAV</code><br><code>graph.boundary = True</code><br><code>graph.crossing = in</code><br>graph.flow = [Vehicle telemetry](stencils-data-flow.md#f-exchange-telemetry)<br><code>graph.flow_attrs.delivery = network</code><br><code>graph.flow_attrs.platform = UAV</code> |
-| 16 | target · [Application execution](stencils-process.md#p-computing-application-execution) | <code>attributes.bounds_checking = not_enforced</code><br><code>attributes.deployment = vehicle</code><br><code>attributes.platform = UAV</code><br><code>graph.boundary = True</code><br><code>graph.crossing = in</code><br>graph.flow = [Time synchronization](stencils-data-flow.md#f-exchange-time-synchronization)<br><code>graph.flow_attrs.delivery = network</code><br><code>graph.flow_attrs.platform = UAV</code> |
-
-**Evidence**
-
-- <code>A38:SW-BO</code> → <code>D3FEND:NetworkTraffic</code> (definition). The onboard application processes external data without bounds checking.
-- <code>A38:SW-BO</code> → <code>D3FEND:Application</code> (definition). The onboard application processes external data without bounds checking.
-
-## Parameter tampering
-
-<a id="parameter-modification-attitude-determination-and-control"></a>
-
-### Parameter modification · Attitude determination and control
-
-An unapproved parameter change may alter subsystem behavior.
-
-This scenario concerns Attitude Determination and Control Subsystem. The related scenario “Parameter modification · Command and data handling” concerns Command and Data Handling (C&amp;DH).
-
-| Alternative | Affected role | Required observations |
-|---:|---|---|
-| 1 | target · [Attitude determination and control](stencils-process.md#p-attitude-determination-and-control) | <code>attributes.command_parameter_update = enabled</code><br><code>attributes.deployment = vehicle</code><br><code>attributes.platform = satellite</code><br>graph.flow = [Control command](stencils-data-flow.md#f-exchange-command)<br><code>graph.flow_attrs.operation = parameter_write</code><br><code>graph.flow_attrs.path = uplink</code><br><code>graph.flow_attrs.platform = satellite</code><br><code>graph.target_deployment = vehicle</code> |
-| 2 | target · [Attitude determination and control](stencils-process.md#p-attitude-determination-and-control) | <code>attributes.command_parameter_update = enabled</code><br><code>attributes.deployment = vehicle</code><br><code>attributes.platform = satellite</code><br>graph.flow = [Control command](stencils-data-flow.md#f-exchange-command)<br><code>graph.flow_attrs.operation = parameter_write</code><br><code>graph.flow_attrs.path = bus_transfer</code><br><code>graph.flow_attrs.platform = satellite</code><br><code>graph.source_deployment = vehicle</code><br><code>graph.target_deployment = vehicle</code> |
-| 3 | target · [Attitude determination and control](stencils-process.md#p-attitude-determination-and-control) | <code>attributes.command_parameter_update = enabled</code><br><code>attributes.deployment = vehicle</code><br><code>attributes.platform = satellite</code><br>graph.flow = [Control command](stencils-data-flow.md#f-exchange-command)<br><code>graph.flow_attrs.operation = parameter_write</code><br><code>graph.flow_attrs.path = crosslink</code><br><code>graph.flow_attrs.platform = satellite</code><br><code>graph.source_deployment = vehicle</code><br><code>graph.target_deployment = vehicle</code> |
-| 4 | target · [Attitude determination and control](stencils-process.md#p-attitude-determination-and-control) | <code>attributes.deployment = vehicle</code><br><code>attributes.file_parameter_update = enabled</code><br><code>attributes.platform = satellite</code><br>graph.flow = [Parameter file](stencils-data-flow.md#f-exchange-parameter-file)<br><code>graph.flow_attrs.operation = parameter_write</code><br><code>graph.flow_attrs.platform = satellite</code><br><code>graph.target_deployment = vehicle</code> |
-| 5 | target · [Attitude determination and control](stencils-process.md#p-attitude-determination-and-control) | <code>attributes.deployment = vehicle</code><br><code>attributes.maintenance_parameter_update = enabled</code><br><code>attributes.platform = satellite</code><br>graph.flow = [Maintenance request](stencils-data-flow.md#f-exchange-maintenance-request)<br><code>graph.flow_attrs.operation = parameter_write</code><br><code>graph.flow_attrs.platform = satellite</code><br><code>graph.target_deployment = vehicle</code> |
-
-**Evidence**
-
-- <code>SPARTA:EX-0012.08</code> → <code>SPARTA:SD-0.0_1.0_9.0</code> (definition). subsystem title and editable values in definition, update paths in parent
-
-<a id="parameter-modification-command-and-data-handling"></a>
-
-### Parameter modification · Command and data handling
-
-An unapproved parameter change may alter subsystem behavior.
-
-This scenario concerns Command and Data Handling (C&amp;DH). The related scenario “Parameter modification · Attitude determination and control” concerns Attitude Determination and Control Subsystem.
-
-| Alternative | Affected role | Required observations |
-|---:|---|---|
-| 1 | target · [Command and data handling](stencils-process.md#p-command-and-data-handling) | <code>attributes.command_parameter_update = enabled</code><br><code>attributes.deployment = vehicle</code><br><code>attributes.platform = satellite</code><br>graph.flow = [Control command](stencils-data-flow.md#f-exchange-command)<br><code>graph.flow_attrs.operation = parameter_write</code><br><code>graph.flow_attrs.path = uplink</code><br><code>graph.flow_attrs.platform = satellite</code><br><code>graph.target_deployment = vehicle</code> |
-| 2 | target · [Command and data handling](stencils-process.md#p-command-and-data-handling) | <code>attributes.command_parameter_update = enabled</code><br><code>attributes.deployment = vehicle</code><br><code>attributes.platform = satellite</code><br>graph.flow = [Control command](stencils-data-flow.md#f-exchange-command)<br><code>graph.flow_attrs.operation = parameter_write</code><br><code>graph.flow_attrs.path = bus_transfer</code><br><code>graph.flow_attrs.platform = satellite</code><br><code>graph.source_deployment = vehicle</code><br><code>graph.target_deployment = vehicle</code> |
-| 3 | target · [Command and data handling](stencils-process.md#p-command-and-data-handling) | <code>attributes.command_parameter_update = enabled</code><br><code>attributes.deployment = vehicle</code><br><code>attributes.platform = satellite</code><br>graph.flow = [Control command](stencils-data-flow.md#f-exchange-command)<br><code>graph.flow_attrs.operation = parameter_write</code><br><code>graph.flow_attrs.path = crosslink</code><br><code>graph.flow_attrs.platform = satellite</code><br><code>graph.source_deployment = vehicle</code><br><code>graph.target_deployment = vehicle</code> |
-| 4 | target · [Command and data handling](stencils-process.md#p-command-and-data-handling) | <code>attributes.deployment = vehicle</code><br><code>attributes.file_parameter_update = enabled</code><br><code>attributes.platform = satellite</code><br>graph.flow = [Parameter file](stencils-data-flow.md#f-exchange-parameter-file)<br><code>graph.flow_attrs.operation = parameter_write</code><br><code>graph.flow_attrs.platform = satellite</code><br><code>graph.target_deployment = vehicle</code> |
-| 5 | target · [Command and data handling](stencils-process.md#p-command-and-data-handling) | <code>attributes.deployment = vehicle</code><br><code>attributes.maintenance_parameter_update = enabled</code><br><code>attributes.platform = satellite</code><br>graph.flow = [Maintenance request](stencils-data-flow.md#f-exchange-maintenance-request)<br><code>graph.flow_attrs.operation = parameter_write</code><br><code>graph.flow_attrs.platform = satellite</code><br><code>graph.target_deployment = vehicle</code> |
-
-**Evidence**
-
-- <code>SPARTA:EX-0012.10</code> → <code>SPARTA:SD-0.0_1.0_1.0</code> (definition). subsystem title and editable values in definition, update paths in parent
-
-<a id="parameter-modification-electrical-power"></a>
-
-### Parameter modification · Electrical power
-
-An unapproved parameter change may alter subsystem behavior.
-
-This scenario concerns Electrical Power System (EPS). The related scenario “Parameter modification · Attitude determination and control” concerns Attitude Determination and Control Subsystem.
-
-| Alternative | Affected role | Required observations |
-|---:|---|---|
-| 1 | target · [Electrical power](stencils-process.md#p-electrical-power) | <code>attributes.command_parameter_update = enabled</code><br><code>attributes.deployment = vehicle</code><br><code>attributes.platform = satellite</code><br>graph.flow = [Control command](stencils-data-flow.md#f-exchange-command)<br><code>graph.flow_attrs.operation = parameter_write</code><br><code>graph.flow_attrs.path = uplink</code><br><code>graph.flow_attrs.platform = satellite</code><br><code>graph.target_deployment = vehicle</code> |
-| 2 | target · [Electrical power](stencils-process.md#p-electrical-power) | <code>attributes.command_parameter_update = enabled</code><br><code>attributes.deployment = vehicle</code><br><code>attributes.platform = satellite</code><br>graph.flow = [Control command](stencils-data-flow.md#f-exchange-command)<br><code>graph.flow_attrs.operation = parameter_write</code><br><code>graph.flow_attrs.path = bus_transfer</code><br><code>graph.flow_attrs.platform = satellite</code><br><code>graph.source_deployment = vehicle</code><br><code>graph.target_deployment = vehicle</code> |
-| 3 | target · [Electrical power](stencils-process.md#p-electrical-power) | <code>attributes.command_parameter_update = enabled</code><br><code>attributes.deployment = vehicle</code><br><code>attributes.platform = satellite</code><br>graph.flow = [Control command](stencils-data-flow.md#f-exchange-command)<br><code>graph.flow_attrs.operation = parameter_write</code><br><code>graph.flow_attrs.path = crosslink</code><br><code>graph.flow_attrs.platform = satellite</code><br><code>graph.source_deployment = vehicle</code><br><code>graph.target_deployment = vehicle</code> |
-| 4 | target · [Electrical power](stencils-process.md#p-electrical-power) | <code>attributes.deployment = vehicle</code><br><code>attributes.file_parameter_update = enabled</code><br><code>attributes.platform = satellite</code><br>graph.flow = [Parameter file](stencils-data-flow.md#f-exchange-parameter-file)<br><code>graph.flow_attrs.operation = parameter_write</code><br><code>graph.flow_attrs.platform = satellite</code><br><code>graph.target_deployment = vehicle</code> |
-| 5 | target · [Electrical power](stencils-process.md#p-electrical-power) | <code>attributes.deployment = vehicle</code><br><code>attributes.maintenance_parameter_update = enabled</code><br><code>attributes.platform = satellite</code><br>graph.flow = [Maintenance request](stencils-data-flow.md#f-exchange-maintenance-request)<br><code>graph.flow_attrs.operation = parameter_write</code><br><code>graph.flow_attrs.platform = satellite</code><br><code>graph.target_deployment = vehicle</code> |
-
-**Evidence**
-
-- <code>SPARTA:EX-0012.09</code> → <code>SPARTA:SD-0.0_1.0_4.0</code> (definition). subsystem title and editable values in definition, update paths in parent
-
-<a id="parameter-modification-propulsion"></a>
-
-### Parameter modification · Propulsion
-
-An unapproved parameter change may alter subsystem behavior.
-
-This scenario concerns Propulsion Subsystem (PS). The related scenario “Parameter modification · Attitude determination and control” concerns Attitude Determination and Control Subsystem.
-
-| Alternative | Affected role | Required observations |
-|---:|---|---|
-| 1 | target · [Propulsion](stencils-process.md#p-propulsion) | <code>attributes.command_parameter_update = enabled</code><br><code>attributes.deployment = vehicle</code><br><code>attributes.platform = satellite</code><br>graph.flow = [Control command](stencils-data-flow.md#f-exchange-command)<br><code>graph.flow_attrs.operation = parameter_write</code><br><code>graph.flow_attrs.path = uplink</code><br><code>graph.flow_attrs.platform = satellite</code><br><code>graph.target_deployment = vehicle</code> |
-| 2 | target · [Propulsion](stencils-process.md#p-propulsion) | <code>attributes.command_parameter_update = enabled</code><br><code>attributes.deployment = vehicle</code><br><code>attributes.platform = satellite</code><br>graph.flow = [Control command](stencils-data-flow.md#f-exchange-command)<br><code>graph.flow_attrs.operation = parameter_write</code><br><code>graph.flow_attrs.path = bus_transfer</code><br><code>graph.flow_attrs.platform = satellite</code><br><code>graph.source_deployment = vehicle</code><br><code>graph.target_deployment = vehicle</code> |
-| 3 | target · [Propulsion](stencils-process.md#p-propulsion) | <code>attributes.command_parameter_update = enabled</code><br><code>attributes.deployment = vehicle</code><br><code>attributes.platform = satellite</code><br>graph.flow = [Control command](stencils-data-flow.md#f-exchange-command)<br><code>graph.flow_attrs.operation = parameter_write</code><br><code>graph.flow_attrs.path = crosslink</code><br><code>graph.flow_attrs.platform = satellite</code><br><code>graph.source_deployment = vehicle</code><br><code>graph.target_deployment = vehicle</code> |
-| 4 | target · [Propulsion](stencils-process.md#p-propulsion) | <code>attributes.deployment = vehicle</code><br><code>attributes.file_parameter_update = enabled</code><br><code>attributes.platform = satellite</code><br>graph.flow = [Parameter file](stencils-data-flow.md#f-exchange-parameter-file)<br><code>graph.flow_attrs.operation = parameter_write</code><br><code>graph.flow_attrs.platform = satellite</code><br><code>graph.target_deployment = vehicle</code> |
-| 5 | target · [Propulsion](stencils-process.md#p-propulsion) | <code>attributes.deployment = vehicle</code><br><code>attributes.maintenance_parameter_update = enabled</code><br><code>attributes.platform = satellite</code><br>graph.flow = [Maintenance request](stencils-data-flow.md#f-exchange-maintenance-request)<br><code>graph.flow_attrs.operation = parameter_write</code><br><code>graph.flow_attrs.platform = satellite</code><br><code>graph.target_deployment = vehicle</code> |
-
-**Evidence**
-
-- <code>SPARTA:EX-0012.07</code> → <code>SPARTA:SD-0.0_1.0_5.0</code> (definition). subsystem title and editable values in definition, update paths in parent
-
-## Query manipulation
-
-<a id="untrusted-input-in-database-query-database-service"></a>
-
-### Untrusted input in database query · Database Service
-
-Untrusted data may alter the structure of a database query.
-
-Compare with Unvalidated public service input · Application execution. A handler may accept data outside the expected format or range.
-
-| Alternative | Affected role | Required observations |
-|---:|---|---|
-| 1 | target · [Database Service](stencils-process.md#p-computing-database-service) | <code>attributes.platform = UAV</code><br>graph.flow = [Database query](stencils-data-flow.md#f-exchange-database-query)<br><code>graph.flow_attrs.access_scope = remote</code><br><code>graph.flow_attrs.platform = UAV</code><br><code>graph.flow_attrs.query_binding = concatenated</code> |
-
-**Evidence**
-
-- <code>A38:SW-DI</code> → <code>D3FEND:RemoteDatabaseQuery</code> (definition). Remote input is concatenated into queries at a database service.
-- <code>A38:SW-DI</code> → <code>D3FEND:DatabaseService</code> (definition). Remote input is concatenated into queries at a database service.
-- <code>A38:SW-DI</code> → <code>D3FEND:DatabaseServiceApplication</code> (definition). Remote input is concatenated into queries at a database service.
-
-## Unauthorized creation
-
-<a id="unauthorized-creation-of-archive-file"></a>
-
-### Unauthorized creation of archive file
-
-A new record or resource may be created without permission.
-
-This scenario concerns Archive File. The related scenario “Unauthorized creation of custom archive file” concerns Custom Archive File.
-
-| Alternative | Affected role | Required observations |
-|---:|---|---|
-| 1 | target · [File and volume repository](stencils-data-store.md#s-data-storage-repository) | <code>attributes.representation = file</code><br><code>attributes.stored_content = archive</code><br>graph.flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>graph.flow_attrs.authorization = not_enforced</code><br><code>graph.flow_attrs.operation = create</code> |
-
-**Evidence**
-
-- <code>ATTACK:T1560</code> → <code>D3FEND:ArchiveFile</code> (link / E072#569). the named storage operation lacks authorization on this exact read or write path
-- <code>ATTACK:T1560.001</code> → <code>D3FEND:ArchiveFile</code> (link / E072#570). the named storage operation lacks authorization on this exact read or write path
-- <code>ATTACK:T1560.002</code> → <code>D3FEND:ArchiveFile</code> (link / E072#571). the named storage operation lacks authorization on this exact read or write path
-
-<a id="unauthorized-creation-of-cloud-user-account"></a>
-
-### Unauthorized creation of cloud user account
-
-A new record or resource may be created without permission.
-
-This scenario concerns Cloud User Account. The related scenario “Unauthorized creation of domain user account” concerns Domain User Account.
-
-| Alternative | Affected role | Required observations |
-|---:|---|---|
-| 1 | target · [Identity records](stencils-data-store.md#s-data-storage-identity-records) | <code>attributes.account_type = user</code><br><code>attributes.deployment = cloud</code><br><code>attributes.identity_scope = cloud</code><br>graph.flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>graph.flow_attrs.authorization = not_enforced</code><br><code>graph.flow_attrs.operation = create</code> |
-
-**Evidence**
-
-- <code>ATTACK:T1136.003</code> → <code>D3FEND:CloudUserAccount</code> (link / E072#353). the named storage operation lacks authorization on this exact read or write path
-
-<a id="unauthorized-creation-of-computing-snapshot"></a>
-
-### Unauthorized creation of computing snapshot
-
-A new record or resource may be created without permission.
-
-This scenario concerns Computing Snapshot. The related scenario “Unauthorized creation of archive file” concerns Archive File.
-
-| Alternative | Affected role | Required observations |
-|---:|---|---|
-| 1 | target · [File and volume repository](stencils-data-store.md#s-data-storage-repository) | <code>attributes.snapshot_scope = computing</code><br><code>attributes.stored_content = snapshot</code><br>graph.flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>graph.flow_attrs.authorization = not_enforced</code><br><code>graph.flow_attrs.operation = create</code> |
-
-**Evidence**
-
-- <code>ATTACK:T1578.001</code> → <code>D3FEND:ComputingSnapshot</code> (link / E072#652). the named storage operation lacks authorization on this exact read or write path
-
-<a id="unauthorized-creation-of-credential"></a>
-
-### Unauthorized creation of credential
-
-A new record or resource may be created without permission.
-
-This scenario concerns Credential. The related scenario “Unauthorized creation of archive file” concerns Archive File.
-
-| Alternative | Affected role | Required observations |
-|---:|---|---|
-| 1 | target · [Credential storage](stencils-data-store.md#s-data-storage-credential-storage) | graph.flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>graph.flow_attrs.authorization = not_enforced</code><br><code>graph.flow_attrs.operation = create</code> |
-
-**Evidence**
-
-- <code>ATTACK:T1098.001</code> → <code>D3FEND:Credential</code> (link / E072#307). the named storage operation lacks authorization on this exact read or write path
-
-<a id="unauthorized-creation-of-custom-archive-file"></a>
-
-### Unauthorized creation of custom archive file
-
-A new record or resource may be created without permission.
-
-This scenario concerns Custom Archive File. The related scenario “Unauthorized creation of archive file” concerns Archive File.
-
-| Alternative | Affected role | Required observations |
-|---:|---|---|
-| 1 | target · [File and volume repository](stencils-data-store.md#s-data-storage-repository) | <code>attributes.representation = file</code><br><code>attributes.stored_content = custom_archive</code><br>graph.flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>graph.flow_attrs.authorization = not_enforced</code><br><code>graph.flow_attrs.operation = create</code> |
-
-**Evidence**
-
-- <code>ATTACK:T1560.003</code> → <code>D3FEND:CustomArchiveFile</code> (link / E072#572). the named storage operation lacks authorization on this exact read or write path
-
-<a id="unauthorized-creation-of-domain-user-account"></a>
-
-### Unauthorized creation of domain user account
-
-A new record or resource may be created without permission.
-
-This scenario concerns Domain User Account. The related scenario “Unauthorized creation of cloud user account” concerns Cloud User Account.
-
-| Alternative | Affected role | Required observations |
-|---:|---|---|
-| 1 | target · [Identity records](stencils-data-store.md#s-data-storage-identity-records) | <code>attributes.account_type = user</code><br><code>attributes.identity_scope = domain</code><br>graph.flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>graph.flow_attrs.authorization = not_enforced</code><br><code>graph.flow_attrs.operation = create</code> |
-
-**Evidence**
-
-- <code>ATTACK:T1136.002</code> → <code>D3FEND:DomainUserAccount</code> (link / E072#352). the named storage operation lacks authorization on this exact read or write path
-
-<a id="unauthorized-creation-of-file"></a>
-
-### Unauthorized creation of file
-
-A new record or resource may be created without permission.
-
-This scenario concerns File. The related scenario “Unauthorized creation of archive file” concerns Archive File.
-
-| Alternative | Affected role | Required observations |
-|---:|---|---|
-| 1 | target · [File and volume repository](stencils-data-store.md#s-data-storage-repository) | <code>attributes.representation = file</code><br>graph.flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>graph.flow_attrs.authorization = not_enforced</code><br><code>graph.flow_attrs.operation = create</code> |
-
-**Evidence**
-
-- <code>ATTACK:T1036.006</code> → <code>D3FEND:File</code> (link / E072#216). the named storage operation lacks authorization on this exact read or write path
-- <code>ATTACK:T1564.006</code> → <code>D3FEND:File</code> (link / E072#607). the named storage operation lacks authorization on this exact read or write path
-
-<a id="unauthorized-creation-of-local-user-account"></a>
-
-### Unauthorized creation of local user account
-
-A new record or resource may be created without permission.
-
-This scenario concerns Local User Account. The related scenario “Unauthorized creation of cloud user account” concerns Cloud User Account.
-
-| Alternative | Affected role | Required observations |
-|---:|---|---|
-| 1 | target · [Identity records](stencils-data-store.md#s-data-storage-identity-records) | <code>attributes.account_type = user</code><br><code>attributes.identity_scope = local</code><br>graph.flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>graph.flow_attrs.authorization = not_enforced</code><br><code>graph.flow_attrs.operation = create</code> |
-
-**Evidence**
-
-- <code>ATTACK:T1136.001</code> → <code>D3FEND:LocalUserAccount</code> (link / E072#351). the named storage operation lacks authorization on this exact read or write path
-
-<a id="unauthorized-creation-of-ot-control-program"></a>
-
-### Unauthorized creation of OT control program
-
-A new record or resource may be created without permission.
-
-Compare with Unauthorized modification of OT control program. A write operation may change existing data or behavior without authorization.
-
-| Alternative | Affected role | Required observations |
-|---:|---|---|
-| 1 | target · [Control program](stencils-data-store.md#s-data-storage-control-program) | graph.flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>graph.flow_attrs.authorization = not_enforced</code><br><code>graph.flow_attrs.operation = create</code> |
-
-**Evidence**
-
-- <code>ATTACK:T0843</code> → <code>D3FEND:OTControlProgram</code> (link / E072#58). the named storage operation lacks authorization on this exact read or write path
-
-<a id="unauthorized-creation-of-property-list-file"></a>
-
-### Unauthorized creation of property list file
-
-A new record or resource may be created without permission.
-
-This scenario concerns Property List File. The related scenario “Unauthorized creation of archive file” concerns Archive File.
-
-| Alternative | Affected role | Required observations |
-|---:|---|---|
-| 1 | target · [File and volume repository](stencils-data-store.md#s-data-storage-repository) | <code>attributes.representation = file</code><br><code>attributes.stored_content = property_list</code><br>graph.flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>graph.flow_attrs.authorization = not_enforced</code><br><code>graph.flow_attrs.operation = create</code> |
-
-**Evidence**
-
-- <code>ATTACK:T1543.001</code> → <code>D3FEND:PropertyListFile</code> (link / E072#471). the named storage operation lacks authorization on this exact read or write path
-
-<a id="unauthorized-creation-of-user-account"></a>
-
-### Unauthorized creation of user account
-
-A new record or resource may be created without permission.
-
-This scenario concerns User Account. The related scenario “Unauthorized creation of cloud user account” concerns Cloud User Account.
-
-| Alternative | Affected role | Required observations |
-|---:|---|---|
-| 1 | target · [Identity records](stencils-data-store.md#s-data-storage-identity-records) | <code>attributes.account_type = user</code><br>graph.flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>graph.flow_attrs.authorization = not_enforced</code><br><code>graph.flow_attrs.operation = create</code> |
-
-**Evidence**
-
-- <code>ATTACK:T1136</code> → <code>D3FEND:UserAccount</code> (link / E072#350). the named storage operation lacks authorization on this exact read or write path
-
-## Unauthorized modification
-
-<a id="unauthorized-modification-of-access-control-configuration"></a>
-
-### Unauthorized modification of access control configuration
-
-A write operation may change existing data or behavior without authorization.
-
-This scenario concerns Access Control Configuration. The related scenario “Unauthorized modification of application configuration” concerns Application Configuration.
-
-| Alternative | Affected role | Required observations |
-|---:|---|---|
-| 1 | target · [Configuration](stencils-data-store.md#s-data-storage-configuration) | <code>attributes.configuration_kind = access_control_configuration</code><br>graph.flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>graph.flow_attrs.authorization = not_enforced</code><br><code>graph.flow_attrs.operation = write</code> |
-
-**Evidence**
-
-- <code>ATTACK:T1134.005</code> → <code>D3FEND:AccessControlConfiguration</code> (link / E072#349). the named storage operation lacks authorization on this exact read or write path
-- <code>ATTACK:T1222</code> → <code>D3FEND:AccessControlConfiguration</code> (link / E072#430). the named storage operation lacks authorization on this exact read or write path
-- <code>ATTACK:T1548.001</code> → <code>D3FEND:AccessControlConfiguration</code> (link / E072#522). the named storage operation lacks authorization on this exact read or write path
-- <code>ATTACK:T1556.009</code> → <code>D3FEND:AccessControlConfiguration</code> (link / E072#560). the named storage operation lacks authorization on this exact read or write path
-- <code>SPARTA:DE-0006</code> → <code>D3FEND:AccessControlConfiguration</code> (link / E103#20). the named storage operation lacks authorization on this exact read or write path
-
-<a id="unauthorized-modification-of-application-configuration"></a>
-
-### Unauthorized modification of application configuration
-
-A write operation may change existing data or behavior without authorization.
-
-This scenario concerns Application Configuration. The related scenario “Unauthorized modification of application configuration database” concerns Application Configuration Database.
-
-| Alternative | Affected role | Required observations |
-|---:|---|---|
-| 1 | target · [Configuration](stencils-data-store.md#s-data-storage-configuration) | <code>attributes.configuration_kind = application_configuration</code><br>graph.flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>graph.flow_attrs.authorization = not_enforced</code><br><code>graph.flow_attrs.operation = write</code> |
-
-**Evidence**
-
-- <code>ATTACK:T1114.003</code> → <code>D3FEND:ApplicationConfiguration</code> (link / E072#330). the named storage operation lacks authorization on this exact read or write path
-- <code>ATTACK:T1564.008</code> → <code>D3FEND:ApplicationConfiguration</code> (link / E072#611). the named storage operation lacks authorization on this exact read or write path
-
-<a id="unauthorized-modification-of-application-configuration-database"></a>
-
-### Unauthorized modification of application configuration database
-
-A write operation may change existing data or behavior without authorization.
-
-This scenario concerns Application Configuration Database. The related scenario “Unauthorized modification of application configuration” concerns Application Configuration.
-
-| Alternative | Affected role | Required observations |
-|---:|---|---|
-| 1 | target · [Configuration](stencils-data-store.md#s-data-storage-configuration) | <code>attributes.configuration_kind = application_configuration</code><br><code>attributes.representation = database</code><br>graph.flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>graph.flow_attrs.authorization = not_enforced</code><br><code>graph.flow_attrs.operation = write</code> |
-
-**Evidence**
-
-- <code>ATTACK:T1137.004</code> → <code>D3FEND:ApplicationConfigurationDatabase</code> (link / E072#359). the named storage operation lacks authorization on this exact read or write path
-- <code>ATTACK:T1137.005</code> → <code>D3FEND:ApplicationConfigurationDatabase</code> (link / E072#360). the named storage operation lacks authorization on this exact read or write path
-
-<a id="unauthorized-modification-of-application-configuration-file"></a>
-
-### Unauthorized modification of application configuration file
-
-A write operation may change existing data or behavior without authorization.
-
-This scenario concerns Application Configuration File. The related scenario “Unauthorized modification of application configuration” concerns Application Configuration.
-
-| Alternative | Affected role | Required observations |
-|---:|---|---|
-| 1 | target · [Configuration](stencils-data-store.md#s-data-storage-configuration) | <code>attributes.configuration_kind = application_configuration</code><br><code>attributes.representation = file</code><br>graph.flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>graph.flow_attrs.authorization = not_enforced</code><br><code>graph.flow_attrs.operation = write</code> |
-
-**Evidence**
-
-- <code>ATTACK:T1547.007</code> → <code>D3FEND:ApplicationConfigurationFile</code> (link / E072#514). the named storage operation lacks authorization on this exact read or write path
-
-<a id="unauthorized-modification-of-block-device"></a>
-
-### Unauthorized modification of block device
-
-A write operation may change existing data or behavior without authorization.
-
-This scenario concerns Block Device. The related scenario “Unauthorized modification of removable media device” concerns Removable Media Device.
-
-| Alternative | Affected role | Required observations |
-|---:|---|---|
-| 1 | target · [File and volume repository](stencils-data-store.md#s-data-storage-repository) | <code>attributes.storage_model = block_device</code><br>graph.flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>graph.flow_attrs.authorization = not_enforced</code><br><code>graph.flow_attrs.operation = write</code> |
-
-**Evidence**
-
-- <code>ATTACK:T1561.001</code> → <code>D3FEND:BlockDevice</code> (link / E072#573). the named storage operation lacks authorization on this exact read or write path
-
-<a id="unauthorized-modification-of-certificate-trust-store"></a>
-
-### Unauthorized modification of certificate trust store
-
-A write operation may change existing data or behavior without authorization.
-
-This scenario concerns Certificate Trust Store. The related scenario “Unauthorized modification of credential” concerns Credential.
-
-| Alternative | Affected role | Required observations |
-|---:|---|---|
-| 1 | target · [Credential storage](stencils-data-store.md#s-data-storage-credential-storage) | <code>attributes.backend = trust_store</code><br><code>attributes.credential_kind = certificate</code><br>graph.flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>graph.flow_attrs.authorization = not_enforced</code><br><code>graph.flow_attrs.operation = write</code> |
-
-**Evidence**
-
-- <code>ATTACK:T1553.004</code> → <code>D3FEND:CertificateTrustStore</code> (link / E072#546). the named storage operation lacks authorization on this exact read or write path
-
-<a id="unauthorized-modification-of-cloud-configuration"></a>
-
-### Unauthorized modification of cloud configuration
-
-A write operation may change existing data or behavior without authorization.
-
-This scenario concerns Cloud Configuration. The related scenario “Unauthorized modification of access control configuration” concerns Access Control Configuration.
-
-| Alternative | Affected role | Required observations |
-|---:|---|---|
-| 1 | target · [Configuration](stencils-data-store.md#s-data-storage-configuration) | <code>attributes.configuration_kind = cloud_configuration</code><br><code>attributes.deployment = cloud</code><br>graph.flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>graph.flow_attrs.authorization = not_enforced</code><br><code>graph.flow_attrs.operation = write</code> |
-
-**Evidence**
-
-- <code>ATTACK:T1578.005</code> → <code>D3FEND:CloudConfiguration</code> (link / E072#659). the named storage operation lacks authorization on this exact read or write path
-- <code>ATTACK:T1666</code> → <code>D3FEND:CloudConfiguration</code> (link / E072#672). the named storage operation lacks authorization on this exact read or write path
-
-<a id="unauthorized-modification-of-command-history-log"></a>
-
-### Unauthorized modification of command history log
-
-A write operation may change existing data or behavior without authorization.
-
-Compare with Unauthorized modification of command history log (satellite). This case concerns the broader scope. The other concerns satellite, vehicle.
-
-| Alternative | Affected role | Required observations |
-|---:|---|---|
-| 1 | target · [Event logs](stencils-data-store.md#s-data-storage-event-logs) | <code>attributes.log_kind = command_history_log</code><br>graph.flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>graph.flow_attrs.authorization = not_enforced</code><br><code>graph.flow_attrs.operation = write</code> |
-
-**Evidence**
-
-- <code>ATTACK:T1070.003</code> → <code>D3FEND:CommandHistoryLog</code> (link / E072#267). the named storage operation lacks authorization on this exact read or write path
-
-<a id="unauthorized-modification-of-command-history-log-satellite"></a>
-
-### Unauthorized modification of command history log (satellite)
-
-A write operation may change existing data or behavior without authorization.
-
-Compare with Unauthorized modification of command history log. This case concerns satellite, vehicle. The other concerns the broader scope.
-
-| Alternative | Affected role | Required observations |
-|---:|---|---|
-| 1 | target · [Event logs](stencils-data-store.md#s-data-storage-event-logs) | <code>attributes.deployment = vehicle</code><br><code>attributes.log_kind = command_history_log</code><br><code>attributes.platform = satellite</code><br>graph.flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>graph.flow_attrs.authorization = not_enforced</code><br><code>graph.flow_attrs.operation = write</code> |
-
-**Evidence**
-
-- <code>SPARTA:DE-0003.08</code> → <code>D3FEND:CommandHistoryLog</code> (link / E103#15). the named storage operation lacks authorization on this exact read or write path
-
-<a id="unauthorized-modification-of-configuration-resource"></a>
-
-### Unauthorized modification of configuration resource
-
-A write operation may change existing data or behavior without authorization.
-
-This scenario concerns Configuration Resource. The related scenario “Unauthorized modification of access control configuration” concerns Access Control Configuration.
-
-| Alternative | Affected role | Required observations |
-|---:|---|---|
-| 1 | target · [Configuration](stencils-data-store.md#s-data-storage-configuration) | <code>attributes.configuration_kind = configuration_resource</code><br>graph.flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>graph.flow_attrs.authorization = not_enforced</code><br><code>graph.flow_attrs.operation = write</code> |
-
-**Evidence**
-
-- <code>ATTACK:T1546.014</code> → <code>D3FEND:ConfigurationResource</code> (link / E072#502). the named storage operation lacks authorization on this exact read or write path
-
-<a id="unauthorized-modification-of-credential"></a>
-
-### Unauthorized modification of credential
-
-A write operation may change existing data or behavior without authorization.
-
-This scenario concerns Credential. The related scenario “Unauthorized modification of certificate trust store” concerns Certificate Trust Store.
-
-| Alternative | Affected role | Required observations |
-|---:|---|---|
-| 1 | target · [Credential storage](stencils-data-store.md#s-data-storage-credential-storage) | graph.flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>graph.flow_attrs.authorization = not_enforced</code><br><code>graph.flow_attrs.operation = write</code> |
-
-**Evidence**
-
-- <code>ATTACK:T0892</code> → <code>D3FEND:Credential</code> (link / E072#133). the named storage operation lacks authorization on this exact read or write path
-
-<a id="unauthorized-modification-of-domain-user-account"></a>
-
-### Unauthorized modification of domain user account
-
-A write operation may change existing data or behavior without authorization.
-
-This scenario concerns Domain User Account. The related scenario “Unauthorized modification of global user account” concerns Global User Account.
-
-| Alternative | Affected role | Required observations |
-|---:|---|---|
-| 1 | target · [Identity records](stencils-data-store.md#s-data-storage-identity-records) | <code>attributes.account_type = user</code><br><code>attributes.identity_scope = domain</code><br>graph.flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>graph.flow_attrs.authorization = not_enforced</code><br><code>graph.flow_attrs.operation = write</code> |
-
-**Evidence**
-
-- <code>ATTACK:T1098.002</code> → <code>D3FEND:DomainUserAccount</code> (link / E072#309). the named storage operation lacks authorization on this exact read or write path
-
-<a id="unauthorized-modification-of-file"></a>
-
-### Unauthorized modification of file
-
-A write operation may change existing data or behavior without authorization.
-
-This scenario concerns File. The related scenario “Unauthorized modification of file system metadata” concerns File System Metadata.
-
-| Alternative | Affected role | Required observations |
-|---:|---|---|
-| 1 | target · [File and volume repository](stencils-data-store.md#s-data-storage-repository) | <code>attributes.representation = file</code><br>graph.flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>graph.flow_attrs.authorization = not_enforced</code><br><code>graph.flow_attrs.operation = write</code> |
-
-**Evidence**
-
-- <code>ATTACK:T1565.001</code> → <code>D3FEND:File</code> (link / E072#616). the named storage operation lacks authorization on this exact read or write path
-- <code>SPARTA:EX-0010.02</code> → <code>D3FEND:File</code> (link / E103#45). the named storage operation lacks authorization on this exact read or write path
-
-<a id="unauthorized-modification-of-file-system-metadata"></a>
-
-### Unauthorized modification of file system metadata
-
-A write operation may change existing data or behavior without authorization.
-
-This scenario concerns File System Metadata. The related scenario “Unauthorized modification of file” concerns File.
-
-| Alternative | Affected role | Required observations |
-|---:|---|---|
-| 1 | target · [File and volume repository](stencils-data-store.md#s-data-storage-repository) | <code>attributes.stored_content = file_system_metadata</code><br>graph.flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>graph.flow_attrs.authorization = not_enforced</code><br><code>graph.flow_attrs.operation = write</code> |
-
-**Evidence**
-
-- <code>ATTACK:T1036.002</code> → <code>D3FEND:FileSystemMetadata</code> (link / E072#210). the named storage operation lacks authorization on this exact read or write path
-- <code>ATTACK:T1036.007</code> → <code>D3FEND:FileSystemMetadata</code> (link / E072#217). the named storage operation lacks authorization on this exact read or write path
-- <code>ATTACK:T1553.001</code> → <code>D3FEND:FileSystemMetadata</code> (link / E072#544). the named storage operation lacks authorization on this exact read or write path
-- <code>ATTACK:T1564.001</code> → <code>D3FEND:FileSystemMetadata</code> (link / E072#599). the named storage operation lacks authorization on this exact read or write path
-- <code>ATTACK:T1564.004</code> → <code>D3FEND:FileSystemMetadata</code> (link / E072#603). the named storage operation lacks authorization on this exact read or write path
+| Affected role | Conditions | Protections | Source TTP → affected asset |
+|---|---|---|---|
+| target | <code>backend = windows_registry</code><br>flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>flow_attrs.operation = ['write', 'create', 'append']</code> | <code>flow.authorization</code> | <code>ATTACK:T1112</code> → <code>D3FEND:WindowsRegistry</code> (published relation) |
+| target | <code>configuration_kind = access_control_configuration</code><br>flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>flow_attrs.operation = ['write', 'create', 'append']</code><br><code>deployment = vehicle</code> if stated<br>satellite element | <code>flow.authorization</code> | <code>SPARTA:DE-0006</code> → <code>D3FEND:AccessControlConfiguration</code> (published relation) |
+| target | <code>configuration_kind = access_control_configuration</code><br>flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>flow_attrs.operation = ['write', 'create', 'append']</code> | <code>flow.authorization</code> | <code>ATTACK:T1134.005</code> → <code>D3FEND:AccessControlConfiguration</code> (published relation)<br><code>ATTACK:T1222</code> → <code>D3FEND:AccessControlConfiguration</code> (published relation)<br><code>ATTACK:T1222.001</code> → <code>D3FEND:AccessControlConfiguration</code> (common object)<br><code>ATTACK:T1222.002</code> → <code>D3FEND:AccessControlConfiguration</code> (common object)<br><code>ATTACK:T1484.002</code> → <code>D3FEND:AccessControlConfiguration</code> (source text)<br><code>ATTACK:T1548.001</code> → <code>D3FEND:AccessControlConfiguration</code> (published relation)<br><code>ATTACK:T1556.009</code> → <code>D3FEND:AccessControlConfiguration</code> (published relation) |
+| target | <code>configuration_kind = application_configuration</code><br><code>representation = database</code><br>flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>flow_attrs.operation = ['write', 'create', 'append']</code> | <code>flow.authorization</code> | <code>ATTACK:T1137.004</code> → <code>D3FEND:ApplicationConfigurationDatabase</code> (published relation)<br><code>ATTACK:T1137.005</code> → <code>D3FEND:ApplicationConfigurationDatabase</code> (published relation) |
+| target | <code>configuration_kind = application_configuration</code><br><code>representation = file</code><br>flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>flow_attrs.operation = ['write', 'create', 'append']</code> | <code>flow.authorization</code> | <code>ATTACK:T1547.007</code> → <code>D3FEND:ApplicationConfigurationFile</code> (published relation) |
+| target | <code>configuration_kind = application_configuration</code><br>flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>flow_attrs.operation = ['write', 'create', 'append']</code><br><code>deployment = vehicle</code> if stated<br>satellite element | <code>flow.authorization</code> | <code>SPARTA:EX-0012.02</code> → <code>D3FEND:ApplicationConfiguration</code> (published relation)<br><code>SPARTA:EX-0012.04</code> → <code>D3FEND:ApplicationConfiguration</code> (published relation)<br><code>SPARTA:EX-0012.05</code> → <code>D3FEND:ApplicationConfiguration</code> (published relation)<br><code>SPARTA:EX-0012.10</code> → <code>D3FEND:ApplicationConfiguration</code> (published relation) |
+| target | <code>configuration_kind = application_configuration</code><br>flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>flow_attrs.operation = ['write', 'create', 'append']</code><br>satellite element | <code>flow.authorization</code> | <code>SPARTA:IMP-0009</code> → <code>D3FEND:ApplicationConfiguration</code> (source text) |
+| target | <code>configuration_kind = application_configuration</code><br>flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>flow_attrs.operation = ['write', 'create', 'append']</code> | <code>flow.authorization</code> | <code>ATTACK:T1114.003</code> → <code>D3FEND:ApplicationConfiguration</code> (published relation)<br><code>ATTACK:T1547</code> → <code>D3FEND:ApplicationConfiguration</code> (source text)<br><code>ATTACK:T1547.012</code> → <code>D3FEND:ApplicationConfiguration</code> (common object)<br><code>ATTACK:T1547.013</code> → <code>D3FEND:ApplicationConfiguration</code> (common object)<br><code>ATTACK:T1547.014</code> → <code>D3FEND:ApplicationConfiguration</code> (common object)<br><code>ATTACK:T1564.008</code> → <code>D3FEND:ApplicationConfiguration</code> (published relation)<br><code>ATTACK:T1624</code> → <code>D3FEND:ApplicationConfiguration</code> (source text)<br><code>ATTACK:T1624.001</code> → <code>D3FEND:ApplicationConfiguration</code> (common object)<br><code>ATTACK:T1653</code> → <code>D3FEND:ApplicationConfiguration</code> (source text)<br><code>CAPEC:CAPEC-176</code> → <code>D3FEND:ApplicationConfiguration</code> (source text)<br><code>CAPEC:CAPEC-271</code> → <code>D3FEND:ApplicationConfiguration</code> (common object)<br><code>CAPEC:CAPEC-38</code> → <code>D3FEND:ApplicationConfiguration</code> (source text)<br><code>CAPEC:CAPEC-536</code> → <code>D3FEND:ApplicationConfiguration</code> (common object)<br><code>CAPEC:CAPEC-75</code> → <code>D3FEND:ApplicationConfiguration</code> (common object)<br><code>ESTM:EST000008</code> → <code>D3FEND:ApplicationConfiguration</code> (source text)<br><code>ESTM:EST000065</code> → <code>D3FEND:ApplicationConfiguration</code> (source text) |
+| target | <code>configuration_kind = cloud_configuration</code><br>flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>flow_attrs.operation = ['write', 'create', 'append']</code> | <code>flow.authorization</code> | <code>ATTACK:T1535</code> → <code>D3FEND:CloudConfiguration</code> (source text)<br><code>ATTACK:T1578</code> → <code>D3FEND:CloudConfiguration</code> (source text)<br><code>ATTACK:T1578.005</code> → <code>D3FEND:CloudConfiguration</code> (published relation)<br><code>ATTACK:T1666</code> → <code>D3FEND:CloudConfiguration</code> (published relation) |
+| target | <code>configuration_kind = cloud_metadata</code><br>flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>flow_attrs.operation = ['write', 'create', 'append']</code> | <code>flow.authorization</code> | <code>ATTACK:T1578.002</code> → <code>D3FEND:CloudInstanceMetadata</code> (published relation)<br><code>ATTACK:T1578.004</code> → <code>D3FEND:CloudInstanceMetadata</code> (published relation) |
+| target | <code>configuration_kind = compiler_configuration</code><br><code>representation = file</code><br>flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>flow_attrs.operation = ['write', 'create', 'append']</code> | <code>flow.authorization</code> | <code>ATTACK:T1127.001</code> → <code>D3FEND:CompilerConfigurationFile</code> (published relation) |
+| target | <code>configuration_kind = configuration_resource</code><br>flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>flow_attrs.operation = ['write', 'create', 'append']</code> | <code>flow.authorization</code> | <code>ATTACK:T1546.014</code> → <code>D3FEND:ConfigurationResource</code> (published relation) |
+| target | <code>configuration_kind = email_rule</code><br>flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>flow_attrs.operation = ['write', 'create', 'append']</code> | <code>flow.authorization</code> | <code>ATTACK:T1564.008</code> → <code>D3FEND:EmailRule</code> (published relation) |
+| target | <code>configuration_kind = group_policy</code><br>flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>flow_attrs.operation = ['write', 'create', 'append']</code> | <code>flow.authorization</code> | <code>ATTACK:T1484</code> → <code>D3FEND:GroupPolicy</code> (published relation)<br><code>ATTACK:T1484.001</code> → <code>D3FEND:GroupPolicy</code> (common object) |
+| target | <code>configuration_kind = operating_system_configuration</code><br><code>representation = file</code><br>flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>flow_attrs.operation = ['write', 'create', 'append']</code> | <code>flow.authorization</code> | <code>ATTACK:T1543.002</code> → <code>D3FEND:OperatingSystemConfigurationFile</code> (published relation)<br><code>ATTACK:T1548.003</code> → <code>D3FEND:OperatingSystemConfigurationFile</code> (published relation)<br><code>ATTACK:T1556.003</code> → <code>D3FEND:OperatingSystemConfigurationFile</code> (published relation)<br><code>ATTACK:T1574.006</code> → <code>D3FEND:OperatingSystemConfigurationFile</code> (published relation) |
+| target | <code>configuration_kind = operating_system_configuration</code><br>flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>flow_attrs.operation = ['write', 'create', 'append']</code><br><code>deployment = vehicle</code> if stated<br>satellite element | <code>flow.authorization</code> | <code>SPARTA:EX-0012.05</code> → <code>D3FEND:OperatingSystemConfiguration</code> (published relation) |
+| target | <code>configuration_kind = operating_system_configuration</code><br>flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>flow_attrs.operation = ['write', 'create', 'append']</code> | <code>flow.authorization</code> | <code>ATTACK:T1070.009</code> → <code>D3FEND:OperatingSystemConfiguration</code> (source text)<br><code>ATTACK:T1546</code> → <code>D3FEND:OperatingSystemConfiguration</code> (source text)<br><code>ATTACK:T1546.003</code> → <code>D3FEND:OperatingSystemConfiguration</code> (common object)<br><code>ATTACK:T1546.017</code> → <code>D3FEND:OperatingSystemConfiguration</code> (common object)<br><code>ATTACK:T1546.018</code> → <code>D3FEND:OperatingSystemConfiguration</code> (common object)<br><code>ATTACK:T1553.006</code> → <code>D3FEND:OperatingSystemConfiguration</code> (source text)<br><code>ATTACK:T1632.001</code> → <code>D3FEND:OperatingSystemConfiguration</code> (source text)<br><code>NISTMTC:STA-7</code> → <code>D3FEND:OperatingSystemConfiguration</code> (common object) |
+| target | <code>configuration_kind = process_environment_variable</code><br>flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>flow_attrs.operation = ['write', 'create', 'append']</code> | <code>flow.authorization</code> | <code>ATTACK:T1574.006</code> → <code>D3FEND:ProcessEnvironmentVariable</code> (source text)<br><code>ATTACK:T1574.007</code> → <code>D3FEND:ProcessEnvironmentVariable</code> (source text)<br><code>CAPEC:CAPEC-13</code> → <code>D3FEND:ProcessEnvironmentVariable</code> (source text) |
+| target | <code>configuration_kind = script</code><br><code>script_context = system_init</code><br>flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>flow_attrs.operation = ['write', 'create', 'append']</code> | <code>flow.authorization</code> | <code>ATTACK:T1037.004</code> → <code>D3FEND:SystemInitScript</code> (published relation) |
+| target | <code>configuration_kind = shim</code><br><code>representation = database</code><br>flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>flow_attrs.operation = ['write', 'create', 'append']</code> | <code>flow.authorization</code> | <code>ATTACK:T1546.011</code> → <code>D3FEND:ShimDatabase</code> (published relation) |
+| target | <code>configuration_kind = software_defined_radio</code><br>flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>flow_attrs.operation = ['write', 'create', 'append']</code><br><code>deployment = vehicle</code> if stated<br>satellite element | <code>flow.authorization</code> | <code>SPARTA:EXF-0006.01</code> → <code>D3FEND:Software-definedRadioConfiguration</code> (published relation)<br><code>SPARTA:IA-0002</code> → <code>D3FEND:Software-definedRadioConfiguration</code> (published relation) |
+| target | <code>configuration_kind = system_configuration</code><br><code>representation = database</code><br>flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>flow_attrs.operation = ['write', 'create', 'append']</code> | <code>flow.authorization</code> | <code>ATTACK:T1027.011</code> → <code>D3FEND:SystemConfigurationDatabase</code> (source text)<br><code>ATTACK:T1137.006</code> → <code>D3FEND:SystemConfigurationDatabase</code> (published relation)<br><code>ATTACK:T1543.003</code> → <code>D3FEND:SystemConfigurationDatabase</code> (published relation)<br><code>ATTACK:T1546.012</code> → <code>D3FEND:SystemConfigurationDatabase</code> (published relation)<br><code>ATTACK:T1546.015</code> → <code>D3FEND:SystemConfigurationDatabase</code> (published relation)<br><code>ATTACK:T1564.003</code> → <code>D3FEND:SystemConfigurationDatabase</code> (published relation)<br><code>ATTACK:T1564.005</code> → <code>D3FEND:SystemConfigurationDatabase</code> (published relation)<br><code>CAPEC:CAPEC-203</code> → <code>D3FEND:SystemConfigurationDatabase</code> (source text)<br><code>CAPEC:CAPEC-270</code> → <code>D3FEND:SystemConfigurationDatabase</code> (source text)<br><code>CAPEC:CAPEC-556</code> → <code>D3FEND:SystemConfigurationDatabase</code> (source text)<br><code>CAPEC:CAPEC-579</code> → <code>D3FEND:SystemConfigurationDatabase</code> (source text)<br><code>ESTM:EST000053</code> → <code>D3FEND:SystemConfigurationDatabase</code> (source text) |
+| target | <code>configuration_kind = system_configuration</code><br><code>representation = database_record</code><br>flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>flow_attrs.operation = ['write', 'create', 'append']</code> | <code>flow.authorization</code> | <code>ATTACK:T1137.001</code> → <code>D3FEND:SystemConfigurationDatabaseRecord</code> (published relation)<br><code>ATTACK:T1137.002</code> → <code>D3FEND:SystemConfigurationDatabaseRecord</code> (published relation)<br><code>ATTACK:T1546.001</code> → <code>D3FEND:SystemConfigurationDatabaseRecord</code> (published relation)<br><code>ATTACK:T1546.002</code> → <code>D3FEND:SystemConfigurationDatabaseRecord</code> (published relation)<br><code>ATTACK:T1546.007</code> → <code>D3FEND:SystemConfigurationDatabaseRecord</code> (published relation)<br><code>ATTACK:T1546.008</code> → <code>D3FEND:SystemConfigurationDatabaseRecord</code> (published relation)<br><code>ATTACK:T1546.009</code> → <code>D3FEND:SystemConfigurationDatabaseRecord</code> (published relation)<br><code>ATTACK:T1546.010</code> → <code>D3FEND:SystemConfigurationDatabaseRecord</code> (published relation)<br><code>ATTACK:T1547.002</code> → <code>D3FEND:SystemConfigurationDatabaseRecord</code> (published relation)<br><code>ATTACK:T1547.003</code> → <code>D3FEND:SystemConfigurationDatabaseRecord</code> (published relation)<br><code>ATTACK:T1547.004</code> → <code>D3FEND:SystemConfigurationDatabaseRecord</code> (published relation)<br><code>ATTACK:T1547.005</code> → <code>D3FEND:SystemConfigurationDatabaseRecord</code> (published relation)<br><code>ATTACK:T1547.010</code> → <code>D3FEND:SystemConfigurationDatabaseRecord</code> (published relation)<br><code>ATTACK:T1548.002</code> → <code>D3FEND:SystemConfigurationDatabaseRecord</code> (published relation)<br><code>ATTACK:T1553.003</code> → <code>D3FEND:SystemConfigurationDatabaseRecord</code> (published relation)<br><code>ATTACK:T1556.002</code> → <code>D3FEND:SystemConfigurationDatabaseRecord</code> (published relation)<br><code>ATTACK:T1574.012</code> → <code>D3FEND:SystemConfigurationDatabaseRecord</code> (published relation) |
+| target | <code>configuration_kind = system_configuration_init</code><br><code>representation = database_record</code><br>flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>flow_attrs.operation = ['write', 'create', 'append']</code> | <code>flow.authorization</code> | <code>ATTACK:T1547.001</code> → <code>D3FEND:SystemConfigurationInitDatabaseRecord</code> (published relation)<br><code>ATTACK:T1574.011</code> → <code>D3FEND:SystemConfigurationInitDatabaseRecord</code> (published relation) |
+| target | <code>configuration_kind = system_startup</code><br><code>representation = directory</code><br>flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>flow_attrs.operation = ['write', 'create', 'append']</code> | <code>flow.authorization</code> | <code>ATTACK:T1037.005</code> → <code>D3FEND:SystemStartupDirectory</code> (published relation) |
+| target | <code>configuration_kind = user_group</code><br>flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>flow_attrs.operation = ['write', 'create', 'append']</code> | <code>flow.authorization</code> | <code>ATTACK:T1098.007</code> → <code>D3FEND:UserGroup</code> (source text) |
+| target | <code>configuration_kind = user_init_configuration</code><br><code>representation = file</code><br>flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>flow_attrs.operation = ['write', 'create', 'append']</code> | <code>flow.authorization</code> | <code>ATTACK:T1546.004</code> → <code>D3FEND:UserInitConfigurationFile</code> (published relation)<br><code>ATTACK:T1564.002</code> → <code>D3FEND:UserInitConfigurationFile</code> (published relation) |
+| target | <code>configuration_kind = user_logon_init_resource</code><br>flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>flow_attrs.operation = ['write', 'create', 'append']</code> | <code>flow.authorization</code> | <code>ATTACK:T1547.015</code> → <code>D3FEND:UserLogonInitResource</code> (published relation) |
+
+<a id="unauthorized-modification-of-control-program"></a>
+
+### Unauthorized modification of control program
+
+An attacker may change or add records in the control program.
+
+**Stencil** · [Control program](stencils-data-store.md#s-data-storage-control-program)
+
+| Affected role | Conditions | Protections | Source TTP → affected asset |
+|---|---|---|---|
+| target | flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>flow_attrs.operation = ['write', 'create', 'append']</code> | <code>flow.authorization</code> | <code>ATTACK:T0843</code> → <code>D3FEND:OTControlProgram</code> (published relation)<br><code>ATTACK:T0843.001</code> → <code>D3FEND:OTControlProgram</code> (common object)<br><code>ATTACK:T0843.002</code> → <code>D3FEND:OTControlProgram</code> (common object)<br><code>ATTACK:T0843.003</code> → <code>D3FEND:OTControlProgram</code> (common object)<br><code>ATTACK:T0873</code> → <code>D3FEND:OTControlProgram</code> (published relation)<br><code>ATTACK:T0873.001</code> → <code>D3FEND:OTControlProgram</code> (common object)<br><code>ATTACK:T0889</code> → <code>D3FEND:OTControlProgram</code> (published relation)<br><code>ESTM:EST000199</code> → <code>D3FEND:OTControlProgram</code> (source text)<br><code>ESTM:EST000211</code> → <code>D3FEND:OTControlProgram</code> (source text) |
+
+<a id="unauthorized-modification-of-credential-storage"></a>
+
+### Unauthorized modification of credential storage
+
+An attacker may change or add records in the credential storage.
+
+**Stencil** · [Credential storage](stencils-data-store.md#s-data-storage-credential-storage)
+
+| Affected role | Conditions | Protections | Source TTP → affected asset |
+|---|---|---|---|
+| target | <code>backend = trust_store</code><br><code>credential_kind = certificate</code><br>flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>flow_attrs.operation = ['write', 'create', 'append']</code> | <code>flow.authorization</code> | <code>ATTACK:T1553</code> → <code>D3FEND:CertificateTrustStore</code> (source text)<br><code>ATTACK:T1553.004</code> → <code>D3FEND:CertificateTrustStore</code> (published relation)<br><code>ATTACK:T1632</code> → <code>D3FEND:CertificateTrustStore</code> (source text)<br><code>CAPEC:CAPEC-479</code> → <code>D3FEND:CertificateTrustStore</code> (source text)<br><code>ESTM:EST000082</code> → <code>D3FEND:CertificateTrustStore</code> (source text)<br><code>NISTMTC:STA-7</code> → <code>D3FEND:CertificateTrustStore</code> (common object) |
+| target | <code>credential_kind = access_token</code><br>flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>flow_attrs.operation = ['write', 'create', 'append']</code> | <code>flow.authorization</code> | <code>ATTACK:T1134</code> → <code>D3FEND:AccessToken</code> (source text) |
+| target | <code>credential_kind = cryptographic_key</code><br>flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>flow_attrs.operation = ['write', 'create', 'append']</code><br><code>deployment = vehicle</code> if stated | <code>flow.authorization</code> | <code>SPARTA:PER-0004</code> → <code>D3FEND:CryptographicKey</code> (published relation) |
+| target | <code>credential_kind = cryptographic_key</code><br>flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>flow_attrs.operation = ['write', 'create', 'append']</code> | <code>flow.authorization</code> | <code>SPACESHIELD:T2013.001</code> → <code>D3FEND:CryptographicKey</code> (source text)<br><code>SPACESHIELD:T2013.002</code> → <code>D3FEND:CryptographicKey</code> (source text)<br><code>SPACESHIELD:T2026.001</code> → <code>D3FEND:CryptographicKey</code> (source text)<br><code>SPACESHIELD:T2027.001</code> → <code>D3FEND:CryptographicKey</code> (source text)<br><code>SPACESHIELD:T2055.001</code> → <code>D3FEND:CryptographicKey</code> (source text) |
+| target | <code>credential_kind = session_cookie</code><br>flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>flow_attrs.operation = ['write', 'create', 'append']</code> | <code>flow.authorization</code> | <code>CAPEC:CAPEC-31</code> → <code>D3FEND:SessionCookie</code> (source text)<br><code>CAPEC:CAPEC-464</code> → <code>D3FEND:SessionCookie</code> (source text) |
+| target | flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>flow_attrs.operation = ['write', 'create', 'append']</code> | <code>flow.authorization</code> | <code>ATTACK:T0892</code> → <code>D3FEND:Credential</code> (published relation)<br><code>ATTACK:T1098.001</code> → <code>D3FEND:Credential</code> (published relation)<br><code>SPACESHIELD:T2014.001</code> → <code>D3FEND:Credential</code> (source text) |
+
+<a id="unauthorized-modification-of-event-logs"></a>
+
+### Unauthorized modification of event logs
+
+An attacker may change or add records in the event logs.
+
+**Stencil** · [Event logs](stencils-data-store.md#s-data-storage-event-logs)
+
+| Affected role | Conditions | Protections | Source TTP → affected asset |
+|---|---|---|---|
+| target | <code>log_kind = command_history_log</code><br>flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>flow_attrs.operation = ['write', 'create', 'append']</code><br><code>deployment = vehicle</code> if stated<br>satellite element | <code>flow.authorization</code> | <code>SPACESHIELD:T1070.001</code> → <code>D3FEND:CommandHistoryLog</code> (source text)<br><code>SPARTA:DE-0003.08</code> → <code>D3FEND:CommandHistoryLog</code> (published relation) |
+| target | <code>log_kind = command_history_log</code><br>flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>flow_attrs.operation = ['write', 'create', 'append']</code> | <code>flow.authorization</code> | <code>ATTACK:T1070.003</code> → <code>D3FEND:CommandHistoryLog</code> (published relation) |
+| target | <code>log_kind = event_log</code><br>flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>flow_attrs.operation = ['write', 'create', 'append']</code><br>satellite element | <code>flow.authorization</code> | <code>SPACESHIELD:T1070</code> → <code>D3FEND:EventLog</code> (source text) |
+| target | <code>log_kind = event_log</code><br>flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>flow_attrs.operation = ['write', 'create', 'append']</code> | <code>flow.authorization</code> | <code>ATTACK:T1070</code> → <code>D3FEND:EventLog</code> (source text)<br><code>ATTACK:T1070.007</code> → <code>D3FEND:EventLog</code> (common object)<br><code>ATTACK:T1630</code> → <code>D3FEND:EventLog</code> (source text)<br><code>ATTACK:T1630.001</code> → <code>D3FEND:EventLog</code> (common object)<br><code>ATTACK:T1630.002</code> → <code>D3FEND:EventLog</code> (common object)<br><code>ATTACK:T1630.003</code> → <code>D3FEND:EventLog</code> (common object)<br><code>ATTACK:T1685.005</code> → <code>D3FEND:EventLog</code> (source text)<br><code>ATTACK:T1685.006</code> → <code>D3FEND:EventLog</code> (source text)<br><code>CAPEC:CAPEC-268</code> → <code>D3FEND:EventLog</code> (source text)<br><code>CAPEC:CAPEC-81</code> → <code>D3FEND:EventLog</code> (source text)<br><code>CAPEC:CAPEC-93</code> → <code>D3FEND:EventLog</code> (source text)<br><code>ESTM:EST000081</code> → <code>D3FEND:EventLog</code> (source text)<br><code>NISTMTC:APP-43</code> → <code>D3FEND:EventLog</code> (common object)<br><code>NISTMTC:EMM-5</code> → <code>D3FEND:EventLog</code> (common object) |
+
+<a id="unauthorized-modification-of-file-and-volume-repository"></a>
+
+### Unauthorized modification of file and volume repository
+
+An attacker may change or add records in the file and volume repository.
+
+**Stencil** · [File and volume repository](stencils-data-store.md#s-data-storage-repository)
+
+| Affected role | Conditions | Protections | Source TTP → affected asset |
+|---|---|---|---|
+| target | <code>access_scope = network</code><br><code>storage_model = file_share</code><br>flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>flow_attrs.operation = ['write', 'create', 'append']</code> | <code>flow.authorization</code> | <code>ATTACK:T1074.002</code> → <code>D3FEND:NetworkFileShareResource</code> (published relation)<br><code>ATTACK:T1080</code> → <code>D3FEND:NetworkFileShareResource</code> (published relation)<br><code>ATTACK:T1491.002</code> → <code>D3FEND:NetworkFileShareResource</code> (published relation)<br><code>CAPEC:CAPEC-562</code> → <code>D3FEND:NetworkFileShareResource</code> (source text)<br><code>ESTM:EST000137</code> → <code>D3FEND:NetworkFileShareResource</code> (source text) |
+| target | <code>access_scope = web</code><br><code>representation = file</code><br>flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>flow_attrs.operation = ['write', 'create', 'append']</code> | <code>flow.authorization</code> | <code>ATTACK:T1491</code> → <code>D3FEND:WebFileResource</code> (source text)<br><code>ATTACK:T1491.001</code> → <code>D3FEND:WebFileResource</code> (common object)<br><code>ATTACK:T1491.002</code> → <code>D3FEND:WebFileResource</code> (source text)<br><code>CAPEC:CAPEC-650</code> → <code>D3FEND:WebFileResource</code> (source text) |
+| target | <code>representation = file</code><br><code>script_context = network_init</code><br><code>stored_content = script</code><br>flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>flow_attrs.operation = ['write', 'create', 'append']</code> | <code>flow.authorization</code> | <code>ATTACK:T1037.003</code> → <code>D3FEND:NetworkInitScriptFileResource</code> (published relation) |
+| target | <code>representation = file</code><br><code>script_context = user_startup</code><br><code>stored_content = script</code><br>flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>flow_attrs.operation = ['write', 'create', 'append']</code> | <code>flow.authorization</code> | <code>ATTACK:T1547.001</code> → <code>D3FEND:UserStartupScriptFile</code> (published relation)<br><code>ATTACK:T1547.009</code> → <code>D3FEND:UserStartupScriptFile</code> (published relation) |
+| target | <code>representation = file</code><br><code>script_context = web</code><br><code>stored_content = script</code><br>flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>flow_attrs.operation = ['write', 'create', 'append']</code> | <code>flow.authorization</code> | <code>ATTACK:T1505.003</code> → <code>D3FEND:WebScriptFile</code> (published relation) |
+| target | <code>representation = file</code><br><code>stored_content = archive</code><br>flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>flow_attrs.operation = ['write', 'create', 'append']</code> | <code>flow.authorization</code> | <code>ATTACK:T1560</code> → <code>D3FEND:ArchiveFile</code> (published relation)<br><code>ATTACK:T1560.001</code> → <code>D3FEND:ArchiveFile</code> (published relation)<br><code>ATTACK:T1560.002</code> → <code>D3FEND:ArchiveFile</code> (published relation) |
+| target | <code>representation = file</code><br><code>stored_content = custom_archive</code><br>flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>flow_attrs.operation = ['write', 'create', 'append']</code> | <code>flow.authorization</code> | <code>ATTACK:T1560.003</code> → <code>D3FEND:CustomArchiveFile</code> (published relation) |
+| target | <code>representation = file</code><br><code>stored_content = document</code><br>flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>flow_attrs.operation = ['write', 'create', 'append']</code> | <code>flow.authorization</code> | <code>ATTACK:T1221</code> → <code>D3FEND:DocumentFile</code> (source text)<br><code>CAPEC:CAPEC-146</code> → <code>D3FEND:DocumentFile</code> (source text) |
+| target | <code>representation = file</code><br><code>stored_content = executable</code><br>flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>flow_attrs.operation = ['write', 'create', 'append']</code> | <code>flow.authorization</code> | <code>ATTACK:T1027.002</code> → <code>D3FEND:ExecutableFile</code> (published relation)<br><code>ATTACK:T1027.004</code> → <code>D3FEND:ExecutableFile</code> (published relation)<br><code>ATTACK:T1140</code> → <code>D3FEND:ExecutableFile</code> (published relation)<br><code>ATTACK:T1546.002</code> → <code>D3FEND:ExecutableFile</code> (published relation)<br><code>ATTACK:T1565.003</code> → <code>D3FEND:ExecutableFile</code> (published relation)<br><code>ATTACK:T1574.005</code> → <code>D3FEND:ExecutableFile</code> (source text)<br><code>ATTACK:T1574.007</code> → <code>D3FEND:ExecutableFile</code> (published relation)<br><code>ATTACK:T1574.008</code> → <code>D3FEND:ExecutableFile</code> (published relation)<br><code>ATTACK:T1574.009</code> → <code>D3FEND:ExecutableFile</code> (published relation)<br><code>CAPEC:CAPEC-17</code> → <code>D3FEND:ExecutableFile</code> (source text)<br><code>CAPEC:CAPEC-177</code> → <code>D3FEND:ExecutableFile</code> (common object)<br><code>CAPEC:CAPEC-263</code> → <code>D3FEND:ExecutableFile</code> (common object)<br><code>CAPEC:CAPEC-558</code> → <code>D3FEND:ExecutableFile</code> (source text)<br><code>CAPEC:CAPEC-563</code> → <code>D3FEND:ExecutableFile</code> (common object)<br><code>CAPEC:CAPEC-572</code> → <code>D3FEND:ExecutableFile</code> (source text)<br><code>CAPEC:CAPEC-642</code> → <code>D3FEND:ExecutableFile</code> (source text)<br><code>CAPEC:CAPEC-655</code> → <code>D3FEND:ExecutableFile</code> (source text)<br><code>ESTM:EST000039</code> → <code>D3FEND:ExecutableFile</code> (source text)<br><code>ESTM:EST000047</code> → <code>D3FEND:ExecutableFile</code> (source text)<br><code>ESTM:EST000069</code> → <code>D3FEND:ExecutableFile</code> (source text)<br><code>ESTM:EST000071</code> → <code>D3FEND:ExecutableFile</code> (source text) |
+| target | <code>representation = file</code><br><code>stored_content = office_application</code><br>flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>flow_attrs.operation = ['write', 'create', 'append']</code> | <code>flow.authorization</code> | <code>ATTACK:T1137</code> → <code>D3FEND:OfficeApplicationFile</code> (source text)<br><code>ATTACK:T1137.003</code> → <code>D3FEND:OfficeApplicationFile</code> (published relation)<br><code>ATTACK:T1564.007</code> → <code>D3FEND:OfficeApplicationFile</code> (published relation) |
+| target | <code>representation = file</code><br><code>stored_content = operating_system</code><br>flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>flow_attrs.operation = ['write', 'create', 'append']</code> | <code>flow.authorization</code> | <code>ESTM:EST000056</code> → <code>D3FEND:OperatingSystemFile</code> (source text) |
+| target | <code>representation = file</code><br><code>stored_content = operating_system_executable</code><br>flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>flow_attrs.operation = ['write', 'create', 'append']</code> | <code>flow.authorization</code> | <code>ATTACK:T1645</code> → <code>D3FEND:OperatingSystemExecutableFile</code> (source text)<br><code>NISTMTC:APP-27</code> → <code>D3FEND:OperatingSystemExecutableFile</code> (common object) |
+| target | <code>representation = file</code><br><code>stored_content = operating_system_shared_library</code><br>flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>flow_attrs.operation = ['write', 'create', 'append']</code> | <code>flow.authorization</code> | <code>ATTACK:T1556.003</code> → <code>D3FEND:OperatingSystemSharedLibraryFile</code> (published relation) |
+| target | <code>representation = file</code><br><code>stored_content = property_list</code><br>flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>flow_attrs.operation = ['write', 'create', 'append']</code> | <code>flow.authorization</code> | <code>ATTACK:T1543.001</code> → <code>D3FEND:PropertyListFile</code> (published relation)<br><code>ATTACK:T1543.004</code> → <code>D3FEND:PropertyListFile</code> (published relation)<br><code>ATTACK:T1546.014</code> → <code>D3FEND:PropertyListFile</code> (published relation)<br><code>ATTACK:T1564.003</code> → <code>D3FEND:PropertyListFile</code> (published relation)<br><code>ATTACK:T1647</code> → <code>D3FEND:PropertyListFile</code> (source text) |
+| target | <code>representation = file</code><br><code>stored_content = shared_library</code><br>flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>flow_attrs.operation = ['write', 'create', 'append']</code> | <code>flow.authorization</code> | <code>ATTACK:T0851</code> → <code>D3FEND:SharedLibraryFile</code> (published relation)<br><code>ATTACK:T1014</code> → <code>D3FEND:SharedLibraryFile</code> (published relation)<br><code>ATTACK:T1505.005</code> → <code>D3FEND:SharedLibraryFile</code> (source text)<br><code>ATTACK:T1547.008</code> → <code>D3FEND:SharedLibraryFile</code> (published relation)<br><code>ATTACK:T1556.002</code> → <code>D3FEND:SharedLibraryFile</code> (published relation)<br><code>ATTACK:T1574</code> → <code>D3FEND:SharedLibraryFile</code> (source text)<br><code>ATTACK:T1574.001</code> → <code>D3FEND:SharedLibraryFile</code> (published relation)<br><code>ATTACK:T1574.004</code> → <code>D3FEND:SharedLibraryFile</code> (published relation)<br><code>ATTACK:T1574.012</code> → <code>D3FEND:SharedLibraryFile</code> (published relation)<br><code>ATTACK:T1574.014</code> → <code>D3FEND:SharedLibraryFile</code> (common object)<br><code>ATTACK:T1625</code> → <code>D3FEND:SharedLibraryFile</code> (source text)<br><code>ATTACK:T1625.001</code> → <code>D3FEND:SharedLibraryFile</code> (common object)<br><code>CAPEC:CAPEC-159</code> → <code>D3FEND:SharedLibraryFile</code> (source text)<br><code>CAPEC:CAPEC-448</code> → <code>D3FEND:SharedLibraryFile</code> (source text)<br><code>CAPEC:CAPEC-471</code> → <code>D3FEND:SharedLibraryFile</code> (source text)<br><code>CAPEC:CAPEC-641</code> → <code>D3FEND:SharedLibraryFile</code> (source text)<br><code>ESTM:EST000059</code> → <code>D3FEND:SharedLibraryFile</code> (source text)<br><code>NISTMTC:APP-27</code> → <code>D3FEND:SharedLibraryFile</code> (common object) |
+| target | <code>representation = file</code><br>flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>flow_attrs.operation = ['write', 'create', 'append']</code><br>satellite element | <code>flow.authorization</code> | <code>AERO:SV-IT-2</code> → <code>D3FEND:File</code> (source text)<br><code>SPACESHIELD:T2054</code> → <code>D3FEND:File</code> (source text)<br><code>SPACESHIELD:T2054.001</code> → <code>D3FEND:File</code> (source text)<br><code>SPARTA:DE-0003.12</code> → <code>D3FEND:File</code> (source text)<br><code>SPARTA:EX-0012.13</code> → <code>D3FEND:File</code> (source text)<br><code>SPARTA:IMP-0010</code> → <code>D3FEND:File</code> (source text) |
+| target | <code>representation = file</code><br>flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>flow_attrs.operation = ['write', 'create', 'append']</code> | <code>flow.authorization</code> | <code>ATTACK:T1027</code> → <code>D3FEND:File</code> (source text)<br><code>ATTACK:T1027.003</code> → <code>D3FEND:File</code> (source text)<br><code>ATTACK:T1027.006</code> → <code>D3FEND:File</code> (common object)<br><code>ATTACK:T1027.007</code> → <code>D3FEND:File</code> (common object)<br><code>ATTACK:T1027.008</code> → <code>D3FEND:File</code> (common object)<br><code>ATTACK:T1027.009</code> → <code>D3FEND:File</code> (source text)<br><code>ATTACK:T1027.010</code> → <code>D3FEND:File</code> (common object)<br><code>ATTACK:T1027.012</code> → <code>D3FEND:File</code> (common object)<br><code>ATTACK:T1027.013</code> → <code>D3FEND:File</code> (common object)<br><code>ATTACK:T1027.014</code> → <code>D3FEND:File</code> (common object)<br><code>ATTACK:T1027.015</code> → <code>D3FEND:File</code> (common object)<br><code>ATTACK:T1027.016</code> → <code>D3FEND:File</code> (common object)<br><code>ATTACK:T1027.017</code> → <code>D3FEND:File</code> (common object)<br><code>ATTACK:T1027.018</code> → <code>D3FEND:File</code> (common object)<br><code>ATTACK:T1070.009</code> → <code>D3FEND:File</code> (source text)<br><code>ATTACK:T1070.010</code> → <code>D3FEND:File</code> (source text)<br><code>ATTACK:T1074.001</code> → <code>D3FEND:File</code> (published relation)<br><code>ATTACK:T1105</code> → <code>D3FEND:File</code> (source text)<br><code>ATTACK:T1220</code> → <code>D3FEND:File</code> (published relation)<br><code>ATTACK:T1406</code> → <code>D3FEND:File</code> (source text)<br><code>ATTACK:T1406.001</code> → <code>D3FEND:File</code> (common object)<br><code>ATTACK:T1406.002</code> → <code>D3FEND:File</code> (common object)<br><code>ATTACK:T1544</code> → <code>D3FEND:File</code> (source text)<br><code>ATTACK:T1564</code> → <code>D3FEND:File</code> (source text)<br><code>ATTACK:T1564.009</code> → <code>D3FEND:File</code> (published relation)<br><code>ATTACK:T1564.012</code> → <code>D3FEND:File</code> (common object)<br><code>ATTACK:T1565</code> → <code>D3FEND:File</code> (source text)<br><code>ATTACK:T1565.001</code> → <code>D3FEND:File</code> (published relation)<br><code>ATTACK:T1570</code> → <code>D3FEND:File</code> (source text)<br><code>ATTACK:T1628</code> → <code>D3FEND:File</code> (source text)<br><code>ATTACK:T1628.003</code> → <code>D3FEND:File</code> (common object)<br><code>ATTACK:T1630</code> → <code>D3FEND:File</code> (source text)<br><code>ATTACK:T1630.001</code> → <code>D3FEND:File</code> (common object)<br><code>ATTACK:T1630.002</code> → <code>D3FEND:File</code> (common object)<br><code>ATTACK:T1630.003</code> → <code>D3FEND:File</code> (common object)<br><code>ATTACK:T1641</code> → <code>D3FEND:File</code> (source text)<br><code>CAPEC:CAPEC-132</code> → <code>D3FEND:File</code> (source text)<br><code>CAPEC:CAPEC-165</code> → <code>D3FEND:File</code> (source text)<br><code>CAPEC:CAPEC-168</code> → <code>D3FEND:File</code> (source text)<br><code>CAPEC:CAPEC-23</code> → <code>D3FEND:File</code> (source text)<br><code>CAPEC:CAPEC-27</code> → <code>D3FEND:File</code> (source text)<br><code>CAPEC:CAPEC-29</code> → <code>D3FEND:File</code> (source text)<br><code>CAPEC:CAPEC-35</code> → <code>D3FEND:File</code> (source text)<br><code>CAPEC:CAPEC-636</code> → <code>D3FEND:File</code> (source text)<br><code>ESTM:EST000017</code> → <code>D3FEND:File</code> (source text)<br><code>ESTM:EST000051</code> → <code>D3FEND:File</code> (source text)<br><code>ESTM:EST000061</code> → <code>D3FEND:File</code> (source text)<br><code>ESTM:EST000074</code> → <code>D3FEND:File</code> (source text)<br><code>ESTM:EST000086</code> → <code>D3FEND:File</code> (source text)<br><code>ESTM:EST000106</code> → <code>D3FEND:File</code> (source text)<br><code>ESTM:EST000134</code> → <code>D3FEND:File</code> (source text)<br><code>ESTM:EST000193</code> → <code>D3FEND:File</code> (source text)<br><code>NISTMTC:APP-21</code> → <code>D3FEND:File</code> (common object)<br><code>NISTMTC:APP-43</code> → <code>D3FEND:File</code> (common object)<br><code>NISTMTC:EMM-5</code> → <code>D3FEND:File</code> (common object) |
+| target | <code>representation = record</code><br><code>stored_content = volume_boot</code><br>flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>flow_attrs.operation = ['write', 'create', 'append']</code> | <code>flow.authorization</code> | <code>ATTACK:T1542.003</code> → <code>D3FEND:VolumeBootRecord</code> (published relation) |
+| target | <code>script_context = executable</code><br><code>stored_content = script</code><br>flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>flow_attrs.operation = ['write', 'create', 'append']</code> | <code>flow.authorization</code> | <code>ATTACK:T1137.001</code> → <code>D3FEND:ExecutableScript</code> (published relation)<br><code>ATTACK:T1546.005</code> → <code>D3FEND:ExecutableScript</code> (published relation) |
+| target | <code>script_context = init</code><br><code>stored_content = script</code><br>flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>flow_attrs.operation = ['write', 'create', 'append']</code> | <code>flow.authorization</code> | <code>ATTACK:T1037</code> → <code>D3FEND:InitScript</code> (source text)<br><code>ATTACK:T1398</code> → <code>D3FEND:InitScript</code> (source text)<br><code>CAPEC:CAPEC-564</code> → <code>D3FEND:InitScript</code> (source text)<br><code>NISTMTC:APP-26</code> → <code>D3FEND:InitScript</code> (common object)<br><code>NISTMTC:APP-27</code> → <code>D3FEND:InitScript</code> (common object) |
+| target | <code>script_context = powershell_profile</code><br><code>stored_content = script</code><br>flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>flow_attrs.operation = ['write', 'create', 'append']</code> | <code>flow.authorization</code> | <code>ATTACK:T1546.013</code> → <code>D3FEND:PowerShellProfileScript</code> (published relation) |
+| target | <code>script_context = user_init</code><br><code>stored_content = script</code><br>flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>flow_attrs.operation = ['write', 'create', 'append']</code> | <code>flow.authorization</code> | <code>ATTACK:T1037.001</code> → <code>D3FEND:UserInitScript</code> (published relation)<br><code>ATTACK:T1037.002</code> → <code>D3FEND:UserInitScript</code> (published relation) |
+| target | <code>snapshot_scope = computing</code><br><code>stored_content = snapshot</code><br>flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>flow_attrs.operation = ['write', 'create', 'append']</code> | <code>flow.authorization</code> | <code>ATTACK:T1578.001</code> → <code>D3FEND:ComputingSnapshot</code> (published relation) |
+| target | <code>storage_medium = boot_rom</code><br>flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>flow_attrs.operation = ['write', 'create', 'append']</code><br><code>deployment = vehicle</code> if stated<br>satellite element | <code>flow.authorization</code> | <code>SPARTA:DE-0008</code> → <code>D3FEND:BootROM</code> (published relation)<br><code>SPARTA:EX-0004</code> → <code>D3FEND:BootROM</code> (published relation) |
+| target | <code>storage_medium = flash_memory</code><br>flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>flow_attrs.operation = ['write', 'create', 'append']</code><br><code>deployment = vehicle</code> if stated<br>satellite element | <code>flow.authorization</code> | <code>SPARTA:EX-0007</code> → <code>D3FEND:FlashMemory</code> (published relation)<br><code>SPARTA:PER-0001</code> → <code>D3FEND:FlashMemory</code> (source text) |
+| target | <code>storage_medium = flash_memory</code><br>flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>flow_attrs.operation = ['write', 'create', 'append']</code> | <code>flow.authorization</code> | <code>CAPEC:CAPEC-458</code> → <code>D3FEND:FlashMemory</code> (source text)<br><code>ESTM:EST000058</code> → <code>D3FEND:FlashMemory</code> (source text) |
+| target | <code>storage_medium = processor_cache_memory</code><br>flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>flow_attrs.operation = ['write', 'create', 'append']</code><br><code>deployment = vehicle</code> if stated<br>satellite element | <code>flow.authorization</code> | <code>SPARTA:EX-0007</code> → <code>D3FEND:CacheMemory</code> (published relation) |
+| target | <code>storage_medium = processor_register</code><br>flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>flow_attrs.operation = ['write', 'create', 'append']</code><br><code>deployment = vehicle</code> if stated<br>satellite element | <code>flow.authorization</code> | <code>SPARTA:EX-0007</code> → <code>D3FEND:ProcessorRegister</code> (published relation)<br><code>SPARTA:EX-0012.01</code> → <code>D3FEND:ProcessorRegister</code> (source text) |
+| target | <code>storage_medium = processor_register</code><br>flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>flow_attrs.operation = ['write', 'create', 'append']</code> | <code>flow.authorization</code> | <code>CAPEC:CAPEC-680</code> → <code>D3FEND:ProcessorRegister</code> (source text) |
+| target | <code>storage_medium = ram</code><br>flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>flow_attrs.operation = ['write', 'create', 'append']</code><br><code>deployment = vehicle</code> if stated<br>satellite element | <code>flow.authorization</code> | <code>AERO:SV-AV-6</code> → <code>D3FEND:RAM</code> (source text)<br><code>AERO:SV-IT-4</code> → <code>D3FEND:RAM</code> (source text)<br><code>SPARTA:EX-0007</code> → <code>D3FEND:RAM</code> (source text)<br><code>SPARTA:EX-0012.03</code> → <code>D3FEND:RAM</code> (source text) |
+| target | <code>storage_medium = ram</code><br>flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>flow_attrs.operation = ['write', 'create', 'append']</code><br>satellite element | <code>flow.authorization</code> | <code>SPACESHIELD:T2054.003</code> → <code>D3FEND:RAM</code> (source text) |
+| target | <code>storage_medium = ram</code><br>flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>flow_attrs.operation = ['write', 'create', 'append']</code> | <code>flow.authorization</code> | <code>CAPEC:CAPEC-124</code> → <code>D3FEND:RAM</code> (source text)<br><code>CAPEC:CAPEC-129</code> → <code>D3FEND:RAM</code> (source text)<br><code>CAPEC:CAPEC-456</code> → <code>D3FEND:RAM</code> (source text)<br><code>CAPEC:CAPEC-679</code> → <code>D3FEND:RAM</code> (source text)<br><code>ESTM:EST000010</code> → <code>D3FEND:RAM</code> (source text)<br><code>ESTM:EST000026</code> → <code>D3FEND:RAM</code> (source text) |
+| target | <code>storage_medium = removable_media_device</code><br>flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>flow_attrs.operation = ['write', 'create', 'append']</code><br>satellite element | <code>flow.authorization</code> | <code>SPARTA:IA-0011</code> → <code>D3FEND:RemovableMediaDevice</code> (source text) |
+| target | <code>storage_medium = removable_media_device</code><br>flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>flow_attrs.operation = ['write', 'create', 'append']</code> | <code>flow.authorization</code> | <code>ATTACK:T0847</code> → <code>D3FEND:RemovableMediaDevice</code> (source text)<br><code>ATTACK:T1091</code> → <code>D3FEND:RemovableMediaDevice</code> (source text)<br><code>CAPEC:CAPEC-457</code> → <code>D3FEND:RemovableMediaDevice</code> (source text) |
+| target | <code>storage_model = file_system</code><br>flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>flow_attrs.operation = ['write', 'create', 'append']</code> | <code>flow.authorization</code> | <code>ATTACK:T1564.013</code> → <code>D3FEND:FileSystem</code> (source text) |
+| target | <code>storage_tier = primary</code><br>flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>flow_attrs.operation = ['write', 'create', 'append']</code><br><code>deployment = vehicle</code> if stated<br>satellite element | <code>flow.authorization</code> | <code>SPARTA:PER-0001</code> → <code>D3FEND:PrimaryStorage</code> (published relation) |
+| target | <code>stored_content = boot_sector</code><br>flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>flow_attrs.operation = ['write', 'create', 'append']</code><br><code>deployment = vehicle</code> if stated<br>satellite element | <code>flow.authorization</code> | <code>SPARTA:DE-0007</code> → <code>D3FEND:BootSector</code> (published relation)<br><code>SPARTA:EX-0010.03</code> → <code>D3FEND:BootSector</code> (published relation) |
+| target | <code>stored_content = boot_sector</code><br>flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>flow_attrs.operation = ['write', 'create', 'append']</code> | <code>flow.authorization</code> | <code>ATTACK:T0851</code> → <code>D3FEND:BootSector</code> (published relation)<br><code>ATTACK:T1014</code> → <code>D3FEND:BootSector</code> (published relation)<br><code>ATTACK:T1542.003</code> → <code>D3FEND:BootSector</code> (published relation)<br><code>CAPEC:CAPEC-552</code> → <code>D3FEND:BootSector</code> (source text)<br><code>ESTM:EST000035</code> → <code>D3FEND:BootSector</code> (source text) |
+| target | <code>stored_content = code</code><br>flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>flow_attrs.operation = ['write', 'create', 'append']</code><br>satellite element | <code>flow.authorization</code> | <code>AERO:SV-SP-10</code> → <code>D3FEND:CodeRepository</code> (source text) |
+| target | <code>stored_content = code</code><br>flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>flow_attrs.operation = ['write', 'create', 'append']</code> | <code>flow.authorization</code> | <code>ATTACK:T1677</code> → <code>D3FEND:CodeRepository</code> (source text) |
+| target | <code>stored_content = container_image</code><br>flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>flow_attrs.operation = ['write', 'create', 'append']</code> | <code>flow.authorization</code> | <code>ATTACK:T1525</code> → <code>D3FEND:ContainerImage</code> (published relation)<br><code>ATTACK:T1612</code> → <code>D3FEND:ContainerImage</code> (source text) |
+| target | <code>stored_content = email</code><br>flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>flow_attrs.operation = ['write', 'create', 'append']</code> | <code>flow.authorization</code> | <code>ATTACK:T1070.008</code> → <code>D3FEND:Email</code> (source text)<br><code>CAPEC:CAPEC-134</code> → <code>D3FEND:Email</code> (source text) |
+| target | <code>stored_content = executable_binary</code><br>flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>flow_attrs.operation = ['write', 'create', 'append']</code> | <code>flow.authorization</code> | <code>ATTACK:T1027.001</code> → <code>D3FEND:ExecutableBinary</code> (published relation)<br><code>ATTACK:T1546.006</code> → <code>D3FEND:ExecutableBinary</code> (published relation)<br><code>ATTACK:T1546.008</code> → <code>D3FEND:ExecutableBinary</code> (published relation) |
+| target | <code>stored_content = file_system_metadata</code><br>flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>flow_attrs.operation = ['write', 'create', 'append']</code> | <code>flow.authorization</code> | <code>ATTACK:T1070.006</code> → <code>D3FEND:FileSystemMetadata</code> (published relation)<br><code>ATTACK:T1553.001</code> → <code>D3FEND:FileSystemMetadata</code> (published relation)<br><code>ATTACK:T1553.005</code> → <code>D3FEND:FileSystemMetadata</code> (source text)<br><code>ATTACK:T1564.001</code> → <code>D3FEND:FileSystemMetadata</code> (published relation)<br><code>ATTACK:T1564.004</code> → <code>D3FEND:FileSystemMetadata</code> (published relation)<br><code>ATTACK:T1564.014</code> → <code>D3FEND:FileSystemMetadata</code> (source text)<br><code>ESTM:EST000040</code> → <code>D3FEND:FileSystemMetadata</code> (source text)<br><code>ESTM:EST000093</code> → <code>D3FEND:FileSystemMetadata</code> (source text) |
+| target | <code>stored_content = kernel_module</code><br>flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>flow_attrs.operation = ['write', 'create', 'append']</code><br><code>deployment = vehicle</code> if stated<br>satellite element | <code>flow.authorization</code> | <code>SPARTA:DE-0007</code> → <code>D3FEND:KernelModule</code> (published relation)<br><code>SPARTA:EX-0010.03</code> → <code>D3FEND:KernelModule</code> (published relation) |
+| target | <code>stored_content = kernel_module</code><br>flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>flow_attrs.operation = ['write', 'create', 'append']</code> | <code>flow.authorization</code> | <code>ATTACK:T0851</code> → <code>D3FEND:KernelModule</code> (published relation)<br><code>ATTACK:T1014</code> → <code>D3FEND:KernelModule</code> (published relation)<br><code>ATTACK:T1547.006</code> → <code>D3FEND:KernelModule</code> (published relation)<br><code>ESTM:EST000043</code> → <code>D3FEND:KernelModule</code> (source text) |
+| target | <code>stored_content = software_library</code><br>flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>flow_attrs.operation = ['write', 'create', 'append']</code> | <code>flow.authorization</code> | <code>CAPEC:CAPEC-538</code> → <code>D3FEND:SoftwareLibrary</code> (source text) |
+| target | <code>stored_content = software_package</code><br>flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>flow_attrs.operation = ['write', 'create', 'append']</code><br>satellite element | <code>flow.authorization</code> | <code>SPARTA:IA-0001.02</code> → <code>D3FEND:SoftwarePackage</code> (source text) |
+| target | <code>stored_content = software_package</code><br>flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>flow_attrs.operation = ['write', 'create', 'append']</code> | <code>flow.authorization</code> | <code>ATTACK:T1474</code> → <code>D3FEND:SoftwarePackage</code> (source text)<br><code>ATTACK:T1474.001</code> → <code>D3FEND:SoftwarePackage</code> (common object)<br><code>ATTACK:T1474.003</code> → <code>D3FEND:SoftwarePackage</code> (common object)<br><code>ATTACK:T1546.016</code> → <code>D3FEND:SoftwarePackage</code> (source text)<br><code>CAPEC:CAPEC-184</code> → <code>D3FEND:SoftwarePackage</code> (source text)<br><code>CAPEC:CAPEC-185</code> → <code>D3FEND:SoftwarePackage</code> (common object)<br><code>CAPEC:CAPEC-186</code> → <code>D3FEND:SoftwarePackage</code> (source text)<br><code>CAPEC:CAPEC-187</code> → <code>D3FEND:SoftwarePackage</code> (source text)<br><code>CAPEC:CAPEC-445</code> → <code>D3FEND:SoftwarePackage</code> (source text)<br><code>CAPEC:CAPEC-446</code> → <code>D3FEND:SoftwarePackage</code> (source text)<br><code>CAPEC:CAPEC-533</code> → <code>D3FEND:SoftwarePackage</code> (source text)<br><code>CAPEC:CAPEC-669</code> → <code>D3FEND:SoftwarePackage</code> (source text)<br><code>CAPEC:CAPEC-673</code> → <code>D3FEND:SoftwarePackage</code> (source text)<br><code>ESTM:EST000066</code> → <code>D3FEND:SoftwarePackage</code> (source text)<br><code>ESTM:EST000131</code> → <code>D3FEND:SoftwarePackage</code> (source text)<br><code>NISTMTC:APP-6</code> → <code>D3FEND:SoftwarePackage</code> (common object)<br><code>NISTMTC:SPC-0</code> → <code>D3FEND:SoftwarePackage</code> (common object)<br><code>NISTMTC:SPC-1</code> → <code>D3FEND:SoftwarePackage</code> (common object)<br><code>NISTMTC:SPC-10</code> → <code>D3FEND:SoftwarePackage</code> (common object)<br><code>NISTMTC:SPC-11</code> → <code>D3FEND:SoftwarePackage</code> (common object)<br><code>NISTMTC:SPC-12</code> → <code>D3FEND:SoftwarePackage</code> (common object)<br><code>NISTMTC:SPC-13</code> → <code>D3FEND:SoftwarePackage</code> (common object)<br><code>NISTMTC:SPC-14</code> → <code>D3FEND:SoftwarePackage</code> (common object)<br><code>NISTMTC:SPC-15</code> → <code>D3FEND:SoftwarePackage</code> (common object)<br><code>NISTMTC:SPC-16</code> → <code>D3FEND:SoftwarePackage</code> (common object)<br><code>NISTMTC:SPC-17</code> → <code>D3FEND:SoftwarePackage</code> (common object)<br><code>NISTMTC:SPC-18</code> → <code>D3FEND:SoftwarePackage</code> (common object)<br><code>NISTMTC:SPC-19</code> → <code>D3FEND:SoftwarePackage</code> (common object)<br><code>NISTMTC:SPC-2</code> → <code>D3FEND:SoftwarePackage</code> (common object)<br><code>NISTMTC:SPC-20</code> → <code>D3FEND:SoftwarePackage</code> (common object)<br><code>NISTMTC:SPC-21</code> → <code>D3FEND:SoftwarePackage</code> (common object)<br><code>NISTMTC:SPC-3</code> → <code>D3FEND:SoftwarePackage</code> (common object)<br><code>NISTMTC:SPC-4</code> → <code>D3FEND:SoftwarePackage</code> (common object)<br><code>NISTMTC:SPC-5</code> → <code>D3FEND:SoftwarePackage</code> (common object)<br><code>NISTMTC:SPC-6</code> → <code>D3FEND:SoftwarePackage</code> (common object)<br><code>NISTMTC:SPC-7</code> → <code>D3FEND:SoftwarePackage</code> (common object)<br><code>NISTMTC:SPC-8</code> → <code>D3FEND:SoftwarePackage</code> (common object)<br><code>NISTMTC:SPC-9</code> → <code>D3FEND:SoftwarePackage</code> (common object) |
+| target | <code>stored_content = symbolic_link</code><br>flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>flow_attrs.operation = ['write', 'create', 'append']</code> | <code>flow.authorization</code> | <code>ATTACK:T1547.009</code> → <code>D3FEND:SymbolicLink</code> (published relation) |
+| target | flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>flow_attrs.operation = ['write', 'create', 'append']</code> | <code>flow.authorization</code> | <code>ATTACK:T1564.005</code> → <code>D3FEND:Storage</code> (published relation) |
 
 <a id="unauthorized-modification-of-firmware"></a>
 
 ### Unauthorized modification of firmware
 
-A write operation may change existing data or behavior without authorization.
+An attacker may change or add records in the firmware.
 
-This scenario concerns Firmware. The related scenario “Unauthorized modification of system firmware” concerns System Firmware.
+**Stencil** · [Firmware](stencils-data-store.md#s-data-storage-firmware)
 
-| Alternative | Affected role | Required observations |
-|---:|---|---|
-| 1 | target · [Firmware](stencils-data-store.md#s-data-storage-firmware) | graph.flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>graph.flow_attrs.authorization = not_enforced</code><br><code>graph.flow_attrs.operation = write</code> |
+| Affected role | Conditions | Protections | Source TTP → affected asset |
+|---|---|---|---|
+| target | <code>firmware_target = system</code><br>flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>flow_attrs.operation = ['write', 'create', 'append']</code><br><code>deployment = vehicle</code> if stated<br>satellite element | <code>flow.authorization</code> | <code>SPARTA:DE-0007</code> → <code>D3FEND:SystemFirmware</code> (published relation)<br><code>SPARTA:DE-0008</code> → <code>D3FEND:SystemFirmware</code> (published relation)<br><code>SPARTA:EX-0010.03</code> → <code>D3FEND:SystemFirmware</code> (published relation) |
+| target | <code>firmware_target = system</code><br>flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>flow_attrs.operation = ['write', 'create', 'append']</code> | <code>flow.authorization</code> | <code>ATTACK:T1542</code> → <code>D3FEND:SystemFirmware</code> (source text)<br><code>ATTACK:T1542.001</code> → <code>D3FEND:SystemFirmware</code> (published relation)<br><code>ATTACK:T1542.004</code> → <code>D3FEND:SystemFirmware</code> (published relation)<br><code>ATTACK:T1693.001</code> → <code>D3FEND:SystemFirmware</code> (source text)<br><code>CAPEC:CAPEC-532</code> → <code>D3FEND:SystemFirmware</code> (source text)<br><code>ESTM:EST000036</code> → <code>D3FEND:SystemFirmware</code> (source text)<br><code>ESTM:EST000052</code> → <code>D3FEND:SystemFirmware</code> (source text)<br><code>ESTM:EST000060</code> → <code>D3FEND:SystemFirmware</code> (source text)<br><code>ESTM:EST000201</code> → <code>D3FEND:SystemFirmware</code> (source text)<br><code>ESTM:EST000210</code> → <code>D3FEND:SystemFirmware</code> (source text) |
+| target | flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>flow_attrs.operation = ['write', 'create', 'append']</code><br>UAV element | <code>flow.authorization</code> | <code>A38:HW-FF</code> → <code>D3FEND:Firmware</code> (published relation)<br><code>A38:SW-FM</code> → <code>D3FEND:Firmware</code> (published relation)<br><code>A38:SW-SCA</code> → <code>D3FEND:Firmware</code> (published relation) |
+| target | flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>flow_attrs.operation = ['write', 'create', 'append']</code><br><code>deployment = vehicle</code> if stated<br>satellite element | <code>flow.authorization</code> | <code>SPARTA:EX-0005</code> → <code>D3FEND:Firmware</code> (source text) |
+| target | flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>flow_attrs.operation = ['write', 'create', 'append']</code><br>satellite element | <code>flow.authorization</code> | <code>SPACESHIELD:T1542.001</code> → <code>D3FEND:Firmware</code> (published relation)<br><code>SPACESHIELD:T2041.001</code> → <code>D3FEND:Firmware</code> (published relation)<br><code>SPARTA:IMP-0012</code> → <code>D3FEND:Firmware</code> (published relation) |
+| target | flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>flow_attrs.operation = ['write', 'create', 'append']</code> | <code>flow.authorization</code> | <code>ATTACK:T0851</code> → <code>D3FEND:Firmware</code> (published relation)<br><code>ATTACK:T1014</code> → <code>D3FEND:Firmware</code> (published relation)<br><code>ATTACK:T1495</code> → <code>D3FEND:Firmware</code> (source text)<br><code>ATTACK:T1542.002</code> → <code>D3FEND:Firmware</code> (published relation)<br><code>ATTACK:T1693</code> → <code>D3FEND:Firmware</code> (source text)<br><code>ATTACK:T1693.002</code> → <code>D3FEND:Firmware</code> (source text)<br><code>CAPEC:CAPEC-552</code> → <code>D3FEND:Firmware</code> (source text)<br><code>CAPEC:CAPEC-638</code> → <code>D3FEND:Firmware</code> (published relation)<br><code>CAPEC:CAPEC-665</code> → <code>D3FEND:Firmware</code> (source text)<br><code>CAPEC:CAPEC-677</code> → <code>D3FEND:Firmware</code> (source text)<br><code>CAPEC:CAPEC-682</code> → <code>D3FEND:Firmware</code> (source text)<br><code>ESTM:EST000072</code> → <code>D3FEND:Firmware</code> (source text) |
 
-**Evidence**
+<a id="unauthorized-modification-of-data-store"></a>
 
-- <code>ATTACK:T1542.002</code> → <code>D3FEND:Firmware</code> (link / E072#465). the named storage operation lacks authorization on this exact read or write path
-- <code>CAPEC:CAPEC-638</code> → <code>D3FEND:Firmware</code> (link_stage3 / S3#20). the named storage operation lacks authorization on this exact read or write path
-- <code>SPACESHIELD:T1542.001</code> → <code>D3FEND:Firmware</code> (link_stage3 / S3#22). the named storage operation lacks authorization on this exact read or write path
-- <code>SPACESHIELD:T2041.001</code> → <code>D3FEND:Firmware</code> (link_stage3 / S3#23). the named storage operation lacks authorization on this exact read or write path
-- <code>A38:HW-FF</code> → <code>D3FEND:Firmware</code> (link_stage3 / S3#2). the named storage operation lacks authorization on this exact read or write path
-- <code>A38:SW-FM</code> → <code>D3FEND:Firmware</code> (link_stage3 / S3#9). the named storage operation lacks authorization on this exact read or write path
-- <code>A38:SW-SCA</code> → <code>D3FEND:Firmware</code> (link_stage3 / S3#10). the named storage operation lacks authorization on this exact read or write path
-- <code>SPARTA:IMP-0012</code> → <code>D3FEND:Firmware</code> (link_stage3 / S3#27). the named storage operation lacks authorization on this exact read or write path
+### Unauthorized modification of data store
 
-<a id="unauthorized-modification-of-flight-software-satellite"></a>
+An attacker may change or add records in the data store.
 
-### Unauthorized modification of flight software (satellite)
+**Stencil** · [Generic store](stencils-data-store.md#s-data-storage)
 
-A write operation may change existing data or behavior without authorization.
 
-This scenario concerns Flight Software. The related scenario “Unauthorized modification of software-defined radio (satellite)” concerns Software-defined Radio.
+**Paths from its functions or kinds** · [Unauthorized modification of configuration](threats-loss-of-integrity.md#unauthorized-modification-of-configuration), [Unauthorized modification of control program](threats-loss-of-integrity.md#unauthorized-modification-of-control-program), [Unauthorized modification of credential storage](threats-loss-of-integrity.md#unauthorized-modification-of-credential-storage), [Unauthorized modification of event logs](threats-loss-of-integrity.md#unauthorized-modification-of-event-logs), [Unauthorized modification of firmware](threats-loss-of-integrity.md#unauthorized-modification-of-firmware), [Unauthorized modification of identity records](threats-loss-of-integrity.md#unauthorized-modification-of-identity-records), [Unauthorized modification of job schedule](threats-loss-of-integrity.md#unauthorized-modification-of-job-schedule), [Unauthorized modification of mission archive](threats-loss-of-integrity.md#unauthorized-modification-of-mission-archive), [Unauthorized modification of file and volume repository](threats-loss-of-integrity.md#unauthorized-modification-of-file-and-volume-repository)
 
-| Alternative | Affected role | Required observations |
-|---:|---|---|
-| 1 | target · [Flight software execution](stencils-process.md#p-computing-flight-software-execution) | <code>attributes.input_validation = not_validated</code><br><code>attributes.platform = satellite</code><br>graph.flow = [Control command](stencils-data-flow.md#f-exchange-command)<br><code>graph.flow_attrs.path = uplink</code><br><code>graph.flow_attrs.platform = satellite</code> |
-| 2 | target · [Flight software execution](stencils-process.md#p-computing-flight-software-execution) | <code>attributes.input_validation = not_validated</code><br><code>attributes.platform = satellite</code><br>graph.flow = [Control command](stencils-data-flow.md#f-exchange-command)<br><code>graph.flow_attrs.path = bus_transfer</code><br><code>graph.flow_attrs.platform = satellite</code> |
-| 3 | target · [Flight software execution](stencils-process.md#p-computing-flight-software-execution) | <code>attributes.input_validation = not_validated</code><br><code>attributes.platform = satellite</code><br>graph.flow = [Vehicle telemetry](stencils-data-flow.md#f-exchange-telemetry)<br><code>graph.flow_attrs.path = bus_transfer</code><br><code>graph.flow_attrs.platform = satellite</code> |
-| 4 | target · [Flight software execution](stencils-process.md#p-computing-flight-software-execution) | <code>attributes.input_validation = not_validated</code><br><code>attributes.platform = satellite</code><br>graph.flow = [Parameter file](stencils-data-flow.md#f-exchange-parameter-file)<br><code>graph.flow_attrs.platform = satellite</code> |
+<a id="unauthorized-modification-of-identity-records"></a>
 
-**Evidence**
+### Unauthorized modification of identity records
 
-- <code>SPARTA:EX-0009.01</code> → <code>D3FEND:FlightSoftware</code> (link / E103#42). incoming data to a handler with explicitly missing input validation
+An attacker may change or add records in the identity records.
 
-<a id="unauthorized-modification-of-global-user-account"></a>
+**Stencil** · [Identity records](stencils-data-store.md#s-data-storage-identity-records)
 
-### Unauthorized modification of global user account
-
-A write operation may change existing data or behavior without authorization.
-
-This scenario concerns Global User Account. The related scenario “Unauthorized modification of domain user account” concerns Domain User Account.
-
-| Alternative | Affected role | Required observations |
-|---:|---|---|
-| 1 | target · [Identity records](stencils-data-store.md#s-data-storage-identity-records) | <code>attributes.account_type = user</code><br><code>attributes.identity_scope = global</code><br>graph.flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>graph.flow_attrs.authorization = not_enforced</code><br><code>graph.flow_attrs.operation = write</code> |
-
-**Evidence**
-
-- <code>ATTACK:T1098.003</code> → <code>D3FEND:GlobalUserAccount</code> (link / E072#310). the named storage operation lacks authorization on this exact read or write path
-
-<a id="unauthorized-modification-of-group-policy"></a>
-
-### Unauthorized modification of group policy
-
-A write operation may change existing data or behavior without authorization.
-
-This scenario concerns Group Policy. The related scenario “Unauthorized modification of access control configuration” concerns Access Control Configuration.
-
-| Alternative | Affected role | Required observations |
-|---:|---|---|
-| 1 | target · [Configuration](stencils-data-store.md#s-data-storage-configuration) | <code>attributes.configuration_kind = group_policy</code><br>graph.flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>graph.flow_attrs.authorization = not_enforced</code><br><code>graph.flow_attrs.operation = write</code> |
-
-**Evidence**
-
-- <code>ATTACK:T1484</code> → <code>D3FEND:GroupPolicy</code> (link / E072#431). the named storage operation lacks authorization on this exact read or write path
+| Affected role | Conditions | Protections | Source TTP → affected asset |
+|---|---|---|---|
+| target | <code>account_type = user</code><br><code>identity_scope = cloud</code><br>flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>flow_attrs.operation = ['write', 'create', 'append']</code> | <code>flow.authorization</code> | <code>ATTACK:T1136.003</code> → <code>D3FEND:CloudUserAccount</code> (published relation) |
+| target | <code>account_type = user</code><br><code>identity_scope = domain</code><br>flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>flow_attrs.operation = ['write', 'create', 'append']</code> | <code>flow.authorization</code> | <code>ATTACK:T1098.002</code> → <code>D3FEND:DomainUserAccount</code> (published relation)<br><code>ATTACK:T1136.002</code> → <code>D3FEND:DomainUserAccount</code> (published relation) |
+| target | <code>account_type = user</code><br><code>identity_scope = global</code><br>flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>flow_attrs.operation = ['write', 'create', 'append']</code> | <code>flow.authorization</code> | <code>ATTACK:T1098.003</code> → <code>D3FEND:GlobalUserAccount</code> (published relation) |
+| target | <code>account_type = user</code><br><code>identity_scope = local</code><br>flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>flow_attrs.operation = ['write', 'create', 'append']</code> | <code>flow.authorization</code> | <code>ATTACK:T1136.001</code> → <code>D3FEND:LocalUserAccount</code> (published relation)<br><code>ATTACK:T1564.002</code> → <code>D3FEND:LocalUserAccount</code> (source text) |
+| target | <code>account_type = user</code><br>flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>flow_attrs.operation = ['write', 'create', 'append']</code> | <code>flow.authorization</code> | <code>ATTACK:T1036.010</code> → <code>D3FEND:UserAccount</code> (source text)<br><code>ATTACK:T1098</code> → <code>D3FEND:UserAccount</code> (published relation)<br><code>ATTACK:T1098.004</code> → <code>D3FEND:UserAccount</code> (common object)<br><code>ATTACK:T1098.005</code> → <code>D3FEND:UserAccount</code> (common object)<br><code>ATTACK:T1098.006</code> → <code>D3FEND:UserAccount</code> (common object)<br><code>ATTACK:T1136</code> → <code>D3FEND:UserAccount</code> (published relation)<br><code>ESTM:EST000034</code> → <code>D3FEND:UserAccount</code> (source text)<br><code>ESTM:EST000037</code> → <code>D3FEND:UserAccount</code> (source text) |
 
 <a id="unauthorized-modification-of-job-schedule"></a>
 
 ### Unauthorized modification of job schedule
 
-A write operation may change existing data or behavior without authorization.
+An attacker may change or add records in the job schedule.
 
-This scenario concerns Job Schedule. The related scenario “Unauthorized modification of access control configuration” concerns Access Control Configuration.
+**Stencil** · [Job Schedule](stencils-data-store.md#s-data-storage-job-schedule)
 
-| Alternative | Affected role | Required observations |
-|---:|---|---|
-| 1 | target · [Job Schedule](stencils-data-store.md#s-data-storage-job-schedule) | graph.flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>graph.flow_attrs.authorization = not_enforced</code><br><code>graph.flow_attrs.operation = write</code> |
+| Affected role | Conditions | Protections | Source TTP → affected asset |
+|---|---|---|---|
+| target | flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>flow_attrs.operation = ['write', 'create', 'append']</code><br><code>deployment = vehicle</code> if stated<br>satellite element | <code>flow.authorization</code> | <code>AERO:SV-AV-4</code> → <code>D3FEND:JobSchedule</code> (source text)<br><code>SPARTA:EX-0008</code> → <code>D3FEND:JobSchedule</code> (source text)<br><code>SPARTA:EX-0008.01</code> → <code>D3FEND:JobSchedule</code> (source text)<br><code>SPARTA:EX-0008.02</code> → <code>D3FEND:JobSchedule</code> (source text) |
+| target | flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>flow_attrs.operation = ['write', 'create', 'append']</code> | <code>flow.authorization</code> | <code>ATTACK:T1053</code> → <code>D3FEND:JobSchedule</code> (published relation)<br><code>ATTACK:T1053.002</code> → <code>D3FEND:JobSchedule</code> (common object)<br><code>ATTACK:T1053.003</code> → <code>D3FEND:JobSchedule</code> (common object)<br><code>ATTACK:T1053.006</code> → <code>D3FEND:JobSchedule</code> (common object)<br><code>ATTACK:T1053.007</code> → <code>D3FEND:JobSchedule</code> (common object) |
 
-**Evidence**
+<a id="unauthorized-modification-of-mission-archive"></a>
 
-- <code>ATTACK:T1036.004</code> → <code>D3FEND:JobSchedule</code> (link / E072#213). the named storage operation lacks authorization on this exact read or write path
-- <code>ATTACK:T1053</code> → <code>D3FEND:JobSchedule</code> (link / E072#237). the named storage operation lacks authorization on this exact read or write path
+### Unauthorized modification of mission archive
 
-<a id="unauthorized-modification-of-kernel-module"></a>
+An attacker may change or add records in the mission archive.
 
-### Unauthorized modification of kernel module
+**Stencil** · [Mission archive](stencils-data-store.md#s-data-storage-mission-archive)
 
-A write operation may change existing data or behavior without authorization.
+| Affected role | Conditions | Protections | Source TTP → affected asset |
+|---|---|---|---|
+| target | <code>deployment = ground</code><br>flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>flow_attrs.operation = ['write', 'create', 'append']</code> | <code>flow.authorization</code> | <code>ATTACK:T1565</code> → <code>AEROGND:GF:Data Processing/Telemetry &amp; Mission Data Archival</code> (published list)<br><code>ATTACK:T1565.001</code> → <code>AEROGND:GF:Network Storage Services/Mission Storage Services (e.g., NAS/SAN)</code> (published list) |
+| target | flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>flow_attrs.operation = ['write', 'create', 'append']</code><br>satellite element | <code>flow.authorization</code> | <code>SPACESHIELD:T2054.001</code> → <code>SPARTA:SD-0.0_1.0_1.0_9.0</code> (source text)<br><code>SPARTA:EX-0012.06</code> → <code>SPARTA:SD-0.0_1.0_1.0_9.0</code> (published list) |
 
-This scenario concerns Kernel Module. The related scenario “Unauthorized modification of block device” concerns Block Device.
+## Process
 
-| Alternative | Affected role | Required observations |
-|---:|---|---|
-| 1 | target · [File and volume repository](stencils-data-store.md#s-data-storage-repository) | <code>attributes.stored_content = kernel_module</code><br>graph.flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>graph.flow_attrs.authorization = not_enforced</code><br><code>graph.flow_attrs.operation = write</code> |
+<a id="unauthorized-modification-of-api-credential-and-token-management"></a>
 
-**Evidence**
+### Unauthorized modification of API credential and token management
 
-- <code>ATTACK:T1547.006</code> → <code>D3FEND:KernelModule</code> (link / E072#513). the named storage operation lacks authorization on this exact read or write path
+An attacker may change the program, settings or state of API credential and token management, so its output can no longer be trusted.
 
-<a id="unauthorized-modification-of-network-init-script-file-resource"></a>
+**Stencil** · [API Credential and Token Management](stencils-process.md#p-ground-station-as-a-service-api-credential-and-token-management)
 
-### Unauthorized modification of network init script file resource
+| Affected role | Conditions | Protections | Source TTP → affected asset |
+|---|---|---|---|
+| target | <code>deployment = ground</code> | — | <code>ATTACK:T1098</code> → <code>AEROGND:GF:Access &amp; Credential Management/API Credential and Token Management</code> (published list)<br><code>ATTACK:T1098.004</code> → <code>AEROGND:GF:Access &amp; Credential Management/API Credential and Token Management</code> (common object)<br><code>ATTACK:T1098.005</code> → <code>AEROGND:GF:Access &amp; Credential Management/API Credential and Token Management</code> (common object)<br><code>ATTACK:T1098.006</code> → <code>AEROGND:GF:Access &amp; Credential Management/API Credential and Token Management</code> (common object) |
 
-A write operation may change existing data or behavior without authorization.
+**Paths from its system, for flows that enter from outside** · [Unauthorized modification of ground station service](threats-loss-of-integrity.md#unauthorized-modification-of-ground-station-service)
 
-This scenario concerns Network Init Script File Resource. The related scenario “Unauthorized modification of user init script” concerns User Init Script.
+<a id="unauthorized-modification-of-access-enforcement"></a>
 
-| Alternative | Affected role | Required observations |
-|---:|---|---|
-| 1 | target · [File and volume repository](stencils-data-store.md#s-data-storage-repository) | <code>attributes.representation = file</code><br><code>attributes.script_context = network_init</code><br><code>attributes.stored_content = script</code><br>graph.flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>graph.flow_attrs.authorization = not_enforced</code><br><code>graph.flow_attrs.operation = write</code> |
+### Unauthorized modification of access enforcement
 
-**Evidence**
+An attacker may change the program, settings or state of access enforcement, so its output can no longer be trusted.
 
-- <code>ATTACK:T1037.003</code> → <code>D3FEND:NetworkInitScriptFileResource</code> (link / E072#220). the named storage operation lacks authorization on this exact read or write path
+**Stencil** · [Access enforcement](stencils-process.md#p-shared-access-control)
 
-<a id="unauthorized-modification-of-office-application-file"></a>
+| Affected role | Conditions | Protections | Source TTP → affected asset |
+|---|---|---|---|
+| target | <code>deployment = ground</code> | — | <code>ATTACK:T1484</code> → <code>AEROGND:GF:MOC Security Services/Cyber Access Control</code> (published list)<br><code>ATTACK:T1484.001</code> → <code>AEROGND:GF:MOC Security Services/Cyber Access Control</code> (common object)<br><code>ATTACK:T1556</code> → <code>AEROGND:GF:MOC Security Services/Cyber Access Control</code> (published list)<br><code>ATTACK:T1556.001</code> → <code>AEROGND:GF:MOC Security Services/Cyber Access Control</code> (common object)<br><code>ATTACK:T1556.004</code> → <code>AEROGND:GF:MOC Security Services/Cyber Access Control</code> (common object)<br><code>ATTACK:T1556.005</code> → <code>AEROGND:GF:MOC Security Services/Cyber Access Control</code> (common object)<br><code>ATTACK:T1556.006</code> → <code>AEROGND:GF:MOC Security Services/Cyber Access Control</code> (common object)<br><code>ATTACK:T1556.007</code> → <code>AEROGND:GF:MOC Security Services/Cyber Access Control</code> (common object)<br><code>ATTACK:T1556.008</code> → <code>AEROGND:GF:MOC Security Services/Cyber Access Control</code> (common object) |
 
-### Unauthorized modification of office application file
+**Paths from its system, for flows that enter from outside** · [Unauthorized modification of launch integration &amp; operations](threats-loss-of-integrity.md#unauthorized-modification-of-launch-integration-operations), [Unauthorized modification of mission operations center](threats-loss-of-integrity.md#unauthorized-modification-of-mission-operations-center)
 
-A write operation may change existing data or behavior without authorization.
+<a id="unauthorized-modification-of-access-management"></a>
 
-This scenario concerns Office Application File. The related scenario “Unauthorized modification of file” concerns File.
+### Unauthorized modification of access management
 
-| Alternative | Affected role | Required observations |
-|---:|---|---|
-| 1 | target · [File and volume repository](stencils-data-store.md#s-data-storage-repository) | <code>attributes.representation = file</code><br><code>attributes.stored_content = office_application</code><br>graph.flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>graph.flow_attrs.authorization = not_enforced</code><br><code>graph.flow_attrs.operation = write</code> |
+An attacker may change the program, settings or state of access management, so its output can no longer be trusted.
 
-**Evidence**
+**Stencil** · [Access management](stencils-process.md#p-access-management)
 
-- <code>ATTACK:T1564.007</code> → <code>D3FEND:OfficeApplicationFile</code> (link / E072#610). the named storage operation lacks authorization on this exact read or write path
 
-<a id="unauthorized-modification-of-operating-system-configuration"></a>
+**Paths from its functions or kinds** · [Unauthorized modification of access enforcement](threats-loss-of-integrity.md#unauthorized-modification-of-access-enforcement), [Unauthorized modification of authentication](threats-loss-of-integrity.md#unauthorized-modification-of-authentication)
 
-### Unauthorized modification of operating system configuration
+<a id="unauthorized-modification-of-application-execution"></a>
 
-A write operation may change existing data or behavior without authorization.
+### Unauthorized modification of application execution
 
-This scenario concerns Operating System Configuration. The related scenario “Unauthorized modification of operating system configuration file” concerns Operating System Configuration File.
+An attacker may change the program, settings or state of application execution, so its output can no longer be trusted.
 
-| Alternative | Affected role | Required observations |
-|---:|---|---|
-| 1 | target · [Configuration](stencils-data-store.md#s-data-storage-configuration) | <code>attributes.configuration_kind = operating_system_configuration</code><br>graph.flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>graph.flow_attrs.authorization = not_enforced</code><br><code>graph.flow_attrs.operation = write</code> |
+**Stencil** · [Application execution](stencils-process.md#p-computing-application-execution)
 
-**Evidence**
+| Affected role | Conditions | Protections | Source TTP → affected asset |
+|---|---|---|---|
+| target | <code>application_interface = web</code> | <code>flow.source_authentication</code> | <code>ATTACK:T1056.003</code> → <code>D3FEND:WebApplication</code> (published relation) |
+| target | <code>application_kind = browser</code> | <code>input_validation</code> | <code>CAPEC:CAPEC-104</code> → <code>D3FEND:Browser</code> (source text)<br><code>CAPEC:CAPEC-18</code> → <code>D3FEND:Browser</code> (source text)<br><code>CAPEC:CAPEC-182</code> → <code>D3FEND:Browser</code> (source text)<br><code>CAPEC:CAPEC-198</code> → <code>D3FEND:Browser</code> (common object)<br><code>CAPEC:CAPEC-209</code> → <code>D3FEND:Browser</code> (common object)<br><code>CAPEC:CAPEC-243</code> → <code>D3FEND:Browser</code> (common object)<br><code>CAPEC:CAPEC-244</code> → <code>D3FEND:Browser</code> (source text)<br><code>CAPEC:CAPEC-245</code> → <code>D3FEND:Browser</code> (common object)<br><code>CAPEC:CAPEC-247</code> → <code>D3FEND:Browser</code> (common object)<br><code>CAPEC:CAPEC-32</code> → <code>D3FEND:Browser</code> (source text)<br><code>CAPEC:CAPEC-500</code> → <code>D3FEND:Browser</code> (source text)<br><code>CAPEC:CAPEC-588</code> → <code>D3FEND:Browser</code> (source text)<br><code>CAPEC:CAPEC-591</code> → <code>D3FEND:Browser</code> (source text)<br><code>CAPEC:CAPEC-592</code> → <code>D3FEND:Browser</code> (source text)<br><code>CAPEC:CAPEC-63</code> → <code>D3FEND:Browser</code> (source text) |
+| target | <code>application_kind = browser</code> | <code>flow.source_authentication</code> | <code>CAPEC:CAPEC-178</code> → <code>D3FEND:Browser</code> (source text)<br><code>CAPEC:CAPEC-199</code> → <code>D3FEND:Browser</code> (source text) |
+| target | <code>application_kind = browser</code> | — | <code>CAPEC:CAPEC-86</code> → <code>D3FEND:Browser</code> (source text) |
+| target | <code>application_kind = browser_extension</code> | — | <code>ATTACK:T1176</code> → <code>D3FEND:BrowserExtension</code> (published relation)<br><code>ATTACK:T1176.001</code> → <code>D3FEND:BrowserExtension</code> (common object) |
+| target | <code>application_kind = office_application</code> | — | <code>ATTACK:T1137.006</code> → <code>D3FEND:OfficeApplication</code> (published relation) |
+| target | <code>application_kind = waveform_processing</code><br><code>deployment = vehicle</code> if stated<br>satellite element | — | <code>SPARTA:EXF-0006.01</code> → <code>D3FEND:Software-definedRadioWaveformApplication</code> (published relation)<br><code>SPARTA:IA-0002</code> → <code>D3FEND:Software-definedRadioWaveformApplication</code> (published relation) |
+| target | <code>execution_role = client</code> | <code>flow.source_authentication</code> | <code>ATTACK:T1554</code> → <code>D3FEND:ClientApplication</code> (published relation) |
+| target | <code>execution_role = service</code><br><code>network_service = present</code><br><code>boundary = True</code><br><code>crossing = in</code><br><code>flow.audience = public</code> if stated<br><code>flow.delivery = network</code> if stated<br><code>flow.exposure = external</code> if stated<br>flow = [Generic flow](stencils-data-flow.md#f-exchange) if stated | <code>input_validation</code> | <code>ATTACK:T0819</code> → <code>D3FEND:NetworkServiceApplicationProcess</code> (published relation)<br><code>ATTACK:T1190</code> → <code>D3FEND:NetworkServiceApplicationProcess</code> (source text) |
+| target | <code>execution_role = service</code> | — | <code>ATTACK:T1574.010</code> → <code>D3FEND:ServiceApplication</code> (published relation) |
+| target | <code>intended_user = developer</code><br>satellite element | — | <code>SPARTA:IA-0001.01</code> → <code>D3FEND:DeveloperApplication</code> (source text) |
+| target | <code>intended_user = developer</code> | — | <code>ATTACK:T1176.002</code> → <code>D3FEND:DeveloperApplication</code> (source text)<br><code>CAPEC:CAPEC-511</code> → <code>D3FEND:DeveloperApplication</code> (source text)<br><code>CAPEC:CAPEC-670</code> → <code>D3FEND:DeveloperApplication</code> (source text) |
+| target | <code>isolation = container</code> | — | <code>ATTACK:T1610</code> → <code>D3FEND:ContainerProcess</code> (source text) |
+| target | <code>boundary = True</code><br><code>crossing = in</code><br><code>deployment = vehicle</code> if stated<br><code>flow.delivery = network</code> if stated<br>flow = [Generic flow](stencils-data-flow.md#f-exchange) or [Authentication request](stencils-data-flow.md#f-exchange-authentication-request) or [Control command](stencils-data-flow.md#f-exchange-command) or [Data release](stencils-data-flow.md#f-exchange-data-release) or [Database query](stencils-data-flow.md#f-exchange-database-query) or [Industrial message](stencils-data-flow.md#f-exchange-industrial-message) or [Maintenance request](stencils-data-flow.md#f-exchange-maintenance-request) or [Management request](stencils-data-flow.md#f-exchange-management-request) or [Mission data](stencils-data-flow.md#f-exchange-mission-data) or [Parameter file](stencils-data-flow.md#f-exchange-parameter-file) or [Routing advertisement](stencils-data-flow.md#f-exchange-routing-advertisement) or [Scheduling request](stencils-data-flow.md#f-exchange-scheduling-request) or [Session](stencils-data-flow.md#f-exchange-session) or [Software update](stencils-data-flow.md#f-exchange-software-update) or [Vehicle telemetry](stencils-data-flow.md#f-exchange-telemetry) or [Time synchronization](stencils-data-flow.md#f-exchange-time-synchronization) if stated<br>UAV element | <code>bounds_checking</code> | <code>A38:SW-BO</code> → <code>D3FEND:Application</code> (source text) |
+| target | UAV element | <code>input_validation</code> | <code>A38:SW-CI</code> → <code>A38:4.2.2</code> (published relation)<br><code>A38:SW-DI</code> → <code>A38:4.2.2</code> (published relation) |
+| target | UAV element | — | <code>A38:SW-MI</code> → <code>A38:4.2.2</code> (published relation) |
+| target | <code>deployment = vehicle</code> if stated<br>satellite element | <code>input_validation</code> | <code>SPARTA:EX-0009.03</code> → <code>D3FEND:Software</code> (source text)<br><code>SPARTA:EX-0010.05</code> → <code>D3FEND:Process</code> (source text) |
+| target | <code>deployment = vehicle</code> if stated<br>satellite element | <code>flow.source_authentication</code> | <code>SPARTA:EX-0012.02</code> → <code>D3FEND:Process</code> (published relation)<br><code>SPARTA:EX-0012.04</code> → <code>D3FEND:Process</code> (published relation)<br><code>SPARTA:EX-0012.10</code> → <code>D3FEND:Process</code> (published relation) |
+| target | <code>deployment = vehicle</code> if stated<br>satellite element | — | <code>AERO:SV-SP-7</code> → <code>D3FEND:Software</code> (source text)<br><code>SPACESHIELD:T2017</code> → <code>D3FEND:Process</code> (source text)<br><code>SPACESHIELD:T2046.001</code> → <code>D3FEND:Process</code> (source text)<br><code>SPACESHIELD:T2046.002</code> → <code>D3FEND:Application</code> (source text)<br><code>SPARTA:EX-0007</code> → <code>D3FEND:Process</code> (published relation)<br><code>SPARTA:EX-0012.01</code> → <code>D3FEND:Process</code> (published relation)<br><code>SPARTA:PER-0002.02</code> → <code>D3FEND:Software</code> (source text) |
+| target | satellite element | — | <code>AERO:SV-SP-3</code> → <code>D3FEND:Software</code> (source text)<br><code>AERO:SV-SP-4</code> → <code>D3FEND:Software</code> (source text)<br><code>AERO:SV-SP-6</code> → <code>D3FEND:Software</code> (source text)<br><code>SPACESHIELD:T1195</code> → <code>D3FEND:Software</code> (source text)<br><code>SPACESHIELD:T1195.001</code> → <code>D3FEND:Software</code> (source text)<br><code>SPACESHIELD:T1195.002</code> → <code>D3FEND:Software</code> (source text)<br><code>SPARTA:IA-0001</code> → <code>D3FEND:Software</code> (source text)<br><code>SPARTA:IA-0001.01</code> → <code>D3FEND:Software</code> (source text) |
+| target | <code>boundary = True</code><br><code>crossing = in</code><br><code>execution_role = service</code> if stated<br><code>network_service = present</code> if stated<br><code>flow.audience = public</code> if stated<br><code>flow.delivery = network</code> if stated<br><code>flow.exposure = external</code> if stated<br>flow = [Generic flow](stencils-data-flow.md#f-exchange) if stated | <code>input_validation</code> | <code>ATTACK:T1190</code> → <code>D3FEND:Process</code> (published relation) |
+| target | Any instance | <code>bounds_checking</code><br><code>input_validation</code> | <code>CAPEC:CAPEC-10</code> → <code>D3FEND:Application</code> (source text)<br><code>CAPEC:CAPEC-100</code> → <code>D3FEND:Application</code> (source text)<br><code>CAPEC:CAPEC-123</code> → <code>D3FEND:Application</code> (source text)<br><code>CAPEC:CAPEC-135</code> → <code>D3FEND:Application</code> (source text)<br><code>CAPEC:CAPEC-14</code> → <code>D3FEND:Application</code> (source text)<br><code>CAPEC:CAPEC-256</code> → <code>D3FEND:Application</code> (common object)<br><code>CAPEC:CAPEC-42</code> → <code>D3FEND:Application</code> (source text)<br><code>CAPEC:CAPEC-44</code> → <code>D3FEND:Application</code> (source text)<br><code>CAPEC:CAPEC-45</code> → <code>D3FEND:Application</code> (source text)<br><code>CAPEC:CAPEC-46</code> → <code>D3FEND:Application</code> (source text)<br><code>CAPEC:CAPEC-47</code> → <code>D3FEND:Application</code> (source text)<br><code>CAPEC:CAPEC-67</code> → <code>D3FEND:Application</code> (source text)<br><code>CAPEC:CAPEC-8</code> → <code>D3FEND:Application</code> (source text)<br><code>CAPEC:CAPEC-92</code> → <code>D3FEND:Application</code> (source text) |
+| target | Any instance | <code>input_validation</code> | <code>ATTACK:T1055</code> → <code>D3FEND:Process</code> (source text)<br><code>ATTACK:T1055.001</code> → <code>D3FEND:Process</code> (source text)<br><code>ATTACK:T1055.002</code> → <code>D3FEND:Process</code> (source text)<br><code>ATTACK:T1055.003</code> → <code>D3FEND:Process</code> (source text)<br><code>ATTACK:T1055.004</code> → <code>D3FEND:Process</code> (source text)<br><code>ATTACK:T1055.005</code> → <code>D3FEND:Process</code> (source text)<br><code>ATTACK:T1055.008</code> → <code>D3FEND:Process</code> (source text)<br><code>ATTACK:T1055.009</code> → <code>D3FEND:Process</code> (source text)<br><code>ATTACK:T1055.011</code> → <code>D3FEND:Process</code> (source text)<br><code>ATTACK:T1055.012</code> → <code>D3FEND:Process</code> (published relation)<br><code>ATTACK:T1055.013</code> → <code>D3FEND:Process</code> (source text)<br><code>ATTACK:T1055.014</code> → <code>D3FEND:Process</code> (source text)<br><code>ATTACK:T1055.015</code> → <code>D3FEND:Process</code> (source text)<br><code>ATTACK:T1218.013</code> → <code>D3FEND:Process</code> (published relation)<br><code>ATTACK:T1631</code> → <code>D3FEND:Process</code> (source text)<br><code>ATTACK:T1631.001</code> → <code>D3FEND:Process</code> (common object)<br><code>ATTACK:T1698</code> → <code>D3FEND:Application</code> (source text)<br><code>ATTACK:T1699</code> → <code>D3FEND:Application</code> (source text)<br><code>CAPEC:CAPEC-101</code> → <code>D3FEND:Application</code> (source text)<br><code>CAPEC:CAPEC-120</code> → <code>D3FEND:Application</code> (common object)<br><code>CAPEC:CAPEC-138</code> → <code>D3FEND:Application</code> (source text)<br><code>CAPEC:CAPEC-153</code> → <code>D3FEND:Application</code> (source text)<br><code>CAPEC:CAPEC-174</code> → <code>D3FEND:Application</code> (source text)<br><code>CAPEC:CAPEC-183</code> → <code>D3FEND:Application</code> (source text)<br><code>CAPEC:CAPEC-19</code> → <code>D3FEND:Application</code> (source text)<br><code>CAPEC:CAPEC-200</code> → <code>D3FEND:Application</code> (source text)<br><code>CAPEC:CAPEC-228</code> → <code>D3FEND:Application</code> (source text)<br><code>CAPEC:CAPEC-240</code> → <code>D3FEND:Application</code> (source text)<br><code>CAPEC:CAPEC-242</code> → <code>D3FEND:Application</code> (source text)<br><code>CAPEC:CAPEC-248</code> → <code>D3FEND:Application</code> (source text)<br><code>CAPEC:CAPEC-267</code> → <code>D3FEND:Application</code> (source text)<br><code>CAPEC:CAPEC-3</code> → <code>D3FEND:Application</code> (common object)<br><code>CAPEC:CAPEC-30</code> → <code>D3FEND:Process</code> (source text)<br><code>CAPEC:CAPEC-4</code> → <code>D3FEND:Application</code> (common object)<br><code>CAPEC:CAPEC-41</code> → <code>D3FEND:Application</code> (source text)<br><code>CAPEC:CAPEC-43</code> → <code>D3FEND:Application</code> (common object)<br><code>CAPEC:CAPEC-443</code> → <code>D3FEND:Software</code> (source text)<br><code>CAPEC:CAPEC-460</code> → <code>D3FEND:Application</code> (common object)<br><code>CAPEC:CAPEC-52</code> → <code>D3FEND:Application</code> (source text)<br><code>CAPEC:CAPEC-586</code> → <code>D3FEND:Application</code> (source text)<br><code>CAPEC:CAPEC-6</code> → <code>D3FEND:Application</code> (source text)<br><code>CAPEC:CAPEC-64</code> → <code>D3FEND:Application</code> (source text)<br><code>CAPEC:CAPEC-71</code> → <code>D3FEND:Application</code> (source text)<br><code>CAPEC:CAPEC-72</code> → <code>D3FEND:Application</code> (source text)<br><code>CAPEC:CAPEC-78</code> → <code>D3FEND:Application</code> (source text)<br><code>CAPEC:CAPEC-79</code> → <code>D3FEND:Application</code> (source text)<br><code>CAPEC:CAPEC-80</code> → <code>D3FEND:Application</code> (source text)<br><code>ESTM:EST000089</code> → <code>D3FEND:Process</code> (source text) |
+| target | Any instance | <code>flow.source_authentication</code> | <code>ATTACK:T1564.010</code> → <code>D3FEND:Process</code> (source text)<br><code>ATTACK:T1564.011</code> → <code>D3FEND:Process</code> (source text)<br><code>CAPEC:CAPEC-15</code> → <code>D3FEND:Application</code> (source text) |
+| target | Any instance | — | <code>ATTACK:T0866</code> → <code>D3FEND:Process</code> (published relation)<br><code>ATTACK:T0874</code> → <code>D3FEND:Process</code> (published relation)<br><code>ATTACK:T0890</code> → <code>D3FEND:Process</code> (published relation)<br><code>ATTACK:T1027.005</code> → <code>D3FEND:Software</code> (source text)<br><code>ATTACK:T1056.004</code> → <code>D3FEND:Process</code> (published relation)<br><code>ATTACK:T1068</code> → <code>D3FEND:Process</code> (published relation)<br><code>ATTACK:T1137.006</code> → <code>D3FEND:Software</code> (published relation)<br><code>ATTACK:T1189</code> → <code>D3FEND:Process</code> (published relation)<br><code>ATTACK:T1195.001</code> → <code>D3FEND:Software</code> (published relation)<br><code>ATTACK:T1195.002</code> → <code>D3FEND:Software</code> (published relation)<br><code>ATTACK:T1203</code> → <code>D3FEND:Process</code> (published relation)<br><code>ATTACK:T1210</code> → <code>D3FEND:Process</code> (published relation)<br><code>ATTACK:T1211</code> → <code>D3FEND:Process</code> (published relation)<br><code>ATTACK:T1505.004</code> → <code>D3FEND:Software</code> (published relation)<br><code>ATTACK:T1574.013</code> → <code>D3FEND:Process</code> (source text)<br><code>ATTACK:T1577</code> → <code>D3FEND:Application</code> (source text)<br><code>ATTACK:T1620</code> → <code>D3FEND:Process</code> (published relation)<br><code>ATTACK:T1628.002</code> → <code>D3FEND:Application</code> (source text)<br><code>ATTACK:T1661</code> → <code>D3FEND:Application</code> (source text)<br><code>CAPEC:CAPEC-128</code> → <code>D3FEND:Application</code> (common object)<br><code>CAPEC:CAPEC-140</code> → <code>D3FEND:Application</code> (common object)<br><code>CAPEC:CAPEC-162</code> → <code>D3FEND:Application</code> (common object)<br><code>CAPEC:CAPEC-166</code> → <code>D3FEND:Application</code> (source text)<br><code>CAPEC:CAPEC-175</code> → <code>D3FEND:Application</code> (source text)<br><code>CAPEC:CAPEC-193</code> → <code>D3FEND:Application</code> (source text)<br><code>CAPEC:CAPEC-208</code> → <code>D3FEND:Application</code> (source text)<br><code>CAPEC:CAPEC-251</code> → <code>D3FEND:Application</code> (source text)<br><code>CAPEC:CAPEC-252</code> → <code>D3FEND:Application</code> (common object)<br><code>CAPEC:CAPEC-253</code> → <code>D3FEND:Application</code> (common object)<br><code>CAPEC:CAPEC-26</code> → <code>D3FEND:Process</code> (source text)<br><code>CAPEC:CAPEC-438</code> → <code>D3FEND:Software</code> (source text)<br><code>CAPEC:CAPEC-439</code> → <code>D3FEND:Software</code> (source text)<br><code>CAPEC:CAPEC-441</code> → <code>D3FEND:Software</code> (source text)<br><code>CAPEC:CAPEC-442</code> → <code>D3FEND:Software</code> (source text)<br><code>CAPEC:CAPEC-444</code> → <code>D3FEND:Software</code> (source text)<br><code>CAPEC:CAPEC-51</code> → <code>D3FEND:Application</code> (source text)<br><code>CAPEC:CAPEC-523</code> → <code>D3FEND:Software</code> (source text)<br><code>CAPEC:CAPEC-53</code> → <code>D3FEND:Application</code> (common object)<br><code>CAPEC:CAPEC-640</code> → <code>D3FEND:Process</code> (source text)<br><code>CAPEC:CAPEC-660</code> → <code>D3FEND:Application</code> (source text)<br><code>CAPEC:CAPEC-661</code> → <code>D3FEND:Application</code> (source text)<br><code>CAPEC:CAPEC-678</code> → <code>D3FEND:Software</code> (source text)<br><code>CAPEC:CAPEC-698</code> → <code>D3FEND:Application</code> (source text)<br><code>CAPEC:CAPEC-73</code> → <code>D3FEND:Application</code> (source text)<br><code>CAPEC:CAPEC-74</code> → <code>D3FEND:Application</code> (source text)<br><code>CAPEC:CAPEC-77</code> → <code>D3FEND:Application</code> (source text)<br><code>ESTM:EST000004</code> → <code>D3FEND:Software</code> (source text)<br><code>ESTM:EST000041</code> → <code>D3FEND:Process</code> (source text)<br><code>ESTM:EST000080</code> → <code>D3FEND:Application</code> (source text)<br><code>ESTM:EST000088</code> → <code>D3FEND:Process</code> (source text)<br><code>NISTMTC:SPC-20</code> → <code>D3FEND:Application</code> (common object) |
 
-- <code>ATTACK:T1490</code> → <code>D3FEND:OperatingSystemConfiguration</code> (link / E072#435). the named storage operation lacks authorization on this exact read or write path
+**Paths from its system, for flows that enter from outside** · [Unauthorized modification of computing](threats-loss-of-integrity.md#unauthorized-modification-of-computing)
 
-<a id="unauthorized-modification-of-operating-system-configuration-file"></a>
+<a id="unauthorized-modification-of-attitude-determination-and-control"></a>
 
-### Unauthorized modification of operating system configuration file
+### Unauthorized modification of attitude determination and control
 
-A write operation may change existing data or behavior without authorization.
+An attacker may change the program, settings or state of attitude determination and control, so its output can no longer be trusted.
 
-This scenario concerns Operating System Configuration File. The related scenario “Unauthorized modification of application configuration file” concerns Application Configuration File.
+**Stencil** · [Attitude determination and control](stencils-process.md#p-attitude-determination-and-control)
 
-| Alternative | Affected role | Required observations |
-|---:|---|---|
-| 1 | target · [Configuration](stencils-data-store.md#s-data-storage-configuration) | <code>attributes.configuration_kind = operating_system_configuration</code><br><code>attributes.representation = file</code><br>graph.flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>graph.flow_attrs.authorization = not_enforced</code><br><code>graph.flow_attrs.operation = write</code> |
+| Affected role | Conditions | Protections | Source TTP → affected asset |
+|---|---|---|---|
+| target | <code>deployment = vehicle</code> if stated<br><code>flow.operation = parameter_write</code> if stated<br>flow = [Control command](stencils-data-flow.md#f-exchange-command) or [Maintenance request](stencils-data-flow.md#f-exchange-maintenance-request) or [Parameter file](stencils-data-flow.md#f-exchange-parameter-file) if stated<br>satellite element | <code>command_parameter_update</code> | <code>SPARTA:EX-0012.08</code> → <code>SPARTA:SD-0.0_1.0_9.0</code> (published relation) |
+| target | <code>deployment = vehicle</code> if stated<br><code>flow.operation = parameter_write</code> if stated<br>flow = [Control command](stencils-data-flow.md#f-exchange-command) or [Maintenance request](stencils-data-flow.md#f-exchange-maintenance-request) or [Parameter file](stencils-data-flow.md#f-exchange-parameter-file) if stated<br>satellite element | <code>file_parameter_update</code> | <code>SPARTA:EX-0012.08</code> → <code>SPARTA:SD-0.0_1.0_9.0</code> (published relation) |
+| target | <code>deployment = vehicle</code> if stated<br><code>flow.operation = parameter_write</code> if stated<br>flow = [Control command](stencils-data-flow.md#f-exchange-command) or [Maintenance request](stencils-data-flow.md#f-exchange-maintenance-request) or [Parameter file](stencils-data-flow.md#f-exchange-parameter-file) if stated<br>satellite element | <code>maintenance_parameter_update</code> | <code>SPARTA:EX-0012.08</code> → <code>SPARTA:SD-0.0_1.0_9.0</code> (published relation) |
 
-**Evidence**
+**Paths from its functions or kinds** · [Unauthorized modification of timekeeping](threats-loss-of-integrity.md#unauthorized-modification-of-timekeeping)
 
-- <code>ATTACK:T1548.003</code> → <code>D3FEND:OperatingSystemConfigurationFile</code> (link / E072#527). the named storage operation lacks authorization on this exact read or write path
-- <code>ATTACK:T1574.006</code> → <code>D3FEND:OperatingSystemConfigurationFile</code> (link / E072#644). the named storage operation lacks authorization on this exact read or write path
+**Also applies to** · [Actuator drive](stencils-process.md#p-sensors-and-actuators-actuation), [Attitude control](stencils-process.md#p-attitude-determination-and-control-attitude-control), [Attitude determination](stencils-process.md#p-attitude-determination-and-control-attitude-determination), [Position Determination](stencils-process.md#p-attitude-determination-and-control-position-determination), [Sensor Fusion](stencils-process.md#p-attitude-determination-and-control-sensor-fusion), [Thrust actuation](stencils-process.md#p-propulsion-thrust-actuation)
 
-<a id="unauthorized-modification-of-ot-control-logic-process"></a>
+<a id="unauthorized-modification-of-audit-logging-centralized-log-management"></a>
 
-### Unauthorized modification of OT control logic process
+### Unauthorized modification of audit logging &amp; centralized log management
 
-A write operation may change existing data or behavior without authorization.
+An attacker may change the program, settings or state of audit logging &amp; centralized log management, so its output can no longer be trusted.
 
-Compare with Disruption of OT Control Logic Process. Disruption of the input or processing path can prevent the component from performing its function.
+**Stencil** · [Audit Logging &amp; Centralized Log Management](stencils-process.md#p-mission-operations-center-audit-logging-centralized-log-management)
 
-| Alternative | Affected role | Required observations |
-|---:|---|---|
-| 1 | target · [Control law execution](stencils-process.md#p-industrial-control-control-logic) | <code>attributes.task_reassignment = enabled</code><br>graph.flow = [Industrial message](stencils-data-flow.md#f-exchange-industrial-message)<br><code>graph.flow_attrs.industrial_operation = device_configuration</code> |
+| Affected role | Conditions | Protections | Source TTP → affected asset |
+|---|---|---|---|
+| target | <code>deployment = ground</code> | — | <code>ATTACK:T1070</code> → <code>AEROGND:GF:MOC Security Services/Audit Logging &amp; Centralized Log Management</code> (published list)<br><code>ATTACK:T1070.007</code> → <code>AEROGND:GF:MOC Security Services/Audit Logging &amp; Centralized Log Management</code> (common object) |
 
-**Evidence**
+**Paths from its system, for flows that enter from outside** · [Unauthorized modification of mission operations center](threats-loss-of-integrity.md#unauthorized-modification-of-mission-operations-center)
 
-- <code>ATTACK:T0821</code> → <code>D3FEND:OTControlLogicProcess</code> (link / E072#39). controller tasking over a configuration interface
+<a id="unauthorized-modification-of-authentication"></a>
 
-<a id="unauthorized-modification-of-ot-control-program"></a>
+### Unauthorized modification of authentication
 
-### Unauthorized modification of OT control program
+An attacker may change the program, settings or state of authentication, so its output can no longer be trusted.
 
-A write operation may change existing data or behavior without authorization.
+**Stencil** · [Authentication](stencils-process.md#p-shared-authentication)
 
-This scenario concerns OT Control Program. The related scenario “Unauthorized modification of access control configuration” concerns Access Control Configuration.
+| Affected role | Conditions | Protections | Source TTP → affected asset |
+|---|---|---|---|
+| target | <code>deployment = vehicle</code> if stated | — | <code>SPARTA:DE-0003.07</code> → <code>SPARTA:SD-0.0_1.0_2.0_2.0</code> (published list)<br><code>SPARTA:EX-0003</code> → <code>SPARTA:SD-0.0_1.0_2.0_2.0</code> (published list)<br><code>SPARTA:PER-0004</code> → <code>SPARTA:SD-0.0_1.0_2.0_2.0</code> (published list) |
+| target | Any instance | — | <code>ATTACK:T1556</code> → <code>D3FEND:AuthenticationService</code> (published relation)<br><code>ATTACK:T1556.001</code> → <code>D3FEND:AuthenticationService</code> (common object)<br><code>ATTACK:T1556.004</code> → <code>D3FEND:AuthenticationService</code> (common object)<br><code>ATTACK:T1556.005</code> → <code>D3FEND:AuthenticationService</code> (common object)<br><code>ATTACK:T1556.006</code> → <code>D3FEND:AuthenticationService</code> (common object)<br><code>ATTACK:T1556.007</code> → <code>D3FEND:AuthenticationService</code> (common object)<br><code>ATTACK:T1556.008</code> → <code>D3FEND:AuthenticationService</code> (common object) |
 
-| Alternative | Affected role | Required observations |
-|---:|---|---|
-| 1 | target · [Control program](stencils-data-store.md#s-data-storage-control-program) | graph.flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>graph.flow_attrs.authorization = not_enforced</code><br><code>graph.flow_attrs.operation = write</code> |
+**Paths from its system, for flows that enter from outside** · [Unauthorized modification of cryptographic processing](threats-loss-of-integrity.md#unauthorized-modification-of-cryptographic-processing)
 
-**Evidence**
+<a id="unauthorized-modification-of-autonomous-command-processing"></a>
 
-- <code>ATTACK:T0889</code> → <code>D3FEND:OTControlProgram</code> (link / E072#128). the named storage operation lacks authorization on this exact read or write path
+### Unauthorized modification of autonomous command processing
 
-<a id="unauthorized-modification-of-powershell-profile-script"></a>
+An attacker may change the program, settings or state of autonomous command processing, so its output can no longer be trusted.
 
-### Unauthorized modification of PowerShell profile script
+**Stencil** · [Autonomous command processing](stencils-process.md#p-shared-autonomous-command-processing)
 
-A write operation may change existing data or behavior without authorization.
+| Affected role | Conditions | Protections | Source TTP → affected asset |
+|---|---|---|---|
+| target | satellite element | — | <code>SPACESHIELD:T2010</code> → <code>SPARTA:SD-0.0_1.0_1.0_10.0</code> (source text) |
 
-This scenario concerns PowerShell Profile Script. The related scenario “Unauthorized modification of network init script file resource” concerns Network Init Script File Resource.
+**Paths from its system, for flows that enter from outside** · [Unauthorized modification of command and data handling](threats-loss-of-integrity.md#unauthorized-modification-of-command-and-data-handling)
 
-| Alternative | Affected role | Required observations |
-|---:|---|---|
-| 1 | target · [File and volume repository](stencils-data-store.md#s-data-storage-repository) | <code>attributes.script_context = powershell_profile</code><br><code>attributes.stored_content = script</code><br>graph.flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>graph.flow_attrs.authorization = not_enforced</code><br><code>graph.flow_attrs.operation = write</code> |
+<a id="unauthorized-modification-of-boot-loading"></a>
 
-**Evidence**
+### Unauthorized modification of boot loading
 
-- <code>ATTACK:T1546.013</code> → <code>D3FEND:PowerShellProfileScript</code> (link / E072#501). the named storage operation lacks authorization on this exact read or write path
+An attacker may change the program, settings or state of boot loading, so its output can no longer be trusted.
 
-<a id="unauthorized-modification-of-primary-storage-satellite"></a>
+**Stencil** · [Boot loading](stencils-process.md#p-computing-boot-loading)
 
-### Unauthorized modification of primary storage (satellite)
+| Affected role | Conditions | Protections | Source TTP → affected asset |
+|---|---|---|---|
+| target | <code>deployment = vehicle</code> if stated<br>flow = [Software update](stencils-data-flow.md#f-exchange-software-update) if stated<br>satellite element | <code>image_verification</code> | <code>SPARTA:EX-0010.04</code> → <code>D3FEND:BootLoader</code> (published relation) |
+| target | <code>deployment = vehicle</code> if stated<br>satellite element | <code>image_verification</code> | <code>AERO:SV-IT-3</code> → <code>D3FEND:BootLoader</code> (source text)<br><code>SPARTA:DE-0008</code> → <code>D3FEND:BootLoader</code> (published relation)<br><code>SPARTA:EX-0004</code> → <code>D3FEND:BootLoader</code> (published relation) |
+| target | satellite element | <code>image_verification</code> | <code>SPACESHIELD:T1542</code> → <code>D3FEND:BootLoader</code> (source text)<br><code>SPACESHIELD:T2041</code> → <code>D3FEND:BootLoader</code> (source text) |
+| target | <code>deployment = vehicle</code> if stated<br>satellite element | — | <code>SPARTA:EX-0003</code> → <code>D3FEND:BootLoader</code> (published relation)<br><code>SPARTA:PER-0001</code> → <code>D3FEND:BootLoader</code> (source text) |
+| target | Any instance | <code>image_verification</code> | <code>ATTACK:T1542</code> → <code>D3FEND:BootLoader</code> (source text)<br><code>ATTACK:T1542.003</code> → <code>D3FEND:BootLoader</code> (published relation)<br><code>ESTM:EST000035</code> → <code>D3FEND:BootLoader</code> (source text) |
 
-A write operation may change existing data or behavior without authorization.
+**Paths from its system, for flows that enter from outside** · [Unauthorized modification of computing](threats-loss-of-integrity.md#unauthorized-modification-of-computing)
 
-This scenario concerns Primary Storage. The related scenario “Unauthorized modification of block device” concerns Block Device.
+<a id="unauthorized-modification-of-command-telemetry-dictionary-management"></a>
 
-| Alternative | Affected role | Required observations |
-|---:|---|---|
-| 1 | target · [File and volume repository](stencils-data-store.md#s-data-storage-repository) | <code>attributes.platform = satellite</code><br><code>attributes.storage_tier = primary</code><br>graph.flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>graph.flow_attrs.authorization = not_enforced</code><br><code>graph.flow_attrs.operation = write</code> |
+### Unauthorized modification of command &amp; telemetry dictionary management
 
-**Evidence**
+An attacker may change the program, settings or state of command &amp; telemetry dictionary management, so its output can no longer be trusted.
 
-- <code>SPARTA:PER-0001</code> → <code>D3FEND:PrimaryStorage</code> (link / E103#86). the named storage operation lacks authorization on this exact read or write path
+**Stencil** · [Command &amp; Telemetry Dictionary Management](stencils-process.md#p-mission-operations-center-command-telemetry-dictionary-management)
 
-<a id="unauthorized-modification-of-property-list-file"></a>
+| Affected role | Conditions | Protections | Source TTP → affected asset |
+|---|---|---|---|
+| target | <code>deployment = ground</code> | — | <code>ATTACK:T1565</code> → <code>AEROGND:GF:Command and Control/Command &amp; Telemetry Dictionary Management</code> (published list) |
 
-### Unauthorized modification of property list file
+**Paths from its system, for flows that enter from outside** · [Unauthorized modification of mission operations center](threats-loss-of-integrity.md#unauthorized-modification-of-mission-operations-center)
 
-A write operation may change existing data or behavior without authorization.
+<a id="unauthorized-modification-of-command-history-logging-and-playback"></a>
 
-This scenario concerns Property List File. The related scenario “Unauthorized modification of file” concerns File.
+### Unauthorized modification of command history logging and playback
 
-| Alternative | Affected role | Required observations |
-|---:|---|---|
-| 1 | target · [File and volume repository](stencils-data-store.md#s-data-storage-repository) | <code>attributes.representation = file</code><br><code>attributes.stored_content = property_list</code><br>graph.flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>graph.flow_attrs.authorization = not_enforced</code><br><code>graph.flow_attrs.operation = write</code> |
+An attacker may change the program, settings or state of command history logging and playback, so its output can no longer be trusted.
 
-**Evidence**
+**Stencil** · [Command History Logging and Playback](stencils-process.md#p-mission-operations-center-command-history-logging-and-playback)
 
-- <code>ATTACK:T1543.004</code> → <code>D3FEND:PropertyListFile</code> (link / E072#475). the named storage operation lacks authorization on this exact read or write path
+| Affected role | Conditions | Protections | Source TTP → affected asset |
+|---|---|---|---|
+| target | <code>deployment = ground</code> | — | <code>ATTACK:T1070</code> → <code>AEROGND:GF:Command and Control/Command History Logging and Playback</code> (published list)<br><code>ATTACK:T1070.007</code> → <code>AEROGND:GF:Command and Control/Command History Logging and Playback</code> (common object)<br><code>ATTACK:T1565</code> → <code>AEROGND:GF:Command and Control/Command History Logging and Playback</code> (published list) |
 
-<a id="unauthorized-modification-of-removable-media-device"></a>
+**Paths from its system, for flows that enter from outside** · [Unauthorized modification of mission operations center](threats-loss-of-integrity.md#unauthorized-modification-of-mission-operations-center)
 
-### Unauthorized modification of removable media device
+<a id="unauthorized-modification-of-command-uplink-gateway"></a>
 
-A write operation may change existing data or behavior without authorization.
+### Unauthorized modification of command uplink gateway
 
-This scenario concerns Removable Media Device. The related scenario “Unauthorized modification of block device” concerns Block Device.
+An attacker may change the program, settings or state of command uplink gateway, so its output can no longer be trusted.
 
-| Alternative | Affected role | Required observations |
-|---:|---|---|
-| 1 | target · [File and volume repository](stencils-data-store.md#s-data-storage-repository) | <code>attributes.storage_medium = removable_media_device</code><br>graph.flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>graph.flow_attrs.authorization = not_enforced</code><br><code>graph.flow_attrs.operation = write</code> |
+**Stencil** · [Command Uplink Gateway](stencils-process.md#p-ground-station-as-a-service-command-uplink-gateway)
 
-**Evidence**
+| Affected role | Conditions | Protections | Source TTP → affected asset |
+|---|---|---|---|
+| target | <code>deployment = ground</code><br><code>boundary = True</code><br><code>crossing = in</code> | — | <code>ATTACK:T1190</code> → <code>AEROGND:GF:Command and Telemetry Gateways/Command Uplink Gateway</code> (published list) |
 
-- <code>ATTACK:T1052.001</code> → <code>D3FEND:RemovableMediaDevice</code> (link / E072#235). the named storage operation lacks authorization on this exact read or write path
-- <code>ATTACK:T1092</code> → <code>D3FEND:RemovableMediaDevice</code> (link / E072#304). the named storage operation lacks authorization on this exact read or write path
+**Paths from its system, for flows that enter from outside** · [Unauthorized modification of ground station service](threats-loss-of-integrity.md#unauthorized-modification-of-ground-station-service)
 
-<a id="unauthorized-modification-of-satellite-transponder-satellite"></a>
+<a id="unauthorized-modification-of-command-acceptance"></a>
 
-### Unauthorized modification of satellite transponder (satellite)
+### Unauthorized modification of command acceptance
 
-A write operation may change existing data or behavior without authorization.
+An attacker may change the program, settings or state of command acceptance, so its output can no longer be trusted.
 
-This scenario concerns Satellite Transponder. The related scenario “Unauthorized modification of software-defined radio (satellite)” concerns Software-defined Radio.
+**Stencil** · [Command acceptance](stencils-process.md#p-command-and-data-handling-receiving-commands)
 
-| Alternative | Affected role | Required observations |
-|---:|---|---|
-| 1 | target · [Transmission and reception](stencils-process.md#p-communications-transmission-and-reception) | <code>attributes.carrier = RF</code><br><code>attributes.deployment = vehicle</code><br><code>attributes.platform = satellite</code><br><code>attributes.remote_configuration = enabled</code><br><code>attributes.transceiver_role = relay</code><br>graph.flow = [Control command](stencils-data-flow.md#f-exchange-command)<br><code>graph.flow_attrs.path = uplink</code><br><code>graph.flow_attrs.platform = satellite</code> |
-| 2 | target · [Transmission and reception](stencils-process.md#p-communications-transmission-and-reception) | <code>attributes.carrier = RF</code><br><code>attributes.deployment = vehicle</code><br><code>attributes.platform = satellite</code><br><code>attributes.remote_configuration = enabled</code><br><code>attributes.transceiver_role = relay</code><br>graph.flow = [Control command](stencils-data-flow.md#f-exchange-command)<br><code>graph.flow_attrs.path = bus_transfer</code><br><code>graph.flow_attrs.platform = satellite</code> |
-| 3 | target · [Transmission and reception](stencils-process.md#p-communications-transmission-and-reception) | <code>attributes.carrier = RF</code><br><code>attributes.deployment = vehicle</code><br><code>attributes.platform = satellite</code><br><code>attributes.remote_configuration = enabled</code><br><code>attributes.transceiver_role = relay</code><br>graph.flow = [Software update](stencils-data-flow.md#f-exchange-software-update)<br><code>graph.flow_attrs.platform = satellite</code> |
+| Affected role | Conditions | Protections | Source TTP → affected asset |
+|---|---|---|---|
+| target | <code>deployment = vehicle</code> if stated<br><code>flow.managed_resource = accepted_command_counter</code> if stated<br><code>flow.operation = set_value</code> if stated<br>flow = [Management request](stencils-data-flow.md#f-exchange-management-request) if stated<br>satellite element | <code>flow.authorization</code> | <code>SPARTA:DE-0003.01</code> → <code>SPARTA:SD-0.0_2.0_7.0_4.0</code> (published relation) |
+| target | <code>deployment = vehicle</code> if stated<br><code>flow.managed_resource = rejected_command_counter</code> if stated<br><code>flow.operation = set_value</code> if stated<br>flow = [Management request](stencils-data-flow.md#f-exchange-management-request) if stated<br>satellite element | <code>flow.authorization</code> | <code>SPARTA:DE-0003.02</code> → <code>SPARTA:SD-0.0_2.0_7.0_4.0</code> (published relation) |
+| target | satellite element | <code>flow.source_authentication</code> | <code>SPARTA:DE-0003.03</code> → <code>SPARTA:SD-0.0_2.0_7.0_4.0</code> (published list)<br><code>SPARTA:DE-0003.04</code> → <code>SPARTA:SD-0.0_2.0_7.0_4.0</code> (published list)<br><code>SPARTA:DE-0003.05</code> → <code>SPARTA:SD-0.0_2.0_7.0_4.0</code> (published list) |
 
-**Evidence**
+**Paths from its system, for flows that enter from outside** · [Unauthorized modification of command and data handling](threats-loss-of-integrity.md#unauthorized-modification-of-command-and-data-handling), [Unauthorized modification of payload](threats-loss-of-integrity.md#unauthorized-modification-of-payload)
 
-- <code>SPARTA:EXF-0006.02</code> → <code>D3FEND:SatelliteTransponder</code> (link / E103#80). programmable radio with a modeled remote command or software update path
+<a id="unauthorized-modification-of-command-and-data-handling"></a>
 
-<a id="unauthorized-modification-of-shim-database"></a>
+### Unauthorized modification of command and data handling
 
-### Unauthorized modification of shim database
+An attacker may change the program, settings or state of command and data handling, so its output can no longer be trusted.
 
-A write operation may change existing data or behavior without authorization.
+**Stencil** · [Command and data handling](stencils-process.md#p-command-and-data-handling)
 
-This scenario concerns Shim Database. The related scenario “Unauthorized modification of application configuration database” concerns Application Configuration Database.
+| Affected role | Conditions | Protections | Source TTP → affected asset |
+|---|---|---|---|
+| target | <code>deployment = vehicle</code> if stated<br><code>flow.operation = parameter_write</code> if stated<br>flow = [Control command](stencils-data-flow.md#f-exchange-command) or [Maintenance request](stencils-data-flow.md#f-exchange-maintenance-request) or [Parameter file](stencils-data-flow.md#f-exchange-parameter-file) if stated<br>satellite element | <code>command_parameter_update</code> | <code>SPARTA:EX-0012.10</code> → <code>SPARTA:SD-0.0_1.0_1.0</code> (source text) |
+| target | <code>deployment = vehicle</code> if stated<br><code>flow.operation = parameter_write</code> if stated<br>flow = [Control command](stencils-data-flow.md#f-exchange-command) or [Maintenance request](stencils-data-flow.md#f-exchange-maintenance-request) or [Parameter file](stencils-data-flow.md#f-exchange-parameter-file) if stated<br>satellite element | <code>file_parameter_update</code> | <code>SPARTA:EX-0012.10</code> → <code>SPARTA:SD-0.0_1.0_1.0</code> (source text) |
+| target | <code>deployment = vehicle</code> if stated<br><code>flow.operation = parameter_write</code> if stated<br>flow = [Control command](stencils-data-flow.md#f-exchange-command) or [Maintenance request](stencils-data-flow.md#f-exchange-maintenance-request) or [Parameter file](stencils-data-flow.md#f-exchange-parameter-file) if stated<br>satellite element | <code>maintenance_parameter_update</code> | <code>SPARTA:EX-0012.10</code> → <code>SPARTA:SD-0.0_1.0_1.0</code> (source text) |
+| target | satellite element | <code>flow.source_authentication</code> | <code>SPARTA:DE-0003</code> → <code>SPARTA:SD-0.0_1.0_1.0</code> (source text)<br><code>SPARTA:DE-0003.01</code> → <code>SPARTA:SD-0.0_1.0_1.0</code> (published relation)<br><code>SPARTA:DE-0003.02</code> → <code>SPARTA:SD-0.0_1.0_1.0</code> (published relation)<br><code>SPARTA:DE-0003.03</code> → <code>SPARTA:SD-0.0_1.0_1.0</code> (published relation)<br><code>SPARTA:DE-0003.04</code> → <code>SPARTA:SD-0.0_1.0_1.0</code> (published relation)<br><code>SPARTA:DE-0003.05</code> → <code>SPARTA:SD-0.0_1.0_1.0</code> (published relation)<br><code>SPARTA:DE-0003.06</code> → <code>SPARTA:SD-0.0_1.0_1.0</code> (published relation)<br><code>SPARTA:EX-0012</code> → <code>SPARTA:SD-0.0_1.0_1.0</code> (source text) |
+| target | satellite element | — | <code>AERO:SV-AV-4</code> → <code>SPARTA:SD-0.0_1.0_1.0</code> (source text)<br><code>SPARTA:IMP-0008</code> → <code>SPARTA:SD-0.0_1.0_1.0</code> (source text) |
 
-| Alternative | Affected role | Required observations |
-|---:|---|---|
-| 1 | target · [Configuration](stencils-data-store.md#s-data-storage-configuration) | <code>attributes.configuration_kind = shim</code><br><code>attributes.representation = database</code><br>graph.flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>graph.flow_attrs.authorization = not_enforced</code><br><code>graph.flow_attrs.operation = write</code> |
+**Paths from its functions or kinds** · [Unauthorized modification of protocol handling](threats-loss-of-integrity.md#unauthorized-modification-of-protocol-handling), [Unauthorized modification of command acceptance](threats-loss-of-integrity.md#unauthorized-modification-of-command-acceptance), [Unauthorized modification of safe mode](threats-loss-of-integrity.md#unauthorized-modification-of-safe-mode), [Unauthorized modification of secure Over-the-Air update](threats-loss-of-integrity.md#unauthorized-modification-of-secure-over-the-air-update), [Unauthorized modification of software monitoring](threats-loss-of-integrity.md#unauthorized-modification-of-software-monitoring), [Unauthorized modification of autonomous command processing](threats-loss-of-integrity.md#unauthorized-modification-of-autonomous-command-processing), [Unauthorized modification of fault detection and recovery](threats-loss-of-integrity.md#unauthorized-modification-of-fault-detection-and-recovery), [Unauthorized modification of telemetry collection](threats-loss-of-integrity.md#unauthorized-modification-of-telemetry-collection), [Unauthorized modification of timekeeping](threats-loss-of-integrity.md#unauthorized-modification-of-timekeeping)
 
-**Evidence**
+**Also applies to** · [Autonomous Recovery](stencils-process.md#p-command-and-data-handling-autonomous-recovery), [Command Execution](stencils-process.md#p-command-and-data-handling-command-execution), [Diagnostic Algorithms](stencils-process.md#p-command-and-data-handling-diagnostic-algorithms), [Error Handling](stencils-process.md#p-command-and-data-handling-error-handling), [Event Logging](stencils-process.md#p-command-and-data-handling-event-logging), [Intrusion detection](stencils-process.md#p-shared-intrusion-detection), [Onboard data processing](stencils-process.md#p-command-and-data-handling-data-processing), [Redundancy Analysis](stencils-process.md#p-command-and-data-handling-redundancy-analysis), [Sensor Data Analytics](stencils-process.md#p-command-and-data-handling-sensor-data-analytics), [Vehicle health monitoring](stencils-process.md#p-command-and-data-handling-health-monitoring-health-and-safety)
 
-- <code>ATTACK:T1546.011</code> → <code>D3FEND:ShimDatabase</code> (link / E072#499). the named storage operation lacks authorization on this exact read or write path
+<a id="unauthorized-modification-of-computing"></a>
 
-<a id="unauthorized-modification-of-software-defined-radio-satellite"></a>
+### Unauthorized modification of computing
 
-### Unauthorized modification of software-defined radio (satellite)
+An attacker may change the program, settings or state of computing, so its output can no longer be trusted.
 
-A write operation may change existing data or behavior without authorization.
+**Stencil** · [Computing](stencils-process.md#p-computing)
 
-This scenario concerns Software-defined Radio. The related scenario “Unauthorized modification of satellite transponder (satellite)” concerns Satellite Transponder.
+| Affected role | Conditions | Protections | Source TTP → affected asset |
+|---|---|---|---|
+| target | <code>compute_role = host</code><br><code>workload = jump</code> | <code>image_verification</code> | <code>ATTACK:T0851</code> → <code>ATTACK:A0012</code> (published relation) |
+| target | <code>compute_role = host</code><br><code>workload = jump</code> | <code>flow.source_authentication</code> | <code>ATTACK:T0830</code> → <code>ATTACK:A0012</code> (published relation) |
+| target | <code>compute_role = host</code><br><code>workload = jump</code> | — | <code>ATTACK:T0862</code> → <code>ATTACK:A0012</code> (published relation)<br><code>ATTACK:T0867</code> → <code>ATTACK:A0012</code> (published relation)<br><code>ATTACK:T0872</code> → <code>ATTACK:A0012</code> (published relation)<br><code>ATTACK:T0874</code> → <code>ATTACK:A0012</code> (published relation) |
+| target | <code>compute_role = host</code><br><code>deployment = vehicle</code> if stated<br>satellite element | <code>flow.source_authentication</code> | <code>SPARTA:DE-0003.01</code> → <code>D3FEND:Host</code> (published relation)<br><code>SPARTA:DE-0003.02</code> → <code>D3FEND:Host</code> (published relation)<br><code>SPARTA:DE-0003.03</code> → <code>D3FEND:Host</code> (published relation)<br><code>SPARTA:DE-0003.04</code> → <code>D3FEND:Host</code> (published relation)<br><code>SPARTA:DE-0003.05</code> → <code>D3FEND:Host</code> (published relation)<br><code>SPARTA:DE-0003.06</code> → <code>D3FEND:Host</code> (published relation)<br><code>SPARTA:DE-0003.09</code> → <code>D3FEND:Host</code> (published relation)<br><code>SPARTA:DE-0003.11</code> → <code>D3FEND:Host</code> (published relation)<br><code>SPARTA:EX-0012.02</code> → <code>D3FEND:Host</code> (published relation)<br><code>SPARTA:EX-0012.03</code> → <code>D3FEND:Host</code> (published relation)<br><code>SPARTA:EX-0012.04</code> → <code>D3FEND:Host</code> (published relation)<br><code>SPARTA:EX-0012.05</code> → <code>D3FEND:Host</code> (published relation) |
+| target | <code>compute_role = host</code><br><code>deployment = vehicle</code> if stated<br>satellite element | — | <code>SPARTA:DE-0003.07</code> → <code>D3FEND:Host</code> (published relation)<br><code>SPARTA:EX-0012.01</code> → <code>D3FEND:Host</code> (published relation)<br><code>SPARTA:EX-0012.11</code> → <code>D3FEND:Host</code> (published relation)<br><code>SPARTA:EX-0012.12</code> → <code>D3FEND:Host</code> (published relation) |
+| target | <code>compute_role = host</code><br>satellite element | — | <code>SPARTA:EX-0012.06</code> → <code>D3FEND:Host</code> (published relation) |
+| target | <code>compute_role = host</code><br><code>deployment = cloud</code> if stated<br><code>flow.managed_resource = cloud_instance</code> if stated<br><code>flow.operation = create</code> if stated<br>flow = [Management request](stencils-data-flow.md#f-exchange-management-request) if stated | <code>flow.authorization</code> | <code>ATTACK:T1578.002</code> → <code>D3FEND:Host</code> (published relation) |
+| target | <code>compute_role = host</code><br><code>deployment = cloud</code> if stated<br><code>flow.managed_resource = cloud_instance</code> if stated<br><code>flow.operation = delete</code> if stated<br>flow = [Management request](stencils-data-flow.md#f-exchange-management-request) if stated | <code>flow.authorization</code> | <code>ATTACK:T1578.003</code> → <code>D3FEND:Host</code> (published relation) |
+| target | <code>compute_role = host</code><br><code>deployment = cloud</code> if stated<br><code>flow.managed_resource = cloud_instance</code> if stated<br><code>flow.operation = restore</code> if stated<br>flow = [Management request](stencils-data-flow.md#f-exchange-management-request) if stated | <code>flow.authorization</code> | <code>ATTACK:T1578.004</code> → <code>D3FEND:Host</code> (published relation) |
+| target | <code>compute_role = server</code><br><code>server_role = application</code> | <code>image_verification</code> | <code>ATTACK:T0851</code> → <code>ATTACK:A0008</code> (published relation) |
+| target | <code>compute_role = server</code><br><code>server_role = application</code> | <code>flow.source_authentication</code> | <code>ATTACK:T0830</code> → <code>ATTACK:A0008</code> (published relation) |
+| target | <code>compute_role = server</code><br><code>server_role = application</code> | — | <code>ATTACK:T0862</code> → <code>ATTACK:A0008</code> (published relation)<br><code>ATTACK:T0867</code> → <code>ATTACK:A0008</code> (published relation)<br><code>ATTACK:T0872</code> → <code>ATTACK:A0008</code> (published relation)<br><code>ATTACK:T0874</code> → <code>ATTACK:A0008</code> (published relation) |
+| target | <code>compute_role = server</code><br><code>server_role = control</code> | <code>image_verification</code> | <code>ATTACK:T0851</code> → <code>ATTACK:A0007</code> (published relation) |
+| target | <code>compute_role = server</code><br><code>server_role = control</code> | <code>flow.source_authentication</code> | <code>ATTACK:T0830</code> → <code>ATTACK:A0007</code> (published relation) |
+| target | <code>compute_role = server</code><br><code>server_role = control</code> | — | <code>ATTACK:T0806</code> → <code>ATTACK:A0007</code> (published relation)<br><code>ATTACK:T0862</code> → <code>ATTACK:A0007</code> (published relation)<br><code>ATTACK:T0867</code> → <code>ATTACK:A0007</code> (published relation)<br><code>ATTACK:T0872</code> → <code>ATTACK:A0007</code> (published relation)<br><code>ATTACK:T0874</code> → <code>ATTACK:A0007</code> (published relation) |
+| target | <code>compute_role = server</code><br><code>server_role = mail</code> | <code>flow.source_authentication</code> | <code>ATTACK:T1505.002</code> → <code>D3FEND:MailServer</code> (published relation) |
+| target | <code>compute_role = server</code><br><code>server_role = web</code> | — | <code>ATTACK:T1505.003</code> → <code>D3FEND:WebServer</code> (published relation) |
+| target | <code>compute_role = server</code> | — | <code>ATTACK:T1505</code> → <code>D3FEND:Server</code> (source text)<br><code>ATTACK:T1505.001</code> → <code>D3FEND:Server</code> (common object)<br><code>ATTACK:T1505.006</code> → <code>D3FEND:Server</code> (common object)<br><code>CAPEC:CAPEC-141</code> → <code>D3FEND:Server</code> (source text) |
+| target | <code>compute_role = workstation</code> | <code>image_verification</code> | <code>ATTACK:T0851</code> → <code>ATTACK:A0001</code> (published relation) |
+| target | <code>compute_role = workstation</code> | <code>flow.source_authentication</code> | <code>ATTACK:T0830</code> → <code>ATTACK:A0001</code> (published relation) |
+| target | <code>compute_role = workstation</code> | — | <code>ATTACK:T0862</code> → <code>ATTACK:A0001</code> (published relation)<br><code>ATTACK:T0867</code> → <code>ATTACK:A0001</code> (published relation)<br><code>ATTACK:T0872</code> → <code>ATTACK:A0001</code> (published relation)<br><code>ATTACK:T0874</code> → <code>ATTACK:A0001</code> (published relation) |
+| target | <code>update_support = present</code><br><code>deployment = vehicle</code> if stated<br>flow = [Software update](stencils-data-flow.md#f-exchange-software-update) if stated<br>UAV element | <code>image_verification</code> | <code>A38:SW-SCA</code> → <code>EMB3D:PID-27</code> (published relation) |
+| target | <code>deployment = vehicle</code> if stated<br>satellite element | <code>image_verification</code> | <code>SPARTA:EX-0005</code> → <code>D3FEND:HardwareDevice</code> (source text) |
+| target | <code>deployment = vehicle</code> if stated<br>satellite element | — | <code>AERO:SV-AC-6</code> → <code>D3FEND:HardwareDevice</code> (source text)<br><code>SPARTA:EX-0005.01</code> → <code>D3FEND:HardwareDevice</code> (source text)<br><code>SPARTA:PER-0002.01</code> → <code>D3FEND:HardwareDevice</code> (source text) |
+| target | satellite element | — | <code>AERO:SV-SP-4</code> → <code>D3FEND:HardwareDevice</code> (source text)<br><code>AERO:SV-SP-5</code> → <code>D3FEND:HardwareDevice</code> (source text)<br><code>SPACESHIELD:T1195</code> → <code>D3FEND:HardwareDevice</code> (source text)<br><code>SPACESHIELD:T1195.003</code> → <code>D3FEND:HardwareDevice</code> (source text)<br><code>SPACESHIELD:T2014.002</code> → <code>D3FEND:HardwareDevice</code> (source text)<br><code>SPARTA:IA-0001</code> → <code>D3FEND:HardwareDevice</code> (source text)<br><code>SPARTA:IA-0001.03</code> → <code>D3FEND:HardwareDevice</code> (source text) |
+| target | Any instance | <code>image_verification</code> | <code>CAPEC:CAPEC-452</code> → <code>D3FEND:HardwareDevice</code> (source text)<br><code>CAPEC:CAPEC-534</code> → <code>D3FEND:HardwareDevice</code> (common object) |
+| target | Any instance | — | <code>ATTACK:T0817</code> → <code>D3FEND:ComputerPlatform</code> (common object)<br><code>ATTACK:T1195.003</code> → <code>D3FEND:HardwareDevice</code> (published relation)<br><code>ATTACK:T1200</code> → <code>D3FEND:HardwareDevice</code> (source text)<br><code>ATTACK:T1458</code> → <code>D3FEND:ComputerPlatform</code> (source text)<br><code>ATTACK:T1474.002</code> → <code>D3FEND:HardwareDevice</code> (source text)<br><code>CAPEC:CAPEC-401</code> → <code>D3FEND:HardwareDevice</code> (common object)<br><code>CAPEC:CAPEC-438</code> → <code>D3FEND:HardwareDevice</code> (source text)<br><code>CAPEC:CAPEC-439</code> → <code>D3FEND:HardwareDevice</code> (source text)<br><code>CAPEC:CAPEC-440</code> → <code>D3FEND:HardwareDevice</code> (source text)<br><code>CAPEC:CAPEC-441</code> → <code>D3FEND:HardwareDevice</code> (source text)<br><code>CAPEC:CAPEC-444</code> → <code>D3FEND:HardwareDevice</code> (source text)<br><code>CAPEC:CAPEC-447</code> → <code>D3FEND:HardwareDevice</code> (source text)<br><code>CAPEC:CAPEC-516</code> → <code>D3FEND:HardwareDevice</code> (source text)<br><code>CAPEC:CAPEC-517</code> → <code>D3FEND:HardwareDevice</code> (common object)<br><code>CAPEC:CAPEC-518</code> → <code>D3FEND:HardwareDevice</code> (common object)<br><code>CAPEC:CAPEC-519</code> → <code>D3FEND:HardwareDevice</code> (common object)<br><code>CAPEC:CAPEC-520</code> → <code>D3FEND:HardwareDevice</code> (source text)<br><code>CAPEC:CAPEC-521</code> → <code>D3FEND:HardwareDevice</code> (common object)<br><code>CAPEC:CAPEC-522</code> → <code>D3FEND:HardwareDevice</code> (source text)<br><code>CAPEC:CAPEC-524</code> → <code>D3FEND:HardwareDevice</code> (source text)<br><code>CAPEC:CAPEC-530</code> → <code>D3FEND:HardwareDevice</code> (source text)<br><code>CAPEC:CAPEC-531</code> → <code>D3FEND:HardwareDevice</code> (source text)<br><code>CAPEC:CAPEC-535</code> → <code>D3FEND:HardwareDevice</code> (source text)<br><code>CAPEC:CAPEC-537</code> → <code>D3FEND:HardwareDevice</code> (source text)<br><code>CAPEC:CAPEC-539</code> → <code>D3FEND:HardwareDevice</code> (source text)<br><code>CAPEC:CAPEC-548</code> → <code>D3FEND:ComputerPlatform</code> (source text)<br><code>CAPEC:CAPEC-614</code> → <code>D3FEND:HardwareDevice</code> (source text)<br><code>CAPEC:CAPEC-671</code> → <code>D3FEND:HardwareDevice</code> (source text)<br><code>CAPEC:CAPEC-672</code> → <code>D3FEND:HardwareDevice</code> (source text)<br><code>CAPEC:CAPEC-674</code> → <code>D3FEND:HardwareDevice</code> (source text)<br><code>CAPEC:CAPEC-677</code> → <code>D3FEND:HardwareDevice</code> (source text)<br><code>ESTM:EST000001</code> → <code>D3FEND:ComputerPlatform</code> (source text)<br><code>ESTM:EST000002</code> → <code>D3FEND:HardwareDevice</code> (source text)<br><code>ESTM:EST000004</code> → <code>D3FEND:HardwareDevice</code> (source text)<br><code>ESTM:EST000032</code> → <code>D3FEND:HardwareDevice</code> (source text)<br><code>ESTM:EST000107</code> → <code>D3FEND:HardwareDevice</code> (source text)<br><code>ESTM:EST000144</code> → <code>D3FEND:ComputerPlatform</code> (source text)<br><code>NISTMTC:PHY-1</code> → <code>D3FEND:ComputerPlatform</code> (common object)<br><code>NISTMTC:PHY-2</code> → <code>D3FEND:ComputerPlatform</code> (common object)<br><code>NISTMTC:SPC-1</code> → <code>D3FEND:HardwareDevice</code> (common object)<br><code>NISTMTC:SPC-13</code> → <code>D3FEND:HardwareDevice</code> (common object)<br><code>NISTMTC:SPC-16</code> → <code>D3FEND:HardwareDevice</code> (common object)<br><code>NISTMTC:SPC-17</code> → <code>D3FEND:HardwareDevice</code> (common object)<br><code>NISTMTC:SPC-2</code> → <code>D3FEND:HardwareDevice</code> (common object)<br><code>NISTMTC:SPC-21</code> → <code>D3FEND:HardwareDevice</code> (common object)<br><code>NISTMTC:SPC-4</code> → <code>D3FEND:HardwareDevice</code> (common object)<br><code>NISTMTC:SPC-5</code> → <code>D3FEND:HardwareDevice</code> (common object)<br><code>NISTMTC:SPC-6</code> → <code>D3FEND:HardwareDevice</code> (common object)<br><code>NISTMTC:SPC-7</code> → <code>D3FEND:HardwareDevice</code> (common object)<br><code>NISTMTC:SPC-8</code> → <code>D3FEND:HardwareDevice</code> (common object)<br><code>NISTMTC:STA-6</code> → <code>D3FEND:ComputerPlatform</code> (common object) |
 
-| Alternative | Affected role | Required observations |
-|---:|---|---|
-| 1 | target · [Transmission and reception](stencils-process.md#p-communications-transmission-and-reception) | <code>attributes.carrier = RF</code><br><code>attributes.platform = satellite</code><br><code>attributes.radio_type = software_defined</code><br><code>attributes.remote_configuration = enabled</code><br>graph.flow = [Control command](stencils-data-flow.md#f-exchange-command)<br><code>graph.flow_attrs.path = uplink</code><br><code>graph.flow_attrs.platform = satellite</code> |
-| 2 | target · [Transmission and reception](stencils-process.md#p-communications-transmission-and-reception) | <code>attributes.carrier = RF</code><br><code>attributes.platform = satellite</code><br><code>attributes.radio_type = software_defined</code><br><code>attributes.remote_configuration = enabled</code><br>graph.flow = [Control command](stencils-data-flow.md#f-exchange-command)<br><code>graph.flow_attrs.path = bus_transfer</code><br><code>graph.flow_attrs.platform = satellite</code> |
-| 3 | target · [Transmission and reception](stencils-process.md#p-communications-transmission-and-reception) | <code>attributes.carrier = RF</code><br><code>attributes.platform = satellite</code><br><code>attributes.radio_type = software_defined</code><br><code>attributes.remote_configuration = enabled</code><br>graph.flow = [Software update](stencils-data-flow.md#f-exchange-software-update)<br><code>graph.flow_attrs.platform = satellite</code> |
+**Paths from its functions or kinds** · [Unauthorized modification of application execution](threats-loss-of-integrity.md#unauthorized-modification-of-application-execution), [Unauthorized modification of boot loading](threats-loss-of-integrity.md#unauthorized-modification-of-boot-loading), [Unauthorized modification of database service](threats-loss-of-integrity.md#unauthorized-modification-of-database-service), [Unauthorized modification of directory service](threats-loss-of-integrity.md#unauthorized-modification-of-directory-service), [Unauthorized modification of flight software execution](threats-loss-of-integrity.md#unauthorized-modification-of-flight-software-execution), [Unauthorized modification of operating system services](threats-loss-of-integrity.md#unauthorized-modification-of-operating-system-services), [Unauthorized modification of operator interface](threats-loss-of-integrity.md#unauthorized-modification-of-operator-interface), [Unauthorized modification of task scheduling](threats-loss-of-integrity.md#unauthorized-modification-of-task-scheduling), [Unauthorized modification of timekeeping](threats-loss-of-integrity.md#unauthorized-modification-of-timekeeping)
 
-**Evidence**
+**Also applies to** · [Asset inventory](stencils-process.md#p-computing-asset-inventory), [DHCP Service](stencils-process.md#p-computing-dhcp-service), [File Share Service](stencils-process.md#p-computing-file-share-service), [Intrusion detection](stencils-process.md#p-shared-intrusion-detection), [Mail Service](stencils-process.md#p-computing-mail-service), [Security event collection](stencils-process.md#p-computing-security-monitoring)
 
-- <code>SPARTA:EXF-0006.01</code> → <code>D3FEND:Software-definedRadio</code> (link / E103#77). programmable radio with a modeled remote command or software update path
-- <code>SPARTA:IA-0002</code> → <code>D3FEND:Software-definedRadio</code> (link / E103#81). programmable radio with a modeled remote command or software update path
+<a id="unauthorized-modification-of-control-law-execution"></a>
 
-<a id="unauthorized-modification-of-system-configuration-database"></a>
+### Unauthorized modification of control law execution
 
-### Unauthorized modification of system configuration database
+An attacker may change the program, settings or state of control law execution, so its output can no longer be trusted.
 
-A write operation may change existing data or behavior without authorization.
+**Stencil** · [Control law execution](stencils-process.md#p-industrial-control-control-logic)
 
-This scenario concerns System Configuration Database. The related scenario “Unauthorized modification of application configuration database” concerns Application Configuration Database.
+| Affected role | Conditions | Protections | Source TTP → affected asset |
+|---|---|---|---|
+| target | <code>flow.industrial_operation = device_configuration</code> if stated<br>flow = [Industrial message](stencils-data-flow.md#f-exchange-industrial-message) if stated | <code>task_reassignment</code> | <code>ATTACK:T0821</code> → <code>D3FEND:OTControlLogicProcess</code> (published relation) |
+| target | Any instance | <code>flow.source_authentication</code> | <code>ATTACK:T0878</code> → <code>D3FEND:OTControlLogicProcess</code> (published relation) |
+| target | Any instance | — | <code>ATTACK:T0806</code> → <code>D3FEND:OTControlLogicProcess</code> (published relation)<br><code>ESTM:EST000198</code> → <code>D3FEND:OTControlLogicProcess</code> (source text)<br><code>ESTM:EST000208</code> → <code>D3FEND:OTControlLogicProcess</code> (source text) |
 
-| Alternative | Affected role | Required observations |
-|---:|---|---|
-| 1 | target · [Configuration](stencils-data-store.md#s-data-storage-configuration) | <code>attributes.configuration_kind = system_configuration</code><br><code>attributes.representation = database</code><br>graph.flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>graph.flow_attrs.authorization = not_enforced</code><br><code>graph.flow_attrs.operation = write</code> |
+<a id="unauthorized-modification-of-cryptographic-processing"></a>
 
-**Evidence**
+### Unauthorized modification of cryptographic processing
 
-- <code>ATTACK:T1207</code> → <code>D3FEND:SystemConfigurationDatabase</code> (link / E072#396). the named storage operation lacks authorization on this exact read or write path
-- <code>ATTACK:T1543.003</code> → <code>D3FEND:SystemConfigurationDatabase</code> (link / E072#474). the named storage operation lacks authorization on this exact read or write path
-- <code>ATTACK:T1546.012</code> → <code>D3FEND:SystemConfigurationDatabase</code> (link / E072#500). the named storage operation lacks authorization on this exact read or write path
-- <code>ATTACK:T1546.015</code> → <code>D3FEND:SystemConfigurationDatabase</code> (link / E072#506). the named storage operation lacks authorization on this exact read or write path
+An attacker may change the program, settings or state of cryptographic processing, so its output can no longer be trusted.
 
-<a id="unauthorized-modification-of-system-configuration-database-record"></a>
+**Stencil** · [Cryptographic processing](stencils-process.md#p-cryptographic-processing)
 
-### Unauthorized modification of system configuration database record
+| Affected role | Conditions | Protections | Source TTP → affected asset |
+|---|---|---|---|
+| target | <code>deployment = vehicle</code> if stated<br><code>flow.managed_resource = cryptographic_mode</code> if stated<br><code>flow.operation = set_value</code> if stated<br>flow = [Management request](stencils-data-flow.md#f-exchange-management-request) if stated<br>satellite element | <code>flow.authorization</code> | <code>SPARTA:DE-0003.07</code> → <code>SPARTA:SD-0.0_1.0_2.0</code> (source text) |
 
-A write operation may change existing data or behavior without authorization.
+**Paths from its functions or kinds** · [Unauthorized modification of encryption and decryption](threats-loss-of-integrity.md#unauthorized-modification-of-encryption-and-decryption), [Unauthorized modification of secure key Exchange/Key management](threats-loss-of-integrity.md#unauthorized-modification-of-secure-key-exchange-key-management), [Unauthorized modification of authentication](threats-loss-of-integrity.md#unauthorized-modification-of-authentication)
 
-This scenario concerns System Configuration Database Record. The related scenario “Unauthorized modification of system configuration init database record” concerns System Configuration Init Database Record.
+**Also applies to** · [Integrity Check](stencils-process.md#p-cryptographic-processing-integrity-check), [Secure Boot and Firmware Verification](stencils-process.md#p-cryptographic-processing-secure-boot-and-firmware-verification)
 
-| Alternative | Affected role | Required observations |
-|---:|---|---|
-| 1 | target · [Configuration](stencils-data-store.md#s-data-storage-configuration) | <code>attributes.configuration_kind = system_configuration</code><br><code>attributes.representation = database_record</code><br>graph.flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>graph.flow_attrs.authorization = not_enforced</code><br><code>graph.flow_attrs.operation = write</code> |
+<a id="unauthorized-modification-of-data-distribution-services"></a>
 
-**Evidence**
+### Unauthorized modification of data distribution services
 
-- <code>ATTACK:T1137.002</code> → <code>D3FEND:SystemConfigurationDatabaseRecord</code> (link / E072#357). the named storage operation lacks authorization on this exact read or write path
-- <code>ATTACK:T1546.001</code> → <code>D3FEND:SystemConfigurationDatabaseRecord</code> (link / E072#476). the named storage operation lacks authorization on this exact read or write path
-- <code>ATTACK:T1546.002</code> → <code>D3FEND:SystemConfigurationDatabaseRecord</code> (link / E072#478). the named storage operation lacks authorization on this exact read or write path
-- <code>ATTACK:T1546.007</code> → <code>D3FEND:SystemConfigurationDatabaseRecord</code> (link / E072#488). the named storage operation lacks authorization on this exact read or write path
-- <code>ATTACK:T1546.009</code> → <code>D3FEND:SystemConfigurationDatabaseRecord</code> (link / E072#494). the named storage operation lacks authorization on this exact read or write path
-- <code>ATTACK:T1546.010</code> → <code>D3FEND:SystemConfigurationDatabaseRecord</code> (link / E072#497). the named storage operation lacks authorization on this exact read or write path
-- <code>ATTACK:T1547.002</code> → <code>D3FEND:SystemConfigurationDatabaseRecord</code> (link / E072#509). the named storage operation lacks authorization on this exact read or write path
-- <code>ATTACK:T1547.003</code> → <code>D3FEND:SystemConfigurationDatabaseRecord</code> (link / E072#510). the named storage operation lacks authorization on this exact read or write path
-- <code>ATTACK:T1547.004</code> → <code>D3FEND:SystemConfigurationDatabaseRecord</code> (link / E072#511). the named storage operation lacks authorization on this exact read or write path
-- <code>ATTACK:T1547.005</code> → <code>D3FEND:SystemConfigurationDatabaseRecord</code> (link / E072#512). the named storage operation lacks authorization on this exact read or write path
-- <code>ATTACK:T1547.010</code> → <code>D3FEND:SystemConfigurationDatabaseRecord</code> (link / E072#519). the named storage operation lacks authorization on this exact read or write path
-- <code>ATTACK:T1553.003</code> → <code>D3FEND:SystemConfigurationDatabaseRecord</code> (link / E072#545). the named storage operation lacks authorization on this exact read or write path
-- <code>ATTACK:T1556.002</code> → <code>D3FEND:SystemConfigurationDatabaseRecord</code> (link / E072#557). the named storage operation lacks authorization on this exact read or write path
-- <code>ATTACK:T1574.012</code> → <code>D3FEND:SystemConfigurationDatabaseRecord</code> (link / E072#651). the named storage operation lacks authorization on this exact read or write path
+An attacker may change the program, settings or state of data distribution services, so its output can no longer be trusted.
 
-<a id="unauthorized-modification-of-system-configuration-init-database-record"></a>
+**Stencil** · [Data Distribution Services](stencils-process.md#p-mission-operations-center-data-distribution-services)
 
-### Unauthorized modification of system configuration init database record
+| Affected role | Conditions | Protections | Source TTP → affected asset |
+|---|---|---|---|
+| target | <code>deployment = ground</code><br><code>boundary = True</code><br><code>crossing = in</code> | — | <code>ATTACK:T1190</code> → <code>AEROGND:GF:Data Processing/Data Distribution Services</code> (published list) |
 
-A write operation may change existing data or behavior without authorization.
+**Paths from its system, for flows that enter from outside** · [Unauthorized modification of mission operations center](threats-loss-of-integrity.md#unauthorized-modification-of-mission-operations-center)
 
-This scenario concerns System Configuration Init Database Record. The related scenario “Unauthorized modification of system configuration database record” concerns System Configuration Database Record.
+<a id="unauthorized-modification-of-database-service"></a>
 
-| Alternative | Affected role | Required observations |
-|---:|---|---|
-| 1 | target · [Configuration](stencils-data-store.md#s-data-storage-configuration) | <code>attributes.configuration_kind = system_configuration_init</code><br><code>attributes.representation = database_record</code><br>graph.flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>graph.flow_attrs.authorization = not_enforced</code><br><code>graph.flow_attrs.operation = write</code> |
+### Unauthorized modification of database service
 
-**Evidence**
+An attacker may change the program, settings or state of database service, so its output can no longer be trusted.
 
-- <code>ATTACK:T1574.011</code> → <code>D3FEND:SystemConfigurationInitDatabaseRecord</code> (link / E072#649). the named storage operation lacks authorization on this exact read or write path
+**Stencil** · [Database Service](stencils-process.md#p-computing-database-service)
 
-<a id="unauthorized-modification-of-system-firmware"></a>
+| Affected role | Conditions | Protections | Source TTP → affected asset |
+|---|---|---|---|
+| target | <code>flow.access_scope = remote</code> if stated<br>flow = [Database query](stencils-data-flow.md#f-exchange-database-query) if stated<br>UAV element | <code>flow.query_binding</code> | <code>A38:SW-DI</code> → <code>D3FEND:DatabaseService</code> (published relation)<br><code>A38:SW-DI</code> → <code>D3FEND:DatabaseServiceApplication</code> (published relation) |
 
-### Unauthorized modification of system firmware
+**Paths from its system, for flows that enter from outside** · [Unauthorized modification of computing](threats-loss-of-integrity.md#unauthorized-modification-of-computing)
 
-A write operation may change existing data or behavior without authorization.
+<a id="unauthorized-modification-of-directory-service"></a>
 
-This scenario concerns System Firmware. The related scenario “Unauthorized modification of firmware” concerns Firmware.
+### Unauthorized modification of directory service
 
-| Alternative | Affected role | Required observations |
-|---:|---|---|
-| 1 | target · [Firmware](stencils-data-store.md#s-data-storage-firmware) | <code>attributes.firmware_target = system</code><br>graph.flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>graph.flow_attrs.authorization = not_enforced</code><br><code>graph.flow_attrs.operation = write</code> |
+An attacker may change the program, settings or state of directory service, so its output can no longer be trusted.
 
-**Evidence**
+**Stencil** · [Directory Service](stencils-process.md#p-computing-directory-service)
 
-- <code>ATTACK:T1542.001</code> → <code>D3FEND:SystemFirmware</code> (link / E072#464). the named storage operation lacks authorization on this exact read or write path
-- <code>ATTACK:T1542.004</code> → <code>D3FEND:SystemFirmware</code> (link / E072#469). the named storage operation lacks authorization on this exact read or write path
+| Affected role | Conditions | Protections | Source TTP → affected asset |
+|---|---|---|---|
+| target | Any instance | — | <code>ATTACK:T1207</code> → <code>D3FEND:DirectoryService</code> (source text)<br><code>CAPEC:CAPEC-136</code> → <code>D3FEND:DirectoryService</code> (source text) |
 
-<a id="unauthorized-modification-of-system-init-script"></a>
+**Paths from its system, for flows that enter from outside** · [Unauthorized modification of computing](threats-loss-of-integrity.md#unauthorized-modification-of-computing)
 
-### Unauthorized modification of system init script
+<a id="unauthorized-modification-of-electrical-power"></a>
 
-A write operation may change existing data or behavior without authorization.
+### Unauthorized modification of electrical power
 
-This scenario concerns System Init Script. The related scenario “Unauthorized modification of system configuration init database record” concerns System Configuration Init Database Record.
+An attacker may change the program, settings or state of electrical power, so its output can no longer be trusted.
 
-| Alternative | Affected role | Required observations |
-|---:|---|---|
-| 1 | target · [Configuration](stencils-data-store.md#s-data-storage-configuration) | <code>attributes.configuration_kind = script</code><br><code>attributes.script_context = system_init</code><br>graph.flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>graph.flow_attrs.authorization = not_enforced</code><br><code>graph.flow_attrs.operation = write</code> |
+**Stencil** · [Electrical power](stencils-process.md#p-electrical-power)
 
-**Evidence**
+| Affected role | Conditions | Protections | Source TTP → affected asset |
+|---|---|---|---|
+| target | <code>deployment = vehicle</code> if stated<br><code>flow.operation = parameter_write</code> if stated<br>flow = [Control command](stencils-data-flow.md#f-exchange-command) or [Maintenance request](stencils-data-flow.md#f-exchange-maintenance-request) or [Parameter file](stencils-data-flow.md#f-exchange-parameter-file) if stated<br>satellite element | <code>command_parameter_update</code> | <code>SPARTA:EX-0012.09</code> → <code>SPARTA:SD-0.0_1.0_4.0</code> (published relation) |
+| target | <code>deployment = vehicle</code> if stated<br><code>flow.operation = parameter_write</code> if stated<br>flow = [Control command](stencils-data-flow.md#f-exchange-command) or [Maintenance request](stencils-data-flow.md#f-exchange-maintenance-request) or [Parameter file](stencils-data-flow.md#f-exchange-parameter-file) if stated<br>satellite element | <code>file_parameter_update</code> | <code>SPARTA:EX-0012.09</code> → <code>SPARTA:SD-0.0_1.0_4.0</code> (published relation) |
+| target | <code>deployment = vehicle</code> if stated<br><code>flow.operation = parameter_write</code> if stated<br>flow = [Control command](stencils-data-flow.md#f-exchange-command) or [Maintenance request](stencils-data-flow.md#f-exchange-maintenance-request) or [Parameter file](stencils-data-flow.md#f-exchange-parameter-file) if stated<br>satellite element | <code>maintenance_parameter_update</code> | <code>SPARTA:EX-0012.09</code> → <code>SPARTA:SD-0.0_1.0_4.0</code> (published relation) |
 
-- <code>ATTACK:T1037.004</code> → <code>D3FEND:SystemInitScript</code> (link / E072#221). the named storage operation lacks authorization on this exact read or write path
+**Paths from its functions or kinds** · [Unauthorized modification of fault detection and recovery](threats-loss-of-integrity.md#unauthorized-modification-of-fault-detection-and-recovery)
 
-<a id="unauthorized-modification-of-system-startup-directory"></a>
+**Also applies to** · [Power distribution](stencils-process.md#p-electrical-power-power-distribution), [Power management](stencils-process.md#p-electrical-power-power-management), [Power monitoring](stencils-process.md#p-electrical-power-power-monitoring), [Power regulation](stencils-process.md#p-electrical-power-power-regulation)
 
-### Unauthorized modification of system startup directory
+<a id="unauthorized-modification-of-encryption-and-decryption"></a>
 
-A write operation may change existing data or behavior without authorization.
+### Unauthorized modification of encryption and decryption
 
-This scenario concerns System Startup Directory. The related scenario “Unauthorized modification of access control configuration” concerns Access Control Configuration.
+An attacker may change the program, settings or state of encryption and decryption, so its output can no longer be trusted.
 
-| Alternative | Affected role | Required observations |
-|---:|---|---|
-| 1 | target · [Configuration](stencils-data-store.md#s-data-storage-configuration) | <code>attributes.configuration_kind = system_startup</code><br><code>attributes.representation = directory</code><br>graph.flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>graph.flow_attrs.authorization = not_enforced</code><br><code>graph.flow_attrs.operation = write</code> |
+**Stencil** · [Encryption and decryption](stencils-process.md#p-cryptographic-processing-encryption)
 
-**Evidence**
+| Affected role | Conditions | Protections | Source TTP → affected asset |
+|---|---|---|---|
+| target | <code>deployment = vehicle</code> if stated<br>satellite element | — | <code>SPARTA:PER-0004</code> → <code>SPARTA:SD-0.0_1.0_2.0_1.0</code> (published list) |
 
-- <code>ATTACK:T1037.005</code> → <code>D3FEND:SystemStartupDirectory</code> (link / E072#222). the named storage operation lacks authorization on this exact read or write path
+**Paths from its system, for flows that enter from outside** · [Unauthorized modification of cryptographic processing](threats-loss-of-integrity.md#unauthorized-modification-of-cryptographic-processing), [Unauthorized modification of ground station service](threats-loss-of-integrity.md#unauthorized-modification-of-ground-station-service), [Unauthorized modification of launch integration &amp; operations](threats-loss-of-integrity.md#unauthorized-modification-of-launch-integration-operations), [Unauthorized modification of mission operations center](threats-loss-of-integrity.md#unauthorized-modification-of-mission-operations-center), [Unauthorized modification of networking](threats-loss-of-integrity.md#unauthorized-modification-of-networking)
 
-<a id="unauthorized-modification-of-user-account"></a>
+<a id="unauthorized-modification-of-fault-detection-and-recovery"></a>
 
-### Unauthorized modification of user account
+### Unauthorized modification of fault detection and recovery
 
-A write operation may change existing data or behavior without authorization.
+An attacker may change the program, settings or state of fault detection and recovery, so its output can no longer be trusted.
 
-This scenario concerns User Account. The related scenario “Unauthorized modification of domain user account” concerns Domain User Account.
+**Stencil** · [Fault detection and recovery](stencils-process.md#p-shared-fault-detection-and-recovery)
 
-| Alternative | Affected role | Required observations |
-|---:|---|---|
-| 1 | target · [Identity records](stencils-data-store.md#s-data-storage-identity-records) | <code>attributes.account_type = user</code><br>graph.flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>graph.flow_attrs.authorization = not_enforced</code><br><code>graph.flow_attrs.operation = write</code> |
+| Affected role | Conditions | Protections | Source TTP → affected asset |
+|---|---|---|---|
+| target | <code>deployment = vehicle</code> if stated<br><code>flow.managed_resource = watchdog_timeout</code> if stated<br><code>flow.operation = set_value</code> if stated<br>flow = [Management request](stencils-data-flow.md#f-exchange-management-request) if stated<br>satellite element | <code>flow.authorization</code> | <code>SPARTA:DE-0003.11</code> → <code>SPARTA:SD-0.0_1.0_1.0_7.0</code> (published relation)<br><code>SPARTA:DE-0003.11</code> → <code>SPARTA:SD-0.0_1.0_4.0_9.0</code> (published relation)<br><code>SPARTA:EX-0012.11</code> → <code>SPARTA:SD-0.0_1.0_1.0_7.0</code> (published relation)<br><code>SPARTA:EX-0012.11</code> → <code>SPARTA:SD-0.0_1.0_4.0_9.0</code> (published relation) |
+| target | <code>deployment = vehicle</code> if stated<br>satellite element | — | <code>SPARTA:DE-0001</code> → <code>SPARTA:SD-0.0_1.0_1.0_7.0</code> (source text) |
 
-**Evidence**
+**Paths from its system, for flows that enter from outside** · [Unauthorized modification of command and data handling](threats-loss-of-integrity.md#unauthorized-modification-of-command-and-data-handling), [Unauthorized modification of electrical power](threats-loss-of-integrity.md#unauthorized-modification-of-electrical-power)
 
-- <code>ATTACK:T1098</code> → <code>D3FEND:UserAccount</code> (link / E072#306). the named storage operation lacks authorization on this exact read or write path
-- <code>ATTACK:T1531</code> → <code>D3FEND:UserAccount</code> (link / E072#460). the named storage operation lacks authorization on this exact read or write path
+<a id="unauthorized-modification-of-field-input-and-output"></a>
 
-<a id="unauthorized-modification-of-user-init-configuration-file"></a>
+### Unauthorized modification of field input and output
 
-### Unauthorized modification of user init configuration file
+An attacker may change the program, settings or state of field input and output, so its output can no longer be trusted.
 
-A write operation may change existing data or behavior without authorization.
+**Stencil** · [Field input and output](stencils-process.md#p-industrial-control-field-input-and-output)
 
-This scenario concerns User Init Configuration File. The related scenario “Unauthorized modification of application configuration file” concerns Application Configuration File.
+| Affected role | Conditions | Protections | Source TTP → affected asset |
+|---|---|---|---|
+| target | Any instance | <code>flow.authorization</code><br><code>flow.rate_limiting</code> | <code>ATTACK:T0806</code> → <code>ATTACK:A0013</code> (published relation)<br><code>ATTACK:T0806</code> → <code>D3FEND:IOModule</code> (published relation)<br><code>ATTACK:T0806</code> → <code>D3FEND:OTIOModule</code> (published relation) |
+| target | Any instance | <code>flow.source_authentication</code> | <code>ATTACK:T0830</code> → <code>ATTACK:A0013</code> (published relation) |
+| target | Any instance | — | <code>ATTACK:T0851</code> → <code>ATTACK:A0013</code> (published relation)<br><code>ATTACK:T0862</code> → <code>ATTACK:A0013</code> (published relation)<br><code>ATTACK:T0867</code> → <code>ATTACK:A0013</code> (published relation) |
 
-| Alternative | Affected role | Required observations |
-|---:|---|---|
-| 1 | target · [Configuration](stencils-data-store.md#s-data-storage-configuration) | <code>attributes.configuration_kind = user_init_configuration</code><br><code>attributes.representation = file</code><br>graph.flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>graph.flow_attrs.authorization = not_enforced</code><br><code>graph.flow_attrs.operation = write</code> |
+<a id="unauthorized-modification-of-flight-software-execution"></a>
 
-**Evidence**
+### Unauthorized modification of flight software execution
 
-- <code>ATTACK:T1546.004</code> → <code>D3FEND:UserInitConfigurationFile</code> (link / E072#481). the named storage operation lacks authorization on this exact read or write path
-- <code>ATTACK:T1564.002</code> → <code>D3FEND:UserInitConfigurationFile</code> (link / E072#600). the named storage operation lacks authorization on this exact read or write path
+An attacker may change the program, settings or state of flight software execution, so its output can no longer be trusted.
 
-<a id="unauthorized-modification-of-user-init-script"></a>
+**Stencil** · [Flight software execution](stencils-process.md#p-computing-flight-software-execution)
 
-### Unauthorized modification of user init script
+| Affected role | Conditions | Protections | Source TTP → affected asset |
+|---|---|---|---|
+| target | flow = [Control command](stencils-data-flow.md#f-exchange-command) or [Parameter file](stencils-data-flow.md#f-exchange-parameter-file) or [Vehicle telemetry](stencils-data-flow.md#f-exchange-telemetry) if stated<br>satellite element | <code>input_validation</code> | <code>SPARTA:EX-0009.01</code> → <code>D3FEND:FlightSoftware</code> (published relation)<br><code>SPARTA:EX-0009.01</code> → <code>SPARTA:SD-0.0_1.0_1.0_2.0</code> (published list) |
+| target | satellite element | <code>input_validation</code> | <code>SPARTA:EX-0003</code> → <code>D3FEND:FlightSoftware</code> (published relation)<br><code>SPARTA:EX-0010</code> → <code>D3FEND:FlightSoftware</code> (source text) |
+| target | <code>deployment = vehicle</code> if stated<br><code>flow.managed_resource = memory_region</code> if stated<br><code>flow.operation = set_value</code> if stated<br>flow = [Management request](stencils-data-flow.md#f-exchange-management-request) if stated<br>satellite element | <code>flow.authorization</code> | <code>SPARTA:EX-0012.03</code> → <code>D3FEND:FlightSoftware</code> (source text)<br><code>SPARTA:EX-0012.03</code> → <code>SPARTA:SD-0.0_1.0_1.0_2.0</code> (published relation) |
+| target | <code>deployment = vehicle</code> if stated<br><code>flow.managed_resource = processor_register</code> if stated<br><code>flow.operation = set_value</code> if stated<br>flow = [Management request](stencils-data-flow.md#f-exchange-management-request) if stated<br>satellite element | <code>flow.authorization</code> | <code>SPARTA:EX-0012.01</code> → <code>SPARTA:SD-0.0_1.0_1.0_2.0</code> (published relation) |
+| target | satellite element | — | <code>AERO:SV-AV-6</code> → <code>D3FEND:FlightSoftware</code> (source text)<br><code>AERO:SV-SP-1</code> → <code>D3FEND:FlightSoftware</code> (source text)<br><code>AERO:SV-SP-3</code> → <code>D3FEND:FlightSoftware</code> (source text)<br><code>SPACESHIELD:T2010</code> → <code>D3FEND:FlightSoftware</code> (source text)<br><code>SPACESHIELD:T2014</code> → <code>D3FEND:FlightSoftware</code> (source text)<br><code>SPACESHIELD:T2014.003</code> → <code>D3FEND:FlightSoftware</code> (source text)<br><code>SPARTA:DE-0012</code> → <code>D3FEND:FlightSoftware</code> (source text)<br><code>SPARTA:EX-0009</code> → <code>D3FEND:FlightSoftware</code> (source text)<br><code>SPARTA:IMP-0012</code> → <code>D3FEND:FlightSoftware</code> (source text)<br><code>SPARTA:PER-0002</code> → <code>D3FEND:FlightSoftware</code> (source text)<br><code>SPARTA:PER-0002.02</code> → <code>D3FEND:FlightSoftware</code> (source text) |
 
-A write operation may change existing data or behavior without authorization.
+**Paths from its system, for flows that enter from outside** · [Unauthorized modification of computing](threats-loss-of-integrity.md#unauthorized-modification-of-computing)
 
-This scenario concerns User Init Script. The related scenario “Unauthorized modification of network init script file resource” concerns Network Init Script File Resource.
+<a id="unauthorized-modification-of-gateway"></a>
 
-| Alternative | Affected role | Required observations |
-|---:|---|---|
-| 1 | target · [File and volume repository](stencils-data-store.md#s-data-storage-repository) | <code>attributes.script_context = user_init</code><br><code>attributes.stored_content = script</code><br>graph.flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>graph.flow_attrs.authorization = not_enforced</code><br><code>graph.flow_attrs.operation = write</code> |
+### Unauthorized modification of gateway
 
-**Evidence**
+An attacker may change the program, settings or state of gateway, so its output can no longer be trusted.
 
-- <code>ATTACK:T1037.001</code> → <code>D3FEND:UserInitScript</code> (link / E072#218). the named storage operation lacks authorization on this exact read or write path
-- <code>ATTACK:T1037.002</code> → <code>D3FEND:UserInitScript</code> (link / E072#219). the named storage operation lacks authorization on this exact read or write path
+**Stencil** · [Gateway](stencils-process.md#p-networking-gateway)
 
-<a id="unauthorized-modification-of-user-logon-init-resource"></a>
+| Affected role | Conditions | Protections | Source TTP → affected asset |
+|---|---|---|---|
+| target | Any instance | <code>flow.source_authentication</code> | <code>ATTACK:T0830</code> → <code>ATTACK:A0009</code> (published relation) |
+| target | Any instance | — | <code>ATTACK:T0851</code> → <code>ATTACK:A0009</code> (published relation)<br><code>ATTACK:T0862</code> → <code>ATTACK:A0009</code> (published relation)<br><code>ATTACK:T0872</code> → <code>ATTACK:A0009</code> (published relation)<br><code>ATTACK:T0874</code> → <code>ATTACK:A0009</code> (published relation)<br><code>ATTACK:T1693.001</code> → <code>ATTACK:A0009</code> (published relation) |
 
-### Unauthorized modification of user logon init resource
+**Paths from its system, for flows that enter from outside** · [Unauthorized modification of networking](threats-loss-of-integrity.md#unauthorized-modification-of-networking)
 
-A write operation may change existing data or behavior without authorization.
+<a id="unauthorized-modification-of-ground-security-operations-center"></a>
 
-This scenario concerns User Logon Init Resource. The related scenario “Unauthorized modification of user init configuration file” concerns User Init Configuration File.
+### Unauthorized modification of ground security operations center
 
-| Alternative | Affected role | Required observations |
-|---:|---|---|
-| 1 | target · [Configuration](stencils-data-store.md#s-data-storage-configuration) | <code>attributes.configuration_kind = user_logon_init_resource</code><br>graph.flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>graph.flow_attrs.authorization = not_enforced</code><br><code>graph.flow_attrs.operation = write</code> |
+An attacker may change the program, settings or state of ground security operations center, so its output can no longer be trusted.
 
-**Evidence**
+**Stencil** · [Ground Security Operations Center](stencils-process.md#p-ground-security-operations-center)
 
-- <code>ATTACK:T1547.015</code> → <code>D3FEND:UserLogonInitResource</code> (link / E072#521). the named storage operation lacks authorization on this exact read or write path
+| Affected role | Conditions | Protections | Source TTP → affected asset |
+|---|---|---|---|
+| target | <code>deployment = ground</code> | <code>flow.source_authentication</code> | <code>ATTACK:T1027.010</code> → <code>AEROGND:GA:Ground Security Operations Center</code> (common object)<br><code>ATTACK:T1027.012</code> → <code>AEROGND:GA:Ground Security Operations Center</code> (common object)<br><code>ATTACK:T1565.002</code> → <code>AEROGND:GA:Ground Security Operations Center</code> (published list) |
+| target | <code>deployment = ground</code> | — | <code>ATTACK:T1027</code> → <code>AEROGND:GA:Ground Security Operations Center</code> (published list)<br><code>ATTACK:T1027.006</code> → <code>AEROGND:GA:Ground Security Operations Center</code> (common object)<br><code>ATTACK:T1027.007</code> → <code>AEROGND:GA:Ground Security Operations Center</code> (common object)<br><code>ATTACK:T1027.008</code> → <code>AEROGND:GA:Ground Security Operations Center</code> (common object)<br><code>ATTACK:T1027.013</code> → <code>AEROGND:GA:Ground Security Operations Center</code> (common object)<br><code>ATTACK:T1027.014</code> → <code>AEROGND:GA:Ground Security Operations Center</code> (common object)<br><code>ATTACK:T1027.015</code> → <code>AEROGND:GA:Ground Security Operations Center</code> (common object)<br><code>ATTACK:T1027.016</code> → <code>AEROGND:GA:Ground Security Operations Center</code> (common object)<br><code>ATTACK:T1027.017</code> → <code>AEROGND:GA:Ground Security Operations Center</code> (common object)<br><code>ATTACK:T1027.018</code> → <code>AEROGND:GA:Ground Security Operations Center</code> (common object)<br><code>ATTACK:T1070</code> → <code>AEROGND:GA:Ground Security Operations Center</code> (published list)<br><code>ATTACK:T1070.007</code> → <code>AEROGND:GA:Ground Security Operations Center</code> (common object)<br><code>ATTACK:T1098</code> → <code>AEROGND:GA:Ground Security Operations Center</code> (published list)<br><code>ATTACK:T1098.004</code> → <code>AEROGND:GA:Ground Security Operations Center</code> (common object)<br><code>ATTACK:T1098.005</code> → <code>AEROGND:GA:Ground Security Operations Center</code> (common object)<br><code>ATTACK:T1098.006</code> → <code>AEROGND:GA:Ground Security Operations Center</code> (common object)<br><code>ATTACK:T1112</code> → <code>AEROGND:GA:Ground Security Operations Center</code> (published list)<br><code>ATTACK:T1211</code> → <code>AEROGND:GA:Ground Security Operations Center</code> (published list)<br><code>ATTACK:T1495</code> → <code>AEROGND:GA:Ground Security Operations Center</code> (published list)<br><code>ATTACK:T1557</code> → <code>AEROGND:GA:Ground Security Operations Center</code> (published list)<br><code>ATTACK:T1557.004</code> → <code>AEROGND:GA:Ground Security Operations Center</code> (common object)<br><code>ATTACK:T1565</code> → <code>AEROGND:GA:Ground Security Operations Center</code> (published list) |
 
-<a id="unauthorized-modification-of-windows-registry"></a>
+**Also applies to** · [Active Defense Execution](stencils-process.md#p-ground-security-operations-center-active-defense-execution), [Adversary Deception Techniques](stencils-process.md#p-ground-security-operations-center-adversary-deception-techniques), [Asset and Threat Telemetry Aggregation](stencils-process.md#p-ground-security-operations-center-asset-and-threat-telemetry-aggregation), [Cyber Incident Coordination](stencils-process.md#p-ground-security-operations-center-cyber-incident-coordination), [Intrusion detection](stencils-process.md#p-shared-intrusion-detection), [Malware and Artifact Analysis](stencils-process.md#p-ground-security-operations-center-malware-and-artifact-analysis), [Red Team Integration &amp; Adversary Emulation](stencils-process.md#p-ground-security-operations-center-red-team-integration-adversary-emulation), [SOC Automation &amp; Orchestration](stencils-process.md#p-ground-security-operations-center-soc-automation-orchestration), [Threat Intelligence Correlation](stencils-process.md#p-ground-security-operations-center-threat-intelligence-correlation), [Vulnerability Risk Management](stencils-process.md#p-ground-security-operations-center-vulnerability-risk-management)
 
-### Unauthorized modification of windows registry
+<a id="unauthorized-modification-of-ground-station"></a>
 
-A write operation may change existing data or behavior without authorization.
+### Unauthorized modification of ground station
 
-This scenario concerns Windows Registry. The related scenario “Unauthorized modification of access control configuration” concerns Access Control Configuration.
+An attacker may change the program, settings or state of ground station, so its output can no longer be trusted.
 
-| Alternative | Affected role | Required observations |
-|---:|---|---|
-| 1 | target · [Configuration](stencils-data-store.md#s-data-storage-configuration) | <code>attributes.backend = windows_registry</code><br>graph.flow = [Store access](stencils-data-flow.md#f-exchange-store-access)<br><code>graph.flow_attrs.authorization = not_enforced</code><br><code>graph.flow_attrs.operation = write</code> |
+**Stencil** · [Ground Station](stencils-process.md#p-ground-station)
 
-**Evidence**
+| Affected role | Conditions | Protections | Source TTP → affected asset |
+|---|---|---|---|
+| target | <code>deployment = ground</code><br><code>boundary = True</code><br><code>crossing = in</code> | — | <code>ATTACK:T1190</code> → <code>AEROGND:GA:Ground Station</code> (published list) |
+| target | <code>deployment = ground</code> | <code>flow.source_authentication</code> | <code>ATTACK:T1600.001</code> → <code>AEROGND:GA:Ground Station</code> (common object) |
+| target | <code>deployment = ground</code> | — | <code>ATTACK:T1210</code> → <code>AEROGND:GA:Ground Station</code> (published list)<br><code>ATTACK:T1557</code> → <code>AEROGND:GA:Ground Station</code> (published list)<br><code>ATTACK:T1557.004</code> → <code>AEROGND:GA:Ground Station</code> (common object)<br><code>ATTACK:T1565</code> → <code>AEROGND:GA:Ground Station</code> (published list)<br><code>ATTACK:T1600</code> → <code>AEROGND:GA:Ground Station</code> (published list)<br><code>ATTACK:T1601</code> → <code>AEROGND:GA:Ground Station</code> (published list)<br><code>ATTACK:T1601.001</code> → <code>AEROGND:GA:Ground Station</code> (common object)<br><code>ATTACK:T1601.002</code> → <code>AEROGND:GA:Ground Station</code> (common object) |
 
-- <code>ATTACK:T1112</code> → <code>D3FEND:WindowsRegistry</code> (link / E072#324). the named storage operation lacks authorization on this exact read or write path
+**Also applies to** · [Air to Cable](stencils-process.md#p-ground-station-air-to-cable), [Amplification](stencils-process.md#p-ground-station-amplification), [Antenna position feedback](stencils-process.md#p-ground-station-antenna-position-feedback), [Anti-jamming Systems](stencils-process.md#p-ground-station-anti-jamming-systems), [Auto-tracking](stencils-process.md#p-ground-station-auto-tracking), [Beam Pattern Calibration](stencils-process.md#p-ground-station-beam-pattern-calibration), [Data Mux / Demux](stencils-process.md#p-ground-station-data-mux-demux), [Frequency Conversion](stencils-process.md#p-ground-station-frequency-conversion), [Polarization Handling](stencils-process.md#p-ground-station-polarization-handling), [Ranging / Doppler Measure](stencils-process.md#p-ground-station-ranging-doppler-measure), [Servo-driving](stencils-process.md#p-ground-station-servo-driving), [Signal Processing &amp; Analog to Digital Conversion](stencils-process.md#p-ground-station-signal-processing-analog-to-digital-conversion)
 
-## Unchecked measurements
+<a id="unauthorized-modification-of-ground-station-service"></a>
 
-<a id="unvalidated-sensor-measurement-sensing"></a>
+### Unauthorized modification of ground station service
 
-### Unvalidated sensor measurement · Sensing
+An attacker may change the program, settings or state of ground station service, so its output can no longer be trusted.
 
-A control decision may use an implausible sensor value.
+**Stencil** · [Ground station service](stencils-process.md#p-ground-station-as-a-service)
 
-Compare with Interference with sensor input · Sensing. A disturbed physical input may produce misleading measurements.
+| Affected role | Conditions | Protections | Source TTP → affected asset |
+|---|---|---|---|
+| target | <code>deployment = ground</code> | <code>flow.source_authentication</code> | <code>ATTACK:T1659</code> → <code>AEROGND:GA:Ground Station as a Service (GaaS)</code> (published list) |
+| target | <code>deployment = ground</code> | — | <code>ATTACK:T1098</code> → <code>AEROGND:GA:Ground Station as a Service (GaaS)</code> (published list)<br><code>ATTACK:T1098.004</code> → <code>AEROGND:GA:Ground Station as a Service (GaaS)</code> (common object)<br><code>ATTACK:T1098.005</code> → <code>AEROGND:GA:Ground Station as a Service (GaaS)</code> (common object)<br><code>ATTACK:T1098.006</code> → <code>AEROGND:GA:Ground Station as a Service (GaaS)</code> (common object)<br><code>ATTACK:T1211</code> → <code>AEROGND:GA:Ground Station as a Service (GaaS)</code> (published list)<br><code>ATTACK:T1556</code> → <code>AEROGND:GA:Ground Station as a Service (GaaS)</code> (published list)<br><code>ATTACK:T1556.001</code> → <code>AEROGND:GA:Ground Station as a Service (GaaS)</code> (common object)<br><code>ATTACK:T1556.004</code> → <code>AEROGND:GA:Ground Station as a Service (GaaS)</code> (common object)<br><code>ATTACK:T1556.005</code> → <code>AEROGND:GA:Ground Station as a Service (GaaS)</code> (common object)<br><code>ATTACK:T1556.006</code> → <code>AEROGND:GA:Ground Station as a Service (GaaS)</code> (common object)<br><code>ATTACK:T1556.007</code> → <code>AEROGND:GA:Ground Station as a Service (GaaS)</code> (common object)<br><code>ATTACK:T1556.008</code> → <code>AEROGND:GA:Ground Station as a Service (GaaS)</code> (common object)<br><code>ATTACK:T1557</code> → <code>AEROGND:GA:Ground Station as a Service (GaaS)</code> (published list)<br><code>ATTACK:T1557.004</code> → <code>AEROGND:GA:Ground Station as a Service (GaaS)</code> (common object)<br><code>ATTACK:T1565</code> → <code>AEROGND:GA:Ground Station as a Service (GaaS)</code> (published list) |
 
-| Alternative | Affected role | Required observations |
-|---:|---|---|
-| 1 | target · [Sensing](stencils-process.md#p-sensors-and-actuators-sensing) | <code>attributes.deployment = vehicle</code><br><code>attributes.platform = UAV</code><br>graph.flow = [Sensor observation](stencils-data-flow.md#f-exchange-sensor-observation)<br><code>graph.flow_attrs.platform = UAV</code><br><code>graph.flow_attrs.plausibility_check = absent</code><br><code>graph.source_kind = EXTERNAL ENTITY</code><br>graph.source_role = [Measurement source](stencils-external-entity.md#e-measurement-source) |
+**Paths from its functions or kinds** · [Unauthorized modification of API credential and token management](threats-loss-of-integrity.md#unauthorized-modification-of-api-credential-and-token-management), [Unauthorized modification of command uplink gateway](threats-loss-of-integrity.md#unauthorized-modification-of-command-uplink-gateway), [Unauthorized modification of scheduling API access](threats-loss-of-integrity.md#unauthorized-modification-of-scheduling-api-access), [Unauthorized modification of telemetry downlink gateway](threats-loss-of-integrity.md#unauthorized-modification-of-telemetry-downlink-gateway)
 
-**Evidence**
+<a id="unauthorized-modification-of-human-machine-interface"></a>
 
-- <code>A38:HW-S/OS</code> → <code>A38:HW/Other Sensors</code> (definition). An external measurement enters onboard sensing without a plausibility check.
+### Unauthorized modification of human machine interface
 
-## Update image tampering
+An attacker may change the program, settings or state of human machine interface, so its output can no longer be trusted.
 
-<a id="unverified-onboard-software-update-secure-over-the-air-update"></a>
+**Stencil** · [Human machine interface](stencils-process.md#p-industrial-control-human-machine-interface)
 
-### Unverified onboard software update · Secure Over-the-Air Update
+| Affected role | Conditions | Protections | Source TTP → affected asset |
+|---|---|---|---|
+| target | Any instance | <code>flow.source_authentication</code> | <code>ATTACK:T0830</code> → <code>ATTACK:A0002</code> (published relation) |
+| target | Any instance | — | <code>ATTACK:T0806</code> → <code>ATTACK:A0002</code> (published relation)<br><code>ATTACK:T0851</code> → <code>ATTACK:A0002</code> (published relation)<br><code>ATTACK:T0862</code> → <code>ATTACK:A0002</code> (published relation)<br><code>ATTACK:T0872</code> → <code>ATTACK:A0002</code> (published relation)<br><code>ATTACK:T0874</code> → <code>ATTACK:A0002</code> (published relation)<br><code>ATTACK:T1693.001</code> → <code>ATTACK:A0002</code> (published relation)<br><code>ESTM:EST000196</code> → <code>ATTACK:A0002</code> (source text) |
 
-A modified software or firmware image may be installed without adequate verification.
+<a id="unauthorized-modification-of-industrial-control"></a>
 
-This scenario concerns Patch and Update Management. The related scenario “Unverified UAV firmware delivery · Computing” concerns Device includes support for firmware/software updates.
+### Unauthorized modification of industrial control
 
-| Alternative | Affected role | Required observations |
-|---:|---|---|
-| 1 | target · [Secure Over-the-Air Update](stencils-process.md#p-command-and-data-handling-secure-over-the-air-update) | <code>attributes.image_verification = not_enforced</code><br><code>attributes.platform = satellite</code><br>graph.flow = [Software update](stencils-data-flow.md#f-exchange-software-update)<br><code>graph.flow_attrs.platform = satellite</code><br><code>graph.target_deployment = vehicle</code> |
+An attacker may change the program, settings or state of industrial control, so its output can no longer be trusted.
 
-**Evidence**
+**Stencil** · [Industrial control](stencils-process.md#p-industrial-control)
 
-- <code>SPARTA:IA-0007.01</code> → <code>AEROGND:GF:Engineering Operations/Patch and Update Management</code> (definition). The on-orbit update handler accepts images without verifying them.
-- <code>SPARTA:IA-0007.01</code> → <code>SPARTA:SD-0.0_1.0_1.0_3.0</code> (definition). The on-orbit update handler accepts images without verifying them.
-- <code>AERO:SV-SP-9</code> → <code>AEROGND:GF:Engineering Operations/Patch and Update Management</code> (definition). software delivery integrity
-- <code>ATTACK:T1195.002</code> → <code>AEROGND:GF:Engineering Operations/Patch and Update Management</code> (definition). software delivery integrity
 
-<a id="unverified-uav-firmware-delivery-computing"></a>
+**Paths from its functions or kinds** · [Unauthorized modification of control law execution](threats-loss-of-integrity.md#unauthorized-modification-of-control-law-execution), [Unauthorized modification of field input and output](threats-loss-of-integrity.md#unauthorized-modification-of-field-input-and-output), [Unauthorized modification of human machine interface](threats-loss-of-integrity.md#unauthorized-modification-of-human-machine-interface), [Unauthorized modification of industrial controller operation](threats-loss-of-integrity.md#unauthorized-modification-of-industrial-controller-operation)
 
-### Unverified UAV firmware delivery · Computing
+<a id="unauthorized-modification-of-industrial-controller-operation"></a>
 
-A modified software or firmware image may be installed without adequate verification.
+### Unauthorized modification of industrial controller operation
 
-This scenario concerns Device includes support for firmware/software updates. The related scenario “Unverified onboard software update · Secure Over-the-Air Update” concerns Patch and Update Management.
+An attacker may change the program, settings or state of industrial controller operation, so its output can no longer be trusted.
 
-| Alternative | Affected role | Required observations |
-|---:|---|---|
-| 1 | target · [Computing](stencils-process.md#p-computing) | <code>attributes.deployment = vehicle</code><br><code>attributes.image_verification = not_enforced</code><br><code>attributes.platform = UAV</code><br><code>attributes.update_support = present</code><br>graph.flow = [Software update](stencils-data-flow.md#f-exchange-software-update)<br><code>graph.flow_attrs.platform = UAV</code> |
+**Stencil** · [Industrial controller operation](stencils-process.md#p-industrial-control-process-control)
 
-**Evidence**
+| Affected role | Conditions | Protections | Source TTP → affected asset |
+|---|---|---|---|
+| target | <code>controller_type = distributed_control_system_controller</code> | <code>flow.source_authentication</code> | <code>ATTACK:T0830</code> → <code>ATTACK:A0017</code> (published relation) |
+| target | <code>controller_type = distributed_control_system_controller</code> | — | <code>ATTACK:T0806</code> → <code>ATTACK:A0017</code> (published relation)<br><code>ATTACK:T0851</code> → <code>ATTACK:A0017</code> (published relation)<br><code>ATTACK:T0862</code> → <code>ATTACK:A0017</code> (published relation)<br><code>ATTACK:T0872</code> → <code>ATTACK:A0017</code> (published relation)<br><code>ATTACK:T0874</code> → <code>ATTACK:A0017</code> (published relation)<br><code>ATTACK:T1693</code> → <code>ATTACK:A0017</code> (published relation)<br><code>ATTACK:T1693.001</code> → <code>ATTACK:A0017</code> (published relation)<br><code>ATTACK:T1693.002</code> → <code>ATTACK:A0017</code> (published relation) |
+| target | <code>controller_type = intelligent_electronic_device</code> | <code>flow.source_authentication</code> | <code>ATTACK:T0830</code> → <code>ATTACK:A0005</code> (published relation) |
+| target | <code>controller_type = intelligent_electronic_device</code> | — | <code>ATTACK:T0806</code> → <code>ATTACK:A0005</code> (published relation)<br><code>ATTACK:T0851</code> → <code>ATTACK:A0005</code> (published relation)<br><code>ATTACK:T0862</code> → <code>ATTACK:A0005</code> (published relation)<br><code>ATTACK:T0872</code> → <code>ATTACK:A0005</code> (published relation)<br><code>ATTACK:T0874</code> → <code>ATTACK:A0005</code> (published relation)<br><code>ATTACK:T1693.001</code> → <code>ATTACK:A0005</code> (published relation) |
+| target | <code>controller_type = ot_controller</code><br><code>deployment = vehicle</code> if stated<br>satellite element | <code>flow.source_authentication</code> | <code>SPARTA:EX-0012.07</code> → <code>D3FEND:OTController</code> (published relation)<br><code>SPARTA:EX-0012.08</code> → <code>D3FEND:OTController</code> (published relation)<br><code>SPARTA:EX-0012.09</code> → <code>D3FEND:OTController</code> (published relation) |
+| target | <code>controller_type = ot_controller</code><br><code>flow.industrial_operation = device_firmware</code> if stated<br>flow = [Industrial message](stencils-data-flow.md#f-exchange-industrial-message) if stated | <code>flow.authorization</code> | <code>ATTACK:T0800</code> → <code>D3FEND:OTController</code> (published relation) |
+| target | <code>controller_type = ot_controller</code><br><code>flow.industrial_operation = modify_device_operating_mode</code> if stated<br>flow = [Industrial message](stencils-data-flow.md#f-exchange-industrial-message) if stated | <code>flow.authorization</code> | <code>ATTACK:T0858</code> → <code>D3FEND:OTController</code> (published relation)<br><code>ESTM:EST000022</code> → <code>D3FEND:OTController</code> (source text) |
+| target | <code>controller_type = ot_controller</code><br><code>flow.industrial_operation = write</code> if stated<br>flow = [Industrial message](stencils-data-flow.md#f-exchange-industrial-message) if stated | <code>flow.authorization</code> | <code>ATTACK:T0836</code> → <code>D3FEND:OTController</code> (published relation)<br><code>ESTM:EST000209</code> → <code>D3FEND:OTController</code> (source text) |
+| target | <code>controller_type = ot_controller</code> | — | <code>ATTACK:T0806</code> → <code>D3FEND:OTController</code> (published relation)<br><code>ATTACK:T0831</code> → <code>D3FEND:OTController</code> (source text)<br><code>ATTACK:T0835</code> → <code>D3FEND:OTController</code> (published relation)<br><code>ATTACK:T0838</code> → <code>D3FEND:OTController</code> (common object)<br><code>ESTM:EST000105</code> → <code>D3FEND:OTController</code> (source text)<br><code>ESTM:EST000197</code> → <code>D3FEND:OTController</code> (source text) |
+| target | <code>controller_type = programmable_automation_controller</code> | <code>flow.source_authentication</code> | <code>ATTACK:T0830</code> → <code>ATTACK:A0018</code> (published relation) |
+| target | <code>controller_type = programmable_automation_controller</code> | — | <code>ATTACK:T0806</code> → <code>ATTACK:A0018</code> (published relation)<br><code>ATTACK:T0851</code> → <code>ATTACK:A0018</code> (published relation)<br><code>ATTACK:T0862</code> → <code>ATTACK:A0018</code> (published relation)<br><code>ATTACK:T0872</code> → <code>ATTACK:A0018</code> (published relation)<br><code>ATTACK:T0874</code> → <code>ATTACK:A0018</code> (published relation)<br><code>ATTACK:T1693</code> → <code>ATTACK:A0018</code> (published relation)<br><code>ATTACK:T1693.002</code> → <code>ATTACK:A0018</code> (published relation) |
+| target | <code>controller_type = programmable_logic_controller</code> | <code>flow.source_authentication</code> | <code>ATTACK:T0830</code> → <code>ATTACK:A0003</code> (published relation) |
+| target | <code>controller_type = programmable_logic_controller</code> | — | <code>ATTACK:T0806</code> → <code>ATTACK:A0003</code> (published relation)<br><code>ATTACK:T0851</code> → <code>ATTACK:A0003</code> (published relation)<br><code>ATTACK:T0862</code> → <code>ATTACK:A0003</code> (published relation)<br><code>ATTACK:T0872</code> → <code>ATTACK:A0003</code> (published relation)<br><code>ATTACK:T0874</code> → <code>ATTACK:A0003</code> (published relation)<br><code>ATTACK:T1693</code> → <code>ATTACK:A0003</code> (published relation)<br><code>ATTACK:T1693.001</code> → <code>ATTACK:A0003</code> (published relation)<br><code>ATTACK:T1693.002</code> → <code>ATTACK:A0003</code> (published relation) |
+| target | <code>controller_type = remote_terminal_unit</code> | <code>flow.source_authentication</code> | <code>ATTACK:T0830</code> → <code>ATTACK:A0004</code> (published relation) |
+| target | <code>controller_type = remote_terminal_unit</code> | — | <code>ATTACK:T0806</code> → <code>ATTACK:A0004</code> (published relation)<br><code>ATTACK:T0862</code> → <code>ATTACK:A0004</code> (published relation)<br><code>ATTACK:T0872</code> → <code>ATTACK:A0004</code> (published relation)<br><code>ATTACK:T0874</code> → <code>ATTACK:A0004</code> (published relation)<br><code>ATTACK:T1693.001</code> → <code>ATTACK:A0004</code> (published relation) |
+| target | <code>controller_type = safety_controller</code> | <code>flow.source_authentication</code> | <code>ATTACK:T0830</code> → <code>ATTACK:A0010</code> (published relation) |
+| target | <code>controller_type = safety_controller</code> | — | <code>ATTACK:T0806</code> → <code>ATTACK:A0010</code> (published relation)<br><code>ATTACK:T0851</code> → <code>ATTACK:A0010</code> (published relation)<br><code>ATTACK:T0862</code> → <code>ATTACK:A0010</code> (published relation)<br><code>ATTACK:T0872</code> → <code>ATTACK:A0010</code> (published relation)<br><code>ATTACK:T0874</code> → <code>ATTACK:A0010</code> (published relation)<br><code>ATTACK:T1693</code> → <code>ATTACK:A0010</code> (published relation)<br><code>ATTACK:T1693.001</code> → <code>ATTACK:A0010</code> (published relation)<br><code>ATTACK:T1693.002</code> → <code>ATTACK:A0010</code> (published relation) |
 
-- <code>A38:SW-SCA</code> → <code>AEROGND:GF:Engineering Operations/Patch and Update Management</code> (definition). An onboard update-capable processor receives unverified software through the software delivery path.
-- <code>A38:SW-SCA</code> → <code>SPARTA:SD-0.0_1.0_1.0_3.0</code> (definition). An onboard update-capable processor receives unverified software through the software delivery path.
-- <code>A38:SW-SCA</code> → <code>EMB3D:PID-27</code> (definition). An onboard update-capable processor receives unverified software through the software delivery path.
+<a id="unauthorized-modification-of-launch-integration-operations"></a>
+
+### Unauthorized modification of launch integration &amp; operations
+
+An attacker may change the program, settings or state of launch integration &amp; operations, so its output can no longer be trusted.
+
+**Stencil** · [Launch Integration &amp; Operations](stencils-process.md#p-launch-integration-operations)
+
+| Affected role | Conditions | Protections | Source TTP → affected asset |
+|---|---|---|---|
+| target | <code>deployment = ground</code><br><code>boundary = True</code><br><code>crossing = in</code> | — | <code>ATTACK:T1190</code> → <code>AEROGND:GA:Launch Integration &amp; Operations</code> (published list) |
+| target | <code>deployment = ground</code> | <code>flow.source_authentication</code> | <code>ATTACK:T1565.002</code> → <code>AEROGND:GA:Launch Integration &amp; Operations</code> (published list) |
+| target | <code>deployment = ground</code> | — | <code>ATTACK:T1091</code> → <code>AEROGND:GA:Launch Integration &amp; Operations</code> (published list)<br><code>ATTACK:T1105</code> → <code>AEROGND:GA:Launch Integration &amp; Operations</code> (published list)<br><code>ATTACK:T1210</code> → <code>AEROGND:GA:Launch Integration &amp; Operations</code> (published list)<br><code>ATTACK:T1557</code> → <code>AEROGND:GA:Launch Integration &amp; Operations</code> (published list)<br><code>ATTACK:T1557.004</code> → <code>AEROGND:GA:Launch Integration &amp; Operations</code> (common object)<br><code>ATTACK:T1565</code> → <code>AEROGND:GA:Launch Integration &amp; Operations</code> (published list)<br><code>ATTACK:T1601</code> → <code>AEROGND:GA:Launch Integration &amp; Operations</code> (published list)<br><code>ATTACK:T1601.001</code> → <code>AEROGND:GA:Launch Integration &amp; Operations</code> (common object)<br><code>ATTACK:T1601.002</code> → <code>AEROGND:GA:Launch Integration &amp; Operations</code> (common object) |
+
+**Paths from its functions or kinds** · [Unauthorized modification of launch visualization](threats-loss-of-integrity.md#unauthorized-modification-of-launch-visualization), [Unauthorized modification of access enforcement](threats-loss-of-integrity.md#unauthorized-modification-of-access-enforcement)
+
+**Also applies to** · [Cybersecurity Operations](stencils-process.md#p-launch-integration-operations-cybersecurity-operations), [Data Analysis](stencils-process.md#p-launch-integration-operations-data-analysis), [Flight System Safety](stencils-process.md#p-launch-integration-operations-flight-system-safety), [Launch control](stencils-process.md#p-launch-integration-operations-launch-control), [Launch equipment control](stencils-process.md#p-launch-integration-operations-launch-equipment-control), [Telemetry and Commanding Relay](stencils-process.md#p-launch-integration-operations-telemetry-and-commanding-relay), [Test Management](stencils-process.md#p-launch-integration-operations-test-management)
+
+<a id="unauthorized-modification-of-launch-visualization"></a>
+
+### Unauthorized modification of launch visualization
+
+An attacker may change the program, settings or state of launch visualization, so its output can no longer be trusted.
+
+**Stencil** · [Launch Visualization](stencils-process.md#p-launch-integration-operations-launch-visualization)
+
+| Affected role | Conditions | Protections | Source TTP → affected asset |
+|---|---|---|---|
+| target | <code>deployment = ground</code> | — | <code>ATTACK:T1491</code> → <code>AEROGND:GF:Launch Monitoring Systems/Launch Visualization</code> (published list)<br><code>ATTACK:T1491.001</code> → <code>AEROGND:GF:Launch Monitoring Systems/Launch Visualization</code> (common object) |
+
+**Paths from its system, for flows that enter from outside** · [Unauthorized modification of launch integration &amp; operations](threats-loss-of-integrity.md#unauthorized-modification-of-launch-integration-operations)
+
+<a id="unauthorized-modification-of-mail-relay"></a>
+
+### Unauthorized modification of mail relay
+
+An attacker may change the program, settings or state of mail relay, so its output can no longer be trusted.
+
+**Stencil** · [Mail relay](stencils-process.md#p-networking-mail-relay)
+
+| Affected role | Conditions | Protections | Source TTP → affected asset |
+|---|---|---|---|
+| target | Any instance | <code>flow.source_authentication</code> | <code>ATTACK:T1505.002</code> → <code>D3FEND:MessageTransferAgent</code> (published relation) |
+
+**Paths from its system, for flows that enter from outside** · [Unauthorized modification of networking](threats-loss-of-integrity.md#unauthorized-modification-of-networking)
+
+<a id="unauthorized-modification-of-mission-operations-center"></a>
+
+### Unauthorized modification of mission operations center
+
+An attacker may change the program, settings or state of mission operations center, so its output can no longer be trusted.
+
+**Stencil** · [Mission Operations Center](stencils-process.md#p-mission-operations-center)
+
+| Affected role | Conditions | Protections | Source TTP → affected asset |
+|---|---|---|---|
+| target | <code>deployment = ground</code><br><code>boundary = True</code><br><code>crossing = in</code> | — | <code>ATTACK:T1190</code> → <code>AEROGND:GA:Mission Operations Center</code> (published list) |
+| target | <code>deployment = ground</code> | <code>flow.source_authentication</code> | <code>ATTACK:T0830</code> → <code>AEROGND:GA:Mission Operations Center</code> (published list)<br><code>ATTACK:T1027.010</code> → <code>AEROGND:GA:Mission Operations Center</code> (common object)<br><code>ATTACK:T1027.012</code> → <code>AEROGND:GA:Mission Operations Center</code> (common object)<br><code>ATTACK:T1554</code> → <code>AEROGND:GA:Mission Operations Center</code> (published list)<br><code>ATTACK:T1600.001</code> → <code>AEROGND:GA:Mission Operations Center</code> (common object) |
+| target | <code>deployment = ground</code> | — | <code>ATTACK:T1027</code> → <code>AEROGND:GA:Mission Operations Center</code> (published list)<br><code>ATTACK:T1027.006</code> → <code>AEROGND:GA:Mission Operations Center</code> (common object)<br><code>ATTACK:T1027.007</code> → <code>AEROGND:GA:Mission Operations Center</code> (common object)<br><code>ATTACK:T1027.008</code> → <code>AEROGND:GA:Mission Operations Center</code> (common object)<br><code>ATTACK:T1027.013</code> → <code>AEROGND:GA:Mission Operations Center</code> (common object)<br><code>ATTACK:T1027.014</code> → <code>AEROGND:GA:Mission Operations Center</code> (common object)<br><code>ATTACK:T1027.015</code> → <code>AEROGND:GA:Mission Operations Center</code> (common object)<br><code>ATTACK:T1027.016</code> → <code>AEROGND:GA:Mission Operations Center</code> (common object)<br><code>ATTACK:T1027.017</code> → <code>AEROGND:GA:Mission Operations Center</code> (common object)<br><code>ATTACK:T1027.018</code> → <code>AEROGND:GA:Mission Operations Center</code> (common object)<br><code>ATTACK:T1068</code> → <code>AEROGND:GA:Mission Operations Center</code> (published list)<br><code>ATTACK:T1070</code> → <code>AEROGND:GA:Mission Operations Center</code> (published list)<br><code>ATTACK:T1070.007</code> → <code>AEROGND:GA:Mission Operations Center</code> (common object)<br><code>ATTACK:T1112</code> → <code>AEROGND:GA:Mission Operations Center</code> (published list)<br><code>ATTACK:T1134</code> → <code>AEROGND:GA:Mission Operations Center</code> (published list)<br><code>ATTACK:T1203</code> → <code>AEROGND:GA:Mission Operations Center</code> (published list)<br><code>ATTACK:T1210</code> → <code>AEROGND:GA:Mission Operations Center</code> (published list)<br><code>ATTACK:T1222</code> → <code>AEROGND:GA:Mission Operations Center</code> (published list)<br><code>ATTACK:T1222.001</code> → <code>AEROGND:GA:Mission Operations Center</code> (common object)<br><code>ATTACK:T1222.002</code> → <code>AEROGND:GA:Mission Operations Center</code> (common object)<br><code>ATTACK:T1542</code> → <code>AEROGND:GA:Mission Operations Center</code> (published list)<br><code>ATTACK:T1543</code> → <code>AEROGND:GA:Mission Operations Center</code> (published list)<br><code>ATTACK:T1543.005</code> → <code>AEROGND:GA:Mission Operations Center</code> (common object)<br><code>ATTACK:T1546</code> → <code>AEROGND:GA:Mission Operations Center</code> (published list)<br><code>ATTACK:T1546.003</code> → <code>AEROGND:GA:Mission Operations Center</code> (common object)<br><code>ATTACK:T1546.017</code> → <code>AEROGND:GA:Mission Operations Center</code> (common object)<br><code>ATTACK:T1546.018</code> → <code>AEROGND:GA:Mission Operations Center</code> (common object)<br><code>ATTACK:T1553</code> → <code>AEROGND:GA:Mission Operations Center</code> (published list)<br><code>ATTACK:T1556</code> → <code>AEROGND:GA:Mission Operations Center</code> (published list)<br><code>ATTACK:T1556.001</code> → <code>AEROGND:GA:Mission Operations Center</code> (common object)<br><code>ATTACK:T1556.004</code> → <code>AEROGND:GA:Mission Operations Center</code> (common object)<br><code>ATTACK:T1556.005</code> → <code>AEROGND:GA:Mission Operations Center</code> (common object)<br><code>ATTACK:T1556.006</code> → <code>AEROGND:GA:Mission Operations Center</code> (common object)<br><code>ATTACK:T1556.007</code> → <code>AEROGND:GA:Mission Operations Center</code> (common object)<br><code>ATTACK:T1556.008</code> → <code>AEROGND:GA:Mission Operations Center</code> (common object)<br><code>ATTACK:T1557</code> → <code>AEROGND:GA:Mission Operations Center</code> (published list)<br><code>ATTACK:T1557.004</code> → <code>AEROGND:GA:Mission Operations Center</code> (common object)<br><code>ATTACK:T1564</code> → <code>AEROGND:GA:Mission Operations Center</code> (published list)<br><code>ATTACK:T1564.012</code> → <code>AEROGND:GA:Mission Operations Center</code> (common object)<br><code>ATTACK:T1565</code> → <code>AEROGND:GA:Mission Operations Center</code> (published list)<br><code>ATTACK:T1600</code> → <code>AEROGND:GA:Mission Operations Center</code> (published list)<br><code>ATTACK:T1601</code> → <code>AEROGND:GA:Mission Operations Center</code> (published list)<br><code>ATTACK:T1601.001</code> → <code>AEROGND:GA:Mission Operations Center</code> (common object)<br><code>ATTACK:T1601.002</code> → <code>AEROGND:GA:Mission Operations Center</code> (common object) |
+
+**Paths from its functions or kinds** · [Unauthorized modification of audit logging &amp; centralized log management](threats-loss-of-integrity.md#unauthorized-modification-of-audit-logging-centralized-log-management), [Unauthorized modification of command history logging and playback](threats-loss-of-integrity.md#unauthorized-modification-of-command-history-logging-and-playback), [Unauthorized modification of command &amp; telemetry dictionary management](threats-loss-of-integrity.md#unauthorized-modification-of-command-telemetry-dictionary-management), [Unauthorized modification of data distribution services](threats-loss-of-integrity.md#unauthorized-modification-of-data-distribution-services), [Unauthorized modification of access enforcement](threats-loss-of-integrity.md#unauthorized-modification-of-access-enforcement), [Unauthorized modification of patch management](threats-loss-of-integrity.md#unauthorized-modification-of-patch-management)
+
+**Also applies to** · [Anomaly Detection and Trend Analysis](stencils-process.md#p-mission-operations-center-anomaly-detection-and-trend-analysis), [Asset Resource Modeling](stencils-process.md#p-mission-operations-center-asset-resource-modeling), [Command Sequencing](stencils-process.md#p-mission-operations-center-command-sequencing), [Ephemeris Management](stencils-process.md#p-mission-operations-center-ephemeris-management), [Ground payload commanding](stencils-process.md#p-mission-operations-center-payload-command-and-control), [Infrastructure as Code / Platform as Code](stencils-process.md#p-mission-operations-center-infrastructure-as-code-platform-as-code), [Interactive commanding](stencils-process.md#p-mission-operations-center-real-time-commanding-interface), [Mission Data Processing](stencils-process.md#p-mission-operations-center-mission-data-processing), [Operator Console Management](stencils-process.md#p-mission-operations-center-operator-console-management), [Orbit Determination](stencils-process.md#p-mission-operations-center-orbit-determination), [Orbit Propagation/Pass Predictions](stencils-process.md#p-mission-operations-center-orbit-propagation-pass-predictions), [Planning](stencils-process.md#p-mission-operations-center-planning), [Rate Checkers](stencils-process.md#p-mission-operations-center-rate-checkers), [Remote Access Security &amp; Session Management](stencils-process.md#p-mission-operations-center-remote-access-security-session-management), [Resource Estimation/Modeling and Allocation](stencils-process.md#p-mission-operations-center-resource-estimation-modeling-and-allocation), [Scheduling](stencils-process.md#p-mission-operations-center-scheduling), [Secure Configuration Management](stencils-process.md#p-mission-operations-center-secure-configuration-management), [Security event collection](stencils-process.md#p-computing-security-monitoring), [Spacecraft Performance Monitoring](stencils-process.md#p-mission-operations-center-spacecraft-performance-monitoring), [Telemetry Ingestion and Decoding](stencils-process.md#p-mission-operations-center-telemetry-ingestion-and-decoding), [Telemetry Trending and Visualization](stencils-process.md#p-mission-operations-center-telemetry-trending-and-visualization), [Time Synchronization Services](stencils-process.md#p-mission-operations-center-time-synchronization-services)
+
+<a id="unauthorized-modification-of-networking"></a>
+
+### Unauthorized modification of networking
+
+An attacker may change the program, settings or state of networking, so its output can no longer be trusted.
+
+**Stencil** · [Networking](stencils-process.md#p-networking)
+
+| Affected role | Conditions | Protections | Source TTP → affected asset |
+|---|---|---|---|
+| target | <code>deployment = ground</code><br><code>boundary = True</code><br><code>crossing = in</code> | — | <code>ATTACK:T1190</code> → <code>AEROGND:GA:Ground Networking Services</code> (published list) |
+| target | <code>deployment = ground</code> | <code>flow.source_authentication</code> | <code>ATTACK:T1554</code> → <code>AEROGND:GA:Ground Networking Services</code> (published list)<br><code>ATTACK:T1565.002</code> → <code>AEROGND:GA:Ground Networking Services</code> (published list)<br><code>ATTACK:T1600.001</code> → <code>AEROGND:GA:Ground Networking Services</code> (common object) |
+| target | <code>deployment = ground</code> | — | <code>ATTACK:T1070</code> → <code>AEROGND:GA:Ground Networking Services</code> (published list)<br><code>ATTACK:T1070.007</code> → <code>AEROGND:GA:Ground Networking Services</code> (common object)<br><code>ATTACK:T1098</code> → <code>AEROGND:GA:Ground Networking Services</code> (published list)<br><code>ATTACK:T1098.004</code> → <code>AEROGND:GA:Ground Networking Services</code> (common object)<br><code>ATTACK:T1098.005</code> → <code>AEROGND:GA:Ground Networking Services</code> (common object)<br><code>ATTACK:T1098.006</code> → <code>AEROGND:GA:Ground Networking Services</code> (common object)<br><code>ATTACK:T1210</code> → <code>AEROGND:GA:Ground Networking Services</code> (published list)<br><code>ATTACK:T1495</code> → <code>AEROGND:GA:Ground Networking Services</code> (published list)<br><code>ATTACK:T1542.003</code> → <code>AEROGND:GA:Ground Networking Services</code> (published list)<br><code>ATTACK:T1556</code> → <code>AEROGND:GA:Ground Networking Services</code> (published list)<br><code>ATTACK:T1556.001</code> → <code>AEROGND:GA:Ground Networking Services</code> (common object)<br><code>ATTACK:T1556.004</code> → <code>AEROGND:GA:Ground Networking Services</code> (common object)<br><code>ATTACK:T1556.005</code> → <code>AEROGND:GA:Ground Networking Services</code> (common object)<br><code>ATTACK:T1556.006</code> → <code>AEROGND:GA:Ground Networking Services</code> (common object)<br><code>ATTACK:T1556.007</code> → <code>AEROGND:GA:Ground Networking Services</code> (common object)<br><code>ATTACK:T1556.008</code> → <code>AEROGND:GA:Ground Networking Services</code> (common object)<br><code>ATTACK:T1557</code> → <code>AEROGND:GA:Ground Networking Services</code> (published list)<br><code>ATTACK:T1557.004</code> → <code>AEROGND:GA:Ground Networking Services</code> (common object)<br><code>ATTACK:T1565</code> → <code>AEROGND:GA:Ground Networking Services</code> (published list)<br><code>ATTACK:T1565.001</code> → <code>AEROGND:GA:Ground Networking Services</code> (published list)<br><code>ATTACK:T1565.003</code> → <code>AEROGND:GA:Ground Networking Services</code> (published list)<br><code>ATTACK:T1600</code> → <code>AEROGND:GA:Ground Networking Services</code> (published list)<br><code>ATTACK:T1601</code> → <code>AEROGND:GA:Ground Networking Services</code> (published list)<br><code>ATTACK:T1601.001</code> → <code>AEROGND:GA:Ground Networking Services</code> (common object)<br><code>ATTACK:T1601.002</code> → <code>AEROGND:GA:Ground Networking Services</code> (common object) |
+
+**Paths from its functions or kinds** · [Unauthorized modification of encryption and decryption](threats-loss-of-integrity.md#unauthorized-modification-of-encryption-and-decryption), [Unauthorized modification of gateway](threats-loss-of-integrity.md#unauthorized-modification-of-gateway), [Unauthorized modification of mail relay](threats-loss-of-integrity.md#unauthorized-modification-of-mail-relay), [Unauthorized modification of routing](threats-loss-of-integrity.md#unauthorized-modification-of-routing), [Unauthorized modification of routing and traffic integrity](threats-loss-of-integrity.md#unauthorized-modification-of-routing-and-traffic-integrity), [Unauthorized modification of switching](threats-loss-of-integrity.md#unauthorized-modification-of-switching), [Unauthorized modification of traffic filtering](threats-loss-of-integrity.md#unauthorized-modification-of-traffic-filtering), [Unauthorized modification of VPN termination](threats-loss-of-integrity.md#unauthorized-modification-of-vpn-termination)
+
+**Also applies to** · [Bootstrapping protocols](stencils-process.md#p-networking-bootstrapping-protocols), [Enterprise it integration](stencils-process.md#p-networking-enterprise-it-integration), [IP address and DNS management](stencils-process.md#p-networking-ips-and-dns), [Mission partner integration](stencils-process.md#p-networking-mission-partner-integration), [Network reporting](stencils-process.md#p-networking-network-reporting), [One-way forwarding](stencils-process.md#p-networking-one-way-forwarding), [Out of band access control](stencils-process.md#p-networking-out-of-band-access-control), [Perimeter enforcement](stencils-process.md#p-networking-perimeter-enforcement), [Protocol stack management](stencils-process.md#p-networking-protocol-stack-management), [Proxy forwarding](stencils-process.md#p-networking-proxy-forwarding), [Security event collection](stencils-process.md#p-computing-security-monitoring), [Time distribution management](stencils-process.md#p-networking-time-distribution-management), [Wireless access](stencils-process.md#p-networking-wireless-access)
+
+<a id="unauthorized-modification-of-operating-system-services"></a>
+
+### Unauthorized modification of operating system services
+
+An attacker may change the program, settings or state of operating system services, so its output can no longer be trusted.
+
+**Stencil** · [Operating system services](stencils-process.md#p-computing-operating-system-services)
+
+| Affected role | Conditions | Protections | Source TTP → affected asset |
+|---|---|---|---|
+| target | <code>os_component = kernel</code><br><code>deployment = vehicle</code> if stated<br>satellite element | <code>flow.source_authentication</code> | <code>SPARTA:DE-0007</code> → <code>D3FEND:Kernel</code> (published relation)<br><code>SPARTA:EX-0010.03</code> → <code>D3FEND:Kernel</code> (published relation) |
+| target | <code>os_component = kernel</code> | — | <code>ATTACK:T0851</code> → <code>D3FEND:Kernel</code> (published relation)<br><code>ATTACK:T1014</code> → <code>D3FEND:Kernel</code> (published relation)<br><code>CAPEC:CAPEC-552</code> → <code>D3FEND:Kernel</code> (source text)<br><code>ESTM:EST000055</code> → <code>D3FEND:Kernel</code> (source text)<br><code>ESTM:EST000098</code> → <code>D3FEND:Kernel</code> (source text) |
+| target | <code>os_component = system_service_software</code> | <code>flow.source_authentication</code> | <code>CAPEC:CAPEC-478</code> → <code>D3FEND:SystemServiceSoftware</code> (source text) |
+| target | <code>os_component = system_service_software</code> | — | <code>ATTACK:T1543</code> → <code>D3FEND:SystemServiceSoftware</code> (source text)<br><code>ATTACK:T1543.005</code> → <code>D3FEND:SystemServiceSoftware</code> (common object)<br><code>ATTACK:T1547.008</code> → <code>D3FEND:SystemServiceSoftware</code> (published relation)<br><code>CAPEC:CAPEC-550</code> → <code>D3FEND:SystemServiceSoftware</code> (source text)<br><code>CAPEC:CAPEC-551</code> → <code>D3FEND:SystemServiceSoftware</code> (source text)<br><code>ESTM:EST000045</code> → <code>D3FEND:SystemServiceSoftware</code> (source text)<br><code>ESTM:EST000046</code> → <code>D3FEND:SystemServiceSoftware</code> (source text) |
+| target | <code>deployment = vehicle</code> if stated<br>satellite element | <code>flow.source_authentication</code> | <code>SPARTA:EX-0010.03</code> → <code>D3FEND:OperatingSystem</code> (source text)<br><code>SPARTA:EX-0010.03</code> → <code>SPARTA:SD-0.0_1.0_1.0_14.0</code> (published list) |
+| target | <code>deployment = vehicle</code> if stated<br>satellite element | — | <code>AERO:SV-SP-7</code> → <code>D3FEND:OperatingSystem</code> (source text) |
+| target | Any instance | <code>flow.source_authentication</code> | <code>CAPEC:CAPEC-88</code> → <code>D3FEND:OperatingSystem</code> (source text) |
+| target | Any instance | — | <code>ATTACK:T1542.005</code> → <code>D3FEND:OperatingSystem</code> (source text)<br><code>ATTACK:T1546.011</code> → <code>D3FEND:OperatingSystem</code> (published relation)<br><code>ATTACK:T1601</code> → <code>D3FEND:OperatingSystem</code> (source text)<br><code>ATTACK:T1601.001</code> → <code>D3FEND:OperatingSystem</code> (common object)<br><code>ATTACK:T1601.002</code> → <code>D3FEND:OperatingSystem</code> (common object)<br><code>ATTACK:T1617</code> → <code>D3FEND:OperatingSystem</code> (source text)<br><code>ATTACK:T1668</code> → <code>D3FEND:OperatingSystem</code> (source text)<br><code>ATTACK:T1689</code> → <code>D3FEND:OperatingSystem</code> (source text)<br><code>ESTM:EST000042</code> → <code>D3FEND:OperatingSystem</code> (source text)<br><code>ESTM:EST000057</code> → <code>D3FEND:OperatingSystem</code> (source text)<br><code>ESTM:EST000091</code> → <code>D3FEND:OperatingSystem</code> (source text)<br><code>ESTM:EST000099</code> → <code>D3FEND:OperatingSystem</code> (source text)<br><code>ESTM:EST000200</code> → <code>D3FEND:OperatingSystem</code> (source text) |
+
+**Paths from its system, for flows that enter from outside** · [Unauthorized modification of computing](threats-loss-of-integrity.md#unauthorized-modification-of-computing)
+
+<a id="unauthorized-modification-of-operator-interface"></a>
+
+### Unauthorized modification of operator interface
+
+An attacker may change the program, settings or state of operator interface, so its output can no longer be trusted.
+
+**Stencil** · [Operator interface](stencils-process.md#p-computing-operator-interface)
+
+| Affected role | Conditions | Protections | Source TTP → affected asset |
+|---|---|---|---|
+| target | <code>interface_type = command_line_interface</code> | <code>flow.source_authentication</code> | <code>CAPEC:CAPEC-40</code> → <code>D3FEND:CommandLineInterface</code> (source text)<br><code>CAPEC:CAPEC-9</code> → <code>D3FEND:CommandLineInterface</code> (source text) |
+| target | <code>interface_type = graphical_user_interface</code> | — | <code>ATTACK:T1628.001</code> → <code>D3FEND:GraphicalUserInterface</code> (source text) |
+
+**Paths from its system, for flows that enter from outside** · [Unauthorized modification of computing](threats-loss-of-integrity.md#unauthorized-modification-of-computing)
+
+<a id="unauthorized-modification-of-patch-management"></a>
+
+### Unauthorized modification of patch management
+
+An attacker may change the program, settings or state of patch management, so its output can no longer be trusted.
+
+**Stencil** · [Patch management](stencils-process.md#p-shared-patch-management)
+
+| Affected role | Conditions | Protections | Source TTP → affected asset |
+|---|---|---|---|
+| target | <code>deployment = ground</code> | <code>flow.source_authentication</code> | <code>SPARTA:IA-0007.01</code> → <code>AEROGND:GF:Engineering Operations/Patch and Update Management</code> (source text) |
+| target | <code>deployment = ground</code> | — | <code>A38:SW-SCA</code> → <code>AEROGND:GF:Engineering Operations/Patch and Update Management</code> (published relation)<br><code>AERO:SV-SP-9</code> → <code>AEROGND:GF:Engineering Operations/Patch and Update Management</code> (source text)<br><code>ATTACK:T1195</code> → <code>AEROGND:GF:Engineering Operations/Patch and Update Management</code> (published list)<br><code>ATTACK:T1195</code> → <code>AEROGND:GF:MOC Security Services/Patch and Vulnerability Management</code> (published list)<br><code>ATTACK:T1195.002</code> → <code>AEROGND:GF:Engineering Operations/Patch and Update Management</code> (published relation)<br><code>CAPEC:CAPEC-186</code> → <code>AEROGND:GF:Engineering Operations/Patch and Update Management</code> (source text)<br><code>CAPEC:CAPEC-187</code> → <code>AEROGND:GF:Engineering Operations/Patch and Update Management</code> (source text)<br><code>CAPEC:CAPEC-533</code> → <code>AEROGND:GF:Engineering Operations/Patch and Update Management</code> (source text)<br><code>CAPEC:CAPEC-669</code> → <code>AEROGND:GF:Engineering Operations/Patch and Update Management</code> (source text)<br><code>SPARTA:EX-0010.04</code> → <code>AEROGND:GF:Engineering Operations/Patch and Update Management</code> (published relation)<br><code>SPARTA:IA-0001.02</code> → <code>AEROGND:GF:Engineering Operations/Patch and Update Management</code> (source text) |
+
+**Paths from its system, for flows that enter from outside** · [Unauthorized modification of mission operations center](threats-loss-of-integrity.md#unauthorized-modification-of-mission-operations-center)
+
+<a id="unauthorized-modification-of-payload"></a>
+
+### Unauthorized modification of payload
+
+An attacker may change the program, settings or state of payload, so its output can no longer be trusted.
+
+**Stencil** · [Payload](stencils-process.md#p-payload)
+
+| Affected role | Conditions | Protections | Source TTP → affected asset |
+|---|---|---|---|
+| target | satellite element | <code>flow.source_authentication</code> | <code>SPARTA:EX-0009.01</code> → <code>SPARTA:SD-0.0_2.0</code> (published list) |
+| target | satellite element | — | <code>SPACESHIELD:T2014.005</code> → <code>SPARTA:SD-0.0_2.0</code> (source text)<br><code>SPARTA:EX-0010</code> → <code>SPARTA:SD-0.0_2.0</code> (published list)<br><code>SPARTA:EXF-0006</code> → <code>SPARTA:SD-0.0_2.0</code> (published list) |
+
+**Paths from its functions or kinds** · [Unauthorized modification of command acceptance](threats-loss-of-integrity.md#unauthorized-modification-of-command-acceptance), [Unauthorized modification of payload data handling](threats-loss-of-integrity.md#unauthorized-modification-of-payload-data-handling), [Unauthorized modification of telemetry collection](threats-loss-of-integrity.md#unauthorized-modification-of-telemetry-collection)
+
+**Also applies to** · [Mechanism deployment](stencils-process.md#p-vehicle-mechanism-deployment), [Onboard payload command processing](stencils-process.md#p-payload-payload-command-processing), [Payload telemetry and command link](stencils-process.md#p-payload-payload-telemetry-tracking-and-command)
+
+<a id="unauthorized-modification-of-payload-data-handling"></a>
+
+### Unauthorized modification of payload data handling
+
+An attacker may change the program, settings or state of payload data handling, so its output can no longer be trusted.
+
+**Stencil** · [Payload data handling](stencils-process.md#p-payload-payload-data-handling)
+
+| Affected role | Conditions | Protections | Source TTP → affected asset |
+|---|---|---|---|
+| target | <code>deployment = vehicle</code> if stated<br><code>flow.managed_resource = payload_product</code> if stated<br><code>flow.operation = set_value</code> if stated<br>flow = [Management request](stencils-data-flow.md#f-exchange-management-request) if stated<br>satellite element | <code>flow.authorization</code> | <code>SPARTA:EX-0012.06</code> → <code>SPARTA:SD-0.0_2.0_2.0</code> (published relation) |
+
+**Paths from its system, for flows that enter from outside** · [Unauthorized modification of payload](threats-loss-of-integrity.md#unauthorized-modification-of-payload)
+
+<a id="unauthorized-modification-of-propulsion"></a>
+
+### Unauthorized modification of propulsion
+
+An attacker may change the program, settings or state of propulsion, so its output can no longer be trusted.
+
+**Stencil** · [Propulsion](stencils-process.md#p-propulsion)
+
+| Affected role | Conditions | Protections | Source TTP → affected asset |
+|---|---|---|---|
+| target | <code>deployment = vehicle</code> if stated<br><code>flow.operation = parameter_write</code> if stated<br>flow = [Control command](stencils-data-flow.md#f-exchange-command) or [Maintenance request](stencils-data-flow.md#f-exchange-maintenance-request) or [Parameter file](stencils-data-flow.md#f-exchange-parameter-file) if stated<br>satellite element | <code>command_parameter_update</code> | <code>SPARTA:EX-0012.07</code> → <code>SPARTA:SD-0.0_1.0_5.0</code> (published relation) |
+| target | <code>deployment = vehicle</code> if stated<br><code>flow.operation = parameter_write</code> if stated<br>flow = [Control command](stencils-data-flow.md#f-exchange-command) or [Maintenance request](stencils-data-flow.md#f-exchange-maintenance-request) or [Parameter file](stencils-data-flow.md#f-exchange-parameter-file) if stated<br>satellite element | <code>file_parameter_update</code> | <code>SPARTA:EX-0012.07</code> → <code>SPARTA:SD-0.0_1.0_5.0</code> (published relation) |
+| target | <code>deployment = vehicle</code> if stated<br><code>flow.operation = parameter_write</code> if stated<br>flow = [Control command](stencils-data-flow.md#f-exchange-command) or [Maintenance request](stencils-data-flow.md#f-exchange-maintenance-request) or [Parameter file](stencils-data-flow.md#f-exchange-parameter-file) if stated<br>satellite element | <code>maintenance_parameter_update</code> | <code>SPARTA:EX-0012.07</code> → <code>SPARTA:SD-0.0_1.0_5.0</code> (published relation) |
+| target | satellite element | — | <code>AERO:SV-MA-2</code> → <code>SPARTA:SD-0.0_1.0_5.0</code> (source text) |
+
+**Also applies to** · [Maneuver execution](stencils-process.md#p-propulsion-maneuver-execution), [Thrust actuation](stencils-process.md#p-propulsion-thrust-actuation)
+
+<a id="unauthorized-modification-of-protocol-handling"></a>
+
+### Unauthorized modification of protocol handling
+
+An attacker may change the program, settings or state of protocol handling, so its output can no longer be trusted.
+
+**Stencil** · [Protocol handling](stencils-process.md#p-command-and-data-handling-protocol-handling)
+
+| Affected role | Conditions | Protections | Source TTP → affected asset |
+|---|---|---|---|
+| target | <code>deployment = vehicle</code> if stated<br><code>flow.managed_resource = subscription_table</code> if stated<br><code>flow.operation = set_value</code> if stated<br>flow = [Management request](stencils-data-flow.md#f-exchange-management-request) if stated<br>satellite element | <code>flow.authorization</code> | <code>SPARTA:EX-0012.04</code> → <code>SPARTA:SD-0.0_1.0_1.0_13.0</code> (published relation) |
+| target | satellite element | — | <code>SPARTA:IA-0001.01</code> → <code>SPARTA:SD-0.0_1.0_1.0_13.0</code> (published list) |
+
+**Paths from its system, for flows that enter from outside** · [Unauthorized modification of command and data handling](threats-loss-of-integrity.md#unauthorized-modification-of-command-and-data-handling)
+
+<a id="unauthorized-modification-of-routing"></a>
+
+### Unauthorized modification of routing
+
+An attacker may change the program, settings or state of routing, so its output can no longer be trusted.
+
+**Stencil** · [Routing](stencils-process.md#p-networking-routing)
+
+| Affected role | Conditions | Protections | Source TTP → affected asset |
+|---|---|---|---|
+| target | <code>deployment = vehicle</code> if stated<br><code>flow.managed_resource = routing_table</code> if stated<br><code>flow.operation = set_value</code> if stated<br>flow = [Management request](stencils-data-flow.md#f-exchange-management-request) if stated | <code>flow.authorization</code> | <code>SPARTA:EX-0012.02</code> → <code>ATTACK:A0014</code> (published relation)<br><code>SPARTA:EX-0012.02</code> → <code>D3FEND:Router</code> (source text) |
+| target | Any instance | <code>flow.source_authentication</code> | <code>ATTACK:T0830</code> → <code>ATTACK:A0014</code> (published relation)<br><code>ATTACK:T1600.001</code> → <code>D3FEND:Router</code> (common object) |
+| target | Any instance | — | <code>ATTACK:T0874</code> → <code>ATTACK:A0014</code> (published relation)<br><code>ATTACK:T1599</code> → <code>D3FEND:Router</code> (source text)<br><code>ATTACK:T1599.001</code> → <code>D3FEND:Router</code> (common object)<br><code>ATTACK:T1600</code> → <code>D3FEND:Router</code> (source text)<br><code>CAPEC:CAPEC-700</code> → <code>D3FEND:Router</code> (source text) |
+
+**Paths from its system, for flows that enter from outside** · [Unauthorized modification of networking](threats-loss-of-integrity.md#unauthorized-modification-of-networking)
+
+<a id="unauthorized-modification-of-routing-and-traffic-integrity"></a>
+
+### Unauthorized modification of routing and traffic integrity
+
+An attacker may change the program, settings or state of routing and traffic integrity, so its output can no longer be trusted.
+
+**Stencil** · [Routing and traffic integrity](stencils-process.md#p-networking-routing-and-traffic-integrity)
+
+| Affected role | Conditions | Protections | Source TTP → affected asset |
+|---|---|---|---|
+| target | <code>deployment = ground</code> | <code>flow.source_authentication</code> | <code>ATTACK:T1565.002</code> → <code>AEROGND:GF:Network Access Control Services/Routing and Traffic Integrity</code> (published list) |
+
+**Paths from its system, for flows that enter from outside** · [Unauthorized modification of networking](threats-loss-of-integrity.md#unauthorized-modification-of-networking)
+
+<a id="unauthorized-modification-of-safe-mode"></a>
+
+### Unauthorized modification of safe mode
+
+An attacker may change the program, settings or state of safe mode, so its output can no longer be trusted.
+
+**Stencil** · [Safe Mode](stencils-process.md#p-command-and-data-handling-safe-mode)
+
+| Affected role | Conditions | Protections | Source TTP → affected asset |
+|---|---|---|---|
+| target | satellite element | <code>contingency_checks</code> | <code>SPARTA:DE-0005</code> → <code>SPARTA:SD-0.0_1.0_1.0_7.0_6.0</code> (published relation) |
+
+**Paths from its system, for flows that enter from outside** · [Unauthorized modification of command and data handling](threats-loss-of-integrity.md#unauthorized-modification-of-command-and-data-handling)
+
+<a id="unauthorized-modification-of-scheduling-api-access"></a>
+
+### Unauthorized modification of scheduling API access
+
+An attacker may change the program, settings or state of scheduling API access, so its output can no longer be trusted.
+
+**Stencil** · [Scheduling API Access](stencils-process.md#p-ground-station-as-a-service-scheduling-api-access)
+
+| Affected role | Conditions | Protections | Source TTP → affected asset |
+|---|---|---|---|
+| target | <code>deployment = ground</code><br><code>boundary = True</code><br><code>crossing = in</code> | — | <code>ATTACK:T1190</code> → <code>AEROGND:GF:Access Scheduling Interface/Scheduling API Access</code> (published list) |
+
+**Paths from its system, for flows that enter from outside** · [Unauthorized modification of ground station service](threats-loss-of-integrity.md#unauthorized-modification-of-ground-station-service)
+
+<a id="unauthorized-modification-of-secure-key-exchange-key-management"></a>
+
+### Unauthorized modification of secure key Exchange/Key management
+
+An attacker may change the program, settings or state of secure key Exchange/Key management, so its output can no longer be trusted.
+
+**Stencil** · [Secure Key Exchange/Key Management](stencils-process.md#p-cryptographic-processing-secure-key-exchange-key-management)
+
+| Affected role | Conditions | Protections | Source TTP → affected asset |
+|---|---|---|---|
+| target | <code>deployment = vehicle</code> if stated<br>satellite element | — | <code>SPARTA:PER-0004</code> → <code>SPARTA:SD-0.0_1.0_2.0_4.0</code> (published list) |
+| target | satellite element | — | <code>SPACESHIELD:T2013</code> → <code>SPARTA:SD-0.0_1.0_2.0_4.0</code> (source text)<br><code>SPACESHIELD:T2026.001</code> → <code>SPARTA:SD-0.0_1.0_2.0_4.0</code> (source text)<br><code>SPACESHIELD:T2027.001</code> → <code>SPARTA:SD-0.0_1.0_2.0_4.0</code> (source text)<br><code>SPACESHIELD:T2055.001</code> → <code>SPARTA:SD-0.0_1.0_2.0_4.0</code> (source text) |
+
+**Paths from its system, for flows that enter from outside** · [Unauthorized modification of cryptographic processing](threats-loss-of-integrity.md#unauthorized-modification-of-cryptographic-processing)
+
+<a id="unauthorized-modification-of-secure-over-the-air-update"></a>
+
+### Unauthorized modification of secure Over-the-Air update
+
+An attacker may change the program, settings or state of secure Over-the-Air update, so its output can no longer be trusted.
+
+**Stencil** · [Secure Over-the-Air Update](stencils-process.md#p-command-and-data-handling-secure-over-the-air-update)
+
+| Affected role | Conditions | Protections | Source TTP → affected asset |
+|---|---|---|---|
+| target | UAV element | <code>image_verification</code> | <code>A38:SW-SCA</code> → <code>SPARTA:SD-0.0_1.0_1.0_3.0</code> (published relation) |
+| target | flow = [Software update](stencils-data-flow.md#f-exchange-software-update) if stated<br>satellite element | <code>image_verification</code> | <code>AERO:SV-SP-9</code> → <code>SPARTA:SD-0.0_1.0_1.0_3.0</code> (source text)<br><code>SPARTA:IA-0007.01</code> → <code>SPARTA:SD-0.0_1.0_1.0_3.0</code> (source text) |
+| target | satellite element | <code>image_verification</code> | <code>SPARTA:EX-0010.04</code> → <code>SPARTA:SD-0.0_1.0_1.0_3.0</code> (published relation) |
+| target | satellite element | — | <code>SPARTA:EX-0003</code> → <code>SPARTA:SD-0.0_1.0_1.0_3.0</code> (published list)<br><code>SPARTA:EX-0010</code> → <code>SPARTA:SD-0.0_1.0_1.0_3.0</code> (published list) |
+
+**Paths from its system, for flows that enter from outside** · [Unauthorized modification of command and data handling](threats-loss-of-integrity.md#unauthorized-modification-of-command-and-data-handling)
+
+<a id="unauthorized-modification-of-sensing"></a>
+
+### Unauthorized modification of sensing
+
+An attacker may change the program, settings or state of sensing, so its output can no longer be trusted.
+
+**Stencil** · [Sensing](stencils-process.md#p-sensors-and-actuators-sensing)
+
+| Affected role | Conditions | Protections | Source TTP → affected asset |
+|---|---|---|---|
+| target | <code>sensor_device = inertial_measurement_unit</code><br><code>deployment = vehicle</code> if stated<br>satellite element | <code>flow.source_authentication</code> | <code>SPARTA:EX-0012.08</code> → <code>SPARTA:SD-0.0_1.0_9.0_2.0_1.0_1.0</code> (published list) |
+| target | satellite element | — | <code>SPARTA:IMP-0010</code> → <code>D3FEND:Sensor</code> (source text) |
+
+**Paths from its system, for flows that enter from outside** · [Unauthorized modification of thermal control](threats-loss-of-integrity.md#unauthorized-modification-of-thermal-control)
+
+**Also applies to** · [Sensors and actuators](stencils-process.md#p-sensors-and-actuators)
+
+<a id="unauthorized-modification-of-software-monitoring"></a>
+
+### Unauthorized modification of software monitoring
+
+An attacker may change the program, settings or state of software monitoring, so its output can no longer be trusted.
+
+**Stencil** · [Software Monitoring](stencils-process.md#p-command-and-data-handling-software-monitoring)
+
+| Affected role | Conditions | Protections | Source TTP → affected asset |
+|---|---|---|---|
+| target | satellite element | <code>flow.source_authentication</code> | <code>SPARTA:DE-0003.11</code> → <code>SPARTA:SD-0.0_1.0_1.0_7.0_2.0</code> (published relation) |
+| target | satellite element | — | <code>SPARTA:EX-0012.11</code> → <code>SPARTA:SD-0.0_1.0_1.0_7.0_2.0</code> (published relation) |
+
+**Paths from its system, for flows that enter from outside** · [Unauthorized modification of command and data handling](threats-loss-of-integrity.md#unauthorized-modification-of-command-and-data-handling)
+
+<a id="unauthorized-modification-of-switching"></a>
+
+### Unauthorized modification of switching
+
+An attacker may change the program, settings or state of switching, so its output can no longer be trusted.
+
+**Stencil** · [Switching](stencils-process.md#p-networking-switching)
+
+| Affected role | Conditions | Protections | Source TTP → affected asset |
+|---|---|---|---|
+| target | Any instance | <code>flow.source_authentication</code> | <code>ATTACK:T0830</code> → <code>ATTACK:A0015</code> (published relation) |
+| target | Any instance | — | <code>ATTACK:T0851</code> → <code>ATTACK:A0015</code> (published relation)<br><code>ATTACK:T0862</code> → <code>ATTACK:A0015</code> (published relation)<br><code>ATTACK:T0872</code> → <code>ATTACK:A0015</code> (published relation)<br><code>ATTACK:T0874</code> → <code>ATTACK:A0015</code> (published relation)<br><code>ATTACK:T1693.001</code> → <code>ATTACK:A0015</code> (published relation) |
+
+**Paths from its system, for flows that enter from outside** · [Unauthorized modification of networking](threats-loss-of-integrity.md#unauthorized-modification-of-networking)
+
+<a id="unauthorized-modification-of-task-scheduling"></a>
+
+### Unauthorized modification of task scheduling
+
+An attacker may change the program, settings or state of task scheduling, so its output can no longer be trusted.
+
+**Stencil** · [Task scheduling](stencils-process.md#p-computing-task-scheduling)
+
+| Affected role | Conditions | Protections | Source TTP → affected asset |
+|---|---|---|---|
+| target | <code>deployment = vehicle</code> if stated<br><code>flow.managed_resource = scheduling_policy</code> if stated<br><code>flow.operation = set_value</code> if stated<br>flow = [Management request](stencils-data-flow.md#f-exchange-management-request) if stated<br>satellite element | <code>flow.authorization</code> | <code>SPARTA:EX-0012.05</code> → <code>D3FEND:JobSchedulerSoftware</code> (published relation)<br><code>SPARTA:EX-0012.05</code> → <code>D3FEND:ScheduledJob</code> (source text) |
+| target | Any instance | — | <code>ATTACK:T1053.005</code> → <code>D3FEND:ScheduledJob</code> (source text)<br><code>ATTACK:T1603</code> → <code>D3FEND:ScheduledJob</code> (source text)<br><code>ESTM:EST000019</code> → <code>D3FEND:ScheduledJob</code> (source text)<br><code>ESTM:EST000025</code> → <code>D3FEND:ScheduledJob</code> (source text)<br><code>ESTM:EST000044</code> → <code>D3FEND:ScheduledJob</code> (source text)<br><code>ESTM:EST000204</code> → <code>D3FEND:ScheduledJob</code> (source text) |
+
+**Paths from its system, for flows that enter from outside** · [Unauthorized modification of computing](threats-loss-of-integrity.md#unauthorized-modification-of-computing)
+
+<a id="unauthorized-modification-of-telemetry-downlink-gateway"></a>
+
+### Unauthorized modification of telemetry downlink gateway
+
+An attacker may change the program, settings or state of telemetry downlink gateway, so its output can no longer be trusted.
+
+**Stencil** · [Telemetry Downlink Gateway](stencils-process.md#p-ground-station-as-a-service-telemetry-downlink-gateway)
+
+| Affected role | Conditions | Protections | Source TTP → affected asset |
+|---|---|---|---|
+| target | <code>deployment = ground</code><br><code>boundary = True</code><br><code>crossing = in</code> | — | <code>ATTACK:T1190</code> → <code>AEROGND:GF:Command and Telemetry Gateways/Telemetry Downlink Gateway</code> (published list) |
+
+**Paths from its system, for flows that enter from outside** · [Unauthorized modification of ground station service](threats-loss-of-integrity.md#unauthorized-modification-of-ground-station-service)
+
+<a id="unauthorized-modification-of-telemetry-collection"></a>
+
+### Unauthorized modification of telemetry collection
+
+An attacker may change the program, settings or state of telemetry collection, so its output can no longer be trusted.
+
+**Stencil** · [Telemetry collection](stencils-process.md#p-shared-telemetry-collection)
+
+| Affected role | Conditions | Protections | Source TTP → affected asset |
+|---|---|---|---|
+| target | <code>deployment = vehicle</code> if stated<br><code>flow.managed_resource = downlink_mode</code> if stated<br><code>flow.operation = set_value</code> if stated<br>flow = [Management request](stencils-data-flow.md#f-exchange-management-request) if stated<br>satellite element | <code>flow.authorization</code> | <code>SPARTA:DE-0003.06</code> → <code>SPARTA:SD-0.0_1.0_1.0_5.0</code> (published relation)<br><code>SPARTA:DE-0003.06</code> → <code>SPARTA:SD-0.0_2.0_7.0_1.0</code> (published relation) |
+| target | <code>deployment = vehicle</code> if stated<br>satellite element | <code>flow.source_authentication</code> | <code>SPARTA:DE-0003</code> → <code>SPARTA:SD-0.0_1.0_1.0_5.0</code> (published list)<br><code>SPARTA:EX-0012.02</code> → <code>SPARTA:SD-0.0_1.0_1.0_5.0</code> (published list)<br><code>SPARTA:EX-0012.10</code> → <code>SPARTA:SD-0.0_1.0_1.0_5.0</code> (published list) |
+
+**Paths from its system, for flows that enter from outside** · [Unauthorized modification of command and data handling](threats-loss-of-integrity.md#unauthorized-modification-of-command-and-data-handling), [Unauthorized modification of launch integration &amp; operations](threats-loss-of-integrity.md#unauthorized-modification-of-launch-integration-operations), [Unauthorized modification of payload](threats-loss-of-integrity.md#unauthorized-modification-of-payload)
+
+<a id="unauthorized-modification-of-thermal-control"></a>
+
+### Unauthorized modification of thermal control
+
+An attacker may change the program, settings or state of thermal control, so its output can no longer be trusted.
+
+**Stencil** · [Thermal control](stencils-process.md#p-thermal-control)
+
+| Affected role | Conditions | Protections | Source TTP → affected asset |
+|---|---|---|---|
+| target | satellite element | — | <code>AERO:SV-MA-2</code> → <code>SPARTA:SD-0.0_1.0_8.0</code> (source text) |
+
+**Paths from its functions or kinds** · [Unauthorized modification of sensing](threats-loss-of-integrity.md#unauthorized-modification-of-sensing)
+
+**Also applies to** · [Temperature regulation](stencils-process.md#p-thermal-control-temperature-regulation)
+
+<a id="unauthorized-modification-of-timekeeping"></a>
+
+### Unauthorized modification of timekeeping
+
+An attacker may change the program, settings or state of timekeeping, so its output can no longer be trusted.
+
+**Stencil** · [Timekeeping](stencils-process.md#p-shared-timekeeping)
+
+| Affected role | Conditions | Protections | Source TTP → affected asset |
+|---|---|---|---|
+| target | <code>clock_type = operating_system</code><br><code>deployment = vehicle</code> if stated<br><code>flow.managed_resource = system_clock</code> if stated<br><code>flow.operation = set_value</code> if stated<br>flow = [Management request](stencils-data-flow.md#f-exchange-management-request) if stated<br>satellite element | <code>flow.authorization</code> | <code>SPARTA:DE-0003.09</code> → <code>D3FEND:OperatingSystemClock</code> (published relation) |
+| target | <code>deployment = vehicle</code> if stated<br><code>flow.managed_resource = system_clock</code> if stated<br><code>flow.operation = set_value</code> if stated<br>flow = [Management request](stencils-data-flow.md#f-exchange-management-request) if stated<br>satellite element | <code>flow.authorization</code> | <code>SPARTA:DE-0003.09</code> → <code>SPARTA:SD-0.0_1.0_1.0_12.0</code> (published relation)<br><code>SPARTA:DE-0003.09</code> → <code>SPARTA:SD-0.0_1.0_9.0_3.0</code> (published relation)<br><code>SPARTA:EX-0012.12</code> → <code>D3FEND:Clock</code> (published relation)<br><code>SPARTA:EX-0012.12</code> → <code>SPARTA:SD-0.0_1.0_1.0_12.0</code> (published relation)<br><code>SPARTA:EX-0012.12</code> → <code>SPARTA:SD-0.0_1.0_9.0_3.0</code> (published relation) |
+| target | <code>deployment = vehicle</code> if stated<br>satellite element | — | <code>SPARTA:EX-0008</code> → <code>SPARTA:SD-0.0_1.0_1.0_12.0</code> (source text)<br><code>SPARTA:EX-0008.01</code> → <code>SPARTA:SD-0.0_1.0_1.0_12.0</code> (source text)<br><code>SPARTA:EX-0008.02</code> → <code>SPARTA:SD-0.0_1.0_1.0_12.0</code> (source text)<br><code>SPARTA:IMP-0014</code> → <code>D3FEND:Clock</code> (source text) |
+
+**Paths from its system, for flows that enter from outside** · [Unauthorized modification of attitude determination and control](threats-loss-of-integrity.md#unauthorized-modification-of-attitude-determination-and-control), [Unauthorized modification of command and data handling](threats-loss-of-integrity.md#unauthorized-modification-of-command-and-data-handling), [Unauthorized modification of computing](threats-loss-of-integrity.md#unauthorized-modification-of-computing)
+
+<a id="unauthorized-modification-of-traffic-filtering"></a>
+
+### Unauthorized modification of traffic filtering
+
+An attacker may change the program, settings or state of traffic filtering, so its output can no longer be trusted.
+
+**Stencil** · [Traffic filtering](stencils-process.md#p-networking-traffic-filtering)
+
+| Affected role | Conditions | Protections | Source TTP → affected asset |
+|---|---|---|---|
+| target | Any instance | <code>flow.source_authentication</code> | <code>ATTACK:T0830</code> → <code>ATTACK:A0016</code> (published relation) |
+| target | Any instance | — | <code>ATTACK:T0851</code> → <code>ATTACK:A0016</code> (published relation)<br><code>ATTACK:T0862</code> → <code>ATTACK:A0016</code> (published relation)<br><code>ATTACK:T0872</code> → <code>ATTACK:A0016</code> (published relation)<br><code>ATTACK:T0874</code> → <code>ATTACK:A0016</code> (published relation)<br><code>ATTACK:T1686</code> → <code>D3FEND:Firewall</code> (source text)<br><code>ATTACK:T1686.001</code> → <code>D3FEND:Firewall</code> (common object)<br><code>ATTACK:T1686.002</code> → <code>D3FEND:Firewall</code> (common object)<br><code>ATTACK:T1686.003</code> → <code>D3FEND:Firewall</code> (common object)<br><code>ATTACK:T1693.001</code> → <code>ATTACK:A0016</code> (published relation) |
+
+**Paths from its system, for flows that enter from outside** · [Unauthorized modification of networking](threats-loss-of-integrity.md#unauthorized-modification-of-networking)
+
+<a id="unauthorized-modification-of-transmission-and-reception"></a>
+
+### Unauthorized modification of transmission and reception
+
+An attacker may change the program, settings or state of transmission and reception, so its output can no longer be trusted.
+
+**Stencil** · [Transmission and reception](stencils-process.md#p-communications-transmission-and-reception)
+
+| Affected role | Conditions | Protections | Source TTP → affected asset |
+|---|---|---|---|
+| target | <code>carrier = RF</code><br><code>radio_type = software_defined</code><br><code>deployment = vehicle</code> if stated<br>flow = [Control command](stencils-data-flow.md#f-exchange-command) or [Software update](stencils-data-flow.md#f-exchange-software-update) if stated<br>satellite element | <code>remote_configuration</code> | <code>SPARTA:EXF-0006.01</code> → <code>D3FEND:Software-definedRadio</code> (published relation)<br><code>SPARTA:IA-0002</code> → <code>D3FEND:Software-definedRadio</code> (published relation) |
+| target | <code>carrier = RF</code><br><code>radio_type = software_defined</code><br>satellite element | — | <code>AERO:SV-SP-11</code> → <code>D3FEND:Software-definedRadio</code> (source text) |
+| target | <code>transceiver_role = receive</code><br><code>carrier = RF</code> if stated<br><code>deployment = vehicle</code> if stated<br><code>flow.managed_resource = receiver_enable</code> if stated<br><code>flow.operation = set_value</code> if stated<br>flow = [Management request](stencils-data-flow.md#f-exchange-management-request) if stated<br>satellite element | <code>flow.authorization</code> | <code>SPARTA:DE-0003.03</code> → <code>D3FEND:Receiver</code> (published relation)<br><code>SPARTA:DE-0003.03</code> → <code>SPARTA:SD-0.0_1.0_1.0_15.0_5.0</code> (published list) |
+| target | <code>transceiver_role = receive</code><br><code>carrier = RF</code> if stated<br><code>deployment = vehicle</code> if stated<br><code>flow.managed_resource = receiver_lock</code> if stated<br><code>flow.operation = set_value</code> if stated<br>flow = [Management request](stencils-data-flow.md#f-exchange-management-request) if stated<br>satellite element | <code>flow.authorization</code> | <code>SPARTA:DE-0003.05</code> → <code>D3FEND:Receiver</code> (published relation)<br><code>SPARTA:DE-0003.05</code> → <code>SPARTA:SD-0.0_1.0_1.0_15.0_5.0</code> (published list) |
+| target | <code>transceiver_role = receive</code><br><code>carrier = RF</code> if stated<br><code>deployment = vehicle</code> if stated<br><code>flow.managed_resource = receiver_signal_strength</code> if stated<br><code>flow.operation = set_value</code> if stated<br>flow = [Management request](stencils-data-flow.md#f-exchange-management-request) if stated<br>satellite element | <code>flow.authorization</code> | <code>SPARTA:DE-0003.04</code> → <code>D3FEND:Receiver</code> (published relation)<br><code>SPARTA:DE-0003.04</code> → <code>SPARTA:SD-0.0_1.0_1.0_15.0_5.0</code> (published list) |
+| target | <code>transceiver_role = relay</code><br><code>carrier = RF</code> if stated<br><code>deployment = vehicle</code> if stated<br>flow = [Control command](stencils-data-flow.md#f-exchange-command) or [Software update](stencils-data-flow.md#f-exchange-software-update) if stated<br>satellite element | <code>remote_configuration</code> | <code>SPARTA:EXF-0006.02</code> → <code>D3FEND:SatelliteTransponder</code> (published relation) |
+| target | <code>carrier = RF</code> if stated<br><code>deployment = vehicle</code> if stated<br><code>flow.managed_resource = receiver_enable</code> if stated<br><code>flow.operation = set_value</code> if stated<br>flow = [Management request](stencils-data-flow.md#f-exchange-management-request) if stated<br>satellite element | <code>flow.authorization</code> | <code>SPARTA:DE-0003.03</code> → <code>D3FEND:Transceiver</code> (published relation) |
+| target | <code>carrier = RF</code> if stated<br><code>deployment = vehicle</code> if stated<br><code>flow.managed_resource = receiver_lock</code> if stated<br><code>flow.operation = set_value</code> if stated<br>flow = [Management request](stencils-data-flow.md#f-exchange-management-request) if stated<br>satellite element | <code>flow.authorization</code> | <code>SPARTA:DE-0003.05</code> → <code>D3FEND:Transceiver</code> (published relation) |
+| target | <code>carrier = RF</code> if stated<br><code>deployment = vehicle</code> if stated<br><code>flow.managed_resource = receiver_signal_strength</code> if stated<br><code>flow.operation = set_value</code> if stated<br>flow = [Management request](stencils-data-flow.md#f-exchange-management-request) if stated<br>satellite element | <code>flow.authorization</code> | <code>SPARTA:DE-0003.04</code> → <code>D3FEND:Transceiver</code> (published relation) |
+| target | <code>deployment = vehicle</code> if stated<br>satellite element | — | <code>SPACESHIELD:T2014.004</code> → <code>D3FEND:Transceiver</code> (source text)<br><code>SPARTA:EXF-0006</code> → <code>D3FEND:Transceiver</code> (source text) |
+| target | satellite element | — | <code>SPACESHIELD:T2036</code> → <code>D3FEND:Transceiver</code> (source text)<br><code>SPACESHIELD:T2037</code> → <code>D3FEND:Transceiver</code> (source text) |
+| target | Any instance | <code>flow.source_authentication</code> | <code>ESTM:EST000033</code> → <code>D3FEND:Transceiver</code> (source text) |
+
+**Also applies to** · [Communications](stencils-process.md#p-communications)
+
+<a id="unauthorized-modification-of-vpn-termination"></a>
+
+### Unauthorized modification of VPN termination
+
+An attacker may change the program, settings or state of VPN termination, so its output can no longer be trusted.
+
+**Stencil** · [VPN termination](stencils-process.md#p-networking-vpn-termination)
+
+| Affected role | Conditions | Protections | Source TTP → affected asset |
+|---|---|---|---|
+| target | Any instance | <code>flow.source_authentication</code> | <code>ATTACK:T0830</code> → <code>ATTACK:A0011</code> (published relation) |
+| target | Any instance | — | <code>ATTACK:T0851</code> → <code>ATTACK:A0011</code> (published relation)<br><code>ATTACK:T0862</code> → <code>ATTACK:A0011</code> (published relation)<br><code>ATTACK:T0867</code> → <code>ATTACK:A0011</code> (published relation)<br><code>ATTACK:T0872</code> → <code>ATTACK:A0011</code> (published relation)<br><code>ATTACK:T0874</code> → <code>ATTACK:A0011</code> (published relation)<br><code>ATTACK:T1693.001</code> → <code>ATTACK:A0011</code> (published relation) |
+
+**Paths from its system, for flows that enter from outside** · [Unauthorized modification of networking](threats-loss-of-integrity.md#unauthorized-modification-of-networking)
+
+<a id="unauthorized-modification-of-vehicle"></a>
+
+### Unauthorized modification of vehicle
+
+An attacker may change the program, settings or state of vehicle, so its output can no longer be trusted.
+
+**Stencil** · [Vehicle](stencils-process.md#p-vehicle)
+
+| Affected role | Conditions | Protections | Source TTP → affected asset |
+|---|---|---|---|
+| target | UAV element | — | <code>A38:HW-SCA</code> → <code>A38:4.2.1</code> (published relation) |
+| target | satellite element | <code>flow.source_authentication</code> | <code>SPARTA:IA-0012</code> → <code>D3FEND:Spacecraft</code> (source text) |
+| target | satellite element | — | <code>AERO:SV-MA-6</code> → <code>D3FEND:Spacecraft</code> (source text)<br><code>AERO:SV-SP-2</code> → <code>D3FEND:Spacecraft</code> (source text)<br><code>ATTACK:T0864</code> → <code>D3FEND:Spacecraft</code> (common object) |
+
+**Also applies to** · [Flight termination](stencils-process.md#p-vehicle-flight-termination), [Mechanism deployment](stencils-process.md#p-vehicle-mechanism-deployment)

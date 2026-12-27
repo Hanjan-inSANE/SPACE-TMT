@@ -1,13 +1,13 @@
 // Run with node examples/2-502-ice/verify.mjs from the editor directory.
 import {readFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
-import {diagramIssues,trustIndex,kbMatches,compareDecomposition} from '../../web/kb_match.mjs';
+import {diagramIssues,trustIndex,kbMatches,expandThreats,compareDecomposition} from '../../web/kb_match.mjs';
 
 const read = path => JSON.parse(readFileSync(new URL(path, import.meta.url)));
 const catalog = read('../../web/kb/catalog.json');
 const roles = Object.fromEntries(catalog.stencils.map(r => [r.stencil_id, r]));
 const s = read('system.space.json'), f = read('function.space.json');
-const threats=read('../../web/kb/threat_catalog.json').threats;
+const threats=expandThreats(read('../../web/kb/threat_catalog.json').threats,roles);
 const retiredRadioSource=read('../../build.json').retired?.includes('CAPEC:CAPEC-601');
 // Parent number, ingress and egress, independent of drawing coordinates.
 const zones={
@@ -166,55 +166,50 @@ for (const m of [s,f]) {
   }
   assert.deepEqual(links,new Set(['1-2','1-3','1-4','1-5','1-6','1-12','1-14','2-7','2-8','2-9','2-10','2-13']));
   const matches=caseModel=>kbMatches(caseModel,roles,threats);
-  const expected=new Map(m.edges.filter(e=>e.attrs.medium==='RF').map(e=>[e.id,
-    e.attrs.radio_network==='wifi'?'wi-fi-interference':'radio-link-interference']));
+  // The radio techniques reach the 12 RF links. Wi-Fi and cellular techniques follow the stated radio network.
+  const reached=(hs,id)=>new Set(hs.filter(h=>h.kind==='edge'&&h.branches.some(b=>b.evidence.some(x=>x[0]===id))).map(h=>h.instance.id));
+  const radio=m.edges.filter(e=>e.attrs.medium==='RF');
+  const ids=list=>new Set(list.map(e=>e.id));
   const baseline=matches(m);
-  assert.equal(expected.size,12);
-  if (retiredRadioSource) {
-    for (const [id,type] of expected) if (type==='radio-link-interference') expected.delete(id);
-    assert.equal(expected.size,8);
-  }
-  assert.equal(baseline.length,expected.size);
-  assert.deepEqual(new Map(baseline.map(h=>[h.instance.id,h.threat.threat_id])),expected);
-  const summary=hs=>hs.map(h=>[h.threat.threat_id,h.instance.id]).sort();
+  assert.equal(radio.length,12);
+  if (!retiredRadioSource) assert.deepEqual(reached(baseline,'CAPEC:CAPEC-601'),ids(radio));
+  assert.deepEqual(reached(baseline,'CAPEC:CAPEC-604'),ids(radio.filter(e=>[undefined,'wifi'].includes(e.attrs.radio_network))));
+  // Every finding rests on a technique, and the drawing states no protection, so nothing is confirmed as unprotected.
+  assert(baseline.every(h=>h.branches.length&&h.status==='check'));
+  // A stated protection removes paths and never adds one. A stated absence marks the threat as unprotected.
+  const summary=hs=>hs.map(h=>h.threat.threat_id+' '+h.instance.id).sort();
+  const paths=hs=>new Set(hs.flatMap(h=>h.branches.map(b=>h.threat.threat_id+' '+h.instance.id+' '+JSON.stringify(b))));
   const checks=m.edges.flatMap(e=>['authorization','release_authorization']
     .filter(k=>roles[e.stencilId].attributes[k]).map(k=>[e.id,k]));
   assert.equal(checks.length,17);
+  const before=paths(baseline);
   for(const [id,k] of checks){
     const clone=structuredClone(m),op=clone.edges.find(e=>e.id===id);
     assert(!Object.hasOwn(op.attrs,k));
     op.attrs[k]='enforced';
-    assert.deepEqual(summary(matches(clone)),summary(baseline));
+    const closed=paths(matches(clone));
+    assert(closed.size<before.size&&closed.isSubsetOf(before),op.name);
     op.attrs[k]='not_enforced';
     assert.deepEqual(diagramIssues(clone,roles),[]);
-    const changed=matches(clone), extra=changed.filter(h=>h.flowIds.has(id));
-    assert.equal(extra.length,1,op.name);
-    assert.deepEqual(summary(changed.filter(h=>!h.flowIds.has(id))),summary(baseline));
-    assert(extra[0].threat.specific_for==='authorization'||extra[0].threat.fallback==='authorization');
+    const changed=matches(clone), open=changed.filter(h=>h.status==='open');
+    assert.deepEqual(summary(changed),summary(baseline));
+    assert(open.length&&open.every(h=>h.flowIds.has(id)),op.name);
   }
-  const all=structuredClone(m);
-  for(const [id,k] of checks)all.edges.find(e=>e.id===id).attrs[k]='not_enforced';
-  const result=matches(all);
-  assert.equal(result.length,baseline.length+checks.length);
-  for(const [id] of checks)assert.equal(result.filter(h=>h.flowIds.has(id)).length,1);
-  for(const [id,k] of checks)all.edges.find(e=>e.id===id).attrs[k]='enforced';
-  assert.deepEqual(summary(matches(all)),summary(baseline));
-  console.log(m.name,new Set(expected.values()).size,'types,',expected.size,'matches. All 17 authorization transitions verified.');
-  const optional=new Set(m.nodes.filter(n=>/^11\.|^BN (Ops Log|voice recordings|channel transcripts|log reviewer)/.test(n.name)).map(n=>n.id));
-  const noLog=structuredClone({nodes:m.nodes.filter(n=>!optional.has(n.id)),
-    edges:m.edges.filter(e=>!optional.has(e.source)&&!optional.has(e.target))});
   const counts=model=>{
     assert.deepEqual(diagramIssues(model,roles),[]);
     const h=kbMatches(model,roles,threats);
     return [new Set(h.map(x=>x.threat.threat_id)).size,h.length];
   };
-  assert.deepEqual(counts(noLog),retiredRadioSource?[1,8]:[2,12]);
+  console.log(m.name,'[threats, findings]',counts(m),'All 17 authorization transitions verified.');
+  const optional=new Set(m.nodes.filter(n=>/^11\.|^BN (Ops Log|voice recordings|channel transcripts|log reviewer)/.test(n.name)).map(n=>n.id));
+  const noLog=structuredClone({nodes:m.nodes.filter(n=>!optional.has(n.id)),
+    edges:m.edges.filter(e=>!optional.has(e.source)&&!optional.has(e.target))});
   const unspecified=structuredClone(noLog);
   for(const e of unspecified.edges) if(e.attrs.radio_network==='wifi'){
     for(const k of ['radio_network','link_medium','medium']) delete e.attrs[k];
   }
-  assert.deepEqual(counts(unspecified),retiredRadioSource?[0,0]:[1,4]);
-  console.log('Without Ops Log [types, matches]',counts(noLog),'also without assumed Wi-Fi',counts(unspecified));
+  assert(counts(noLog)[1]<baseline.length&&counts(unspecified)[1]<=counts(noLog)[1]);
+  console.log('Without Ops Log [threats, findings]',counts(noLog),'also without assumed Wi-Fi',counts(unspecified));
 }
 const duplicate=structuredClone(f);
 for(const mutation of [

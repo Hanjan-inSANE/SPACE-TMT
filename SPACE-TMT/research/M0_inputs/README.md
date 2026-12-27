@@ -1,14 +1,10 @@
 # Source inventory
 
-The 30 files below are the inputs behind the research tables. The [manifest](manifest.json) records the source locations, SHA-256 digests and compression details. [Acquisition records](sources.json) preserve upstream version pins and collection notes. Dates and versions describe the archived material. Some source URLs point to changing catalogs.
+These 30 files are the inputs of the research tables.
 
-Run `python -B scripts/m0_verify.py` from the parent research directory to verify all packaged files and their decompressed payloads. Third-party data, standards and reports retain the terms of their publishers. The project license does not relicense those sources.
+[Manifest](manifest.json) · [Acquisition records](sources.json) · [Research workspace](../README.md) · [Source notes](../../SOURCES.md)
 
-## English localization
-
-Five files have localized copies in this release. The Enterprise and Mobile ATT&CK snapshots use English attribution for the ESTsecurity ALYac Blog citation. The Mobile description of DocSwap (S9005) uses the English translation that MITRE supplied for the application name. These changes preserve the source URLs and all ATT&CK object IDs. The three Excel workbooks in the SPARTA directory use the English name of the Malgun Gothic font in their theme metadata. Every worksheet is byte-identical to its source.
-
-For these five entries, `upstream_sha256`, `upstream_stored_sha256` and `upstream_bytes` preserve the original payload digest, original stored-file digest and original payload length. Use these fields to compare an independently retrieved original with the acquisition record. The verification script checks the distributed copies using `sha256` and `stored_sha256`. The `localization` field describes each change.
+The manifest records the location, SHA-256 hash and compression of each file, and the acquisition records keep the version and collection notes. Versions and dates describe the archived copy. Run `python -B scripts/m0_verify.py` in the research directory to verify all files. The source material keeps the terms of its publishers.
 
 ## File inventory
 
@@ -44,3 +40,9 @@ For these five entries, `upstream_sha256`, `upstream_stored_sha256` and `upstrea
 | NASA Ames Research Center, "Cyber Threats and Security Controls Analysis for Urban Air Mobility Environments" (K. Freeman, S. W. Garcia Jr.; 6 pages; NASA NTRS 20205011059) | final 2020-12-03 | [nasa_ntrs_20205011059.pdf](uas_reports/nasa_ntrs_20205011059.pdf) |
 | MITRE Engenuity, "Overview of Security of Uncrewed Aircraft Systems (UAS): A Survey of Existing Work" (M. Vanderveen, MITRE; document number OG0067; 22 pages) | January 2023 | [mitre_og0067_uas_security_overview.pdf](uas_reports/mitre_og0067_uas_security_overview.pdf) |
 | FAA ASSURE (UAS Center of Excellence) project A38, "UAS Cyber Security and Safety Literature Review" (114 pages; sponsored by the U.S. Department of Transportation) | v1.1, 2022-03-23 | [faa_assure_a38_literature_review.pdf](uas_reports/faa_assure_a38_literature_review.pdf) |
+
+## English localization
+
+Five files have a localized copy. The Enterprise and Mobile ATT&CK files use an English attribution for the ESTsecurity ALYac Blog, and the Mobile description of DocSwap (S9005) uses the English application name that MITRE supplies. The three SPARTA workbooks use the English name of the Malgun Gothic font in their theme data. All object IDs, source URLs and worksheets are identical to the originals.
+
+For these files, `upstream_sha256`, `upstream_stored_sha256` and `upstream_bytes` describe the original, `sha256` and `stored_sha256` describe the packaged copy, and `localization` describes the change.

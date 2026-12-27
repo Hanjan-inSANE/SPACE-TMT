@@ -3,6 +3,9 @@
   "method": "e47373be5746f6fd11077a21fc7b8169cbb1402930e2060b469b09bff5e4dbf5",
   "catalogs": {
     "catalog.json": "cb00a56afcafc5cb6ad4c2e9cba54d906c8d8304b2946a064420d236d2191644",
-    "threat_catalog.json": "b77d38007825e997eadca0511f17f09a16a1365d786e7a1ac16e0396df6bfa81"
+    "threat_catalog.json": "fba274a10a1e997a12890817cb583f8fd81c43d8693950861ff4070970ed8343"
+  },
+  "maps": {
+    "object_map.json": "060963ce5fa0aee6c9f2497cf6d05a8a0fd426b9e86395ea4a3d796be49eec85"
   }
 }

@@ -6,6 +6,8 @@ from tempfile import TemporaryDirectory
 from datetime import datetime, timezone
 import argparse, hashlib, json, shutil, subprocess, sys
 here=Path(__file__).resolve().parent
+sys.path.insert(0,str(here))
+import object_map
 root=here.parents[1]
 base=root/'outputs/kb_rebuild/current'
 app=root.parent
@@ -49,15 +51,18 @@ with TemporaryDirectory() as tmp:
     shutil.copytree(app,staged,ignore=shutil.ignore_patterns('research','examples','.git','__pycache__','kb','build.json','.venv','node_modules'))
     kb=staged/'web/kb'
     kb.mkdir()
-    for name in manifest['outputs']:shutil.copyfile(out/name,kb/name)
+    shutil.copyfile(out/'catalog.json',kb/'catalog.json')
     fixture=staged/'examples/2-502-ice'
     fixture.mkdir(parents=True)
     for file in ['system.space.json','function.space.json','verify.mjs']:shutil.copyfile(case/file,fixture/file)
-    stamp={'inputs':manifest['base'],'method':sha(out/'manifest.json'),'catalogs':manifest['outputs']}
-    (staged/'build.json').write_text(json.dumps(stamp,indent=2)+'\n',encoding='utf8')
+    # The threats follow every technique of the KBs. The isolated build supplies their stencils and first conditions.
+    threats,objects=object_map.write(base,kb)
+    stamp={'inputs':manifest['base'],'method':sha(out/'manifest.json'),
+           'catalogs':{'catalog.json':sha(kb/'catalog.json'),'threat_catalog.json':threats},'maps':{'object_map.json':objects}}
+    (staged/'build.json').write_text(json.dumps(stamp,indent=2)+'\n',encoding='utf8',newline='\n')
     run(*python,staged/'tests/check.py')
     run('node',fixture/'verify.mjs')
-    names=['web/kb/'+k for k in manifest['outputs']]+['build.json']
+    names=['web/kb/'+k for k in ('catalog.json','threat_catalog.json','object_map.json')]+['build.json']
     if args.install:
         before={k:(app/k).read_bytes() if (app/k).exists() else None for k in names}
         try:

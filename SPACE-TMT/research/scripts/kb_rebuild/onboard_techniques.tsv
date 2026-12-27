@@ -1,0 +1,110 @@
+technique	words
+AERO:SV-AC-6	process, and rogue RTs on 1553 bus via hosted payloads
+AERO:SV-AV-2	Satellites base many operations on
+AERO:SV-AV-3	Affect the watchdog timer onboard the
+AERO:SV-AV-4	Attacking the scheduling table to affect tasking
+AERO:SV-AV-5	response could be leveraged to get satellite in vulnerable state.
+AERO:SV-AV-6	Complete compromise or corruption of running state
+AERO:SV-AV-7	TT&C is the lead contributor to satellite failure over the
+AERO:SV-AV-8	Clock synchronization attack for Spacewire. Since terminals in a distributed
+AERO:SV-IT-3	Compromise boot memory
+AERO:SV-IT-4	Cause bit flip on memory via single event upsets
+AERO:SV-SP-7	Attacking the on-board operating systems.
+SPACESHIELD:T1070.001	available, an attacker can delete logging onboard the spacecraft to
+SPACESHIELD:T2014.004	An attacker can change the transponder configuration to permit a
+SPACESHIELD:T2017	Time and Space Partitioning or other satellite hypervisor types should
+SPACESHIELD:T2028.009	could target and destroy the sensors onboard of a satellite.
+SPACESHIELD:T2028.010	or disable the receivers on a satellite, which are essential
+SPACESHIELD:T2046.001	A compromised task is able to exploit inadequate memory isolation
+SPACESHIELD:T2046.002	In hypervisor environments, a compromised guest application can abuse design
+SPACESHIELD:T2053.001	attacker can try to flood the spacecraft receiver sending great
+SPACESHIELD:T2053.006	execution of critical tasks, potentially impacting satellite operations like Attitude
+SPACESHIELD:T2053.007	A malicious applications compromises the underlying hypervisor's scheduler by delaying
+SPARTA:DE-0001	Targets include watchdogs and heartbeat monitors;
+SPARTA:DE-0002.03	suppressed at the source by manipulating on-board generation or transmission.
+SPARTA:DE-0003	The adversary manipulates housekeeping and control values that operators and
+SPARTA:DE-0003.01	VCC tracks how many commands the spacecraft has accepted.
+SPARTA:DE-0003.02	This counter records commands that failed checks or were refused.
+SPARTA:DE-0003.03	primary path, allows queued actions or onboard procedures to run
+SPARTA:DE-0003.04	Threat actors may target the on-board command receivers received
+SPARTA:DE-0003.05	result is a window where the spacecraft is receptive to
+SPARTA:DE-0003.06	Spacecraft expose modes that control
+SPARTA:DE-0003.07	separate authentication from confidentiality and allow on-orbit selection of algorithms,
+SPARTA:DE-0003.08	Spacecraft typically maintain histories of
+SPARTA:DE-0003.09	The adversary biases the spacecraft’s authoritative time so
+SPARTA:DE-0003.10	A satellite with a GPS
+SPARTA:DE-0003.11	By modifying watchdog parameters or who
+SPARTA:DE-0003.13	to execute malicious functionality within trusted onboard software processes in
+SPARTA:DE-0005	The adversary exploits the spacecraft’s recovery posture to
+SPARTA:DE-0006	actors may target whitelists on the spacecrafts as a means
+SPARTA:DE-0007	In flight contexts this includes
+SPARTA:DE-0008	A bootkit hides activity by running first and shaping what
+SPARTA:DE-0009.04	The attacker aims at the spacecraft’s own proximity-awareness stack,
+SPARTA:DE-0010	adversary hides activity by exhausting finite on-board logging and telemetry
+SPARTA:EX-0001.01	that were previously accepted by the spacecraft.
+SPARTA:EX-0001.02	injecting or retransmitting messages on the spacecraft bus (e.g., 1553,
+SPARTA:EX-0002	implanted procedures execute only when the spacecraft’s state meets geometric
+SPARTA:EX-0003	The adversary alters how the spacecraft validates authority so
+SPARTA:EX-0004	decisions (e.g., image selection, fallback order, watchdog behavior).
+SPARTA:EX-0005	alongside the operating system and application FSW, traditional endpoint safeguards
+SPARTA:EX-0005.01	can write outside intended buffers, and bus arbitration or clock-domain
+SPARTA:EX-0005.02	memory-mapped register writes forwarded over the bus, vendor-specific instrument/control opcodes,
+SPARTA:EX-0006	data products traverse a path the spacecraft accepts while cryptographic
+SPARTA:EX-0007	with careful observation of mode transitions, watchdogs, and error counters
+SPARTA:EX-0008	run at precise times derived from onboard clocks or distributed
+SPARTA:EX-0008.01	timestamp or epoch, independent of current vehicle state.
+SPARTA:EX-0008.02	clock discontinuities and mirror how many spacecraft schedule internal activities
+SPARTA:EX-0009	The adversary executes actions on-board by abusing defects
+SPARTA:EX-0009.01	Flight software presents rich attack
+SPARTA:EX-0009.02	Modern spacecraft, particularly small satellites,
+SPARTA:EX-0009.03	Using knowledge of the software composition on-board, the adversary maps
+SPARTA:EX-0010	The adversary achieves on-board effects by introducing
+SPARTA:EX-0010.01	Ransomware on a spacecraft encrypts data or
+SPARTA:EX-0010.02	Wipers deliberately destroy or irreversibly corrupt data and, in some
+SPARTA:EX-0010.03	On spacecraft this can occur
+SPARTA:EX-0010.04	redirect image selection, patch kernels or flight binaries in memory,
+SPARTA:EX-0010.05	may inject malicious code into trusted onboard software processes in
+SPARTA:EX-0011	The adversary times on-board actions to the
+SPARTA:EX-0012	live or persistent data that the spacecraft uses to make
+SPARTA:EX-0012.01	the internal registers of the victim spacecraft in order to
+SPARTA:EX-0012.02	In publish/subscribe or message-queued flight frameworks, tables map
+SPARTA:EX-0012.03	Many spacecraft support raw read/write
+SPARTA:EX-0012.04	In publish/subscribe flight frameworks, applications and
+SPARTA:EX-0012.05	Spacecraft typically rely on real-time
+SPARTA:EX-0012.07	Propulsion relies on parameters and sensed values that govern burns,
+SPARTA:EX-0012.08	The technique turns the spacecraft against itself by
+SPARTA:EX-0012.09	generation, storage, and distribution so the spacecraft draws or allocates
+SPARTA:EX-0012.10	the logical pathways that keep the vehicle coordinated, without modifying
+SPARTA:EX-0012.11	Watchdogs supervise liveness by requiring
+SPARTA:EX-0012.12	Spacecraft maintain multiple time bases
+SPARTA:EX-0013.01	saturates paths with legitimate telecommands or bus messages so the
+SPARTA:EX-0014.02	loops chasing phantom stimuli, all while bus monitors show protocol-conformant
+SPARTA:EX-0014.03	The attacker presents fabricated or biased measurements that estimation and
+SPARTA:EX-0014.04	(or manipulates crosslink-distributed time/ephemeris) so the spacecraft’s navigation solution reflects
+SPARTA:EX-0015	On spacecraft, prime targets include
+SPARTA:EX-0016.01	The attacker transmits toward the spacecraft’s uplink receive antenna,
+SPARTA:EX-0016.03	noise floor in GNSS bands so satellite navigation signals are
+SPARTA:EX-0017	and co-orbital engagements, in which an on-orbit vehicle maneuvers to
+SPARTA:EX-0017.01	Earth to damage or destroy a satellite in orbit.
+SPARTA:EX-0017.02	A co-orbital ASAT uses a spacecraft already in space
+SPARTA:EX-0018	adversary inflicts physical effects on a satellite without mechanical contact,
+SPARTA:EX-0018.01	high-amplitude electromagnetic transient that couples into spacecraft electronics and harnesses,
+SPARTA:EX-0018.02	to permanently or temporarily damage critical satellite components (i.e.
+SPARTA:EX-0018.03	used to disrupt or destroy a satellite’s electronics.
+SPARTA:EXF-0006	alters radio/optical link configuration so the spacecraft emits mission data
+SPARTA:EXF-0006.01	Programmable SDRs let an attacker introduce new waveforms or piggyback
+SPARTA:IA-0002	On-orbit SDRs often expose control
+SPARTA:IA-0004.02	Threat actors may target the spacecraft’s secondary (backup) RF
+SPARTA:IMP-0014	is the deliberate alteration of a spacecraft’s time reference or
+SPARTA:LM-0001	time, housekeeping, and data with the bus via defined gateways
+SPARTA:LM-0002	subsystems, and payloads share a common bus with minimal partitioning,
+SPARTA:LM-0003	In networks where vehicles exchange data over
+SPARTA:LM-0004	events create high-trust, high-bandwidth connections between vehicles.
+SPARTA:LM-0005	is crossed, the actor can reach bus gateways, file systems,
+SPARTA:LM-0006	and ascent, payloads and the launch vehicle exchange power, discrete
+SPARTA:LM-0006.01	access or tampering prior to independent flight.
+SPARTA:PER-0001	thread is control of where the spacecraft looks for what
+SPARTA:PER-0002	the adversary during development, integration, or on-orbit updates.
+SPARTA:PER-0002.01	these mechanisms sit below or beside flight software, they can
+SPARTA:PER-0002.02	In flight contexts, they appear
+SPARTA:PER-0004	by changing the cryptographic material the spacecraft uses to authenticate

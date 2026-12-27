@@ -2,7 +2,7 @@
   "role": "P.mission_operations_center.contact_conflict_resolution",
   "combined": {
     "previous": "base",
-    "revision": "9234df68b062260af5ff8cfbb540304ed656b1303cfefb40ac7cd222e63cbcd5",
+    "revision": "39d6be786bd2eace8747b16f82d9e72d3c36ab436eea4f91e99bd227baac95a3",
     "installed": true,
     "difference": {
       "stencils": {
@@ -28,14 +28,16 @@
         }
       },
       "threats": {
-        "added": [
-          "unauthorized-modification-of-portable-firmware"
-        ],
+        "added": [],
         "removed": [],
         "changed": [
-          "unauthorized-file-read",
+          "deception-of-mission-operations-center",
+          "disruption-of-flight-software-execution",
+          "disruption-of-mission-operations-center",
+          "information-disclosure-from-mission-operations-center",
           "unauthorized-modification-of-firmware",
-          "unvalidated-uav-command-input-flight-software-execution"
+          "unauthorized-modification-of-mission-operations-center",
+          "unauthorized-use-of-mission-operations-center"
         ]
       }
     },
@@ -46,6 +48,7 @@
       "web/SPACE_CURRENT.tb7",
       "web/kb/threat_catalog.json",
       "web/kb/catalog.json",
+      "web/kb/object_map.json",
       "build.json"
     ],
     "changes": [
@@ -62,26 +65,19 @@
       "AUDIT:synonym": "D3FEND:FlightSoftware"
     },
     "counts": {
-      "branches": 851,
       "stencils": 212,
-      "threats": 186
+      "threats": 320,
+      "branches": 1009
     }
   },
   "interrupted_install_rolled_back": true,
-  "editor": {
-    "new_role_drag": true,
-    "selected_value": "portable",
-    "identified": 1,
-    "authorization_enforced": 0,
-    "tm7_reopened": 1
-  },
   "blocked": [
     "AUDIT:action: missing action description",
     "AUDIT#1: action and definition disagree (d3f:modifies)"
   ],
   "withdraw_action": {
-    "previous": "9234df68b062260af5ff8cfbb540304ed656b1303cfefb40ac7cd222e63cbcd5",
-    "revision": "f33fed02c9774511396f80195db1c8b9df66548c6fe51b5db0e21a05e90008ce",
+    "previous": "39d6be786bd2eace8747b16f82d9e72d3c36ab436eea4f91e99bd227baac95a3",
+    "revision": "0b4e4700a163676a8569fc38c38dab2400eeae594b9161fbd5a838e98515b1e4",
     "installed": true,
     "difference": {
       "stencils": {
@@ -92,9 +88,7 @@
       "domains": {},
       "threats": {
         "added": [],
-        "removed": [
-          "unauthorized-modification-of-portable-firmware"
-        ],
+        "removed": [],
         "changed": [
           "unauthorized-modification-of-firmware"
         ]
@@ -103,6 +97,7 @@
     "changed_files": [
       "web/kb/threat_catalog.json",
       "web/kb/catalog.json",
+      "web/kb/object_map.json",
       "build.json"
     ],
     "changes": [
@@ -119,14 +114,14 @@
       "AUDIT:synonym": "D3FEND:FlightSoftware"
     },
     "counts": {
-      "branches": 850,
       "stencils": 212,
-      "threats": 185
+      "threats": 320,
+      "branches": 1008
     }
   },
   "restore_revision": {
-    "previous": "f33fed02c9774511396f80195db1c8b9df66548c6fe51b5db0e21a05e90008ce",
-    "revision": "9234df68b062260af5ff8cfbb540304ed656b1303cfefb40ac7cd222e63cbcd5",
+    "previous": "0b4e4700a163676a8569fc38c38dab2400eeae594b9161fbd5a838e98515b1e4",
+    "revision": "39d6be786bd2eace8747b16f82d9e72d3c36ab436eea4f91e99bd227baac95a3",
     "installed": true,
     "difference": {
       "stencils": {
@@ -136,9 +131,7 @@
       },
       "domains": {},
       "threats": {
-        "added": [
-          "unauthorized-modification-of-portable-firmware"
-        ],
+        "added": [],
         "removed": [],
         "changed": [
           "unauthorized-modification-of-firmware"
@@ -148,6 +141,7 @@
     "changed_files": [
       "web/kb/threat_catalog.json",
       "web/kb/catalog.json",
+      "web/kb/object_map.json",
       "build.json"
     ],
     "changes": [
@@ -164,14 +158,14 @@
       "AUDIT:synonym": "D3FEND:FlightSoftware"
     },
     "counts": {
-      "branches": 851,
       "stencils": 212,
-      "threats": 186
+      "threats": 320,
+      "branches": 1009
     }
   },
   "retire_and_unlink": {
-    "previous": "9234df68b062260af5ff8cfbb540304ed656b1303cfefb40ac7cd222e63cbcd5",
-    "revision": "8176cb11dd460c4f24082373182a059848b60a4f14dcc1116bdd91f2738086dc",
+    "previous": "39d6be786bd2eace8747b16f82d9e72d3c36ab436eea4f91e99bd227baac95a3",
+    "revision": "1622a381d039b78476719e1ecd1ea72975cb692e018cb0974a72bb0bd0d77344",
     "installed": true,
     "difference": {
       "stencils": {
@@ -198,16 +192,23 @@
       },
       "threats": {
         "added": [],
-        "removed": [
-          "radio-link-interference",
-          "unauthorized-modification-of-portable-firmware"
-        ],
+        "removed": [],
         "changed": [
-          "jamming-of-wireless-link-uav-network-communication",
-          "spoofing-of-gnss-signal-navigation-reference",
-          "unauthorized-file-read",
+          "deception-of-gnss-reception",
+          "deception-of-mission-operations-center",
+          "deception-of-sensing",
+          "disruption-of-flight-software-execution",
+          "disruption-of-mission-operations-center",
+          "forged-control-command",
+          "forged-data-exchange",
+          "forged-navigation-reference",
+          "forged-records-in-file-and-volume-repository",
+          "forged-vehicle-telemetry",
+          "information-disclosure-from-mission-operations-center",
+          "interruption-of-data-exchange",
           "unauthorized-modification-of-firmware",
-          "unvalidated-uav-command-input-flight-software-execution"
+          "unauthorized-modification-of-mission-operations-center",
+          "unauthorized-use-of-mission-operations-center"
         ]
       }
     },
@@ -218,6 +219,7 @@
       "web/SPACE_CURRENT.tb7",
       "web/kb/threat_catalog.json",
       "web/kb/catalog.json",
+      "web/kb/object_map.json",
       "build.json"
     ],
     "changes": [
@@ -226,13 +228,13 @@
     "removed": [],
     "aliases": {},
     "counts": {
-      "branches": 834,
       "stencils": 210,
-      "threats": 184
+      "threats": 320,
+      "branches": 1007
     }
   },
   "restore_base": {
-    "previous": "8176cb11dd460c4f24082373182a059848b60a4f14dcc1116bdd91f2738086dc",
+    "previous": "1622a381d039b78476719e1ecd1ea72975cb692e018cb0974a72bb0bd0d77344",
     "revision": "base",
     "installed": true,
     "difference": {
@@ -243,13 +245,17 @@
       },
       "domains": {},
       "threats": {
-        "added": [
-          "radio-link-interference"
-        ],
+        "added": [],
         "removed": [],
         "changed": [
-          "jamming-of-wireless-link-uav-network-communication",
-          "spoofing-of-gnss-signal-navigation-reference"
+          "deception-of-gnss-reception",
+          "deception-of-sensing",
+          "forged-control-command",
+          "forged-data-exchange",
+          "forged-navigation-reference",
+          "forged-records-in-file-and-volume-repository",
+          "forged-vehicle-telemetry",
+          "interruption-of-data-exchange"
         ]
       }
     },
@@ -257,6 +263,7 @@
       "web/object_name_index.json",
       "web/kb/threat_catalog.json",
       "web/kb/catalog.json",
+      "web/kb/object_map.json",
       "build.json"
     ],
     "changes": [],
@@ -264,8 +271,8 @@
     "aliases": {},
     "counts": {
       "stencils": 210,
-      "threats": 185,
-      "branches": 850
+      "threats": 320,
+      "branches": 1008
     }
   },
   "byte_identical_restore": true,
@@ -274,8 +281,9 @@
     "web/object_name_index.json": "123bc5bca78585e75d230eda58e7ce9f32ca96441bea9579f44ebbdcf9fbb75f",
     "resources/model_skeleton.xml": "aebf309c3e85dd294c72c7e371a9629b3dcab9e611a4f8f39e675edf4b28f440",
     "web/SPACE_CURRENT.tb7": "d2f07286a5de8ce6030c7d91e679a82298f2906e78f4a61f84a5b26b17a08070",
-    "web/kb/threat_catalog.json": "b77d38007825e997eadca0511f17f09a16a1365d786e7a1ac16e0396df6bfa81",
+    "web/kb/threat_catalog.json": "fba274a10a1e997a12890817cb583f8fd81c43d8693950861ff4070970ed8343",
     "web/kb/catalog.json": "cb00a56afcafc5cb6ad4c2e9cba54d906c8d8304b2946a064420d236d2191644",
-    "build.json": "4dd371b6710fceb075509ca8b557524a2eabeff3689e36c3bd908a0fa08951e3"
+    "web/kb/object_map.json": "060963ce5fa0aee6c9f2497cf6d05a8a0fd426b9e86395ea4a3d796be49eec85",
+    "build.json": "e0580b17a430726732ee28fdaba16f09a337e24c835d6f255102a7bc1523ad2e"
   }
 }

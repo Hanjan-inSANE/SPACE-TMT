@@ -3,7 +3,7 @@ import sys, json, shutil, uuid, threading
 from tempfile import TemporaryDirectory
 from pathlib import Path
 from unittest.mock import patch
-from update import APP, BASE, FILES, deploy, read, update, hashes
+from update import counts, APP, BASE, FILES, deploy, read, update, hashes
 from review_updates import additions, change
 
 def editor(app,role):
@@ -69,6 +69,9 @@ def editor(app,role):
             browser.close()
             http.shutdown()
 
+def sources(threats):
+    return {e[0] for t in threats for c in t['conditions'] for e in c['evidence']}
+
 def main():
     original=hashes(APP)
     report={}
@@ -95,10 +98,15 @@ def main():
             assert all(s['level']=='function' and len(s['parents'])==1 for s in roles if s['stencil_id'] in [a['AUDIT:role']['stencil'],a['AUDIT:second_role']['stencil']])
             assert read(target/'web/object_name_index.json')['AUDIT:weakness']['name']=='Missing change approval'
             actions=read(target/'web/kb/threat_catalog.json')['threats']
-            assert sum('AUDIT:action' in t['source_ttp_ids'] for t in actions)==1
+            assert [t['threat_id'] for t in actions if 'AUDIT:action' in sources([t])]==['unauthorized-modification-of-firmware']
             report['role']=a['AUDIT:role']['stencil']
         report['combined']=install(delta=delta,inspect=inspect)
-        assert report['combined']['counts']==dict(stencils=212,threats=186,branches=851)
+        assert counts(APP)=={'stencils':210,'threats':320,'branches':1008}
+        assert report['combined']['counts']=={'stencils':212,'threats':320,'branches':1009},report['combined']['counts']
+        # The two new ground functions take the threats of their system.
+        difference=report['combined']['difference']['threats']
+        assert difference['added']==difference['removed']==[] and {'unauthorized-modification-of-firmware',
+            'unauthorized-use-of-mission-operations-center','unauthorized-modification-of-mission-operations-center'}<=set(difference['changed']),difference
         assert set(report['combined']['difference']['domains'])=={'S.data_storage.firmware'}
         combined=hashes(app)
         replace=Path.replace
@@ -119,16 +127,22 @@ def main():
             else:raise AssertionError('Invalid evidence accepted')
             assert hashes(app)==combined
         report['withdraw_action']=install(delta={'remove_edges':[['link','AUDIT#1']]})
-        assert report['withdraw_action']['counts']==dict(stencils=212,threats=185,branches=850)
-        assert all('AUDIT:action' not in t['source_ttp_ids'] for t in read(app/'web/kb/threat_catalog.json')['threats'])
+        assert report['withdraw_action']['counts']=={'stencils':212,'threats':320,'branches':1008},report['withdraw_action']['counts']
+        assert report['withdraw_action']['difference']['threats']=={'added':[],'removed':[],'changed':['unauthorized-modification-of-firmware']}
+        assert 'AUDIT:action' not in sources(read(app/'web/kb/threat_catalog.json')['threats'])
         report['restore_revision']=install(restore=report['combined']['revision'])
         assert combined==hashes(app)
         withdraw=[e[:2] for e in data['edges'] if e[2]=='SPARTA:EX-0014.04' and e[3]=='d3f:spoofs']
         report['retire_and_unlink']=install(delta=dict(remove_edges=withdraw,remove_objects=[r['element_id'] for r in delta['objects']],
                      objects=[dict(element_id='CAPEC:CAPEC-601',status='revoked')]))
-        assert report['retire_and_unlink']['counts']==dict(stencils=210,threats=184,branches=834)
+        assert report['retire_and_unlink']['counts']=={'stencils':210,'threats':320,'branches':1007},report['retire_and_unlink']['counts']
+        difference=report['retire_and_unlink']['difference']['threats']
+        assert {'forged-navigation-reference','interruption-of-data-exchange'}<=set(difference['changed']) and not difference['removed'],difference
         results=read(app/'web/kb/threat_catalog.json')['threats']
-        assert all(not {'SPARTA:EX-0014.04','CAPEC:CAPEC-601'}.intersection(t['source_ttp_ids']) for t in results)
+        assert 'CAPEC:CAPEC-601' not in sources(results)
+        # Without its published target, the technique takes the targets of its broader technique.
+        origins={e[2] for t in results for c in t['conditions'] for e in c['evidence'] if e[0]=='SPARTA:EX-0014.04'}
+        assert origins=={'common object'},origins
         report['restore_base']=install(restore='base')
         assert hashes(app)==original==hashes(APP)
         report['byte_identical_restore']=True
