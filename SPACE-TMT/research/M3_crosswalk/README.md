@@ -2,7 +2,7 @@
 
 These files show how the publishers relate the concepts of their knowledge bases (KBs) to each other.
 
-[Research workspace](../README.md) · [Object and link tables](../M3_elements/) · [Evidence guide](../../docs/EVIDENCE.md)
+[Research workspace](../README.md) · [Object and link tables](../M3_elements/)
 
 | File | Contents |
 |---|---|

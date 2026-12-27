@@ -2,7 +2,7 @@
 
 The scripts in this directory build the stencils, threats and object map of the SPACE-TMT library from the packaged source tables.
 
-[Library and rules](../../../docs/LIBRARY.md) · [Evidence guide](../../../docs/EVIDENCE.md) · [Update procedure](UPDATES.md) · [Research workspace](../../README.md)
+[Library and rules](../../../docs/LIBRARY.md) · [Update procedure](UPDATES.md) · [Research workspace](../../README.md)
 
 ## Rebuild the release
 

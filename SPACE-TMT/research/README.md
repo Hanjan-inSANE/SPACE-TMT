@@ -2,7 +2,7 @@
 
 This directory holds the source data, the build scripts and the records of the SPACE-TMT library. Use it to rebuild the library or to update it for a changed knowledge base (KB).
 
-[Library and rules](../docs/LIBRARY.md) · [Evidence guide](../docs/EVIDENCE.md) · [Library reference](../docs/reference/) · [Build scripts](scripts/kb_rebuild/) · [Update procedure](scripts/kb_rebuild/UPDATES.md)
+[Library and rules](../docs/LIBRARY.md) · [Library reference](../docs/reference/) · [Build scripts](scripts/kb_rebuild/) · [Update procedure](scripts/kb_rebuild/UPDATES.md)
 
 ## Contents
 
@@ -16,7 +16,7 @@ This directory holds the source data, the build scripts and the records of the S
 | [Release records](outputs/kb_rebuild/current/release/) | Compiled catalogs, manifests and verification output | Compare a clean build with the installed library |
 | [Published catalogs](../web/kb/) | Stencils, threats and object map | Data that the editor reads. The [build manifest](../build.json) records the hashes. |
 
-The snapshot holds 18,634 objects from 24 KBs. One source file can supply several KBs, and one KB can use several files. The tables hold 941,898 link rows. The stencil step uses 69,197 of them, and the threat step uses 123,641 typed relationships. The [evidence guide](../docs/EVIDENCE.md#1-input-objects-and-relationships) explains the counts.
+The snapshot holds 18,634 objects from 24 KBs. One source file can supply several KBs, and one KB can use several files. The tables hold 941,898 link rows. The stencil step uses 69,197 of them, and the threat step uses 123,641 typed relationships.
 
 ## Trace an example
 

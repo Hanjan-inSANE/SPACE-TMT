@@ -1,12 +1,15 @@
 {
-  "verified_utc": "2026-12-18T08:59:47.703914+00:00",
+  "verified_utc": "2026-12-27T17:58:04.377676+00:00",
   "mode": "hash verification",
   "build": {
-    "inputs": "27a2e044ad487e3d09ec28632f3e5bb99237b3112c40a70b7955377830eb08af",
-    "method": "e47373be5746f6fd11077a21fc7b8169cbb1402930e2060b469b09bff5e4dbf5",
+    "inputs": "b8a3c3ce648d55ecbe67d87fbf8a680dbe079c3d1571d69da09d405c09db32f1",
+    "method": "f1537bfb92dad9bcb34f55c09c80dc4edfa4dd494c9b8004b8cdba290a63f680",
     "catalogs": {
       "catalog.json": "cb00a56afcafc5cb6ad4c2e9cba54d906c8d8304b2946a064420d236d2191644",
-      "threat_catalog.json": "b77d38007825e997eadca0511f17f09a16a1365d786e7a1ac16e0396df6bfa81"
+      "threat_catalog.json": "aa680491b673331fd263420d3dfea60163518ea7830b89e34321cc4767c85657"
+    },
+    "maps": {
+      "object_map.json": "622d0d5473ce13fb93fd39c87a47da14f0d486f322fe1aeaaf6829378721168f"
     }
   },
   "tests": [
@@ -20,14 +23,15 @@
       "program": "check.py",
       "output": [
         "{\"independent_checks\":66}",
-        "All 185 threat detail views rendered with resolved references.",
+        "All 327 threat detail views rendered with resolved references.",
         "OK: one model canvas, file imports, flat flow/store menus, migrations, drop, attribute updates, selection and deletion",
         "Independent path, missing-control, direction and trust-domain fixtures passed.",
-        "Specialization, provenance, independent operations and parallel flows passed.",
         "{\"migrated_roles\":240,\"migrated_values\":1974,\"semantic_cases\":\"passed\"}",
-        "{\"hierarchy_edges\":202,\"branches\":850,\"positive\":1114,\"negative\":14053,\"alternatives\":8887,\"balance_cases\":8,\"diagram_checks\":2}",
+        "Paths, protections, vehicle scope and stencil hierarchy passed for 327 threats.",
+        "{\"hierarchy_edges\":202,\"branches\":7964,\"positive\":10648,\"negative\":51228,\"alternatives\":18493,\"balance_cases\":8,\"diagram_checks\":2}",
         "model relationship validation passed",
-        "Library OK: 210 stencils, 863 properties, 2151 values, 185 threats, 2522 source references",
+        "Objects OK: 18634 objects, 18409 on a stencil, 225 without a target",
+        "Library OK: 210 stencils, 863 properties, 2151 values, 327 threats, 3144 source references",
         "Local HTTP and MS-TMT XML export OK",
         "All checks passed."
       ]
@@ -35,10 +39,10 @@
     {
       "program": "verify.mjs",
       "output": [
-        "2/502 IR - ICE with BN Ops Log - System 2 types, 12 matches. All 17 authorization transitions verified.",
-        "Without Ops Log [types, matches] [ 2, 12 ] also without assumed Wi-Fi [ 1, 4 ]",
-        "2/502 IR - ICE with BN Ops Log - Function 2 types, 12 matches. All 17 authorization transitions verified.",
-        "Without Ops Log [types, matches] [ 2, 12 ] also without assumed Wi-Fi [ 1, 4 ]",
+        "2/502 IR - ICE with BN Ops Log - System [threats, findings] [ 24, 341 ] All 17 authorization transitions verified.",
+        "Without Ops Log [threats, findings] [ 24, 311 ] also without assumed Wi-Fi [ 24, 311 ]",
+        "2/502 IR - ICE with BN Ops Log - Function [threats, findings] [ 31, 502 ] All 17 authorization transitions verified.",
+        "Without Ops Log [threats, findings] [ 26, 467 ] also without assumed Wi-Fi [ 26, 467 ]",
         "PASS: 11 processes, 28 functions, 14 external roles, 6 stores, 11 trust domains, 61 preserved flows, 20 internal flows, 11 invalid variants rejected"
       ]
     }
@@ -47,25 +51,26 @@
     "nvd.py": "af5af169c924540d4c4e17d2a9e78a2b0fadb0f304b56ba290781c2ad41c50ee",
     "resources/model_prototypes.xml": "11f7d96eed39398c6baea03d4e086227163379908381d09722e996c4ea3b1790",
     "resources/model_skeleton.xml": "aebf309c3e85dd294c72c7e371a9629b3dcab9e611a4f8f39e675edf4b28f440",
-    "server.py": "58dbc36f7e4ef935966207911fa41c8bef2e410077bd0546b1e4820915c404dc",
-    "tests/check.py": "ab58be6e11b87b685d6cbc557f35b2814104854475417a161d7425c4f7b1c9b8",
-    "tests/domain_test.mjs": "2a287f24b56f9bccaafaa5872d5269925ffc183f67f81d2afa661f2dd9e1ecb0",
-    "tests/editor_test.mjs": "e74ad567282a112980d62cf92588cd6b86e63ea69803709fac55b71be29b244b",
-    "tests/paths.mjs": "d451993628f2eb0b4777c78b4dc1e99e8313b650eaf28730a538e85786aae6e4",
+    "server.py": "d437d57783b5a9372a004813b48736bca9e4e2c057eb7e556cd30a454cb916db",
+    "tests/check.py": "e0b9fa6840343f6a66ab60572975c6f03d3a89e55e2e31ce1bcd843ade4b0016",
+    "tests/domain_test.mjs": "bc89f302122f4ed0227de49319c23f4ac09611afc77bd7b008752e0c7dde479f",
+    "tests/editor_test.mjs": "cd40f11ddb951de8dfb9d938b79fcf43fcf9424ed2a037a58c80c37762fccc88",
+    "tests/paths.mjs": "11fefe8e7f339cc8042d1cb21753fbaee01cae0a395d9e553848d41943c89676",
     "tests/relationships.py": "2f4d18257986b58247fae1c252bf528d953b2386f1a30dbbc38365dde1ea1659",
-    "tests/specialization.mjs": "f292d24c30f8039477a798e221ba188aa5dad07d5ef08ebb6fc815cd33b17299",
-    "tests/taxonomy_test.mjs": "5ead394d62be68b46a88547752659bde5f0c4a0e39a0f38708bda8f1ca99878f",
-    "tests/validate.mjs": "9d879754392de2754143bf8c347b9427d745973549a6215c4193128de12eae4e",
-    "web/app.js": "c3f980b182f05ae990d93b6ed60b3c47438c0f83890a9933d0719e5ed7dc984e",
-    "web/index.html": "6836d621baeff4288affc384c5c4b6487f63e98944fed2905fb10f1b49f1a93c",
-    "web/kb_match.mjs": "1cbfdd652a23565ed562cfd7bb23cc38cd7abeb72fe7a9e7692efcbfe9edc1e3",
+    "tests/taxonomy_test.mjs": "5f44e6ab2dc77c2305d89635f7a59ef5039c58fab7a3d14fbb84cf7d0c52b3f2",
+    "tests/threats.mjs": "d3ddf16ea54fbae659f57be568b5ecb994e6a83c59326e419f8d93c629a127b1",
+    "tests/validate.mjs": "2cd5a4ad3b7a963be617d4e3cb6f127a77ac703de2db2331752777f1ff672a61",
+    "web/app.js": "a823ca617c2647a61271cb8e636fef6bfedd3ff01034676ca9a3a9558f426b3e",
+    "web/index.html": "bfbb02d4277c5fdee4803533a4500d6a9e26c4284117f8ebf3e0f250ddb2c26d",
+    "web/kb_match.mjs": "7ea4eebfa72215261ce3bafe2df8d15e31cd461a4f2d0864575d661f95621ed7",
+    "web/kb_objects.mjs": "8d0735477be89d352dfa19cfb031560fe0fd00c95ff420ec1d91884367a516d0",
     "web/kb_upgrade.mjs": "e45cd470c493d418c733fdf332b9fe7d958a0efbcd851a8268575729354595d1",
     "web/SPACE_CURRENT.tb7": "d2f07286a5de8ce6030c7d91e679a82298f2906e78f4a61f84a5b26b17a08070",
-    "web/styles.css": "168f46ca054d7daad5c5f5841297007edac96b3543c012fa166b22e2fdc0a4b1"
+    "web/styles.css": "2bb84828b6a689e2df8d47f4c720cff5f80c77f7eb60f8355a3b88230083f941"
   },
   "example": {
     "system.space.json": "3bafcc5dd5c7160d8212de2de556a3eb2ab729b839b733893fb055ce087fbc25",
     "function.space.json": "78b43d93179fec384b980520280b61d91af4e755d4c15dba4e509a073ffdb376",
-    "verify.mjs": "f18eb0a5d91c257bdb9a625ec0fb7f463cddab799c4eb85ea68c642b01ab0a5a"
+    "verify.mjs": "2c1e1929039b31c299f6ddee27100f2ed64f56c3bec1b4c12982797528446f23"
   }
 }

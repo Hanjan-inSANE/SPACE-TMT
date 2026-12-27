@@ -30,7 +30,7 @@ def emit(name,lines):
     if '--check' in sys.argv:
         if not p.exists() or p.read_bytes()!=body:raise SystemExit('Stale reference: '+str(p))
     else:p.write_bytes(body)
-index=['# Library reference','','These pages list every stencil, property, threat and attack path of the SPACE-TMT library.','','[Library and rules](../LIBRARY.md) · [User guide](../USER_GUIDE.md) · [Evidence guide](../EVIDENCE.md)','',
+index=['# Library reference','','These pages list every stencil, property, threat and attack path of the SPACE-TMT library.','','[Library and rules](../LIBRARY.md) · [User guide](../USER_GUIDE.md)','',
        'A stencil entry lists the KB objects behind each property value. A threat entry lists its attack paths with their conditions, protections and TTPs. Use the browser search to find an object ID or a property key.','',
        '## Stencils','', 'Every instance also accepts the optional free-text **Product** field for CVE lookup. The tables below list the controlled properties. A fixed property is part of the stencil. Every other property can stay open.','']
 for kind in sorted(set(s['dfd_type'] for s in stencils)):

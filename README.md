@@ -11,7 +11,7 @@ SPACE-TMT is a threat modeling tool for satellites, unmanned aircraft and their 
 | Feature | Description |
 |---|---|
 | Space-specific stencils | 210 stencils for spacecraft, unmanned aircraft, ground and communication functions, with 863 properties |
-| Threat identification | 320 threats checked against the stencils, property values, data flows and trust boundaries of the diagram. The list updates with every change. |
+| Threat identification | 327 threats checked against the stencils, property values, data flows and trust boundaries of the diagram. The list updates with every change. |
 | Sources of each threat | Attack techniques, mitigations, vulnerabilities and threat actors from 24 public knowledge bases (KBs), including SPARTA, MITRE ATT&CK and D3FEND |
 | System and function diagrams | One diagram for the overall structure and one for the details, with a check that their interfaces agree |
 | MS-TMT exchange | Models and a template for the [Microsoft Threat Modeling Tool (MS-TMT)](https://learn.microsoft.com/en-us/azure/security/develop/threat-modeling-tool) |
@@ -70,8 +70,7 @@ Choose **Open model** in the editor and load a `.space.json` file.
 |---|---|
 | [User guide](SPACE-TMT/docs/USER_GUIDE.md) | Drawing, properties, findings, file exchange, CVE lookup and troubleshooting |
 | [Library reference](SPACE-TMT/docs/reference/) | Every stencil, property, threat and identification condition |
-| [Library and rules](SPACE-TMT/docs/LIBRARY.md) | Meaning and origin of the stencils and threats, and the evaluation of a diagram |
-| [Evidence guide](SPACE-TMT/docs/EVIDENCE.md) | Worked traces from a KB object to a finding, and the test results |
+| [Library and rules](SPACE-TMT/docs/LIBRARY.md) | Meaning of the stencils, properties and threats, and how a diagram is checked |
 | [Research workspace](SPACE-TMT/research/) | Source data, build scripts and the update procedure for a new KB version |
 
 ## Repository layout

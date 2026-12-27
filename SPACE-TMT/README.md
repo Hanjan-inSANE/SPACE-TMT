@@ -2,7 +2,7 @@
 
 The SPACE-TMT editor draws data flow diagrams (DFDs) of satellite and unmanned aircraft systems, identifies the threats that match a diagram and traces each finding to its knowledge base (KB) records.
 
-[User guide](docs/USER_GUIDE.md) · [Library and rules](docs/LIBRARY.md) · [Evidence guide](docs/EVIDENCE.md) · [Library reference](docs/reference/) · [Examples](examples/) · [Research workspace](research/)
+[User guide](docs/USER_GUIDE.md) · [Library and rules](docs/LIBRARY.md) · [Library reference](docs/reference/) · [Examples](examples/) · [Research workspace](research/)
 
 ## Start the editor
 
@@ -50,7 +50,7 @@ SPACE-TMT evaluates the rules in [kb_match.mjs](web/kb_match.mjs). Keep a JSON c
 | Question | Source |
 |---|---|
 | Which functions belong to a system? | [Stencil hierarchy](docs/reference/README.md#stencils) |
-| Which KB object supports a property? | [Evidence guide](docs/EVIDENCE.md) and [stencil catalog](web/kb/catalog.json) |
+| Which KB object supports a property? | [Stencil catalog](web/kb/catalog.json) |
 | Which conditions identify a threat? | [Threat reference](docs/reference/README.md#threats) and [threat catalog](web/kb/threat_catalog.json) |
 | How did an object reach the library? | **Library → KB objects** in the editor and [object map](web/kb/object_map.json) |
 

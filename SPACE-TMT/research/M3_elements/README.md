@@ -2,7 +2,7 @@
 
 These tables hold the normalized objects, fields and links of the 24 knowledge bases (KBs).
 
-[Offline explorer](kb_explorer.html) · [Research workspace](../README.md) · [Evidence guide](../../docs/EVIDENCE.md)
+[Offline explorer](kb_explorer.html) · [Research workspace](../README.md)
 
 The tables are tab-delimited UTF-8 files with quoted fields. Open the explorer from a local copy of the repository to search the objects.
 

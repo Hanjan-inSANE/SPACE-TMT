@@ -2,7 +2,7 @@
 
 This guide explains how to draw a data flow diagram (DFD) in the SPACE-TMT editor, read the identified threats and exchange models.
 
-[Library and rules](LIBRARY.md) · [Evidence guide](EVIDENCE.md) · [Library reference](reference/) · [Examples](../examples/)
+[Library and rules](LIBRARY.md) · [Library reference](reference/) · [Examples](../examples/)
 
 The library provides 210 stencils and 327 threats from 24 knowledge bases (KBs). Each threat lists the TTPs (tactics, techniques and procedures) behind it. [Library and rules](LIBRARY.md) explains their meaning and origin. The workflow follows the [Microsoft Threat Modeling Tool (MS-TMT)](https://learn.microsoft.com/en-us/azure/security/develop/threat-modeling-tool).
 
@@ -125,8 +125,6 @@ A match identifies a scenario to review. Confirm the controls, the consequence a
 **Library → KB objects** lists every object of the 24 KBs with filters for type and KB. Choose an object to see its stencils, its threats, the objects that placed it there and its related objects. An object without a stencil or threat shows the reason.
 
 The `deprecated` tag marks every object that its publisher has deprecated, revoked or made obsolete. Point at the tag to read the original status.
-
-The [evidence guide](EVIDENCE.md#4-from-a-ttp-to-a-finding) follows the file example from `ATTACK:T1005` and `D3FEND:File` to the finding.
 
 ## Open the paired example
 
