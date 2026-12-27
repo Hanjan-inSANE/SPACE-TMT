@@ -1,8 +1,0 @@
-asset: Dynamics-42
-type: server
-software_version: '42'
-software:
-- name: '42'
-running_services:
-- socket, ports 4278 to 4280
-notes: Computes orbit, attitude and environment of the spacecraft.

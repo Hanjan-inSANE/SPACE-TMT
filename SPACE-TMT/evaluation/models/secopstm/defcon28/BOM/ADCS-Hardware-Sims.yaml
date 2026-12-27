@@ -1,9 +1,0 @@
-asset: ADCS-Hardware-Sims
-type: onboard-computer
-software_version: generic IMU, MAG, CSS, FSS, star tracker, reaction wheel, torquer and thruster simulators
-software:
-- name: generic IMU, MAG, CSS, FSS, star tracker, reaction wheel, torquer and thruster simulators
-running_services:
-- UART, I2C, SPI, CAN
-- socket, ports 4227 to 4284
-notes: Simulated attitude hardware.

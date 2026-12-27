@@ -1,8 +1,0 @@
-asset: Packaging-Pipeline
-type: cicd
-software_version: GitLab; Jenkins
-software:
-- name: GitLab
-- name: Jenkins
-notes: 'ESA-side servers that build the installable experiment package. Documented controls: auditable_packaging=True;
-  version_control=True.'

@@ -1,8 +1,0 @@
-asset: COSMOS-Operator-Tools
-type: engineering-workstation
-os: Ubuntu Linux (NOS3 virtual machine)
-os_version: Ubuntu Linux (NOS3 virtual machine)
-software_version: COSMOS client tools
-software:
-- name: COSMOS client tools
-notes: Client tools through which the operator works with the server.

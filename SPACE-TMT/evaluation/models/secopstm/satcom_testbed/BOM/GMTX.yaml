@@ -1,9 +1,0 @@
-asset: GM.TX
-type: ground-station
-software_version: GNU Radio
-software:
-- name: GNU Radio
-hardware: Great Scott Gadgets HackRF
-running_services:
-- CCSDS
-notes: Ground transmitter. Frequency and modulation are not stated.

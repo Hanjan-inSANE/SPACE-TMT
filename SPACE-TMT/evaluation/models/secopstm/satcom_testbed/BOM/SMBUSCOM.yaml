@@ -1,9 +1,0 @@
-asset: SM.BUSCOM
-type: ttc-link
-software_version: GNU Radio
-software:
-- name: GNU Radio
-hardware: Great Scott Gadgets HackRF
-running_services:
-- CCSDS
-notes: Radio of the satellite bus.

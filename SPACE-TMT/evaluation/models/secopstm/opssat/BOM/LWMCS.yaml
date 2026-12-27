@@ -1,7 +1,0 @@
-asset: LWMCS
-type: web-server
-software_version: MO-based web application
-software:
-- name: MO-based web application
-notes: Lightweight web-based mission control tool for experimenters. Boundary placement inferred from
-  its listing as an experimenter access layer.

@@ -1,8 +1,0 @@
-asset: UM.RX
-software_version: GNU Radio
-software:
-- name: GNU Radio
-hardware: Great Scott Gadgets HackRF
-running_services:
-- CCSDS
-notes: User receiver.

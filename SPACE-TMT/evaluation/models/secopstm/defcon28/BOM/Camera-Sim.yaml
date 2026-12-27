@@ -1,9 +1,0 @@
-asset: Camera-Sim
-type: leo-satellite
-software_version: camsim
-software:
-- name: camsim
-running_services:
-- I2C, SPI
-notes: Simulated Arducam OV5640 payload camera. Function inherent in the device type; the documentation
-  gives no description.
