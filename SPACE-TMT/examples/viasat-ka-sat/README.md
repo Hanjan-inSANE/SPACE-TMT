@@ -2,7 +2,7 @@
 
 This example models the satellite broadband network behind the KA-SAT incident of 24 February 2022 at system level and at function level.
 
-[System model](system.space.json) · [Function model](function.space.json) · [User guide](../../docs/USER_GUIDE.md) · [Methodology](../../docs/METHODOLOGY.md)
+[System model](system.space.json) · [Function model](function.space.json) · [User guide](../../docs/USER_GUIDE.md) · [Library and rules](../../docs/LIBRARY.md)
 
 [Viasat reports](https://www.viasat.com/perspectives/corporate/2022/ka-sat-network-cyber-attack-overview/) that an attacker entered through a misconfigured VPN appliance, reached the trusted management segment of the network and sent management commands to many customer modems. The commands overwrote data in the flash memory of the modems, which then lost access to the network. The diagrams follow the attack path of the [earlier MS-TMT model](../../../MS-TMT-Space-Template%28legacy%29/) and use the stencils of this release.
 

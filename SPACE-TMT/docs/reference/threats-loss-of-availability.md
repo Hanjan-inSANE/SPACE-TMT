@@ -1,6 +1,6 @@
 # Loss of availability
 
-[Index](README.md) · [Executable rules](../../web/kb/threat_catalog.json) · [Method](../METHODOLOGY.md)
+[Index](README.md) · [Executable rules](../../web/kb/threat_catalog.json) · [Library and rules](../LIBRARY.md)
 
 ## Data flow
 

@@ -1,9 +1,9 @@
-"""Pass every KB object through Algorithm 1 and record where it arrives.
+"""Record the stencils and threats that every KB object reaches.
 
   1  Classification   the object type assigned by the normalized KB
-  2  Linking          lines 3-7: a published relation, one common object, or the source text
-  3  Stencil          lines 8-14: the stencil of the asset, directly or as an attribute
-  4  Threat           lines 15-20: the action of the technique on the stencil (threats.py)
+  2  Linking          a published relation, one common object, or the source text
+  3  Stencil          the stencil of the asset, directly or as an attribute
+  4  Threat           the action of the technique on the stencil (threats.py)
 
 Vulnerabilities, mitigations and threat actors arrive through the techniques, weaknesses
 and assets that their publishers relate them to. Stencils and threats are inputs here.
@@ -16,7 +16,7 @@ import labels, relations, threats as threat_step
 from threats import TECHNIQUES, WITHDRAWN
 ROOT = HERE.parents[1]
 
-# Routes of the object types that Algorithm 1 attaches to techniques and assets.
+# Routes of the object types that the build attaches to techniques and assets.
 # First the relations to another type, then relations inside the type.
 PRIMARY = {
     'vulnerability': [('exploits', -1), ('affects', 1)],

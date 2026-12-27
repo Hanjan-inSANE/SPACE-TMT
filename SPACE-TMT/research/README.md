@@ -1,8 +1,8 @@
 # Research workspace
 
-This directory holds the input data, the implementation of the algorithm and the records needed to reproduce the library or apply the algorithm to a changed knowledge base (KB).
+This directory holds the source data, the build scripts and the records of the SPACE-TMT library. Use it to rebuild the library or to update it for a changed knowledge base (KB).
 
-[Methodology](../docs/METHODOLOGY.md) · [Evidence guide](../docs/EVIDENCE.md) · [Library reference](../docs/reference/) · [Implementation](scripts/kb_rebuild/) · [Update procedure](scripts/kb_rebuild/UPDATES.md)
+[Library and rules](../docs/LIBRARY.md) · [Evidence guide](../docs/EVIDENCE.md) · [Library reference](../docs/reference/) · [Build scripts](scripts/kb_rebuild/) · [Update procedure](scripts/kb_rebuild/UPDATES.md)
 
 ## Contents
 
@@ -11,7 +11,7 @@ This directory holds the input data, the implementation of the algorithm and the
 | [M0_inputs](M0_inputs/) | 30 source files with origin, version and hash | Find the original source of an object |
 | [M3_crosswalk](M3_crosswalk/) | Crosswalk workbooks and graph in JSON, SVG and PDF | See how publishers relate their concepts |
 | [M3_elements](M3_elements/) | Object, field and link tables, and an [offline explorer](M3_elements/kb_explorer.html) | Search the objects by name or identifier |
-| [Implementation](scripts/kb_rebuild/) | Scripts and decision files of the algorithm | Follow or replace a decision |
+| [Build scripts](scripts/kb_rebuild/) | Scripts and decision files of the library | Follow or replace a decision |
 | [Classification records](outputs/kb_rebuild/current/) | Merged input, asset decisions, relationships and TTP audit | Look up the decision for an object ID |
 | [Release records](outputs/kb_rebuild/current/release/) | Compiled catalogs, manifests and verification output | Compare a clean build with the installed library |
 | [Published catalogs](../web/kb/) | Stencils, threats and object map | Data that the editor reads. The [build manifest](../build.json) records the hashes. |
@@ -50,11 +50,11 @@ python -I -B -X utf8 scripts/kb_rebuild/release.py
 
 The release starts from the packaged M0 and M3 files. The scripts in [scripts](scripts/) that collected and compared the sources document how these files were made. Some of them need external sites, spreadsheet tools or local embedding models.
 
-## Apply the algorithm to a changed KB
+## Update the library for a changed KB
 
 Follow the [update procedure](scripts/kb_rebuild/UPDATES.md). It previews the difference before installation. After an installation, run `python -B reference.py` to regenerate the library reference.
 
-To apply other classification criteria, edit the [decision files](scripts/kb_rebuild/README.md#decision-files) and run the same steps.
+To change a classification, edit the [decision files](scripts/kb_rebuild/README.md#decision-files) and rebuild the library.
 
 ## Test the update procedure
 

@@ -2,7 +2,7 @@
 
 These pages list every stencil, property, threat and attack path of the SPACE-TMT library.
 
-[Methodology](../METHODOLOGY.md) · [User guide](../USER_GUIDE.md) · [Evidence guide](../EVIDENCE.md)
+[Library and rules](../LIBRARY.md) · [User guide](../USER_GUIDE.md) · [Evidence guide](../EVIDENCE.md)
 
 A stencil entry lists the KB objects behind each property value. A threat entry lists its attack paths with their conditions, protections and TTPs. Use the browser search to find an object ID or a property key.
 

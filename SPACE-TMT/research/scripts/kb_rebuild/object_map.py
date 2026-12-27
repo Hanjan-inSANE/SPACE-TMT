@@ -1,6 +1,6 @@
 """Write web/kb/threat_catalog.json (threats.py) and web/kb/object_map.json, the editor's index of every KB object.
 
-Each object carries its type, its publisher status, the step of Algorithm 1 that placed it,
+Each object carries its type, its publisher status, the build step that placed it,
 the stencils and threats that it reaches, and the objects that it reached them through.
 """
 from pathlib import Path

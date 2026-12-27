@@ -1,24 +1,21 @@
 # SPACE-TMT
 
-SPACE-TMT implements a reproducible algorithm that turns public security knowledge bases into threat modeling stencils and threat identification rules for satellites, unmanned aircraft and their ground systems.
+SPACE-TMT is a threat modeling tool for satellites, unmanned aircraft and their ground systems. Draw a data flow diagram (DFD) of a system in the browser, and the editor lists the threats that match the diagram.
 
-[Method](SPACE-TMT/docs/METHODOLOGY.md) · [Editor](SPACE-TMT/README.md) · [User guide](SPACE-TMT/docs/USER_GUIDE.md) · [Examples](#examples) · [Library reference](SPACE-TMT/docs/reference/) · [Research data](SPACE-TMT/research/)
+[User guide](SPACE-TMT/docs/USER_GUIDE.md) · [Examples](#examples) · [Library reference](SPACE-TMT/docs/reference/) · [Library and rules](SPACE-TMT/docs/LIBRARY.md) · [Research data](SPACE-TMT/research/)
 
 ![SPACE-TMT showing a function diagram and its identified threats](SPACE-TMT/examples/2-502-ice/figures/inspector.png)
 
-## Method
+## Features
 
-The input is a set of knowledge bases (KBs). The output is a set of stencils with their properties, and a set of threats with the conditions that identify them in a data flow diagram (DFD).
-
-| Step | What the algorithm does | Result in this release |
-|---|---|---|
-| 1. Build the attack library | Classify every KB object as an asset, a TTP (tactic, technique or procedure), a vulnerability, a mitigation or a threat actor, and connect the objects. | 18,634 objects from 24 KBs and 123,641 relationships |
-| 2. Derive the stencils | Assets with the same function, input and output share one stencil. Their differences become the properties of that stencil. | 210 stencils and 863 properties |
-| 3. Derive the threats | Take each TTP whose definition confirms an action and a target. The action on the stencil of the target is the threat, and the preconditions of the TTP become DFD conditions. | 320 threats and 1,008 attack paths |
-
-The algorithm fixes the order of the decisions and the record that each decision leaves. The classification criteria are inputs, so another team can apply its own criteria or KBs and run the same steps. [The methodology](SPACE-TMT/docs/METHODOLOGY.md) lists the algorithm line by line with the file that implements each line.
-
-The editor is the implementation of the result. It evaluates a DFD against the rules and shows the TTPs, mitigations, vulnerabilities and threat actors behind each finding. Its workflow follows the [Microsoft Threat Modeling Tool (MS-TMT)](https://learn.microsoft.com/en-us/azure/security/develop/threat-modeling-tool).
+| Feature | Description |
+|---|---|
+| Space-specific stencils | 210 stencils for spacecraft, unmanned aircraft, ground and communication functions, with 863 properties |
+| Threat identification | 320 threats checked against the stencils, property values, data flows and trust boundaries of the diagram. The list updates with every change. |
+| Sources of each threat | Attack techniques, mitigations, vulnerabilities and threat actors from 24 public knowledge bases (KBs), including SPARTA, MITRE ATT&CK and D3FEND |
+| System and function diagrams | One diagram for the overall structure and one for the details, with a check that their interfaces agree |
+| MS-TMT exchange | Models and a template for the [Microsoft Threat Modeling Tool (MS-TMT)](https://learn.microsoft.com/en-us/azure/security/develop/threat-modeling-tool) |
+| Local use | Drawing, threat identification and export work offline |
 
 ## Run the editor
 
@@ -38,29 +35,50 @@ cd SPACE-TMT
 python3 server.py
 ```
 
-Open [http://127.0.0.1:8765/](http://127.0.0.1:8765/) and keep the terminal running. Choose **Open model**, load [system.space.json](SPACE-TMT/examples/2-502-ice/system.space.json), then choose **Identified threats → Entire model**. Press **Ctrl+C** in the terminal to stop the server.
+Open [http://127.0.0.1:8765/](http://127.0.0.1:8765/) and keep the terminal running. Press **Ctrl+C** in the terminal to stop the server.
+
+## Use the editor
+
+1. **Draw the system.** Drag processes, data stores and external entities from **Library** onto the canvas. To connect two elements, choose a data flow and click its source and its target.
+2. **Set the properties.** Select an element or a flow and enter the known values, such as platform, medium, operation and protections. Leave unknown values open.
+3. **Add trust boundaries.** Place a boundary around the elements under the same control.
+4. **Check the diagram.** **Check DFD** lists invalid flows and missing connections.
+5. **Review the threats.** Open **Inspector → Identified threats**. Choose a threat to see the affected element, the attack techniques and the mitigations.
+6. **Save the model.** **Download model** saves an editable file. **MS-TMT model** exports the diagram for MS-TMT.
+
+Each identified threat has a status.
+
+| Status | Meaning |
+|---|---|
+| **Unprotected** | The diagram meets the conditions of an attack, and every protection against it is set as absent. |
+| **Check protection** | The diagram meets the conditions of an attack, and the diagram leaves the protection unknown. Confirm it in the real system. |
+
+An attack path closes when one of its protections is set as in place. The [user guide](SPACE-TMT/docs/USER_GUIDE.md#draw-a-two-way-file-exchange) shows these steps with a small example.
 
 ## Examples
 
-| Example | Diagrams | Subject |
+Choose **Open model** in the editor and load a `.space.json` file.
+
+| Example | Files | Subject |
 |---|---|---|
-| [Viasat KA-SAT](SPACE-TMT/examples/viasat-ka-sat/) | System and function | A satellite broadband network with its ground management systems, satellite and customer modem |
-| [2/502 IR communications](SPACE-TMT/examples/2-502-ice/) | System and function | Push-to-talk communications between a brigade and a battalion |
+| [Viasat KA-SAT](SPACE-TMT/examples/viasat-ka-sat/) | [System](SPACE-TMT/examples/viasat-ka-sat/system.space.json), [function](SPACE-TMT/examples/viasat-ka-sat/function.space.json) | A satellite broadband network with its ground management systems, satellite and customer modem |
+| [2/502 IR communications](SPACE-TMT/examples/2-502-ice/) | [System](SPACE-TMT/examples/2-502-ice/system.space.json), [function](SPACE-TMT/examples/2-502-ice/function.space.json) | Push-to-talk communications between a brigade and a battalion |
 
-## Guides
+## Documentation
 
-| Task | Guide |
+| Document | Contents |
 |---|---|
-| Draw a model and see how a control changes a finding | [Two-way file exchange](SPACE-TMT/docs/USER_GUIDE.md#draw-a-two-way-file-exchange) |
-| Browse the stencils, property values, threats and attack paths | [Library reference](SPACE-TMT/docs/reference/) |
-| Follow a decision from a KB object to a finding | [Evidence guide](SPACE-TMT/docs/EVIDENCE.md) |
-| Reproduce the release or apply the algorithm to a changed KB | [Research workspace](SPACE-TMT/research/) |
+| [User guide](SPACE-TMT/docs/USER_GUIDE.md) | Drawing, properties, findings, file exchange, CVE lookup and troubleshooting |
+| [Library reference](SPACE-TMT/docs/reference/) | Every stencil, property, threat and identification condition |
+| [Library and rules](SPACE-TMT/docs/LIBRARY.md) | Meaning and origin of the stencils and threats, and the evaluation of a diagram |
+| [Evidence guide](SPACE-TMT/docs/EVIDENCE.md) | Worked traces from a KB object to a finding, and the test results |
+| [Research workspace](SPACE-TMT/research/) | Source data, build scripts and the update procedure for a new KB version |
 
 ## Repository layout
 
 | Directory | Contents |
 |---|---|
-| [SPACE-TMT](SPACE-TMT/) | Editor, examples, tests, research data, algorithm implementation and documentation |
+| [SPACE-TMT](SPACE-TMT/) | Editor, examples, tests, documentation, source data and build scripts |
 | [MS-TMT-Space-Template(legacy)](MS-TMT-Space-Template%28legacy%29/) | The earlier MS-TMT template, Viasat model and paper |
 
 ## License

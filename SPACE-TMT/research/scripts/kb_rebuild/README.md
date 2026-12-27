@@ -1,8 +1,8 @@
-# Implementation of the algorithm
+# Library build
 
-The scripts in this directory implement the [algorithm](../../../docs/METHODOLOGY.md#1-the-algorithm) and rebuild the SPACE-TMT library from the packaged source tables.
+The scripts in this directory build the stencils, threats and object map of the SPACE-TMT library from the packaged source tables.
 
-[Methodology](../../../docs/METHODOLOGY.md) · [Evidence guide](../../../docs/EVIDENCE.md) · [Update procedure](UPDATES.md) · [Research workspace](../../README.md)
+[Library and rules](../../../docs/LIBRARY.md) · [Evidence guide](../../../docs/EVIDENCE.md) · [Update procedure](UPDATES.md) · [Research workspace](../../README.md)
 
 ## Rebuild the release
 
@@ -20,20 +20,20 @@ python -I -B -X utf8 scripts/kb_rebuild/release.py
 
 ## Steps
 
-| Lines of the algorithm | Script | Work |
+| Step | Script | Work |
 |---|---|---|
-| 1–2 | [prepare.py](prepare.py), [enrich.py](enrich.py) | Read the normalized tables and the source extracts, and classify the objects |
-| 3–7 | [relations.py](relations.py) | Give every published link one meaning from a closed list, and grade it as stated by the publisher, typed from the two object classes, or matched in this work |
-| 8–14 | [generate.py](generate.py), [taxonomy.py](taxonomy.py), [semantics.py](semantics.py) | Compare the assets by function, input and output, and derive the stencils and properties |
-| | [interactions.py](interactions.py), [publish.py](publish.py), [compile_release.py](compile_release.py) | Collect the preconditions of the reviewed rules and compile the English stencil catalog |
-| 15–20 | [threats.py](threats.py) | Confirm the action and the target of every technique, and derive the threats, the attack paths and their conditions |
-| 21 | [trace_kb.py](trace_kb.py), [object_map.py](object_map.py) | Pass all 18,634 objects through the algorithm, record where each one arrives, and write the threat catalog and the object map |
+| Objects | [prepare.py](prepare.py), [enrich.py](enrich.py) | Read the normalized tables and the source extracts, and classify the objects |
+| Relationships | [relations.py](relations.py) | Give every published link one meaning from a closed list, and grade it as stated by the publisher, typed from the two object classes, or matched in this work |
+| Stencils | [generate.py](generate.py), [taxonomy.py](taxonomy.py), [semantics.py](semantics.py) | Compare the assets by function, input and output, and derive the stencils and properties |
+| Catalog | [interactions.py](interactions.py), [publish.py](publish.py), [compile_release.py](compile_release.py) | Collect the preconditions of the reviewed rules and compile the English stencil catalog |
+| Threats | [threats.py](threats.py) | Confirm the action and the target of every technique, and derive the threats, the attack paths and their conditions |
+| Object map | [trace_kb.py](trace_kb.py), [object_map.py](object_map.py) | Record the stencils and threats that each of the 18,634 objects reaches, and write the threat catalog and the object map |
 
 Run `python -X utf8 -I -B scripts/kb_rebuild/object_map.py --check` to compare the object map and the threat catalog with their sources.
 
 ## Decision files
 
-These files hold the criteria of this release. A team with other criteria edits them and runs the same steps.
+These files hold the classification decisions of this release. After a change, rebuild the library.
 
 | File | Decision |
 |---|---|

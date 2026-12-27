@@ -30,7 +30,7 @@ def emit(name,lines):
     if '--check' in sys.argv:
         if not p.exists() or p.read_bytes()!=body:raise SystemExit('Stale reference: '+str(p))
     else:p.write_bytes(body)
-index=['# Library reference','','These pages list every stencil, property, threat and attack path of the SPACE-TMT library.','','[Methodology](../METHODOLOGY.md) · [User guide](../USER_GUIDE.md) · [Evidence guide](../EVIDENCE.md)','',
+index=['# Library reference','','These pages list every stencil, property, threat and attack path of the SPACE-TMT library.','','[Library and rules](../LIBRARY.md) · [User guide](../USER_GUIDE.md) · [Evidence guide](../EVIDENCE.md)','',
        'A stencil entry lists the KB objects behind each property value. A threat entry lists its attack paths with their conditions, protections and TTPs. Use the browser search to find an object ID or a property key.','',
        '## Stencils','', 'Every instance also accepts the optional free-text **Product** field for CVE lookup. The tables below list the controlled properties. A fixed property is part of the stencil. Every other property can stay open.','']
 for kind in sorted(set(s['dfd_type'] for s in stencils)):
@@ -69,7 +69,7 @@ for family in sorted(set(t['family'] for t in threats)):
     ts=[t for t in threats if t['family']==family]
     name='threats-'+slug(family)+'.md'
     index+=['### ['+family+']('+name+') · '+str(len(ts)),'']
-    lines=['# '+family,'','[Index](README.md) · [Executable rules](../../web/kb/threat_catalog.json) · [Method](../METHODOLOGY.md)','']
+    lines=['# '+family,'','[Index](README.md) · [Executable rules](../../web/kb/threat_catalog.json) · [Library and rules](../LIBRARY.md)','']
     for kind in sorted(set(t['dfd_kind'] for t in ts)):
         group=sorted((t for t in ts if t['dfd_kind']==kind),key=lambda t:rows[t['target_stencil_ids'][0]]['name'])
         index+=['- **'+kind.capitalize()+'** — '+', '.join('['+fmt(rows[t['target_stencil_ids'][0]]['name'])+']('+name+'#'+t['threat_id']+')' for t in group)]

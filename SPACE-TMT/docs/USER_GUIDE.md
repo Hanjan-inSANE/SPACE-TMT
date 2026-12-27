@@ -2,9 +2,9 @@
 
 This guide explains how to draw a data flow diagram (DFD) in the SPACE-TMT editor, read the identified threats and exchange models.
 
-[Methodology](METHODOLOGY.md) · [Evidence guide](EVIDENCE.md) · [Library reference](reference/) · [Examples](../examples/)
+[Library and rules](LIBRARY.md) · [Evidence guide](EVIDENCE.md) · [Library reference](reference/) · [Examples](../examples/)
 
-The editor implements the result of the [algorithm](METHODOLOGY.md#1-the-algorithm). Its library holds the stencils and properties derived from the assets of 24 knowledge bases (KBs), and its rules hold the threats derived from their TTPs (tactics, techniques and procedures). The workflow follows the [Microsoft Threat Modeling Tool (MS-TMT)](https://learn.microsoft.com/en-us/azure/security/develop/threat-modeling-tool).
+The library provides 210 stencils and 320 threats from 24 knowledge bases (KBs). Each threat lists the TTPs (tactics, techniques and procedures) behind it. [Library and rules](LIBRARY.md) explains their meaning and origin. The workflow follows the [Microsoft Threat Modeling Tool (MS-TMT)](https://learn.microsoft.com/en-us/azure/security/develop/threat-modeling-tool).
 
 For a first session, [start the editor](#start-the-editor), [draw a two-way file exchange](#draw-a-two-way-file-exchange) and [save a copy](#save-open-and-exchange-models). To examine a complete model first, [open the paired example](#open-the-paired-example).
 
@@ -106,8 +106,8 @@ A threat is one action on one stencil, such as *Information disclosure from file
 
 | Status | Meaning |
 |---|---|
-| **Unprotected** | The model states that the protection is absent. |
-| **Check protection** | The model leaves the protection open, or the TTP names none. |
+| **Unprotected** | The model meets the conditions of an attack path, and every protection of the path is set as absent. |
+| **Check protection** | The model meets the conditions of an attack path, and the protection is unknown. A value is open, the path has no protection property, or the system stencil has no property for a condition of its function. |
 
 A protection that is in place closes the path. Several paths can support one match of the same threat and element, and the match lists all of them.
 

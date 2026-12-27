@@ -1,4 +1,4 @@
-"""Give every direct KB relation one typed meaning (Algorithm 1, lines 1-7).
+"""Give every direct KB relation one typed meaning.
 
 The normalized tables store most cross-references as rdfs:seeAlso. This step restores the
 meaning from the publisher's own wording. Where the publisher only says "related", the

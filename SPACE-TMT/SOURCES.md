@@ -2,7 +2,7 @@
 
 These notes list the publishers behind the library and the terms that apply to their material.
 
-[Source inventory](research/M0_inputs/) · [Evidence guide](docs/EVIDENCE.md) · [Methodology](docs/METHODOLOGY.md)
+[Source inventory](research/M0_inputs/) · [Evidence guide](docs/EVIDENCE.md) · [Library and rules](docs/LIBRARY.md)
 
 ## Publishers
 

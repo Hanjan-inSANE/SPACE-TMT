@@ -1,9 +1,7 @@
-"""Derive the threats and their DFD conditions from every technique (Algorithm 1, lines 15-20).
+"""Derive the threats and their DFD conditions from every technique.
 
-    15  for each linked pair of a technique q and an asset a
-    16      if the definitions of q and a confirm the action and the target
-    17          t <- (act(q), stencil(a))
-    18-20       translate the preconditions of each path of q into DFD conditions
+A linked pair of a technique and an asset gives a threat when the definitions confirm the
+action and the target. The preconditions of the technique become the DFD conditions.
 
 A threat is one action on one stencil. Techniques with the same action and stencil share
 the threat, and each path lists the techniques that contribute it. No threat is written by
@@ -110,7 +108,7 @@ def load(base):
 
 
 def link(data, D, S, rules, rows):
-    """Lines 3-7 and 16. The confirmed (action, asset, evidence) pairs of every technique."""
+    """The confirmed (action, asset, evidence) pairs of every technique."""
     E = data['objects']
     readings = collections.defaultdict(list)
     for r in table('readings.tsv'):

@@ -2,7 +2,7 @@
 
 The SPACE-TMT editor draws data flow diagrams (DFDs) of satellite and unmanned aircraft systems, identifies the threats that match a diagram and traces each finding to its knowledge base (KB) records.
 
-[User guide](docs/USER_GUIDE.md) · [Methodology](docs/METHODOLOGY.md) · [Evidence guide](docs/EVIDENCE.md) · [Library reference](docs/reference/) · [Examples](examples/) · [Research workspace](research/)
+[User guide](docs/USER_GUIDE.md) · [Library and rules](docs/LIBRARY.md) · [Evidence guide](docs/EVIDENCE.md) · [Library reference](docs/reference/) · [Examples](examples/) · [Research workspace](research/)
 
 ## Start the editor
 

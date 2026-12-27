@@ -1,8 +1,8 @@
 # Evidence guide
 
-This guide follows the decisions of the algorithm from a knowledge base (KB) object to a stencil, a threat and a finding.
+This guide shows how a knowledge base (KB) object leads to a stencil, a threat and a finding in the editor.
 
-[Methodology](METHODOLOGY.md) · [User guide](USER_GUIDE.md) · [Stencil catalog](../web/kb/catalog.json) · [Threat catalog](../web/kb/threat_catalog.json) · [Object map](../web/kb/object_map.json)
+[Library and rules](LIBRARY.md) · [User guide](USER_GUIDE.md) · [Stencil catalog](../web/kb/catalog.json) · [Threat catalog](../web/kb/threat_catalog.json) · [Object map](../web/kb/object_map.json)
 
 | Question | Where the answer is |
 |---|---|
@@ -213,4 +213,4 @@ The first output line is `File and volume repository {'representation': 'file'}`
 
 Run `python -B tests/check.py` with Python and Node.js to repeat the editor checks. The [test sources](../tests/) define the cases.
 
-These tests establish reproducibility and correct execution of the rules. To measure precision and missed threats, model an independent system, collect expert judgments before showing the findings, and record the disputed and omitted threats with the accepted ones.
+These tests cover the library build and the execution of the rules. To measure precision and missed threats, model an independent system, collect expert judgments before showing the findings, and record the disputed and omitted threats with the accepted ones.

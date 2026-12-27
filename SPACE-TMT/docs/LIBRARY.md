@@ -1,76 +1,37 @@
-# Methodology
+# Library and rules
 
-This document describes the algorithm that derives stencils and threat identification rules from knowledge bases (KBs), and the decisions made in this release.
+This document explains the stencils, properties and threats of the SPACE-TMT library, their sources in the knowledge bases (KBs), and the evaluation of a diagram.
 
-[Evidence guide](EVIDENCE.md) · [User guide](USER_GUIDE.md) · [Library reference](reference/) · [Implementation](../research/scripts/kb_rebuild/)
+[User guide](USER_GUIDE.md) · [Library reference](reference/) · [Evidence guide](EVIDENCE.md) · [Build scripts](../research/scripts/kb_rebuild/)
 
-## 1. The algorithm
+## 1. Knowledge base objects
 
-The input is a set of KBs **K**. The output is the set of stencils **S** with their properties **P**, the set of threats **T**, the attack paths **B** of each threat and the conditions **C** of each path.
+**Library → KB objects** in the editor lists every object of the 24 KBs with its class and its relationships.
 
-```text
- 1  O ← objects in K,  E ← relationships published in K
- 2  A ← assets in O,  Q ← TTPs in O,  E′ ← E
- 3  for each (q, a) in Q × A with (q, a) not in E
- 4      if some object o has (q, o) in E and (o, a) in E
- 5          add (q, a) to E′
- 6      else if the source text of q names a as its target
- 7          add (q, a) to E′
- 8  S ← ∅,  T ← ∅
- 9  for each asset a
-10      if a stencil s has the same function, input and output as a
-11          add the difference between a and s to P(s)
-12      else
-13          create the stencil s from a and add it to S
-14      stencil(a) ← s
-15  for each (q, a) in E′
-16      if the definitions of q and a confirm the action and the target
-17          t ← (action(q), stencil(a)),  add t to T
-18          for each attack path b of q
-19              C(b) ← the preconditions of b as DFD conditions
-20              add b to B(t)
-21  return S, P, T, B, C
-```
-
-| Lines | Step | Implementation | Recorded decisions |
-|---|---|---|---|
-| 1–2 | Collect and classify the objects | [prepare.py](../research/scripts/kb_rebuild/prepare.py), [enrich.py](../research/scripts/kb_rebuild/enrich.py) | [Object table](../research/M3_elements/element.tsv) |
-| 3–7 | Connect TTPs and assets | [relations.py](../research/scripts/kb_rebuild/relations.py), [threats.py](../research/scripts/kb_rebuild/threats.py) | [Readings](../research/scripts/kb_rebuild/readings.tsv), [subsystem terms](../research/scripts/kb_rebuild/subsystems.tsv), [group targets](../research/scripts/kb_rebuild/group_targets.tsv) |
-| 8–14 | Derive the stencils and properties | [generate.py](../research/scripts/kb_rebuild/generate.py), [taxonomy.py](../research/scripts/kb_rebuild/taxonomy.py), [semantics.py](../research/scripts/kb_rebuild/semantics.py) | [Asset decisions](../research/outputs/kb_rebuild/current/assets.json) |
-| 15–20 | Derive the threats and conditions | [threats.py](../research/scripts/kb_rebuild/threats.py) | [Target exclusions](../research/scripts/kb_rebuild/target_exclusions.tsv), [onboard techniques](../research/scripts/kb_rebuild/onboard_techniques.tsv), [threat catalog](../web/kb/threat_catalog.json) |
-
-### What the algorithm fixes and what it leaves open
-
-The algorithm fixes the order of the decisions, the inputs that each decision may use and the record that it leaves. The criteria for classifying an object, for comparing two assets and for reading a definition belong to the team that applies the algorithm. This release records its own criteria in the files above. A team with other KBs or other criteria replaces those files and runs the same steps. Two runs with the same files give identical output.
-
-## 2. Build the attack library (lines 1–7)
-
-The attack library holds every KB object, its class and its relationships.
-
-| Class | Meaning | Role in the algorithm |
+| Class | Meaning | Use in the editor |
 |---|---|---|
-| Asset | Hardware, software, data, communication link or function to protect | Gives a stencil or a property |
-| TTP | Action of an attacker | Gives a threat and its attack paths |
+| Asset | Hardware, software, data, communication link or function to protect | Source of a stencil or a property |
+| TTP (tactic, technique or procedure) | Action of an attacker | Source of a threat and its attack paths |
 | Vulnerability | Weakness or flaw that an attack uses | Listed with the threats of its TTPs |
 | Mitigation | Protection or other response | Listed with the threats of its TTPs |
 | Threat actor | Person or group behind an attack | Listed with the threats of its TTPs |
 
-This release holds 18,634 objects from 24 KBs and 123,641 relationships. Each relationship has one meaning from a closed list, such as *targets*, *mitigates*, *part of* or *corresponds to*, and a grade that states its origin.
+The library holds 18,634 objects from 24 KBs and 123,641 relationships. Each relationship has one meaning from a closed list, such as *targets*, *mitigates*, *part of* or *corresponds to*, and a grade that states its origin.
 
 A TTP reaches an asset in one of three ways, in this order.
 
-1. **Published relationship (line 1).** A KB states the link. `ATTACK:T1005` *accesses* `D3FEND:File`.
-2. **Common object (lines 4–5).** Two objects refer to the same third object. SPARTA and D3FEND both refer to ATT&CK, which connects a SPARTA technique to a D3FEND artifact. A narrower technique without a target of its own takes the target of its broader technique in the same way.
-3. **Source text (lines 6–7).** The definition of the TTP names the target. The [readings](../research/scripts/kb_rebuild/readings.tsv) record the target and the action for each such TTP. The readings come from an automated annotation pass, followed by a second automated pass over the action and the target of every technique. Agreement with experts is part of a separate evaluation.
+1. **Published relationship.** A KB states the link. `ATTACK:T1005` *accesses* `D3FEND:File`.
+2. **Common object.** Two objects refer to the same third object. SPARTA and D3FEND both refer to ATT&CK, which connects a SPARTA technique to a D3FEND artifact. A narrower technique without a target of its own takes the target of its broader technique in the same way.
+3. **Source text.** The definition of the TTP names the target. The [readings](../research/scripts/kb_rebuild/readings.tsv) record the target and the action for each such TTP. The readings come from an automated annotation pass, followed by a second automated pass over the action and the target of every technique. Agreement with experts is part of a separate evaluation.
 
-## 3. Derive the stencils and properties (lines 8–14)
+## 2. Stencils and properties
 
-### Compare the assets
+### From assets to stencils
 
-Each asset is described by its DFD kind, function, input and output. Two assets with the same description are the same component.
+Each asset is described by its data flow diagram (DFD) kind, function, input and output. Assets with the same description share one stencil.
 
-- **Same function, input and output (line 11).** The assets share a stencil. A difference in platform, deployment, medium, representation or protection becomes a property of that stencil.
-- **Different function, input or output (line 13).** The asset gives its own stencil.
+- **Same function, input and output.** A difference in platform, deployment, medium, representation or protection becomes a property of that stencil.
+- **Different function, input or output.** The asset has its own stencil.
 
 *Attitude determination* turns observations into an orientation estimate. *Attitude control* turns the estimate and a target into a control demand. Their inputs and outputs differ, so each has a stencil. The reaction wheel and the magnetic torquer both receive a drive signal, so the choice between them is a property of *Actuator drive*. The [evidence guide](EVIDENCE.md#3-from-an-asset-to-a-stencil) traces these stencils to their source records.
 
@@ -97,7 +58,7 @@ A property answers one question about one stencil. For a *Control command*, the 
 
 An empty property means **unknown**. A **fixed** property, such as onboard deployment of flight software, is part of the stencil.
 
-## 4. Derive the threats and conditions (lines 15–20)
+## 3. Threats
 
 A **threat** is one action on one stencil. *Unauthorized modification of flight software execution* is the action `modifies` on `P.computing.flight_software_execution`.
 
@@ -111,9 +72,9 @@ A **threat** is one action on one stencil. *Unauthorized modification of flight 
 
 The 320 threats hold 1,008 attack paths from 2,159 TTPs.
 
-### Confirm the action and the target (line 16)
+### Action and target
 
-A pair of a TTP and an asset gives a threat when the definition of the TTP confirms both the action and the target. The following rules apply to every KB.
+A TTP supports a threat when its definition confirms both the action and the target. The following rules apply to every KB.
 
 - **Action.** The definition of the TTP decides the action. A published verb decides it where no reading exists.
 - **Target.** The target is the object that the attacker acts on. A tool of the attacker and an artifact that merely records the attack are outside the pair. The [target exclusions](../research/scripts/kb_rebuild/target_exclusions.tsv) list the published pairs that the definition contradicts, each with a reason.
@@ -124,7 +85,7 @@ A pair of a TTP and an asset gives a threat when the definition of the TTP confi
 
 TTPs of several KBs with the same action on the same stencil join one threat, and each stays listed as a source.
 
-### Translate the preconditions (line 19)
+### Identification conditions
 
 Each attack path is a set of conditions that a DFD can show.
 
@@ -136,9 +97,9 @@ Each attack path is a set of conditions that a DFD can show.
 | Vehicle | A satellite for a TTP of a spacecraft KB, a UAV for a TTP of a UAV KB |
 | Place | `deployment=vehicle` for a TTP whose definition acts on the spacecraft itself, listed in the [onboard techniques](../research/scripts/kb_rebuild/onboard_techniques.tsv) |
 
-A **protection**, such as authorization or encryption, is recorded apart from the conditions. The conditions decide whether a path applies, and the protections decide its status.
+A **protection**, such as authorization or encryption, is recorded apart from the conditions. The conditions decide whether a path applies, and the protections decide its status. [threats.py](../research/scripts/kb_rebuild/threats.py) assigns the protections of a path from the action, the stencil and the wording of the TTP. In this release, 589 of the 1,008 paths have a protection.
 
-### Relate threats along the stencil hierarchy
+### Threats of related stencils
 
 A path is stored once, on the stencil of its asset. Two fields apply it to related stencils.
 
@@ -155,27 +116,22 @@ A path is stored once, on the stencil of its asset. Two fields apply it to relat
 
 A stencil that no confirmed TTP reaches has no threat.
 
-## 5. Evaluate a diagram
+## 4. Evaluation of a diagram
 
-```text
-for each threat and each of its paths
-    for each element with the stencil of the path
-        require the property values of the path
-        for each flow that the path refers to
-            require its kind, direction, endpoints and trust transition
-            skip a value that contradicts a precondition of the TTP
-            skip an element on another vehicle
-            skip the path if a protection is in place
-            mark the path unprotected if every protection is stated as absent
-report one finding for each threat and element with at least one path
-```
+The editor checks every attack path of every threat against the diagram.
 
-The conditions of one path combine with **AND**. The paths of one threat combine with **OR**. A finding lists only the paths that the model satisfies, with their TTPs and mitigations.
+1. Find the elements that use the stencil of the path and have its property values.
+2. Find the flows with the required kind, direction, endpoints and trust transition.
+3. Leave out a path when a stated value contradicts a precondition of the TTP, or when the element belongs to another vehicle.
+4. Read the protections of the path and set the status.
+5. Report one finding for each threat and element with at least one remaining path.
+
+The conditions of one path combine with **AND**. The paths of one threat combine with **OR**. A protection that is in place closes its path. A finding lists only the paths that the model satisfies, with their TTPs and mitigations.
 
 | Status | Meaning |
 |---|---|
-| **Unprotected** | The model states that the protection is absent. |
-| **Check protection** | The model leaves the protection open, or the TTP names none. |
+| **Unprotected** | The model meets the conditions of an attack path, and every protection of the path is set as absent. |
+| **Check protection** | The model meets the conditions of an attack path, and the protection is unknown. A value is open, the path has no protection property, or the system stencil has no property for a condition of its function. |
 
 All conditions of a path refer to the same flow and the same element. A read with authorization and a separate write without authorization stay two separate cases. A radio medium or a vehicle link implies a wireless link, and a wireless link implies network delivery. A stated value takes precedence over these inferences.
 
@@ -202,8 +158,8 @@ A trust boundary marks a change of control. An element belongs to a boundary tha
 
 A function diagram refines a system diagram. The checker compares the external peers, flow directions, content, properties and trust transitions of the two diagrams and requires a distinct matching flow for each interface of the system. The [examples](../examples/) contain linked pairs.
 
-## 6. Change and verify the library
+## 5. Updates and tests
 
-[The update procedure](../research/scripts/kb_rebuild/UPDATES.md) applies the algorithm to a changed KB. It rebuilds the complete result, so a withdrawn object affects every decision that depended on it. Two isolated runs must agree before installation, and each revision keeps a copy that can be restored.
+[The update procedure](../research/scripts/kb_rebuild/UPDATES.md) rebuilds the library for a changed KB. A withdrawn object affects every stencil and threat that depended on it. Two isolated runs must agree before installation, and each revision keeps a copy that can be restored.
 
-The [evidence guide](EVIDENCE.md#6-what-the-tests-establish) lists the tests and their results. They establish reproducibility and correct execution of the rules. Precision, missed threats and agreement among experts are subjects for a separate evaluation.
+The [evidence guide](EVIDENCE.md#6-what-the-tests-establish) lists the tests and their results. They cover the library build and the execution of the rules. Precision, missed threats and agreement among experts are subjects for a separate evaluation.

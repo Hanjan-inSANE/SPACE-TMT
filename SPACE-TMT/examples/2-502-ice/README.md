@@ -2,7 +2,7 @@
 
 This example models push-to-talk communications between a brigade and a battalion at system level and at function level.
 
-[System model](system.space.json) · [Function model](function.space.json) · [User guide](../../docs/USER_GUIDE.md) · [Methodology](../../docs/METHODOLOGY.md)
+[System model](system.space.json) · [Function model](function.space.json) · [User guide](../../docs/USER_GUIDE.md) · [Library and rules](../../docs/LIBRARY.md)
 
 The source is the [U.S. Army account of the 2/502 IR exercise at JRTC 24-10, pages 1–2](https://www.lineofdeparture.army.mil/Portals/144/PDF/Journals/Army-Communicator/Spring%202025/2-502nd.pdf) with its figure *2/502nd IR ICE Data Flow*. ICE is the Instant Connect Enterprise communications software. The example adds an illustrative operations log, and [the assumptions](#modeling-assumptions) list every other addition.
 

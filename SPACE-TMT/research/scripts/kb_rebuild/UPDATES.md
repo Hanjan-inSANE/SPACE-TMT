@@ -1,8 +1,8 @@
 # Update procedure
 
-This procedure applies the algorithm to a changed knowledge base (KB), shows the difference and installs the new library.
+This procedure updates the library for a changed knowledge base (KB), shows the difference and installs the new version.
 
-[Implementation](README.md) · [Methodology](../../../docs/METHODOLOGY.md) · [Research workspace](../../README.md)
+[Library build](README.md) · [Library and rules](../../../docs/LIBRARY.md) · [Research workspace](../../README.md)
 
 Run the commands in the research directory after `python unpack.py`, with Python 3.11 or newer, Node.js 20 or newer and the packages in [requirements.txt](../../requirements.txt).
 
