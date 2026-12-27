@@ -48,8 +48,6 @@ These files hold the classification decisions of this release. After a change, r
 | [target_exclusions.tsv](target_exclusions.tsv) | Published pairs of a technique and an asset that the definition of the technique contradicts, with the reason |
 | [onboard_techniques.tsv](onboard_techniques.tsv) | Techniques whose definition acts on the spacecraft itself, with the words that say so. Their paths apply to elements deployed on the vehicle. |
 
-The readings come from an automated annotation pass, followed by a second automated pass over the action and the target of every technique.
-
 ## Verification
 
 | Script | Check |

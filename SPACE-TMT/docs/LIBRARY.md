@@ -22,7 +22,7 @@ A TTP reaches an asset in one of three ways, in this order.
 
 1. **Published relationship.** A KB states the link. `ATTACK:T1005` *accesses* `D3FEND:File`.
 2. **Common object.** Two objects refer to the same third object. SPARTA and D3FEND both refer to ATT&CK, which connects a SPARTA technique to a D3FEND artifact. A narrower technique without a target of its own takes the target of its broader technique in the same way.
-3. **Source text.** The definition of the TTP names the target. The [readings](../research/scripts/kb_rebuild/readings.tsv) record the target and the action for each such TTP. The readings come from an automated annotation pass, followed by a second automated pass over the action and the target of every technique. Agreement with experts is part of a separate evaluation.
+3. **Source text.** The definition of the TTP names the target. The [readings](../research/scripts/kb_rebuild/readings.tsv) record the target and the action for each such TTP.
 
 ## 2. Stencils and properties
 
