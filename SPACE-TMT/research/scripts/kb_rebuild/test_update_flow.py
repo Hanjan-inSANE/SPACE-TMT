@@ -101,8 +101,8 @@ def main():
             assert [t['threat_id'] for t in actions if 'AUDIT:action' in sources([t])]==['unauthorized-modification-of-firmware']
             report['role']=a['AUDIT:role']['stencil']
         report['combined']=install(delta=delta,inspect=inspect)
-        assert counts(APP)=={'stencils':210,'threats':327,'branches':1010}
-        assert report['combined']['counts']=={'stencils':212,'threats':327,'branches':1011},report['combined']['counts']
+        assert counts(APP)=={'stencils':210,'threats':327,'branches':1022}
+        assert report['combined']['counts']=={'stencils':212,'threats':327,'branches':1023},report['combined']['counts']
         # The two new ground functions take the threats of their system.
         difference=report['combined']['difference']['threats']
         assert difference['added']==difference['removed']==[] and {'unauthorized-modification-of-firmware',
@@ -127,7 +127,7 @@ def main():
             else:raise AssertionError('Invalid evidence accepted')
             assert hashes(app)==combined
         report['withdraw_action']=install(delta={'remove_edges':[['link','AUDIT#1']]})
-        assert report['withdraw_action']['counts']=={'stencils':212,'threats':327,'branches':1010},report['withdraw_action']['counts']
+        assert report['withdraw_action']['counts']=={'stencils':212,'threats':327,'branches':1022},report['withdraw_action']['counts']
         assert report['withdraw_action']['difference']['threats']=={'added':[],'removed':[],'changed':['unauthorized-modification-of-firmware']}
         assert 'AUDIT:action' not in sources(read(app/'web/kb/threat_catalog.json')['threats'])
         report['restore_revision']=install(restore=report['combined']['revision'])
@@ -135,7 +135,7 @@ def main():
         withdraw=[e[:2] for e in data['edges'] if e[2]=='SPARTA:EX-0014.04' and e[3]=='d3f:spoofs']
         report['retire_and_unlink']=install(delta=dict(remove_edges=withdraw,remove_objects=[r['element_id'] for r in delta['objects']],
                      objects=[dict(element_id='CAPEC:CAPEC-601',status='revoked')]))
-        assert report['retire_and_unlink']['counts']=={'stencils':210,'threats':327,'branches':1009},report['retire_and_unlink']['counts']
+        assert report['retire_and_unlink']['counts']=={'stencils':210,'threats':327,'branches':1021},report['retire_and_unlink']['counts']
         difference=report['retire_and_unlink']['difference']['threats']
         assert {'forged-navigation-reference','interruption-of-data-exchange'}<=set(difference['changed']) and not difference['removed'],difference
         results=read(app/'web/kb/threat_catalog.json')['threats']

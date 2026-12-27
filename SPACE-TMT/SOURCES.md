@@ -24,7 +24,7 @@ These notes list the publishers behind the library and the terms that apply to t
 
 The classification of objects, the stencils, the properties, the threats and the example models are project interpretations of these sources. **Mapped KB objects** in the editor lists the records behind a stencil or threat with their original identifiers. A record whose original text is outside the snapshot is labeled with its identifier and the record that refers to it.
 
-The free-text **Product** field serves the CVE search. The rules use the 863 controlled properties.
+The free-text **Product** field serves the CVE search. The rules use the 983 controlled properties.
 
 ## Terms
 

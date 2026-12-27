@@ -290,8 +290,10 @@ An attacker may stop, delay or exhaust application execution.
 | target | UAV element | <code>flow.rate_limiting</code> | <code>A38:SW-BD</code> → <code>A38:4.2.2</code> (published relation) |
 | target | UAV element | — | <code>A38:GCS-FQA</code> → <code>D3FEND:Application</code> (published relation) |
 | target | <code>boundary = True</code><br><code>crossing = in</code> | — | <code>CAPEC:CAPEC-221</code> → <code>D3FEND:Application</code> (source text) |
-| target | Any instance | <code>flow.rate_limiting</code> | <code>ATTACK:T1499.003</code> → <code>D3FEND:Application</code> (source text)<br><code>CAPEC:CAPEC-231</code> → <code>D3FEND:Application</code> (source text)<br><code>CAPEC:CAPEC-25</code> → <code>D3FEND:Process</code> (source text)<br><code>CAPEC:CAPEC-491</code> → <code>D3FEND:Application</code> (common object) |
-| target | Any instance | — | <code>ATTACK:T0820</code> → <code>D3FEND:Process</code> (published relation)<br><code>ATTACK:T1499.004</code> → <code>D3FEND:Application</code> (source text)<br><code>CAPEC:CAPEC-197</code> → <code>D3FEND:Application</code> (common object)<br><code>CAPEC:CAPEC-229</code> → <code>D3FEND:Application</code> (common object)<br><code>CAPEC:CAPEC-230</code> → <code>D3FEND:Application</code> (source text) |
+| target | Any instance | <code>input_validation</code><br><code>flow.rate_limiting</code> | <code>CAPEC:CAPEC-231</code> → <code>D3FEND:Application</code> (source text)<br><code>CAPEC:CAPEC-491</code> → <code>D3FEND:Application</code> (common object) |
+| target | Any instance | <code>input_validation</code> | <code>CAPEC:CAPEC-197</code> → <code>D3FEND:Application</code> (common object)<br><code>CAPEC:CAPEC-229</code> → <code>D3FEND:Application</code> (common object)<br><code>CAPEC:CAPEC-230</code> → <code>D3FEND:Application</code> (source text) |
+| target | Any instance | <code>flow.rate_limiting</code> | <code>ATTACK:T1499.003</code> → <code>D3FEND:Application</code> (source text)<br><code>CAPEC:CAPEC-25</code> → <code>D3FEND:Process</code> (source text) |
+| target | Any instance | — | <code>ATTACK:T0820</code> → <code>D3FEND:Process</code> (published relation)<br><code>ATTACK:T1499.004</code> → <code>D3FEND:Application</code> (source text) |
 
 **Paths from its system, for flows that enter from outside** · [Disruption of computing](threats-loss-of-availability.md#disruption-of-computing)
 
@@ -1010,7 +1012,8 @@ An attacker may stop, delay or exhaust traffic filtering.
 
 | Affected role | Conditions | Protections | Source TTP → affected asset |
 |---|---|---|---|
-| target | Any instance | — | <code>ATTACK:T0820</code> → <code>ATTACK:A0016</code> (published relation)<br><code>ATTACK:T0881</code> → <code>ATTACK:A0016</code> (published relation)<br><code>ATTACK:T1695</code> → <code>ATTACK:A0016</code> (published relation)<br><code>ATTACK:T1695.002</code> → <code>ATTACK:A0016</code> (published relation)<br><code>ATTACK:T1695.003</code> → <code>ATTACK:A0016</code> (published relation)<br><code>CAPEC:CAPEC-24</code> → <code>D3FEND:Firewall</code> (source text) |
+| target | Any instance | <code>input_validation</code> | <code>CAPEC:CAPEC-24</code> → <code>D3FEND:Firewall</code> (source text) |
+| target | Any instance | — | <code>ATTACK:T0820</code> → <code>ATTACK:A0016</code> (published relation)<br><code>ATTACK:T0881</code> → <code>ATTACK:A0016</code> (published relation)<br><code>ATTACK:T1695</code> → <code>ATTACK:A0016</code> (published relation)<br><code>ATTACK:T1695.002</code> → <code>ATTACK:A0016</code> (published relation)<br><code>ATTACK:T1695.003</code> → <code>ATTACK:A0016</code> (published relation) |
 
 **Paths from its system, for flows that enter from outside** · [Disruption of networking](threats-loss-of-availability.md#disruption-of-networking)
 

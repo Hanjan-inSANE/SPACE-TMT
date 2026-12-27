@@ -8,9 +8,9 @@ from update_native import project
 import object_map
 
 STORE=BASE.parent/'updates'
-RAW=('generate.py','taxonomy.py','semantics.py','roles.en.txt','attributes.en.txt')
+RAW=('generate.py','taxonomy.py','semantics.py','roles.en.txt','attributes.en.txt','software_functions.tsv')
 THREATS=('threats.py','trace_kb.py','object_map.py','relations.py','labels.py',
-         'readings.tsv','subsystems.tsv','group_targets.tsv','target_exclusions.tsv','onboard_techniques.tsv','system_parts.tsv','software_functions.tsv')
+         'readings.tsv','subsystems.tsv','group_targets.tsv','target_exclusions.tsv','onboard_techniques.tsv','system_parts.tsv','input_weaknesses.tsv')
 DISPLAY=('publish.py','audit_fixtures.json','compile_release.py','interactions.py','english.json')
 FILES=('web/tmt_map.json','web/object_name_index.json','resources/model_skeleton.xml',
        'web/SPACE_CURRENT.tb7','web/kb/threat_catalog.json','web/kb/catalog.json','web/kb/object_map.json','build.json')

@@ -23,7 +23,7 @@ A function that serves several systems has one stencil and several parents.
 
 ### Properties
 
-A property answers one question about one stencil. For a *Control command*, the path states whether it travels by uplink or onboard bus, the medium states the physical transmission, and separate properties state the protections. The [stencil catalog](../web/kb/catalog.json) holds 863 properties with 2,151 values, their meanings and the KB objects behind each value.
+A property answers one question about one stencil. For a *Control command*, the path states whether it travels by uplink or onboard bus, the medium states the physical transmission, and separate properties state the protections. The [stencil catalog](../web/kb/catalog.json) holds 983 properties with 2,391 values, their meanings and the KB objects behind each value.
 
 An empty property means **unknown**. A **fixed** property, such as onboard deployment of flight software, is part of the stencil.
 
@@ -39,7 +39,7 @@ A **threat** is one action on one stencil. *Unauthorized modification of flight 
 | Deception and impersonation | `impersonates` | 58 |
 | Authentication and authorization failures | `misuses` | 62 |
 
-The 327 threats hold 1,010 attack paths from 2,159 TTPs.
+The 327 threats hold 1,022 attack paths from 2,159 TTPs.
 
 Each threat lists the TTPs (tactics, techniques and procedures), mitigations, vulnerabilities and threat actors behind it. **Library → KB objects** in the editor lists every object of the 24 knowledge bases (KBs) with its class and its relationships. A withdrawn object carries a `deprecated` tag.
 
@@ -59,7 +59,7 @@ A threat applies through attack paths. Each path is a set of conditions that a D
 | Vehicle | A satellite for a TTP of a spacecraft KB, a UAV for a TTP of a UAV KB |
 | Place | `deployment=vehicle` for a TTP whose definition acts on the spacecraft itself |
 
-A **protection**, such as authorization or encryption, decides the status of a path.
+A **protection**, such as authorization, encryption or input validation, decides the status of a path. An injection, an oversized message or a path traversal stops at a function with `input_validation=validated`.
 
 ### Threats of related stencils
 

@@ -35,7 +35,7 @@ def check_library():
     threats = {t["threat_id"]: t for t in records}
     sources = {s["source_object"]: s for s in catalog["sources"]}
     sources.update(read("object_name_index.json"))
-    counts = build.get("counts", {"stencils": 210, "threats": 327, "branches": 1010})
+    counts = build.get("counts", {"stencils": 210, "threats": 327, "branches": 1022})
     assert len(stencils) == len(catalog["stencils"]) == counts["stencils"] > 0
     assert len(threats) == len(records) == len({t["name"] for t in records}) == counts["threats"] > 0
     assert sum(len(t["conditions"]) for t in records) == counts["branches"] > 0

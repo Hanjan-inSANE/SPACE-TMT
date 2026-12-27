@@ -39,7 +39,7 @@ def make(base):
                         status.index(e['status']), steps.index(r['step']), r['depth'],
                         sorted(sn[x] for x in r['stencils']), sorted(tn[x] for x in r['threats']),
                         [n for p, k in sorted(set(r['via'])) for n in (ln[k], at[p])], related[i]])
-    raw = threat_step.encode(list(T.values()), E)
+    raw = threat_step.encode(list(T.values()), E, rows)
     release = {'catalog.json': hashlib.sha256((base/'release/catalog.json').read_bytes()).hexdigest(), 'threat_catalog.json': hashlib.sha256(raw).hexdigest()}
     return dict(catalogs=release, withdrawn=sorted(trace_kb.WITHDRAWN), types=TYPES, kbs=[[k, labels.KB_NAMES.get(k, k)] for k in kbs],
                 status=status, steps=steps, links=links, stencils=stencils, threats=threats, objects=objects), raw

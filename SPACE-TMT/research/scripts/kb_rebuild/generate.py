@@ -1256,6 +1256,15 @@ for key,h in list(pool.items()):
         assert all(g[k] in catalog for k in ('source_role','target_role','party') if k in g)
 catalog,conversions=compile_schema(catalog,decisions,pool,E)
 changes=semantics['apply'](catalog,decisions,pool,E)
+# A function that runs as software checks its input or passes it on unchecked (software_functions.tsv).
+for sid,basis in semantics['software'].items():
+    if sid not in catalog:continue
+    for i in ['CWE:CWE-20',*basis]:
+        if i in E and active(i):
+            for v in ('validated','not_validated'):semantics['union_evidence'](catalog[sid],'input_validation',v,[i])
+    if 'input_validation' in catalog[sid]['attributes']:
+        group,label=semantics['facets']['input_validation']
+        catalog[sid]['property_info']['input_validation']=dict(group=group,meaning=label)
 dump('catalog',{'stencils':list(catalog.values()),'roleChanges':changes})
 for m in conversions.values():
     prev=m['to']

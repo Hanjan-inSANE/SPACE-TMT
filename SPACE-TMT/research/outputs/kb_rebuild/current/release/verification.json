@@ -1,15 +1,15 @@
 {
-  "verified_utc": "2026-12-27T17:58:04.377676+00:00",
+  "verified_utc": "2026-12-27T18:13:24.516619+00:00",
   "mode": "hash verification",
   "build": {
-    "inputs": "b8a3c3ce648d55ecbe67d87fbf8a680dbe079c3d1571d69da09d405c09db32f1",
-    "method": "f1537bfb92dad9bcb34f55c09c80dc4edfa4dd494c9b8004b8cdba290a63f680",
+    "inputs": "10981d819977ef9dfbb593e030c2b568eee9b71e3c759e3e5e68431255ac97d8",
+    "method": "44a5c89ba7c239887643b083dd3e7fd56a622f7345eeb51ba4a967af35e183d9",
     "catalogs": {
-      "catalog.json": "cb00a56afcafc5cb6ad4c2e9cba54d906c8d8304b2946a064420d236d2191644",
-      "threat_catalog.json": "aa680491b673331fd263420d3dfea60163518ea7830b89e34321cc4767c85657"
+      "catalog.json": "66a684d4e8e6fbfa591d1c5864b245d83de183acd1d02b91328ec8554d1638bc",
+      "threat_catalog.json": "bd55b34529241d8e700166bdfaa69f9bb045c0f7b10191cde4769ba06694e949"
     },
     "maps": {
-      "object_map.json": "622d0d5473ce13fb93fd39c87a47da14f0d486f322fe1aeaaf6829378721168f"
+      "object_map.json": "329de4fa28e3a6a30be98765fdf8539ab752c817a381f0a1067968af8bb4f88f"
     }
   },
   "tests": [
@@ -28,10 +28,37 @@
         "Independent path, missing-control, direction and trust-domain fixtures passed.",
         "{\"migrated_roles\":240,\"migrated_values\":1974,\"semantic_cases\":\"passed\"}",
         "Paths, protections, vehicle scope and stencil hierarchy passed for 327 threats.",
-        "{\"hierarchy_edges\":202,\"branches\":7964,\"positive\":10648,\"negative\":51228,\"alternatives\":18493,\"balance_cases\":8,\"diagram_checks\":2}",
+        "{\"hierarchy_edges\":202,\"branches\":8896,\"positive\":11827,\"negative\":57192,\"alternatives\":19542,\"balance_cases\":8,\"diagram_checks\":2}",
         "model relationship validation passed",
         "Objects OK: 18634 objects, 18409 on a stencil, 225 without a target",
-        "Library OK: 210 stencils, 863 properties, 2151 values, 327 threats, 3144 source references",
+        "Library OK: 210 stencils, 983 properties, 2391 values, 327 threats, 3144 source references",
+        "Local HTTP and MS-TMT XML export OK",
+        "All checks passed."
+      ]
+    },
+    {
+      "program": "verify.mjs",
+      "output": [
+        "2/502 IR - ICE with BN Ops Log - System [threats, findings] [ 24, 341 ] All 17 authorization transitions verified.",
+        "Without Ops Log [threats, findings] [ 24, 311 ] also without assumed Wi-Fi [ 24, 311 ]",
+        "2/502 IR - ICE with BN Ops Log - Function [threats, findings] [ 31, 502 ] All 17 authorization transitions verified.",
+        "Without Ops Log [threats, findings] [ 26, 467 ] also without assumed Wi-Fi [ 26, 467 ]",
+        "PASS: 11 processes, 28 functions, 14 external roles, 6 stores, 11 trust domains, 61 preserved flows, 20 internal flows, 11 invalid variants rejected"
+      ]
+    },
+    {
+      "program": "check.py",
+      "output": [
+        "{\"independent_checks\":66}",
+        "All 327 threat detail views rendered with resolved references.",
+        "OK: one model canvas, file imports, flat flow/store menus, migrations, drop, attribute updates, selection and deletion",
+        "Independent path, missing-control, direction and trust-domain fixtures passed.",
+        "{\"migrated_roles\":240,\"migrated_values\":1974,\"semantic_cases\":\"passed\"}",
+        "Paths, protections, vehicle scope and stencil hierarchy passed for 327 threats.",
+        "{\"hierarchy_edges\":202,\"branches\":8896,\"positive\":11827,\"negative\":57192,\"alternatives\":19542,\"balance_cases\":8,\"diagram_checks\":2}",
+        "model relationship validation passed",
+        "Objects OK: 18634 objects, 18409 on a stencil, 225 without a target",
+        "Library OK: 210 stencils, 983 properties, 2391 values, 327 threats, 3144 source references",
         "Local HTTP and MS-TMT XML export OK",
         "All checks passed."
       ]
@@ -50,22 +77,22 @@
   "runtime": {
     "nvd.py": "af5af169c924540d4c4e17d2a9e78a2b0fadb0f304b56ba290781c2ad41c50ee",
     "resources/model_prototypes.xml": "11f7d96eed39398c6baea03d4e086227163379908381d09722e996c4ea3b1790",
-    "resources/model_skeleton.xml": "aebf309c3e85dd294c72c7e371a9629b3dcab9e611a4f8f39e675edf4b28f440",
+    "resources/model_skeleton.xml": "785cafde119a52dfd558e5945b5b6d272693c553782d2cb1310694212fa6b5e0",
     "server.py": "d437d57783b5a9372a004813b48736bca9e4e2c057eb7e556cd30a454cb916db",
-    "tests/check.py": "e0b9fa6840343f6a66ab60572975c6f03d3a89e55e2e31ce1bcd843ade4b0016",
+    "tests/check.py": "c4b32fa4a2952376435f44e11d03d1835b5fb63e7b3aafea44599fc4a19ce34c",
     "tests/domain_test.mjs": "bc89f302122f4ed0227de49319c23f4ac09611afc77bd7b008752e0c7dde479f",
     "tests/editor_test.mjs": "cd40f11ddb951de8dfb9d938b79fcf43fcf9424ed2a037a58c80c37762fccc88",
     "tests/paths.mjs": "11fefe8e7f339cc8042d1cb21753fbaee01cae0a395d9e553848d41943c89676",
     "tests/relationships.py": "2f4d18257986b58247fae1c252bf528d953b2386f1a30dbbc38365dde1ea1659",
     "tests/taxonomy_test.mjs": "5f44e6ab2dc77c2305d89635f7a59ef5039c58fab7a3d14fbb84cf7d0c52b3f2",
-    "tests/threats.mjs": "d3ddf16ea54fbae659f57be568b5ecb994e6a83c59326e419f8d93c629a127b1",
+    "tests/threats.mjs": "befb26d63b614c544549b4a4851631209ea75d664fcd4267949ac8d372ff2736",
     "tests/validate.mjs": "2cd5a4ad3b7a963be617d4e3cb6f127a77ac703de2db2331752777f1ff672a61",
     "web/app.js": "a823ca617c2647a61271cb8e636fef6bfedd3ff01034676ca9a3a9558f426b3e",
     "web/index.html": "bfbb02d4277c5fdee4803533a4500d6a9e26c4284117f8ebf3e0f250ddb2c26d",
-    "web/kb_match.mjs": "7ea4eebfa72215261ce3bafe2df8d15e31cd461a4f2d0864575d661f95621ed7",
+    "web/kb_match.mjs": "8d6a497aeb44b6fd93a35dab4edcaef9c3d7565f2d08fd8e256827bc8570e6d5",
     "web/kb_objects.mjs": "8d0735477be89d352dfa19cfb031560fe0fd00c95ff420ec1d91884367a516d0",
     "web/kb_upgrade.mjs": "e45cd470c493d418c733fdf332b9fe7d958a0efbcd851a8268575729354595d1",
-    "web/SPACE_CURRENT.tb7": "d2f07286a5de8ce6030c7d91e679a82298f2906e78f4a61f84a5b26b17a08070",
+    "web/SPACE_CURRENT.tb7": "ea3c2917223c54971fae04fd84d5f8187b75901a8673abff3948d4f4cf268cf1",
     "web/styles.css": "2bb84828b6a689e2df8d47f4c720cff5f80c77f7eb60f8355a3b88230083f941"
   },
   "example": {

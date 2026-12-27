@@ -4878,6 +4878,18 @@
       "SPARTA:SD-0.0"
      ]
     },
+    "input_validation": {
+     "not_validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ],
+     "validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ]
+    },
     "monitoring_method": {
      "network_protocol_analyzer": [
       "D3FEND:NetworkProtocolAnalyzer"
@@ -4936,6 +4948,7 @@
    },
    "attributes": {
     "deployment": "cloud|ground|user_site|vehicle",
+    "input_validation": "not_validated|validated",
     "monitoring_method": "network_protocol_analyzer|network_scanner",
     "monitoring_target": "application_inventory|cloud_service|cyber|endpoint|file_system|firmware|host|host_configuration|kernel_api|network|network_flow|network_traffic",
     "platform": "UAV|satellite"
@@ -4965,6 +4978,10 @@
     "deployment": {
      "group": "Operating context",
      "meaning": "Where this component operates"
+    },
+    "input_validation": {
+     "group": "Protection and validation",
+     "meaning": "Whether received data is checked before use"
     },
     "monitoring_method": {
      "group": "Role and target",
@@ -5519,6 +5536,18 @@
       "AEROGND:GF:Access & Credential Management/API Credential and Token Management"
      ]
     },
+    "input_validation": {
+     "not_validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ],
+     "validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ]
+    },
     "platform": {
      "UAV": [
       "A38:4.2.1"
@@ -5531,6 +5560,7 @@
    },
    "attributes": {
     "deployment": "ground",
+    "input_validation": "not_validated|validated",
     "platform": "UAV|satellite"
    },
    "basis": {
@@ -5559,6 +5589,10 @@
      "group": "Operating context",
      "meaning": "Where this component operates"
     },
+    "input_validation": {
+     "group": "Protection and validation",
+     "meaning": "Whether received data is checked before use"
+    },
     "platform": {
      "group": "Operating context",
      "meaning": "Vehicle family to which this element applies"
@@ -5583,6 +5617,18 @@
       "AEROGND:GF:Access Scheduling Interface/Scheduling API Access"
      ]
     },
+    "input_validation": {
+     "not_validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ],
+     "validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ]
+    },
     "platform": {
      "UAV": [
       "A38:4.2.1"
@@ -5605,6 +5651,7 @@
    },
    "attributes": {
     "deployment": "ground",
+    "input_validation": "not_validated|validated",
     "platform": "UAV|satellite",
     "tenant_authorization": "enforced|not_enforced"
    },
@@ -5633,6 +5680,10 @@
     "deployment": {
      "group": "Operating context",
      "meaning": "Where this component operates"
+    },
+    "input_validation": {
+     "group": "Protection and validation",
+     "meaning": "Whether received data is checked before use"
     },
     "platform": {
      "group": "Operating context",
@@ -5728,6 +5779,18 @@
       "AEROGND:GF:Antenna Control & Management/Auto-tracking"
      ]
     },
+    "input_validation": {
+     "not_validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ],
+     "validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ]
+    },
     "platform": {
      "UAV": [
       "A38:4.2.1"
@@ -5740,6 +5803,7 @@
    },
    "attributes": {
     "deployment": "ground",
+    "input_validation": "not_validated|validated",
     "platform": "UAV|satellite"
    },
    "basis": {
@@ -5767,6 +5831,10 @@
     "deployment": {
      "group": "Operating context",
      "meaning": "Where this component operates"
+    },
+    "input_validation": {
+     "group": "Protection and validation",
+     "meaning": "Whether received data is checked before use"
     },
     "platform": {
      "group": "Operating context",
@@ -5984,6 +6052,18 @@
       "AEROGND:GF:Command and Control/Command & Telemetry Dictionary Management"
      ]
     },
+    "input_validation": {
+     "not_validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ],
+     "validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ]
+    },
     "platform": {
      "UAV": [
       "A38:4.2.1"
@@ -5996,6 +6076,7 @@
    },
    "attributes": {
     "deployment": "ground",
+    "input_validation": "not_validated|validated",
     "platform": "UAV|satellite"
    },
    "basis": {
@@ -6024,6 +6105,10 @@
      "group": "Operating context",
      "meaning": "Where this component operates"
     },
+    "input_validation": {
+     "group": "Protection and validation",
+     "meaning": "Whether received data is checked before use"
+    },
     "platform": {
      "group": "Operating context",
      "meaning": "Vehicle family to which this element applies"
@@ -6048,6 +6133,18 @@
       "AEROGND:GF:Command and Control/Command History Logging and Playback"
      ]
     },
+    "input_validation": {
+     "not_validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ],
+     "validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ]
+    },
     "platform": {
      "UAV": [
       "A38:4.2.1"
@@ -6060,6 +6157,7 @@
    },
    "attributes": {
     "deployment": "ground",
+    "input_validation": "not_validated|validated",
     "platform": "UAV|satellite"
    },
    "basis": {
@@ -6088,6 +6186,10 @@
      "group": "Operating context",
      "meaning": "Where this component operates"
     },
+    "input_validation": {
+     "group": "Protection and validation",
+     "meaning": "Whether received data is checked before use"
+    },
     "platform": {
      "group": "Operating context",
      "meaning": "Vehicle family to which this element applies"
@@ -6112,6 +6214,18 @@
       "AEROGND:GF:Command and Control/Command Sequencing"
      ]
     },
+    "input_validation": {
+     "not_validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ],
+     "validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ]
+    },
     "platform": {
      "UAV": [
       "A38:4.2.1"
@@ -6124,6 +6238,7 @@
    },
    "attributes": {
     "deployment": "ground",
+    "input_validation": "not_validated|validated",
     "platform": "UAV|satellite"
    },
    "basis": {
@@ -6152,6 +6267,10 @@
      "group": "Operating context",
      "meaning": "Where this component operates"
     },
+    "input_validation": {
+     "group": "Protection and validation",
+     "meaning": "Whether received data is checked before use"
+    },
     "platform": {
      "group": "Operating context",
      "meaning": "Vehicle family to which this element applies"
@@ -6176,6 +6295,18 @@
       "AEROGND:GF:Command and Control/Payload Command and Control"
      ]
     },
+    "input_validation": {
+     "not_validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ],
+     "validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ]
+    },
     "platform": {
      "UAV": [
       "A38:4.2.1"
@@ -6188,6 +6319,7 @@
    },
    "attributes": {
     "deployment": "ground",
+    "input_validation": "not_validated|validated",
     "platform": "UAV|satellite"
    },
    "basis": {
@@ -6215,6 +6347,10 @@
     "deployment": {
      "group": "Operating context",
      "meaning": "Where this component operates"
+    },
+    "input_validation": {
+     "group": "Protection and validation",
+     "meaning": "Whether received data is checked before use"
     },
     "platform": {
      "group": "Operating context",
@@ -6252,6 +6388,18 @@
       "SPARTA:SD-0.0"
      ]
     },
+    "input_validation": {
+     "not_validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ],
+     "validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ]
+    },
     "platform": {
      "UAV": [
       "A38:4.2.1"
@@ -6264,6 +6412,7 @@
    },
    "attributes": {
     "deployment": "cloud|ground|user_site|vehicle",
+    "input_validation": "not_validated|validated",
     "platform": "UAV|satellite"
    },
    "basis": {
@@ -6291,6 +6440,10 @@
     "deployment": {
      "group": "Operating context",
      "meaning": "Where this component operates"
+    },
+    "input_validation": {
+     "group": "Protection and validation",
+     "meaning": "Whether received data is checked before use"
     },
     "platform": {
      "group": "Operating context",
@@ -6320,6 +6473,18 @@
       "AEROGND:GF:Command and Telemetry Gateways/Command Uplink Gateway"
      ]
     },
+    "input_validation": {
+     "not_validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ],
+     "validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ]
+    },
     "platform": {
      "UAV": [
       "A38:4.2.1"
@@ -6332,6 +6497,7 @@
    },
    "attributes": {
     "deployment": "ground",
+    "input_validation": "not_validated|validated",
     "platform": "UAV|satellite"
    },
    "basis": {
@@ -6360,6 +6526,10 @@
      "group": "Operating context",
      "meaning": "Where this component operates"
     },
+    "input_validation": {
+     "group": "Protection and validation",
+     "meaning": "Whether received data is checked before use"
+    },
     "platform": {
      "group": "Operating context",
      "meaning": "Vehicle family to which this element applies"
@@ -6384,6 +6554,18 @@
       "AEROGND:GF:Command and Telemetry Gateways/Telemetry Downlink Gateway"
      ]
     },
+    "input_validation": {
+     "not_validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ],
+     "validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ]
+    },
     "platform": {
      "UAV": [
       "A38:4.2.1"
@@ -6396,6 +6578,7 @@
    },
    "attributes": {
     "deployment": "ground",
+    "input_validation": "not_validated|validated",
     "platform": "UAV|satellite"
    },
    "basis": {
@@ -6424,6 +6607,10 @@
      "group": "Operating context",
      "meaning": "Where this component operates"
     },
+    "input_validation": {
+     "group": "Protection and validation",
+     "meaning": "Whether received data is checked before use"
+    },
     "platform": {
      "group": "Operating context",
      "meaning": "Vehicle family to which this element applies"
@@ -6448,6 +6635,18 @@
       "AEROGND:GF:Data Processing/Data Distribution Services"
      ]
     },
+    "input_validation": {
+     "not_validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ],
+     "validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ]
+    },
     "platform": {
      "UAV": [
       "A38:4.2.1"
@@ -6460,6 +6659,7 @@
    },
    "attributes": {
     "deployment": "ground",
+    "input_validation": "not_validated|validated",
     "platform": "UAV|satellite"
    },
    "basis": {
@@ -6488,6 +6688,10 @@
      "group": "Operating context",
      "meaning": "Where this component operates"
     },
+    "input_validation": {
+     "group": "Protection and validation",
+     "meaning": "Whether received data is checked before use"
+    },
     "platform": {
      "group": "Operating context",
      "meaning": "Vehicle family to which this element applies"
@@ -6512,6 +6716,18 @@
       "AEROGND:GF:Data Processing/Ephemeris Management"
      ]
     },
+    "input_validation": {
+     "not_validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ],
+     "validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ]
+    },
     "platform": {
      "UAV": [
       "A38:4.2.1"
@@ -6524,6 +6740,7 @@
    },
    "attributes": {
     "deployment": "ground",
+    "input_validation": "not_validated|validated",
     "platform": "UAV|satellite"
    },
    "basis": {
@@ -6552,6 +6769,10 @@
      "group": "Operating context",
      "meaning": "Where this component operates"
     },
+    "input_validation": {
+     "group": "Protection and validation",
+     "meaning": "Whether received data is checked before use"
+    },
     "platform": {
      "group": "Operating context",
      "meaning": "Vehicle family to which this element applies"
@@ -6576,6 +6797,18 @@
       "AEROGND:GF:Data Processing/Mission Data Processing"
      ]
     },
+    "input_validation": {
+     "not_validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ],
+     "validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ]
+    },
     "platform": {
      "UAV": [
       "A38:4.2.1"
@@ -6588,6 +6821,7 @@
    },
    "attributes": {
     "deployment": "ground",
+    "input_validation": "not_validated|validated",
     "platform": "UAV|satellite"
    },
    "basis": {
@@ -6616,6 +6850,10 @@
      "group": "Operating context",
      "meaning": "Where this component operates"
     },
+    "input_validation": {
+     "group": "Protection and validation",
+     "meaning": "Whether received data is checked before use"
+    },
     "platform": {
      "group": "Operating context",
      "meaning": "Vehicle family to which this element applies"
@@ -6640,6 +6878,18 @@
       "AEROGND:GF:Data Processing/Resource Estimation/Modeling and Allocation"
      ]
     },
+    "input_validation": {
+     "not_validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ],
+     "validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ]
+    },
     "platform": {
      "UAV": [
       "A38:4.2.1"
@@ -6652,6 +6902,7 @@
    },
    "attributes": {
     "deployment": "ground",
+    "input_validation": "not_validated|validated",
     "platform": "UAV|satellite"
    },
    "basis": {
@@ -6679,6 +6930,10 @@
     "deployment": {
      "group": "Operating context",
      "meaning": "Where this component operates"
+    },
+    "input_validation": {
+     "group": "Protection and validation",
+     "meaning": "Whether received data is checked before use"
     },
     "platform": {
      "group": "Operating context",
@@ -7104,6 +7359,18 @@
       "AEROGND:GF:Data Processing/Telemetry Ingestion and Decoding"
      ]
     },
+    "input_validation": {
+     "not_validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ],
+     "validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ]
+    },
     "platform": {
      "UAV": [
       "A38:4.2.1"
@@ -7116,6 +7383,7 @@
    },
    "attributes": {
     "deployment": "ground",
+    "input_validation": "not_validated|validated",
     "platform": "UAV|satellite"
    },
    "basis": {
@@ -7144,6 +7412,10 @@
      "group": "Operating context",
      "meaning": "Where this component operates"
     },
+    "input_validation": {
+     "group": "Protection and validation",
+     "meaning": "Whether received data is checked before use"
+    },
     "platform": {
      "group": "Operating context",
      "meaning": "Vehicle family to which this element applies"
@@ -7168,6 +7440,18 @@
       "AEROGND:GF:Deception and Decoy Services/Adversary Deception Techniques"
      ]
     },
+    "input_validation": {
+     "not_validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ],
+     "validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ]
+    },
     "platform": {
      "UAV": [
       "A38:4.2.1"
@@ -7180,6 +7464,7 @@
    },
    "attributes": {
     "deployment": "ground",
+    "input_validation": "not_validated|validated",
     "platform": "UAV|satellite"
    },
    "basis": {
@@ -7208,6 +7493,10 @@
      "group": "Operating context",
      "meaning": "Where this component operates"
     },
+    "input_validation": {
+     "group": "Protection and validation",
+     "meaning": "Whether received data is checked before use"
+    },
     "platform": {
      "group": "Operating context",
      "meaning": "Vehicle family to which this element applies"
@@ -7232,6 +7521,18 @@
       "AEROGND:GF:Defensive Cyber Ops (DCO)/Active Defense Execution"
      ]
     },
+    "input_validation": {
+     "not_validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ],
+     "validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ]
+    },
     "platform": {
      "UAV": [
       "A38:4.2.1"
@@ -7244,6 +7545,7 @@
    },
    "attributes": {
     "deployment": "ground",
+    "input_validation": "not_validated|validated",
     "platform": "UAV|satellite"
    },
    "basis": {
@@ -7272,6 +7574,10 @@
      "group": "Operating context",
      "meaning": "Where this component operates"
     },
+    "input_validation": {
+     "group": "Protection and validation",
+     "meaning": "Whether received data is checked before use"
+    },
     "platform": {
      "group": "Operating context",
      "meaning": "Vehicle family to which this element applies"
@@ -7296,6 +7602,18 @@
       "AEROGND:GF:Defensive Cyber Ops (DCO)/SOC Automation & Orchestration (SOAR)"
      ]
     },
+    "input_validation": {
+     "not_validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ],
+     "validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ]
+    },
     "platform": {
      "UAV": [
       "A38:4.2.1"
@@ -7308,6 +7626,7 @@
    },
    "attributes": {
     "deployment": "ground",
+    "input_validation": "not_validated|validated",
     "platform": "UAV|satellite"
    },
    "basis": {
@@ -7336,6 +7655,10 @@
      "group": "Operating context",
      "meaning": "Where this component operates"
     },
+    "input_validation": {
+     "group": "Protection and validation",
+     "meaning": "Whether received data is checked before use"
+    },
     "platform": {
      "group": "Operating context",
      "meaning": "Vehicle family to which this element applies"
@@ -7360,6 +7683,18 @@
       "AEROGND:GF:Defensive Cyber Ops (DCO)/Threat Intelligence Correlation"
      ]
     },
+    "input_validation": {
+     "not_validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ],
+     "validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ]
+    },
     "platform": {
      "UAV": [
       "A38:4.2.1"
@@ -7372,6 +7707,7 @@
    },
    "attributes": {
     "deployment": "ground",
+    "input_validation": "not_validated|validated",
     "platform": "UAV|satellite"
    },
    "basis": {
@@ -7400,6 +7736,10 @@
      "group": "Operating context",
      "meaning": "Where this component operates"
     },
+    "input_validation": {
+     "group": "Protection and validation",
+     "meaning": "Whether received data is checked before use"
+    },
     "platform": {
      "group": "Operating context",
      "meaning": "Vehicle family to which this element applies"
@@ -7424,6 +7764,18 @@
       "AEROGND:GF:Engineering Operations/Anomaly Detection and Trend Analysis"
      ]
     },
+    "input_validation": {
+     "not_validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ],
+     "validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ]
+    },
     "platform": {
      "UAV": [
       "A38:4.2.1"
@@ -7436,6 +7788,7 @@
    },
    "attributes": {
     "deployment": "ground",
+    "input_validation": "not_validated|validated",
     "platform": "UAV|satellite"
    },
    "basis": {
@@ -7464,6 +7817,10 @@
      "group": "Operating context",
      "meaning": "Where this component operates"
     },
+    "input_validation": {
+     "group": "Protection and validation",
+     "meaning": "Whether received data is checked before use"
+    },
     "platform": {
      "group": "Operating context",
      "meaning": "Vehicle family to which this element applies"
@@ -7488,6 +7845,18 @@
       "AEROGND:GF:Engineering Operations/Asset Resource Modeling"
      ]
     },
+    "input_validation": {
+     "not_validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ],
+     "validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ]
+    },
     "platform": {
      "UAV": [
       "A38:4.2.1"
@@ -7500,6 +7869,7 @@
    },
    "attributes": {
     "deployment": "ground",
+    "input_validation": "not_validated|validated",
     "platform": "UAV|satellite"
    },
    "basis": {
@@ -7528,6 +7898,10 @@
      "group": "Operating context",
      "meaning": "Where this component operates"
     },
+    "input_validation": {
+     "group": "Protection and validation",
+     "meaning": "Whether received data is checked before use"
+    },
     "platform": {
      "group": "Operating context",
      "meaning": "Vehicle family to which this element applies"
@@ -7552,6 +7926,18 @@
       "AEROGND:GF:Engineering Operations/Infrastructure as Code / Platform as Code"
      ]
     },
+    "input_validation": {
+     "not_validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ],
+     "validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ]
+    },
     "platform": {
      "UAV": [
       "A38:4.2.1"
@@ -7564,6 +7950,7 @@
    },
    "attributes": {
     "deployment": "ground",
+    "input_validation": "not_validated|validated",
     "platform": "UAV|satellite"
    },
    "basis": {
@@ -7592,6 +7979,10 @@
      "group": "Operating context",
      "meaning": "Where this component operates"
     },
+    "input_validation": {
+     "group": "Protection and validation",
+     "meaning": "Whether received data is checked before use"
+    },
     "platform": {
      "group": "Operating context",
      "meaning": "Vehicle family to which this element applies"
@@ -7616,6 +8007,18 @@
       "AEROGND:GF:Engineering Operations/Operator Console Management"
      ]
     },
+    "input_validation": {
+     "not_validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ],
+     "validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ]
+    },
     "platform": {
      "UAV": [
       "A38:4.2.1"
@@ -7628,6 +8031,7 @@
    },
    "attributes": {
     "deployment": "ground",
+    "input_validation": "not_validated|validated",
     "platform": "UAV|satellite"
    },
    "basis": {
@@ -7656,6 +8060,10 @@
      "group": "Operating context",
      "meaning": "Where this component operates"
     },
+    "input_validation": {
+     "group": "Protection and validation",
+     "meaning": "Whether received data is checked before use"
+    },
     "platform": {
      "group": "Operating context",
      "meaning": "Vehicle family to which this element applies"
@@ -7681,6 +8089,16 @@
       "AEROGND:GF:MOC Security Services/Patch and Vulnerability Management"
      ]
     },
+    "input_validation": {
+     "not_validated": [
+      "CWE:CWE-20",
+      "SPARTA:EX-0009.01"
+     ],
+     "validated": [
+      "CWE:CWE-20",
+      "SPARTA:EX-0009.01"
+     ]
+    },
     "platform": {
      "UAV": [
       "A38:4.2.1"
@@ -7693,6 +8111,7 @@
    },
    "attributes": {
     "deployment": "ground",
+    "input_validation": "not_validated|validated",
     "platform": "UAV|satellite"
    },
    "basis": {
@@ -7721,6 +8140,10 @@
      "group": "Operating context",
      "meaning": "Where this component operates"
     },
+    "input_validation": {
+     "group": "Protection and validation",
+     "meaning": "Whether received data is checked before use"
+    },
     "platform": {
      "group": "Operating context",
      "meaning": "Vehicle family to which this element applies"
@@ -7747,6 +8170,18 @@
       "AEROGND:GF:Engineering Operations/Rate Checkers"
      ]
     },
+    "input_validation": {
+     "not_validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ],
+     "validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ]
+    },
     "platform": {
      "UAV": [
       "A38:4.2.1"
@@ -7759,6 +8194,7 @@
    },
    "attributes": {
     "deployment": "ground",
+    "input_validation": "not_validated|validated",
     "platform": "UAV|satellite"
    },
    "basis": {
@@ -7787,6 +8223,10 @@
      "group": "Operating context",
      "meaning": "Where this component operates"
     },
+    "input_validation": {
+     "group": "Protection and validation",
+     "meaning": "Whether received data is checked before use"
+    },
     "platform": {
      "group": "Operating context",
      "meaning": "Vehicle family to which this element applies"
@@ -7811,6 +8251,18 @@
       "AEROGND:GF:Engineering Operations/Spacecraft Performance Monitoring"
      ]
     },
+    "input_validation": {
+     "not_validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ],
+     "validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ]
+    },
     "platform": {
      "UAV": [
       "A38:4.2.1"
@@ -7823,6 +8275,7 @@
    },
    "attributes": {
     "deployment": "ground",
+    "input_validation": "not_validated|validated",
     "platform": "UAV|satellite"
    },
    "basis": {
@@ -7851,6 +8304,10 @@
      "group": "Operating context",
      "meaning": "Where this component operates"
     },
+    "input_validation": {
+     "group": "Protection and validation",
+     "meaning": "Whether received data is checked before use"
+    },
     "platform": {
      "group": "Operating context",
      "meaning": "Vehicle family to which this element applies"
@@ -7875,6 +8332,18 @@
       "AEROGND:GF:Engineering Operations/Telemetry Trending and Visualization"
      ]
     },
+    "input_validation": {
+     "not_validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ],
+     "validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ]
+    },
     "platform": {
      "UAV": [
       "A38:4.2.1"
@@ -7887,6 +8356,7 @@
    },
    "attributes": {
     "deployment": "ground",
+    "input_validation": "not_validated|validated",
     "platform": "UAV|satellite"
    },
    "basis": {
@@ -7915,6 +8385,10 @@
      "group": "Operating context",
      "meaning": "Where this component operates"
     },
+    "input_validation": {
+     "group": "Protection and validation",
+     "meaning": "Whether received data is checked before use"
+    },
     "platform": {
      "group": "Operating context",
      "meaning": "Vehicle family to which this element applies"
@@ -7939,6 +8413,18 @@
       "AEROGND:GF:Engineering Operations/Time Synchronization Services"
      ]
     },
+    "input_validation": {
+     "not_validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ],
+     "validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ]
+    },
     "platform": {
      "UAV": [
       "A38:4.2.1"
@@ -7951,6 +8437,7 @@
    },
    "attributes": {
     "deployment": "ground",
+    "input_validation": "not_validated|validated",
     "platform": "UAV|satellite"
    },
    "basis": {
@@ -7979,6 +8466,10 @@
      "group": "Operating context",
      "meaning": "Where this component operates"
     },
+    "input_validation": {
+     "group": "Protection and validation",
+     "meaning": "Whether received data is checked before use"
+    },
     "platform": {
      "group": "Operating context",
      "meaning": "Vehicle family to which this element applies"
@@ -8003,6 +8494,18 @@
       "AEROGND:GF:External Connectivity Services/Enterprise IT Integration"
      ]
     },
+    "input_validation": {
+     "not_validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ],
+     "validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ]
+    },
     "platform": {
      "UAV": [
       "A38:4.2.1"
@@ -8015,6 +8518,7 @@
    },
    "attributes": {
     "deployment": "ground",
+    "input_validation": "not_validated|validated",
     "platform": "UAV|satellite"
    },
    "basis": {
@@ -8043,6 +8547,10 @@
      "group": "Operating context",
      "meaning": "Where this component operates"
     },
+    "input_validation": {
+     "group": "Protection and validation",
+     "meaning": "Whether received data is checked before use"
+    },
     "platform": {
      "group": "Operating context",
      "meaning": "Vehicle family to which this element applies"
@@ -8067,6 +8575,18 @@
       "AEROGND:GF:External Connectivity Services/Mission Partner Integration"
      ]
     },
+    "input_validation": {
+     "not_validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ],
+     "validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ]
+    },
     "platform": {
      "UAV": [
       "A38:4.2.1"
@@ -8079,6 +8599,7 @@
    },
    "attributes": {
     "deployment": "ground",
+    "input_validation": "not_validated|validated",
     "platform": "UAV|satellite"
    },
    "basis": {
@@ -8106,6 +8627,10 @@
     "deployment": {
      "group": "Operating context",
      "meaning": "Where this component operates"
+    },
+    "input_validation": {
+     "group": "Protection and validation",
+     "meaning": "Whether received data is checked before use"
     },
     "platform": {
      "group": "Operating context",
@@ -8259,6 +8784,18 @@
       "AEROGND:GF:IP Address & Name Services/IPs and DNS"
      ]
     },
+    "input_validation": {
+     "not_validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ],
+     "validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ]
+    },
     "platform": {
      "UAV": [
       "A38:4.2.1"
@@ -8271,6 +8808,7 @@
    },
    "attributes": {
     "deployment": "ground",
+    "input_validation": "not_validated|validated",
     "platform": "UAV|satellite"
    },
    "basis": {
@@ -8298,6 +8836,10 @@
     "deployment": {
      "group": "Operating context",
      "meaning": "Where this component operates"
+    },
+    "input_validation": {
+     "group": "Protection and validation",
+     "meaning": "Whether received data is checked before use"
     },
     "platform": {
      "group": "Operating context",
@@ -8387,6 +8929,18 @@
       "AEROGND:GF:Incident Response & Management/Malware and Artifact Analysis"
      ]
     },
+    "input_validation": {
+     "not_validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ],
+     "validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ]
+    },
     "platform": {
      "UAV": [
       "A38:4.2.1"
@@ -8399,6 +8953,7 @@
    },
    "attributes": {
     "deployment": "ground",
+    "input_validation": "not_validated|validated",
     "platform": "UAV|satellite"
    },
    "basis": {
@@ -8427,6 +8982,10 @@
      "group": "Operating context",
      "meaning": "Where this component operates"
     },
+    "input_validation": {
+     "group": "Protection and validation",
+     "meaning": "Whether received data is checked before use"
+    },
     "platform": {
      "group": "Operating context",
      "meaning": "Vehicle family to which this element applies"
@@ -8451,6 +9010,18 @@
       "AEROGND:GF:Launch Control Center/Launch Control Software"
      ]
     },
+    "input_validation": {
+     "not_validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ],
+     "validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ]
+    },
     "platform": {
      "UAV": [
       "A38:4.2.1"
@@ -8463,6 +9034,7 @@
    },
    "attributes": {
     "deployment": "ground",
+    "input_validation": "not_validated|validated",
     "platform": "UAV|satellite"
    },
    "basis": {
@@ -8491,6 +9063,10 @@
      "group": "Operating context",
      "meaning": "Where this component operates"
     },
+    "input_validation": {
+     "group": "Protection and validation",
+     "meaning": "Whether received data is checked before use"
+    },
     "platform": {
      "group": "Operating context",
      "meaning": "Vehicle family to which this element applies"
@@ -8515,6 +9091,18 @@
       "AEROGND:GF:Launch Integration Testing/Data Analysis"
      ]
     },
+    "input_validation": {
+     "not_validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ],
+     "validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ]
+    },
     "platform": {
      "UAV": [
       "A38:4.2.1"
@@ -8527,6 +9115,7 @@
    },
    "attributes": {
     "deployment": "ground",
+    "input_validation": "not_validated|validated",
     "platform": "UAV|satellite"
    },
    "basis": {
@@ -8555,6 +9144,10 @@
      "group": "Operating context",
      "meaning": "Where this component operates"
     },
+    "input_validation": {
+     "group": "Protection and validation",
+     "meaning": "Whether received data is checked before use"
+    },
     "platform": {
      "group": "Operating context",
      "meaning": "Vehicle family to which this element applies"
@@ -8579,6 +9172,18 @@
       "AEROGND:GF:Launch Integration Testing/Test Management"
      ]
     },
+    "input_validation": {
+     "not_validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ],
+     "validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ]
+    },
     "platform": {
      "UAV": [
       "A38:4.2.1"
@@ -8591,6 +9196,7 @@
    },
    "attributes": {
     "deployment": "ground",
+    "input_validation": "not_validated|validated",
     "platform": "UAV|satellite"
    },
    "basis": {
@@ -8619,6 +9225,10 @@
      "group": "Operating context",
      "meaning": "Where this component operates"
     },
+    "input_validation": {
+     "group": "Protection and validation",
+     "meaning": "Whether received data is checked before use"
+    },
     "platform": {
      "group": "Operating context",
      "meaning": "Vehicle family to which this element applies"
@@ -8643,6 +9253,18 @@
       "AEROGND:GF:Launch Monitoring Systems/Flight System Safety"
      ]
     },
+    "input_validation": {
+     "not_validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ],
+     "validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ]
+    },
     "platform": {
      "UAV": [
       "A38:4.2.1"
@@ -8655,6 +9277,7 @@
    },
    "attributes": {
     "deployment": "ground",
+    "input_validation": "not_validated|validated",
     "platform": "UAV|satellite"
    },
    "basis": {
@@ -8683,6 +9306,10 @@
      "group": "Operating context",
      "meaning": "Where this component operates"
     },
+    "input_validation": {
+     "group": "Protection and validation",
+     "meaning": "Whether received data is checked before use"
+    },
     "platform": {
      "group": "Operating context",
      "meaning": "Vehicle family to which this element applies"
@@ -8707,6 +9334,18 @@
       "AEROGND:GF:Launch Monitoring Systems/Launch Visualization"
      ]
     },
+    "input_validation": {
+     "not_validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ],
+     "validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ]
+    },
     "platform": {
      "UAV": [
       "A38:4.2.1"
@@ -8719,6 +9358,7 @@
    },
    "attributes": {
     "deployment": "ground",
+    "input_validation": "not_validated|validated",
     "platform": "UAV|satellite"
    },
    "basis": {
@@ -8747,6 +9387,10 @@
      "group": "Operating context",
      "meaning": "Where this component operates"
     },
+    "input_validation": {
+     "group": "Protection and validation",
+     "meaning": "Whether received data is checked before use"
+    },
     "platform": {
      "group": "Operating context",
      "meaning": "Vehicle family to which this element applies"
@@ -8771,6 +9415,18 @@
       "AEROGND:GF:Launch Security Services/Cybersecurity Operations"
      ]
     },
+    "input_validation": {
+     "not_validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ],
+     "validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ]
+    },
     "platform": {
      "UAV": [
       "A38:4.2.1"
@@ -8783,6 +9439,7 @@
    },
    "attributes": {
     "deployment": "ground",
+    "input_validation": "not_validated|validated",
     "platform": "UAV|satellite"
    },
    "basis": {
@@ -8811,6 +9468,10 @@
      "group": "Operating context",
      "meaning": "Where this component operates"
     },
+    "input_validation": {
+     "group": "Protection and validation",
+     "meaning": "Whether received data is checked before use"
+    },
     "platform": {
      "group": "Operating context",
      "meaning": "Vehicle family to which this element applies"
@@ -8835,6 +9496,18 @@
       "AEROGND:GF:MOC Security Services/Audit Logging & Centralized Log Management"
      ]
     },
+    "input_validation": {
+     "not_validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ],
+     "validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ]
+    },
     "platform": {
      "UAV": [
       "A38:4.2.1"
@@ -8847,6 +9520,7 @@
    },
    "attributes": {
     "deployment": "ground",
+    "input_validation": "not_validated|validated",
     "platform": "UAV|satellite"
    },
    "basis": {
@@ -8875,6 +9549,10 @@
      "group": "Operating context",
      "meaning": "Where this component operates"
     },
+    "input_validation": {
+     "group": "Protection and validation",
+     "meaning": "Whether received data is checked before use"
+    },
     "platform": {
      "group": "Operating context",
      "meaning": "Vehicle family to which this element applies"
@@ -8899,6 +9577,18 @@
       "AEROGND:GF:MOC Security Services/Remote Access Security & Session Management"
      ]
     },
+    "input_validation": {
+     "not_validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ],
+     "validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ]
+    },
     "platform": {
      "UAV": [
       "A38:4.2.1"
@@ -8911,6 +9601,7 @@
    },
    "attributes": {
     "deployment": "ground",
+    "input_validation": "not_validated|validated",
     "platform": "UAV|satellite"
    },
    "basis": {
@@ -8939,6 +9630,10 @@
      "group": "Operating context",
      "meaning": "Where this component operates"
     },
+    "input_validation": {
+     "group": "Protection and validation",
+     "meaning": "Whether received data is checked before use"
+    },
     "platform": {
      "group": "Operating context",
      "meaning": "Vehicle family to which this element applies"
@@ -8963,6 +9658,18 @@
       "AEROGND:GF:MOC Security Services/Secure Configuration Management"
      ]
     },
+    "input_validation": {
+     "not_validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ],
+     "validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ]
+    },
     "platform": {
      "UAV": [
       "A38:4.2.1"
@@ -8975,6 +9682,7 @@
    },
    "attributes": {
     "deployment": "ground",
+    "input_validation": "not_validated|validated",
     "platform": "UAV|satellite"
    },
    "basis": {
@@ -9003,6 +9711,10 @@
      "group": "Operating context",
      "meaning": "Where this component operates"
     },
+    "input_validation": {
+     "group": "Protection and validation",
+     "meaning": "Whether received data is checked before use"
+    },
     "platform": {
      "group": "Operating context",
      "meaning": "Vehicle family to which this element applies"
@@ -9027,6 +9739,18 @@
       "AEROGND:GF:Management Network/Bootstrapping Protocols"
      ]
     },
+    "input_validation": {
+     "not_validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ],
+     "validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ]
+    },
     "platform": {
      "UAV": [
       "A38:4.2.1"
@@ -9039,6 +9763,7 @@
    },
    "attributes": {
     "deployment": "ground",
+    "input_validation": "not_validated|validated",
     "platform": "UAV|satellite"
    },
    "basis": {
@@ -9067,6 +9792,10 @@
      "group": "Operating context",
      "meaning": "Where this component operates"
     },
+    "input_validation": {
+     "group": "Protection and validation",
+     "meaning": "Whether received data is checked before use"
+    },
     "platform": {
      "group": "Operating context",
      "meaning": "Vehicle family to which this element applies"
@@ -9091,6 +9820,18 @@
       "AEROGND:GF:Management Network/Out-of-Band Access Control"
      ]
     },
+    "input_validation": {
+     "not_validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ],
+     "validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ]
+    },
     "platform": {
      "UAV": [
       "A38:4.2.1"
@@ -9103,6 +9844,7 @@
    },
    "attributes": {
     "deployment": "ground",
+    "input_validation": "not_validated|validated",
     "platform": "UAV|satellite"
    },
    "basis": {
@@ -9131,6 +9873,10 @@
      "group": "Operating context",
      "meaning": "Where this component operates"
     },
+    "input_validation": {
+     "group": "Protection and validation",
+     "meaning": "Whether received data is checked before use"
+    },
     "platform": {
      "group": "Operating context",
      "meaning": "Vehicle family to which this element applies"
@@ -9155,6 +9901,18 @@
       "AEROGND:GF:Mission Management/Orbit Determination"
      ]
     },
+    "input_validation": {
+     "not_validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ],
+     "validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ]
+    },
     "platform": {
      "UAV": [
       "A38:4.2.1"
@@ -9167,6 +9925,7 @@
    },
    "attributes": {
     "deployment": "ground",
+    "input_validation": "not_validated|validated",
     "platform": "UAV|satellite"
    },
    "basis": {
@@ -9195,6 +9954,10 @@
      "group": "Operating context",
      "meaning": "Where this component operates"
     },
+    "input_validation": {
+     "group": "Protection and validation",
+     "meaning": "Whether received data is checked before use"
+    },
     "platform": {
      "group": "Operating context",
      "meaning": "Vehicle family to which this element applies"
@@ -9219,6 +9982,18 @@
       "AEROGND:GF:Mission Management/Orbit Propagation/Pass Predictions"
      ]
     },
+    "input_validation": {
+     "not_validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ],
+     "validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ]
+    },
     "platform": {
      "UAV": [
       "A38:4.2.1"
@@ -9231,6 +10006,7 @@
    },
    "attributes": {
     "deployment": "ground",
+    "input_validation": "not_validated|validated",
     "platform": "UAV|satellite"
    },
    "basis": {
@@ -9259,6 +10035,10 @@
      "group": "Operating context",
      "meaning": "Where this component operates"
     },
+    "input_validation": {
+     "group": "Protection and validation",
+     "meaning": "Whether received data is checked before use"
+    },
     "platform": {
      "group": "Operating context",
      "meaning": "Vehicle family to which this element applies"
@@ -9283,6 +10063,18 @@
       "AEROGND:GF:Mission Management/Planning"
      ]
     },
+    "input_validation": {
+     "not_validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ],
+     "validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ]
+    },
     "platform": {
      "UAV": [
       "A38:4.2.1"
@@ -9295,6 +10087,7 @@
    },
    "attributes": {
     "deployment": "ground",
+    "input_validation": "not_validated|validated",
     "platform": "UAV|satellite"
    },
    "basis": {
@@ -9323,6 +10116,10 @@
      "group": "Operating context",
      "meaning": "Where this component operates"
     },
+    "input_validation": {
+     "group": "Protection and validation",
+     "meaning": "Whether received data is checked before use"
+    },
     "platform": {
      "group": "Operating context",
      "meaning": "Vehicle family to which this element applies"
@@ -9347,6 +10144,18 @@
       "AEROGND:GF:Mission Management/Scheduling"
      ]
     },
+    "input_validation": {
+     "not_validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ],
+     "validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ]
+    },
     "platform": {
      "UAV": [
       "A38:4.2.1"
@@ -9359,6 +10168,7 @@
    },
    "attributes": {
     "deployment": "ground",
+    "input_validation": "not_validated|validated",
     "platform": "UAV|satellite"
    },
    "basis": {
@@ -9387,6 +10197,10 @@
      "group": "Operating context",
      "meaning": "Where this component operates"
     },
+    "input_validation": {
+     "group": "Protection and validation",
+     "meaning": "Whether received data is checked before use"
+    },
     "platform": {
      "group": "Operating context",
      "meaning": "Vehicle family to which this element applies"
@@ -9411,6 +10225,18 @@
       "AEROGND:GF:Mission Monitoring and Situational Awareness/Asset and Threat Telemetry Aggregation"
      ]
     },
+    "input_validation": {
+     "not_validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ],
+     "validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ]
+    },
     "platform": {
      "UAV": [
       "A38:4.2.1"
@@ -9423,6 +10249,7 @@
    },
    "attributes": {
     "deployment": "ground",
+    "input_validation": "not_validated|validated",
     "platform": "UAV|satellite"
    },
    "basis": {
@@ -9450,6 +10277,10 @@
     "deployment": {
      "group": "Operating context",
      "meaning": "Where this component operates"
+    },
+    "input_validation": {
+     "group": "Protection and validation",
+     "meaning": "Whether received data is checked before use"
     },
     "platform": {
      "group": "Operating context",
@@ -9539,6 +10370,18 @@
       "AEROGND:GF:Mission Monitoring and Situational Awareness/Vulnerability Risk Management"
      ]
     },
+    "input_validation": {
+     "not_validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ],
+     "validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ]
+    },
     "platform": {
      "UAV": [
       "A38:4.2.1"
@@ -9551,6 +10394,7 @@
    },
    "attributes": {
     "deployment": "ground",
+    "input_validation": "not_validated|validated",
     "platform": "UAV|satellite"
    },
    "basis": {
@@ -9579,6 +10423,10 @@
      "group": "Operating context",
      "meaning": "Where this component operates"
     },
+    "input_validation": {
+     "group": "Protection and validation",
+     "meaning": "Whether received data is checked before use"
+    },
     "platform": {
      "group": "Operating context",
      "meaning": "Vehicle family to which this element applies"
@@ -9603,6 +10451,18 @@
       "AEROGND:GF:Network Access Control Services/Perimeter Enforcement"
      ]
     },
+    "input_validation": {
+     "not_validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ],
+     "validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ]
+    },
     "platform": {
      "UAV": [
       "A38:4.2.1"
@@ -9615,6 +10475,7 @@
    },
    "attributes": {
     "deployment": "ground",
+    "input_validation": "not_validated|validated",
     "platform": "UAV|satellite"
    },
    "basis": {
@@ -9643,6 +10504,10 @@
      "group": "Operating context",
      "meaning": "Where this component operates"
     },
+    "input_validation": {
+     "group": "Protection and validation",
+     "meaning": "Whether received data is checked before use"
+    },
     "platform": {
      "group": "Operating context",
      "meaning": "Vehicle family to which this element applies"
@@ -9667,6 +10532,18 @@
       "AEROGND:GF:Network Access Control Services/Protocol Stack Management"
      ]
     },
+    "input_validation": {
+     "not_validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ],
+     "validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ]
+    },
     "platform": {
      "UAV": [
       "A38:4.2.1"
@@ -9679,6 +10556,7 @@
    },
    "attributes": {
     "deployment": "ground",
+    "input_validation": "not_validated|validated",
     "platform": "UAV|satellite"
    },
    "basis": {
@@ -9707,6 +10585,10 @@
      "group": "Operating context",
      "meaning": "Where this component operates"
     },
+    "input_validation": {
+     "group": "Protection and validation",
+     "meaning": "Whether received data is checked before use"
+    },
     "platform": {
      "group": "Operating context",
      "meaning": "Vehicle family to which this element applies"
@@ -9731,6 +10613,18 @@
       "AEROGND:GF:Network Access Control Services/Routing and Traffic Integrity"
      ]
     },
+    "input_validation": {
+     "not_validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ],
+     "validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ]
+    },
     "platform": {
      "UAV": [
       "A38:4.2.1"
@@ -9743,6 +10637,7 @@
    },
    "attributes": {
     "deployment": "ground",
+    "input_validation": "not_validated|validated",
     "platform": "UAV|satellite"
    },
    "basis": {
@@ -9771,6 +10666,10 @@
      "group": "Operating context",
      "meaning": "Where this component operates"
     },
+    "input_validation": {
+     "group": "Protection and validation",
+     "meaning": "Whether received data is checked before use"
+    },
     "platform": {
      "group": "Operating context",
      "meaning": "Vehicle family to which this element applies"
@@ -9795,6 +10694,18 @@
       "AEROGND:GF:Network Time Services/Time Distribution Management"
      ]
     },
+    "input_validation": {
+     "not_validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ],
+     "validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ]
+    },
     "platform": {
      "UAV": [
       "A38:4.2.1"
@@ -9807,6 +10718,7 @@
    },
    "attributes": {
     "deployment": "ground",
+    "input_validation": "not_validated|validated",
     "platform": "UAV|satellite"
    },
    "basis": {
@@ -9834,6 +10746,10 @@
     "deployment": {
      "group": "Operating context",
      "meaning": "Where this component operates"
+    },
+    "input_validation": {
+     "group": "Protection and validation",
+     "meaning": "Whether received data is checked before use"
     },
     "platform": {
      "group": "Operating context",
@@ -9987,6 +10903,18 @@
       "AEROGND:GF:Signal Conditioning/Data Mux / Demux"
      ]
     },
+    "input_validation": {
+     "not_validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ],
+     "validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ]
+    },
     "platform": {
      "UAV": [
       "A38:4.2.1"
@@ -9999,6 +10927,7 @@
    },
    "attributes": {
     "deployment": "ground",
+    "input_validation": "not_validated|validated",
     "platform": "UAV|satellite"
    },
    "basis": {
@@ -10026,6 +10955,10 @@
     "deployment": {
      "group": "Operating context",
      "meaning": "Where this component operates"
+    },
+    "input_validation": {
+     "group": "Protection and validation",
+     "meaning": "Whether received data is checked before use"
     },
     "platform": {
      "group": "Operating context",
@@ -10115,6 +11048,18 @@
       "AEROGND:GF:Signal Conditioning/Ranging / Doppler Measure"
      ]
     },
+    "input_validation": {
+     "not_validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ],
+     "validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ]
+    },
     "platform": {
      "UAV": [
       "A38:4.2.1"
@@ -10127,6 +11072,7 @@
    },
    "attributes": {
     "deployment": "ground",
+    "input_validation": "not_validated|validated",
     "platform": "UAV|satellite"
    },
    "basis": {
@@ -10154,6 +11100,10 @@
     "deployment": {
      "group": "Operating context",
      "meaning": "Where this component operates"
+    },
+    "input_validation": {
+     "group": "Protection and validation",
+     "meaning": "Whether received data is checked before use"
     },
     "platform": {
      "group": "Operating context",
@@ -10271,6 +11221,16 @@
       "SPARTA:SD-0.0_1.0_1.0_15.0_6.0_1.0"
      ]
     },
+    "input_validation": {
+     "not_validated": [
+      "CWE:CWE-20",
+      "SPARTA:EX-0009.01"
+     ],
+     "validated": [
+      "CWE:CWE-20",
+      "SPARTA:EX-0009.01"
+     ]
+    },
     "platform": {
      "UAV": [
       "A38:4.2.1"
@@ -10332,6 +11292,7 @@
     "carrier": "RF|optical",
     "deployment": "cloud|ground|user_site|vehicle",
     "emitter": "laser",
+    "input_validation": "not_validated|validated",
     "platform": "UAV|satellite",
     "radio_type": "software_defined",
     "remote_configuration": "disabled|enabled",
@@ -10369,6 +11330,10 @@
     "emitter": {
      "group": "Path and signal",
      "meaning": "Origin of a transmitted signal"
+    },
+    "input_validation": {
+     "group": "Protection and validation",
+     "meaning": "Whether received data is checked before use"
     },
     "platform": {
      "group": "Operating context",
@@ -10427,6 +11392,18 @@
       "AEROGND:GF:Spacecraft Communication/Telemetry and Commanding Relay"
      ]
     },
+    "input_validation": {
+     "not_validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ],
+     "validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ]
+    },
     "platform": {
      "UAV": [
       "A38:4.2.1"
@@ -10439,6 +11416,7 @@
    },
    "attributes": {
     "deployment": "ground",
+    "input_validation": "not_validated|validated",
     "platform": "UAV|satellite"
    },
    "basis": {
@@ -10466,6 +11444,10 @@
     "deployment": {
      "group": "Operating context",
      "meaning": "Where this component operates"
+    },
+    "input_validation": {
+     "group": "Protection and validation",
+     "meaning": "Whether received data is checked before use"
     },
     "platform": {
      "group": "Operating context",
@@ -10587,6 +11569,18 @@
       "SPARTA:SD-0.0"
      ]
     },
+    "input_validation": {
+     "not_validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ],
+     "validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ]
+    },
     "platform": {
      "UAV": [
       "A38:4.2.1"
@@ -10599,6 +11593,7 @@
    },
    "attributes": {
     "deployment": "cloud|ground|user_site|vehicle",
+    "input_validation": "not_validated|validated",
     "platform": "UAV|satellite"
    },
    "basis": {
@@ -10624,6 +11619,10 @@
     "deployment": {
      "group": "Operating context",
      "meaning": "Where this component operates"
+    },
+    "input_validation": {
+     "group": "Protection and validation",
+     "meaning": "Whether received data is checked before use"
     },
     "platform": {
      "group": "Operating context",
@@ -10692,6 +11691,18 @@
       "SPARTA:SD-0.0"
      ]
     },
+    "input_validation": {
+     "not_validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ],
+     "validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ]
+    },
     "platform": {
      "UAV": [
       "A38:4.2.1"
@@ -10705,6 +11716,7 @@
    "attributes": {
     "controller_type": "distributed_control_system_controller|intelligent_electronic_device|ot_controller|programmable_automation_controller|programmable_logic_controller|remote_terminal_unit|safety_controller",
     "deployment": "cloud|ground|user_site|vehicle",
+    "input_validation": "not_validated|validated",
     "platform": "UAV|satellite"
    },
    "basis": {
@@ -10734,6 +11746,10 @@
     "deployment": {
      "group": "Operating context",
      "meaning": "Where this component operates"
+    },
+    "input_validation": {
+     "group": "Protection and validation",
+     "meaning": "Whether received data is checked before use"
     },
     "platform": {
      "group": "Operating context",
@@ -10863,6 +11879,18 @@
       "SPARTA:SD-0.0"
      ]
     },
+    "input_validation": {
+     "not_validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ],
+     "validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ]
+    },
     "platform": {
      "UAV": [
       "A38:4.2.1"
@@ -10875,6 +11903,7 @@
    },
    "attributes": {
     "deployment": "cloud|ground|user_site|vehicle",
+    "input_validation": "not_validated|validated",
     "platform": "UAV|satellite"
    },
    "basis": {
@@ -10900,6 +11929,10 @@
     "deployment": {
      "group": "Operating context",
      "meaning": "Where this component operates"
+    },
+    "input_validation": {
+     "group": "Protection and validation",
+     "meaning": "Whether received data is checked before use"
     },
     "platform": {
      "group": "Operating context",
@@ -10939,6 +11972,18 @@
       "SPARTA:SD-0.0"
      ]
     },
+    "input_validation": {
+     "not_validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ],
+     "validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ]
+    },
     "platform": {
      "UAV": [
       "A38:4.2.1"
@@ -10951,6 +11996,7 @@
    },
    "attributes": {
     "deployment": "cloud|ground|user_site|vehicle",
+    "input_validation": "not_validated|validated",
     "platform": "UAV|satellite"
    },
    "basis": {
@@ -10976,6 +12022,10 @@
     "deployment": {
      "group": "Operating context",
      "meaning": "Where this component operates"
+    },
+    "input_validation": {
+     "group": "Protection and validation",
+     "meaning": "Whether received data is checked before use"
     },
     "platform": {
      "group": "Operating context",
@@ -11113,6 +12163,18 @@
       "A38:NL-BH/GH"
      ]
     },
+    "input_validation": {
+     "not_validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ],
+     "validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ]
+    },
     "platform": {
      "UAV": [
       "A38:4.2.1"
@@ -11127,6 +12189,7 @@
     "access_point": "absent|present",
     "deployment": "cloud|ground|user_site|vehicle",
     "forwarding": "multipath|single_path",
+    "input_validation": "not_validated|validated",
     "platform": "UAV|satellite"
    },
    "basis": {
@@ -11160,6 +12223,10 @@
     "forwarding": {
      "group": "Path and signal",
      "meaning": "How traffic is passed to another interface"
+    },
+    "input_validation": {
+     "group": "Protection and validation",
+     "meaning": "Whether received data is checked before use"
     },
     "platform": {
      "group": "Operating context",
@@ -11204,6 +12271,18 @@
       "SPARTA:SD-0.0"
      ]
     },
+    "input_validation": {
+     "not_validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ],
+     "validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ]
+    },
     "platform": {
      "UAV": [
       "A38:4.2.1"
@@ -11216,6 +12295,7 @@
    },
    "attributes": {
     "deployment": "cloud|ground|user_site|vehicle",
+    "input_validation": "not_validated|validated",
     "platform": "UAV|satellite"
    },
    "basis": {
@@ -11241,6 +12321,10 @@
     "deployment": {
      "group": "Operating context",
      "meaning": "Where this component operates"
+    },
+    "input_validation": {
+     "group": "Protection and validation",
+     "meaning": "Whether received data is checked before use"
     },
     "platform": {
      "group": "Operating context",
@@ -11296,6 +12380,18 @@
       "D3FEND:WebApplicationFirewall"
      ]
     },
+    "input_validation": {
+     "not_validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ],
+     "validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ]
+    },
     "platform": {
      "UAV": [
       "A38:4.2.1"
@@ -11309,6 +12405,7 @@
    "attributes": {
     "deployment": "cloud|ground|user_site|vehicle",
     "filter_scope": "application_layer|host|intrusion_prevention|web_application",
+    "input_validation": "not_validated|validated",
     "platform": "UAV|satellite"
    },
    "basis": {
@@ -11338,6 +12435,10 @@
     "filter_scope": {
      "group": "Path and signal",
      "meaning": "Traffic covered by the filter"
+    },
+    "input_validation": {
+     "group": "Protection and validation",
+     "meaning": "Whether received data is checked before use"
     },
     "platform": {
      "group": "Operating context",
@@ -13285,6 +14386,18 @@
       "SPARTA:SD-0.0"
      ]
     },
+    "input_validation": {
+     "not_validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ],
+     "validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ]
+    },
     "platform": {
      "UAV": [
       "A38:4.2.1"
@@ -13297,6 +14410,7 @@
    },
    "attributes": {
     "deployment": "cloud|ground|user_site|vehicle",
+    "input_validation": "not_validated|validated",
     "platform": "UAV|satellite"
    },
    "basis": {
@@ -13322,6 +14436,10 @@
     "deployment": {
      "group": "Operating context",
      "meaning": "Where this component operates"
+    },
+    "input_validation": {
+     "group": "Protection and validation",
+     "meaning": "Whether received data is checked before use"
     },
     "platform": {
      "group": "Operating context",
@@ -13369,6 +14487,18 @@
       "SPARTA:SD-0.0"
      ]
     },
+    "input_validation": {
+     "not_validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ],
+     "validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ]
+    },
     "platform": {
      "UAV": [
       "A38:4.2.1"
@@ -13382,6 +14512,7 @@
    "attributes": {
     "access_scope": "local|remote",
     "deployment": "cloud|ground|user_site|vehicle",
+    "input_validation": "not_validated|validated",
     "platform": "UAV|satellite"
    },
    "basis": {
@@ -13411,6 +14542,10 @@
     "deployment": {
      "group": "Operating context",
      "meaning": "Where this component operates"
+    },
+    "input_validation": {
+     "group": "Protection and validation",
+     "meaning": "Whether received data is checked before use"
     },
     "platform": {
      "group": "Operating context",
@@ -13480,6 +14615,18 @@
       "SPARTA:IA-0007.01"
      ]
     },
+    "input_validation": {
+     "not_validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ],
+     "validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ]
+    },
     "platform": {
      "UAV": [
       "A38:4.2.1"
@@ -13494,6 +14641,7 @@
     "boot_stage": "first_stage_boot_loader|second_stage_boot_loader",
     "deployment": "cloud|ground|user_site|vehicle",
     "image_verification": "enforced|not_enforced",
+    "input_validation": "not_validated|validated",
     "platform": "UAV|satellite"
    },
    "basis": {
@@ -13527,6 +14675,10 @@
     "image_verification": {
      "group": "Boot and maintenance",
      "meaning": "Whether the image is checked before use"
+    },
+    "input_validation": {
+     "group": "Protection and validation",
+     "meaning": "Whether received data is checked before use"
     },
     "platform": {
      "group": "Operating context",
@@ -13839,6 +14991,18 @@
       "SPARTA:SD-0.0"
      ]
     },
+    "input_validation": {
+     "not_validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ],
+     "validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ]
+    },
     "interface_type": {
      "command_line_interface": [
       "D3FEND:CommandLineInterface"
@@ -13865,6 +15029,7 @@
    },
    "attributes": {
     "deployment": "cloud|ground|user_site|vehicle",
+    "input_validation": "not_validated|validated",
     "interface_type": "command_line_interface|display_server|generic|graphical_user_interface",
     "platform": "UAV|satellite"
    },
@@ -13891,6 +15056,10 @@
     "deployment": {
      "group": "Operating context",
      "meaning": "Where this component operates"
+    },
+    "input_validation": {
+     "group": "Protection and validation",
+     "meaning": "Whether received data is checked before use"
     },
     "interface_type": {
      "group": "Path and signal",
@@ -13940,6 +15109,18 @@
       "SPARTA:SD-0.0"
      ]
     },
+    "input_validation": {
+     "not_validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ],
+     "validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ]
+    },
     "platform": {
      "UAV": [
       "A38:4.2.1"
@@ -13952,6 +15133,7 @@
    },
    "attributes": {
     "deployment": "cloud|ground|user_site|vehicle",
+    "input_validation": "not_validated|validated",
     "platform": "UAV|satellite"
    },
    "basis": {
@@ -13977,6 +15159,10 @@
     "deployment": {
      "group": "Operating context",
      "meaning": "Where this component operates"
+    },
+    "input_validation": {
+     "group": "Protection and validation",
+     "meaning": "Whether received data is checked before use"
     },
     "platform": {
      "group": "Operating context",
@@ -14026,6 +15212,16 @@
       "D3FEND:DataAcquisitionAgent"
      ]
     },
+    "input_validation": {
+     "not_validated": [
+      "CWE:CWE-20",
+      "SPARTA:EX-0009.01"
+     ],
+     "validated": [
+      "CWE:CWE-20",
+      "SPARTA:EX-0009.01"
+     ]
+    },
     "platform": {
      "UAV": [
       "A38:4.2.1"
@@ -14039,6 +15235,7 @@
    "attributes": {
     "deployment": "cloud|ground|user_site|vehicle",
     "implementation": "hardware|software",
+    "input_validation": "not_validated|validated",
     "platform": "UAV|satellite"
    },
    "basis": {
@@ -14068,6 +15265,10 @@
     "implementation": {
      "group": "Runtime and resources",
      "meaning": "Technology used to implement the role"
+    },
+    "input_validation": {
+     "group": "Protection and validation",
+     "meaning": "Whether received data is checked before use"
     },
     "platform": {
      "group": "Operating context",
@@ -14420,6 +15621,18 @@
       "SPARTA:SD-0.0"
      ]
     },
+    "input_validation": {
+     "not_validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ],
+     "validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ]
+    },
     "platform": {
      "UAV": [
       "A38:4.2.1"
@@ -14432,6 +15645,7 @@
    },
    "attributes": {
     "deployment": "cloud|ground|user_site|vehicle",
+    "input_validation": "not_validated|validated",
     "platform": "UAV|satellite"
    },
    "basis": {
@@ -14457,6 +15671,10 @@
     "deployment": {
      "group": "Operating context",
      "meaning": "Where this component operates"
+    },
+    "input_validation": {
+     "group": "Protection and validation",
+     "meaning": "Whether received data is checked before use"
     },
     "platform": {
      "group": "Operating context",
@@ -14498,6 +15716,18 @@
       "SPARTA:SD-0.0"
      ]
     },
+    "input_validation": {
+     "not_validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ],
+     "validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ]
+    },
     "platform": {
      "UAV": [
       "A38:4.2.1"
@@ -14510,6 +15740,7 @@
    },
    "attributes": {
     "deployment": "cloud|ground|user_site|vehicle",
+    "input_validation": "not_validated|validated",
     "platform": "UAV|satellite"
    },
    "basis": {
@@ -14535,6 +15766,10 @@
     "deployment": {
      "group": "Operating context",
      "meaning": "Where this component operates"
+    },
+    "input_validation": {
+     "group": "Protection and validation",
+     "meaning": "Whether received data is checked before use"
     },
     "platform": {
      "group": "Operating context",
@@ -14623,6 +15858,18 @@
      ],
      "present": [
       "SPARTA:SD-0.0_1.0_1.0_14.0_6.0"
+     ]
+    },
+    "input_validation": {
+     "not_validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ],
+     "validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
      ]
     },
     "memory_allocation": {
@@ -14718,6 +15965,7 @@
     "execution_role": "operating_system|system_init",
     "fault_tolerance": "absent|present",
     "input_output_operations": "absent|present",
+    "input_validation": "not_validated|validated",
     "memory_allocation": "absent|present",
     "network_stack": "absent|present",
     "os_component": "hardware_driver|kernel|system_service_software|system_software",
@@ -14776,6 +16024,10 @@
     "input_output_operations": {
      "group": "Runtime and resources",
      "meaning": "Operations available on device inputs and outputs"
+    },
+    "input_validation": {
+     "group": "Protection and validation",
+     "meaning": "Whether received data is checked before use"
     },
     "memory_allocation": {
      "group": "Runtime and resources",
@@ -14924,6 +16176,18 @@
       "SPARTA:SD-0.0"
      ]
     },
+    "input_validation": {
+     "not_validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ],
+     "validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ]
+    },
     "platform": {
      "UAV": [
       "A38:4.2.1"
@@ -14936,6 +16200,7 @@
    },
    "attributes": {
     "deployment": "cloud|ground|user_site|vehicle",
+    "input_validation": "not_validated|validated",
     "platform": "UAV|satellite"
    },
    "basis": {
@@ -14961,6 +16226,10 @@
     "deployment": {
      "group": "Operating context",
      "meaning": "Where this component operates"
+    },
+    "input_validation": {
+     "group": "Protection and validation",
+     "meaning": "Whether received data is checked before use"
     },
     "platform": {
      "group": "Operating context",
@@ -15121,12 +16390,16 @@
      "not_validated": [
       "A38:NL-F",
       "A38:SW-BO",
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
       "CWE:CWE-20",
       "SPARTA:EX-0009.01"
      ],
      "validated": [
       "A38:NL-F",
       "A38:SW-BO",
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
       "CWE:CWE-20",
       "SPARTA:EX-0009.01"
      ]
@@ -15223,6 +16496,18 @@
       "SPARTA:SD-0.0"
      ]
     },
+    "input_validation": {
+     "not_validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ],
+     "validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ]
+    },
     "platform": {
      "UAV": [
       "A38:4.2.1"
@@ -15246,6 +16531,7 @@
    },
    "attributes": {
     "deployment": "cloud|ground|user_site|vehicle",
+    "input_validation": "not_validated|validated",
     "platform": "UAV|satellite",
     "proxy_type": "forward_proxy_server|proxy_server|reverse_proxy_server"
    },
@@ -15272,6 +16558,10 @@
     "deployment": {
      "group": "Operating context",
      "meaning": "Where this component operates"
+    },
+    "input_validation": {
+     "group": "Protection and validation",
+     "meaning": "Whether received data is checked before use"
     },
     "platform": {
      "group": "Operating context",
@@ -15559,6 +16849,18 @@
       "SPARTA:SD-0.0"
      ]
     },
+    "input_validation": {
+     "not_validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ],
+     "validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ]
+    },
     "platform": {
      "UAV": [
       "A38:4.2.1"
@@ -15571,6 +16873,7 @@
    },
    "attributes": {
     "deployment": "cloud|ground|user_site|vehicle",
+    "input_validation": "not_validated|validated",
     "platform": "UAV|satellite"
    },
    "basis": {
@@ -15596,6 +16899,10 @@
     "deployment": {
      "group": "Operating context",
      "meaning": "Where this component operates"
+    },
+    "input_validation": {
+     "group": "Protection and validation",
+     "meaning": "Whether received data is checked before use"
     },
     "platform": {
      "group": "Operating context",
@@ -16049,6 +17356,18 @@
       "SPARTA:SD-0.0"
      ]
     },
+    "input_validation": {
+     "not_validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ],
+     "validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ]
+    },
     "platform": {
      "UAV": [
       "A38:4.2.1"
@@ -16061,6 +17380,7 @@
    },
    "attributes": {
     "deployment": "cloud|ground|user_site|vehicle",
+    "input_validation": "not_validated|validated",
     "platform": "UAV|satellite"
    },
    "basis": {
@@ -16086,6 +17406,10 @@
     "deployment": {
      "group": "Operating context",
      "meaning": "Where this component operates"
+    },
+    "input_validation": {
+     "group": "Protection and validation",
+     "meaning": "Whether received data is checked before use"
     },
     "platform": {
      "group": "Operating context",
@@ -16125,6 +17449,18 @@
       "SPARTA:SD-0.0"
      ]
     },
+    "input_validation": {
+     "not_validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ],
+     "validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ]
+    },
     "platform": {
      "UAV": [
       "A38:4.2.1"
@@ -16137,6 +17473,7 @@
    },
    "attributes": {
     "deployment": "cloud|ground|user_site|vehicle",
+    "input_validation": "not_validated|validated",
     "platform": "UAV|satellite"
    },
    "basis": {
@@ -16162,6 +17499,10 @@
     "deployment": {
      "group": "Operating context",
      "meaning": "Where this component operates"
+    },
+    "input_validation": {
+     "group": "Protection and validation",
+     "meaning": "Whether received data is checked before use"
     },
     "platform": {
      "group": "Operating context",
@@ -16201,6 +17542,18 @@
       "SPARTA:SD-0.0"
      ]
     },
+    "input_validation": {
+     "not_validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ],
+     "validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ]
+    },
     "platform": {
      "UAV": [
       "A38:4.2.1"
@@ -16213,6 +17566,7 @@
    },
    "attributes": {
     "deployment": "cloud|ground|user_site|vehicle",
+    "input_validation": "not_validated|validated",
     "platform": "UAV|satellite"
    },
    "basis": {
@@ -16238,6 +17592,10 @@
     "deployment": {
      "group": "Operating context",
      "meaning": "Where this component operates"
+    },
+    "input_validation": {
+     "group": "Protection and validation",
+     "meaning": "Whether received data is checked before use"
     },
     "platform": {
      "group": "Operating context",
@@ -16901,6 +18259,18 @@
       "SPARTA:SD-0.0"
      ]
     },
+    "input_validation": {
+     "not_validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ],
+     "validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ]
+    },
     "platform": {
      "UAV": [
       "A38:4.2.1"
@@ -16929,6 +18299,7 @@
    },
    "attributes": {
     "deployment": "cloud|ground|user_site|vehicle",
+    "input_validation": "not_validated|validated",
     "platform": "UAV|satellite",
     "recovery_path": "redundant|single",
     "task_reassignment": "disabled|enabled"
@@ -16956,6 +18327,10 @@
     "deployment": {
      "group": "Operating context",
      "meaning": "Where this component operates"
+    },
+    "input_validation": {
+     "group": "Protection and validation",
+     "meaning": "Whether received data is checked before use"
     },
     "platform": {
      "group": "Operating context",
@@ -17299,6 +18674,18 @@
       "SPARTA:SD-0.0"
      ]
     },
+    "input_validation": {
+     "not_validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ],
+     "validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ]
+    },
     "platform": {
      "UAV": [
       "A38:4.2.1"
@@ -17311,6 +18698,7 @@
    },
    "attributes": {
     "deployment": "cloud|ground|user_site|vehicle",
+    "input_validation": "not_validated|validated",
     "platform": "UAV|satellite"
    },
    "basis": {
@@ -17336,6 +18724,10 @@
     "deployment": {
      "group": "Operating context",
      "meaning": "Where this component operates"
+    },
+    "input_validation": {
+     "group": "Protection and validation",
+     "meaning": "Whether received data is checked before use"
     },
     "platform": {
      "group": "Operating context",
@@ -17375,6 +18767,18 @@
       "SPARTA:SD-0.0"
      ]
     },
+    "input_validation": {
+     "not_validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ],
+     "validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ]
+    },
     "platform": {
      "UAV": [
       "A38:4.2.1"
@@ -17387,6 +18791,7 @@
    },
    "attributes": {
     "deployment": "cloud|ground|user_site|vehicle",
+    "input_validation": "not_validated|validated",
     "platform": "UAV|satellite"
    },
    "basis": {
@@ -17412,6 +18817,10 @@
     "deployment": {
      "group": "Operating context",
      "meaning": "Where this component operates"
+    },
+    "input_validation": {
+     "group": "Protection and validation",
+     "meaning": "Whether received data is checked before use"
     },
     "platform": {
      "group": "Operating context",
@@ -17592,6 +19001,16 @@
       "SPARTA:SD-0.0"
      ]
     },
+    "input_validation": {
+     "not_validated": [
+      "CWE:CWE-20",
+      "SPARTA:EX-0009.01"
+     ],
+     "validated": [
+      "CWE:CWE-20",
+      "SPARTA:EX-0009.01"
+     ]
+    },
     "platform": {
      "UAV": [
       "A38:4.2.1"
@@ -17604,6 +19023,7 @@
    },
    "attributes": {
     "deployment": "vehicle",
+    "input_validation": "not_validated|validated",
     "platform": "UAV|satellite"
    },
    "basis": {
@@ -17631,6 +19051,10 @@
     "deployment": {
      "group": "Operating context",
      "meaning": "Where this component operates"
+    },
+    "input_validation": {
+     "group": "Protection and validation",
+     "meaning": "Whether received data is checked before use"
     },
     "platform": {
      "group": "Operating context",
@@ -17667,6 +19091,18 @@
       "SPARTA:SD-0.0"
      ]
     },
+    "input_validation": {
+     "not_validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ],
+     "validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ]
+    },
     "platform": {
      "UAV": [
       "A38:4.2.1"
@@ -17679,6 +19115,7 @@
    },
    "attributes": {
     "deployment": "cloud|ground|user_site|vehicle",
+    "input_validation": "not_validated|validated",
     "platform": "UAV|satellite"
    },
    "basis": {
@@ -17704,6 +19141,10 @@
     "deployment": {
      "group": "Operating context",
      "meaning": "Where this component operates"
+    },
+    "input_validation": {
+     "group": "Protection and validation",
+     "meaning": "Whether received data is checked before use"
     },
     "platform": {
      "group": "Operating context",
@@ -17734,6 +19175,16 @@
       "SPARTA:SD-0.0"
      ]
     },
+    "input_validation": {
+     "not_validated": [
+      "CWE:CWE-20",
+      "SPARTA:EX-0009.01"
+     ],
+     "validated": [
+      "CWE:CWE-20",
+      "SPARTA:EX-0009.01"
+     ]
+    },
     "platform": {
      "UAV": [
       "A38:4.2.1"
@@ -17746,6 +19197,7 @@
    },
    "attributes": {
     "deployment": "vehicle",
+    "input_validation": "not_validated|validated",
     "platform": "UAV|satellite"
    },
    "basis": {
@@ -17773,6 +19225,10 @@
     "deployment": {
      "group": "Operating context",
      "meaning": "Where this component operates"
+    },
+    "input_validation": {
+     "group": "Protection and validation",
+     "meaning": "Whether received data is checked before use"
     },
     "platform": {
      "group": "Operating context",
@@ -18046,6 +19502,16 @@
       "SPARTA:IA-0007.01"
      ]
     },
+    "input_validation": {
+     "not_validated": [
+      "CWE:CWE-20",
+      "SPARTA:EX-0009.01"
+     ],
+     "validated": [
+      "CWE:CWE-20",
+      "SPARTA:EX-0009.01"
+     ]
+    },
     "platform": {
      "UAV": [
       "A38:4.2.1"
@@ -18059,6 +19525,7 @@
    "attributes": {
     "deployment": "vehicle",
     "image_verification": "enforced|not_enforced",
+    "input_validation": "not_validated|validated",
     "platform": "UAV|satellite"
    },
    "basis": {
@@ -18090,6 +19557,10 @@
     "image_verification": {
      "group": "Boot and maintenance",
      "meaning": "Whether the image is checked before use"
+    },
+    "input_validation": {
+     "group": "Protection and validation",
+     "meaning": "Whether received data is checked before use"
     },
     "platform": {
      "group": "Operating context",
@@ -18123,6 +19594,16 @@
       "SPARTA:SD-0.0"
      ]
     },
+    "input_validation": {
+     "not_validated": [
+      "CWE:CWE-20",
+      "SPARTA:EX-0009.01"
+     ],
+     "validated": [
+      "CWE:CWE-20",
+      "SPARTA:EX-0009.01"
+     ]
+    },
     "platform": {
      "UAV": [
       "A38:4.2.1"
@@ -18135,6 +19616,7 @@
    },
    "attributes": {
     "deployment": "vehicle",
+    "input_validation": "not_validated|validated",
     "platform": "UAV|satellite"
    },
    "basis": {
@@ -18163,6 +19645,10 @@
      "group": "Operating context",
      "meaning": "Where this component operates"
     },
+    "input_validation": {
+     "group": "Protection and validation",
+     "meaning": "Whether received data is checked before use"
+    },
     "platform": {
      "group": "Operating context",
      "meaning": "Vehicle family to which this element applies"
@@ -18189,6 +19675,16 @@
       "SPARTA:SD-0.0"
      ]
     },
+    "input_validation": {
+     "not_validated": [
+      "CWE:CWE-20",
+      "SPARTA:EX-0009.01"
+     ],
+     "validated": [
+      "CWE:CWE-20",
+      "SPARTA:EX-0009.01"
+     ]
+    },
     "observation_mode": {
      "real_time": [
       "SPARTA:SD-0.0_1.0_1.0_7.0_9.0"
@@ -18206,6 +19702,7 @@
    },
    "attributes": {
     "deployment": "vehicle",
+    "input_validation": "not_validated|validated",
     "observation_mode": "real_time",
     "platform": "UAV|satellite"
    },
@@ -18234,6 +19731,10 @@
     "deployment": {
      "group": "Operating context",
      "meaning": "Where this component operates"
+    },
+    "input_validation": {
+     "group": "Protection and validation",
+     "meaning": "Whether received data is checked before use"
     },
     "observation_mode": {
      "group": "Role details",
@@ -18267,6 +19768,16 @@
       "SPARTA:SD-0.0"
      ]
     },
+    "input_validation": {
+     "not_validated": [
+      "CWE:CWE-20",
+      "SPARTA:EX-0009.01"
+     ],
+     "validated": [
+      "CWE:CWE-20",
+      "SPARTA:EX-0009.01"
+     ]
+    },
     "platform": {
      "UAV": [
       "A38:4.2.1"
@@ -18279,6 +19790,7 @@
    },
    "attributes": {
     "deployment": "vehicle",
+    "input_validation": "not_validated|validated",
     "platform": "UAV|satellite"
    },
    "basis": {
@@ -18307,6 +19819,10 @@
      "group": "Operating context",
      "meaning": "Where this component operates"
     },
+    "input_validation": {
+     "group": "Protection and validation",
+     "meaning": "Whether received data is checked before use"
+    },
     "platform": {
      "group": "Operating context",
      "meaning": "Vehicle family to which this element applies"
@@ -18333,6 +19849,16 @@
       "SPARTA:SD-0.0"
      ]
     },
+    "input_validation": {
+     "not_validated": [
+      "CWE:CWE-20",
+      "SPARTA:EX-0009.01"
+     ],
+     "validated": [
+      "CWE:CWE-20",
+      "SPARTA:EX-0009.01"
+     ]
+    },
     "platform": {
      "UAV": [
       "A38:4.2.1"
@@ -18345,6 +19871,7 @@
    },
    "attributes": {
     "deployment": "vehicle",
+    "input_validation": "not_validated|validated",
     "platform": "UAV|satellite"
    },
    "basis": {
@@ -18373,6 +19900,10 @@
      "group": "Operating context",
      "meaning": "Where this component operates"
     },
+    "input_validation": {
+     "group": "Protection and validation",
+     "meaning": "Whether received data is checked before use"
+    },
     "platform": {
      "group": "Operating context",
      "meaning": "Vehicle family to which this element applies"
@@ -18399,6 +19930,16 @@
       "SPARTA:SD-0.0"
      ]
     },
+    "input_validation": {
+     "not_validated": [
+      "CWE:CWE-20",
+      "SPARTA:EX-0009.01"
+     ],
+     "validated": [
+      "CWE:CWE-20",
+      "SPARTA:EX-0009.01"
+     ]
+    },
     "platform": {
      "UAV": [
       "A38:4.2.1"
@@ -18411,6 +19952,7 @@
    },
    "attributes": {
     "deployment": "vehicle",
+    "input_validation": "not_validated|validated",
     "platform": "UAV|satellite"
    },
    "basis": {
@@ -18439,6 +19981,10 @@
      "group": "Operating context",
      "meaning": "Where this component operates"
     },
+    "input_validation": {
+     "group": "Protection and validation",
+     "meaning": "Whether received data is checked before use"
+    },
     "platform": {
      "group": "Operating context",
      "meaning": "Vehicle family to which this element applies"
@@ -18465,6 +20011,16 @@
       "SPARTA:SD-0.0"
      ]
     },
+    "input_validation": {
+     "not_validated": [
+      "CWE:CWE-20",
+      "SPARTA:EX-0009.01"
+     ],
+     "validated": [
+      "CWE:CWE-20",
+      "SPARTA:EX-0009.01"
+     ]
+    },
     "platform": {
      "UAV": [
       "A38:4.2.1"
@@ -18477,6 +20033,7 @@
    },
    "attributes": {
     "deployment": "vehicle",
+    "input_validation": "not_validated|validated",
     "platform": "UAV|satellite"
    },
    "basis": {
@@ -18505,6 +20062,10 @@
      "group": "Operating context",
      "meaning": "Where this component operates"
     },
+    "input_validation": {
+     "group": "Protection and validation",
+     "meaning": "Whether received data is checked before use"
+    },
     "platform": {
      "group": "Operating context",
      "meaning": "Vehicle family to which this element applies"
@@ -18531,6 +20092,16 @@
       "SPARTA:SD-0.0"
      ]
     },
+    "input_validation": {
+     "not_validated": [
+      "CWE:CWE-20",
+      "SPARTA:EX-0009.01"
+     ],
+     "validated": [
+      "CWE:CWE-20",
+      "SPARTA:EX-0009.01"
+     ]
+    },
     "platform": {
      "UAV": [
       "A38:4.2.1"
@@ -18543,6 +20114,7 @@
    },
    "attributes": {
     "deployment": "vehicle",
+    "input_validation": "not_validated|validated",
     "platform": "UAV|satellite"
    },
    "basis": {
@@ -18570,6 +20142,10 @@
     "deployment": {
      "group": "Operating context",
      "meaning": "Where this component operates"
+    },
+    "input_validation": {
+     "group": "Protection and validation",
+     "meaning": "Whether received data is checked before use"
     },
     "platform": {
      "group": "Operating context",
@@ -18605,6 +20181,16 @@
       "SPARTA:SD-0.0"
      ]
     },
+    "input_validation": {
+     "not_validated": [
+      "CWE:CWE-20",
+      "SPARTA:EX-0009.01"
+     ],
+     "validated": [
+      "CWE:CWE-20",
+      "SPARTA:EX-0009.01"
+     ]
+    },
     "platform": {
      "UAV": [
       "A38:4.2.1"
@@ -18618,6 +20204,7 @@
    "attributes": {
     "contingency_checks": "nominal|reduced",
     "deployment": "vehicle",
+    "input_validation": "not_validated|validated",
     "platform": "UAV|satellite"
    },
    "basis": {
@@ -18650,6 +20237,10 @@
      "group": "Operating context",
      "meaning": "Where this component operates"
     },
+    "input_validation": {
+     "group": "Protection and validation",
+     "meaning": "Whether received data is checked before use"
+    },
     "platform": {
      "group": "Operating context",
      "meaning": "Vehicle family to which this element applies"
@@ -18677,6 +20268,16 @@
       "SPARTA:SD-0.0"
      ]
     },
+    "input_validation": {
+     "not_validated": [
+      "CWE:CWE-20",
+      "SPARTA:EX-0009.01"
+     ],
+     "validated": [
+      "CWE:CWE-20",
+      "SPARTA:EX-0009.01"
+     ]
+    },
     "platform": {
      "UAV": [
       "A38:4.2.1"
@@ -18689,6 +20290,7 @@
    },
    "attributes": {
     "deployment": "vehicle",
+    "input_validation": "not_validated|validated",
     "platform": "UAV|satellite"
    },
    "basis": {
@@ -18717,6 +20319,10 @@
      "group": "Operating context",
      "meaning": "Where this component operates"
     },
+    "input_validation": {
+     "group": "Protection and validation",
+     "meaning": "Whether received data is checked before use"
+    },
     "platform": {
      "group": "Operating context",
      "meaning": "Vehicle family to which this element applies"
@@ -18743,6 +20349,16 @@
       "SPARTA:SD-0.0"
      ]
     },
+    "input_validation": {
+     "not_validated": [
+      "CWE:CWE-20",
+      "SPARTA:EX-0009.01"
+     ],
+     "validated": [
+      "CWE:CWE-20",
+      "SPARTA:EX-0009.01"
+     ]
+    },
     "platform": {
      "UAV": [
       "A38:4.2.1"
@@ -18755,6 +20371,7 @@
    },
    "attributes": {
     "deployment": "vehicle",
+    "input_validation": "not_validated|validated",
     "platform": "UAV|satellite"
    },
    "basis": {
@@ -18782,6 +20399,10 @@
     "deployment": {
      "group": "Operating context",
      "meaning": "Where this component operates"
+    },
+    "input_validation": {
+     "group": "Protection and validation",
+     "meaning": "Whether received data is checked before use"
     },
     "platform": {
      "group": "Operating context",
@@ -18915,6 +20536,18 @@
       "SPARTA:SD-0.0"
      ]
     },
+    "input_validation": {
+     "not_validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ],
+     "validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ]
+    },
     "platform": {
      "UAV": [
       "A38:4.2.1"
@@ -18939,6 +20572,7 @@
    },
    "attributes": {
     "deployment": "cloud|ground|user_site|vehicle",
+    "input_validation": "not_validated|validated",
     "platform": "UAV|satellite",
     "protection_scope": "command_telemetry|customer_link|network_transport"
    },
@@ -18969,6 +20603,10 @@
     "deployment": {
      "group": "Operating context",
      "meaning": "Where this component operates"
+    },
+    "input_validation": {
+     "group": "Protection and validation",
+     "meaning": "Whether received data is checked before use"
     },
     "platform": {
      "group": "Operating context",
@@ -19020,6 +20658,18 @@
       "SPARTA:SD-0.0"
      ]
     },
+    "input_validation": {
+     "not_validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ],
+     "validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ]
+    },
     "platform": {
      "UAV": [
       "A38:4.2.1"
@@ -19032,6 +20682,7 @@
    },
    "attributes": {
     "deployment": "cloud|ground|user_site|vehicle",
+    "input_validation": "not_validated|validated",
     "platform": "UAV|satellite"
    },
    "basis": {
@@ -19057,6 +20708,10 @@
     "deployment": {
      "group": "Operating context",
      "meaning": "Where this component operates"
+    },
+    "input_validation": {
+     "group": "Protection and validation",
+     "meaning": "Whether received data is checked before use"
     },
     "platform": {
      "group": "Operating context",
@@ -19096,6 +20751,18 @@
       "SPARTA:SD-0.0"
      ]
     },
+    "input_validation": {
+     "not_validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ],
+     "validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ]
+    },
     "platform": {
      "UAV": [
       "A38:4.2.1"
@@ -19108,6 +20775,7 @@
    },
    "attributes": {
     "deployment": "cloud|ground|user_site|vehicle",
+    "input_validation": "not_validated|validated",
     "platform": "UAV|satellite"
    },
    "basis": {
@@ -19133,6 +20801,10 @@
     "deployment": {
      "group": "Operating context",
      "meaning": "Where this component operates"
+    },
+    "input_validation": {
+     "group": "Protection and validation",
+     "meaning": "Whether received data is checked before use"
     },
     "platform": {
      "group": "Operating context",
@@ -19172,6 +20844,18 @@
       "SPARTA:SD-0.0"
      ]
     },
+    "input_validation": {
+     "not_validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ],
+     "validated": [
+      "ATTACK:T1499.004",
+      "CAPEC:CAPEC-153",
+      "CWE:CWE-20"
+     ]
+    },
     "platform": {
      "UAV": [
       "A38:4.2.1"
@@ -19184,6 +20868,7 @@
    },
    "attributes": {
     "deployment": "cloud|ground|user_site|vehicle",
+    "input_validation": "not_validated|validated",
     "platform": "UAV|satellite"
    },
    "basis": {
@@ -19209,6 +20894,10 @@
     "deployment": {
      "group": "Operating context",
      "meaning": "Where this component operates"
+    },
+    "input_validation": {
+     "group": "Protection and validation",
+     "meaning": "Whether received data is checked before use"
     },
     "platform": {
      "group": "Operating context",
@@ -19305,6 +20994,16 @@
       "SPARTA:SD-0.0"
      ]
     },
+    "input_validation": {
+     "not_validated": [
+      "CWE:CWE-20",
+      "SPARTA:EX-0009.01"
+     ],
+     "validated": [
+      "CWE:CWE-20",
+      "SPARTA:EX-0009.01"
+     ]
+    },
     "platform": {
      "UAV": [
       "A38:4.2.1"
@@ -19317,6 +21016,7 @@
    },
    "attributes": {
     "deployment": "vehicle",
+    "input_validation": "not_validated|validated",
     "platform": "UAV|satellite"
    },
    "basis": {
@@ -19344,6 +21044,10 @@
     "deployment": {
      "group": "Operating context",
      "meaning": "Where this component operates"
+    },
+    "input_validation": {
+     "group": "Protection and validation",
+     "meaning": "Whether received data is checked before use"
     },
     "platform": {
      "group": "Operating context",
@@ -19439,6 +21143,16 @@
       "SPARTA:SD-0.0"
      ]
     },
+    "input_validation": {
+     "not_validated": [
+      "CWE:CWE-20",
+      "SPARTA:EX-0009.01"
+     ],
+     "validated": [
+      "CWE:CWE-20",
+      "SPARTA:EX-0009.01"
+     ]
+    },
     "platform": {
      "UAV": [
       "A38:4.2.1"
@@ -19451,6 +21165,7 @@
    },
    "attributes": {
     "deployment": "vehicle",
+    "input_validation": "not_validated|validated",
     "platform": "UAV|satellite"
    },
    "basis": {
@@ -19478,6 +21193,10 @@
     "deployment": {
      "group": "Operating context",
      "meaning": "Where this component operates"
+    },
+    "input_validation": {
+     "group": "Protection and validation",
+     "meaning": "Whether received data is checked before use"
     },
     "platform": {
      "group": "Operating context",
@@ -19721,6 +21440,16 @@
       "SPARTA:SD-0.0"
      ]
     },
+    "input_validation": {
+     "not_validated": [
+      "CWE:CWE-20",
+      "SPARTA:EX-0009.01"
+     ],
+     "validated": [
+      "CWE:CWE-20",
+      "SPARTA:EX-0009.01"
+     ]
+    },
     "maneuver_kind": {
      "collision_avoidance_maneuvers": [
       "SPARTA:SD-0.0_1.0_5.0_10.0"
@@ -19759,6 +21488,7 @@
    },
    "attributes": {
     "deployment": "vehicle",
+    "input_validation": "not_validated|validated",
     "maneuver_kind": "collision_avoidance_maneuvers|deorbit_and_end_of_mission_maneuvers|orbit_insertion|orbit_lowering_maneuvers|orbit_raising_maneuvers|spin_up_spin_down_maneuvers|station_keeping|trajectory_corrections",
     "platform": "UAV|satellite"
    },
@@ -19787,6 +21517,10 @@
     "deployment": {
      "group": "Operating context",
      "meaning": "Where this component operates"
+    },
+    "input_validation": {
+     "group": "Protection and validation",
+     "meaning": "Whether received data is checked before use"
     },
     "maneuver_kind": {
      "group": "Vehicle and physical actions",
@@ -19960,6 +21694,16 @@
       "SPARTA:SD-0.0"
      ]
     },
+    "input_validation": {
+     "not_validated": [
+      "CWE:CWE-20",
+      "SPARTA:EX-0009.01"
+     ],
+     "validated": [
+      "CWE:CWE-20",
+      "SPARTA:EX-0009.01"
+     ]
+    },
     "platform": {
      "UAV": [
       "A38:4.2.1"
@@ -19972,6 +21716,7 @@
    },
    "attributes": {
     "deployment": "vehicle",
+    "input_validation": "not_validated|validated",
     "platform": "UAV|satellite"
    },
    "basis": {
@@ -19999,6 +21744,10 @@
     "deployment": {
      "group": "Operating context",
      "meaning": "Where this component operates"
+    },
+    "input_validation": {
+     "group": "Protection and validation",
+     "meaning": "Whether received data is checked before use"
     },
     "platform": {
      "group": "Operating context",
@@ -20255,6 +22004,16 @@
       "SPARTA:SD-0.0"
      ]
     },
+    "input_validation": {
+     "not_validated": [
+      "CWE:CWE-20",
+      "SPARTA:EX-0009.01"
+     ],
+     "validated": [
+      "CWE:CWE-20",
+      "SPARTA:EX-0009.01"
+     ]
+    },
     "platform": {
      "UAV": [
       "A38:4.2.1"
@@ -20267,6 +22026,7 @@
    },
    "attributes": {
     "deployment": "vehicle",
+    "input_validation": "not_validated|validated",
     "platform": "UAV|satellite"
    },
    "basis": {
@@ -20294,6 +22054,10 @@
     "deployment": {
      "group": "Operating context",
      "meaning": "Where this component operates"
+    },
+    "input_validation": {
+     "group": "Protection and validation",
+     "meaning": "Whether received data is checked before use"
     },
     "platform": {
      "group": "Operating context",
@@ -20326,6 +22090,16 @@
       "SPARTA:SD-0.0"
      ]
     },
+    "input_validation": {
+     "not_validated": [
+      "CWE:CWE-20",
+      "SPARTA:EX-0009.01"
+     ],
+     "validated": [
+      "CWE:CWE-20",
+      "SPARTA:EX-0009.01"
+     ]
+    },
     "platform": {
      "UAV": [
       "A38:4.2.1"
@@ -20339,6 +22113,7 @@
    "attributes": {
     "algorithm": "kalman",
     "deployment": "vehicle",
+    "input_validation": "not_validated|validated",
     "platform": "UAV|satellite"
    },
    "basis": {
@@ -20370,6 +22145,10 @@
     "deployment": {
      "group": "Operating context",
      "meaning": "Where this component operates"
+    },
+    "input_validation": {
+     "group": "Protection and validation",
+     "meaning": "Whether received data is checked before use"
     },
     "platform": {
      "group": "Operating context",
@@ -20467,6 +22246,16 @@
       "SPARTA:SD-0.0"
      ]
     },
+    "input_validation": {
+     "not_validated": [
+      "CWE:CWE-20",
+      "SPARTA:EX-0009.01"
+     ],
+     "validated": [
+      "CWE:CWE-20",
+      "SPARTA:EX-0009.01"
+     ]
+    },
     "platform": {
      "UAV": [
       "A38:4.2.1"
@@ -20479,6 +22268,7 @@
    },
    "attributes": {
     "deployment": "vehicle",
+    "input_validation": "not_validated|validated",
     "platform": "UAV|satellite"
    },
    "basis": {
@@ -20507,6 +22297,10 @@
      "group": "Operating context",
      "meaning": "Where this component operates"
     },
+    "input_validation": {
+     "group": "Protection and validation",
+     "meaning": "Whether received data is checked before use"
+    },
     "platform": {
      "group": "Operating context",
      "meaning": "Vehicle family to which this element applies"
@@ -20533,6 +22327,16 @@
       "SPARTA:SD-0.0"
      ]
     },
+    "input_validation": {
+     "not_validated": [
+      "CWE:CWE-20",
+      "SPARTA:EX-0009.01"
+     ],
+     "validated": [
+      "CWE:CWE-20",
+      "SPARTA:EX-0009.01"
+     ]
+    },
     "platform": {
      "UAV": [
       "A38:4.2.1"
@@ -20545,6 +22349,7 @@
    },
    "attributes": {
     "deployment": "vehicle",
+    "input_validation": "not_validated|validated",
     "platform": "UAV|satellite"
    },
    "basis": {
@@ -20573,6 +22378,10 @@
      "group": "Operating context",
      "meaning": "Where this component operates"
     },
+    "input_validation": {
+     "group": "Protection and validation",
+     "meaning": "Whether received data is checked before use"
+    },
     "platform": {
      "group": "Operating context",
      "meaning": "Vehicle family to which this element applies"
@@ -20599,6 +22408,16 @@
       "SPARTA:SD-0.0"
      ]
     },
+    "input_validation": {
+     "not_validated": [
+      "CWE:CWE-20",
+      "SPARTA:EX-0009.01"
+     ],
+     "validated": [
+      "CWE:CWE-20",
+      "SPARTA:EX-0009.01"
+     ]
+    },
     "platform": {
      "UAV": [
       "A38:4.2.1"
@@ -20611,6 +22430,7 @@
    },
    "attributes": {
     "deployment": "vehicle",
+    "input_validation": "not_validated|validated",
     "platform": "UAV|satellite"
    },
    "basis": {
@@ -20638,6 +22458,10 @@
     "deployment": {
      "group": "Operating context",
      "meaning": "Where this component operates"
+    },
+    "input_validation": {
+     "group": "Protection and validation",
+     "meaning": "Whether received data is checked before use"
     },
     "platform": {
      "group": "Operating context",
@@ -20681,6 +22505,16 @@
       "SPARTA:SD-0.0"
      ]
     },
+    "input_validation": {
+     "not_validated": [
+      "CWE:CWE-20",
+      "SPARTA:EX-0009.01"
+     ],
+     "validated": [
+      "CWE:CWE-20",
+      "SPARTA:EX-0009.01"
+     ]
+    },
     "platform": {
      "UAV": [
       "A38:4.2.1"
@@ -20694,6 +22528,7 @@
    "attributes": {
     "command_authorization": "enforced|not_enforced",
     "deployment": "vehicle",
+    "input_validation": "not_validated|validated",
     "platform": "UAV|satellite"
    },
    "basis": {
@@ -20726,6 +22561,10 @@
     "deployment": {
      "group": "Operating context",
      "meaning": "Where this component operates"
+    },
+    "input_validation": {
+     "group": "Protection and validation",
+     "meaning": "Whether received data is checked before use"
     },
     "platform": {
      "group": "Operating context",
@@ -21010,6 +22849,16 @@
       "SPARTA:SD-0.0"
      ]
     },
+    "input_validation": {
+     "not_validated": [
+      "CWE:CWE-20",
+      "SPARTA:EX-0009.01"
+     ],
+     "validated": [
+      "CWE:CWE-20",
+      "SPARTA:EX-0009.01"
+     ]
+    },
     "platform": {
      "UAV": [
       "A38:4.2.1"
@@ -21022,6 +22871,7 @@
    },
    "attributes": {
     "deployment": "vehicle",
+    "input_validation": "not_validated|validated",
     "platform": "UAV|satellite"
    },
    "basis": {
@@ -21049,6 +22899,10 @@
     "deployment": {
      "group": "Operating context",
      "meaning": "Where this component operates"
+    },
+    "input_validation": {
+     "group": "Protection and validation",
+     "meaning": "Whether received data is checked before use"
     },
     "platform": {
      "group": "Operating context",
@@ -21087,6 +22941,16 @@
       "SPARTA:SD-0.0"
      ]
     },
+    "input_validation": {
+     "not_validated": [
+      "CWE:CWE-20",
+      "SPARTA:EX-0009.01"
+     ],
+     "validated": [
+      "CWE:CWE-20",
+      "SPARTA:EX-0009.01"
+     ]
+    },
     "platform": {
      "UAV": [
       "A38:4.2.1"
@@ -21099,6 +22963,7 @@
    },
    "attributes": {
     "deployment": "cloud|ground|user_site|vehicle",
+    "input_validation": "not_validated|validated",
     "platform": "UAV|satellite"
    },
    "basis": {
@@ -21127,6 +22992,10 @@
     "deployment": {
      "group": "Operating context",
      "meaning": "Where this component operates"
+    },
+    "input_validation": {
+     "group": "Protection and validation",
+     "meaning": "Whether received data is checked before use"
     },
     "platform": {
      "group": "Operating context",
@@ -21197,6 +23066,16 @@
       "D3FEND:SoftwareClock"
      ]
     },
+    "input_validation": {
+     "not_validated": [
+      "CWE:CWE-20",
+      "SPARTA:EX-0009.01"
+     ],
+     "validated": [
+      "CWE:CWE-20",
+      "SPARTA:EX-0009.01"
+     ]
+    },
     "platform": {
      "UAV": [
       "A38:4.2.1"
@@ -21212,6 +23091,7 @@
     "clock_type": "atomic|operating_system|real_time",
     "deployment": "cloud|ground|user_site|vehicle",
     "implementation": "hardware|software",
+    "input_validation": "not_validated|validated",
     "platform": "UAV|satellite"
    },
    "basis": {
@@ -21252,6 +23132,10 @@
     "implementation": {
      "group": "Runtime and resources",
      "meaning": "Technology used to implement the role"
+    },
+    "input_validation": {
+     "group": "Protection and validation",
+     "meaning": "Whether received data is checked before use"
     },
     "platform": {
      "group": "Operating context",
@@ -21312,6 +23196,16 @@
       "SPARTA:SD-0.0"
      ]
     },
+    "input_validation": {
+     "not_validated": [
+      "CWE:CWE-20",
+      "SPARTA:EX-0009.01"
+     ],
+     "validated": [
+      "CWE:CWE-20",
+      "SPARTA:EX-0009.01"
+     ]
+    },
     "platform": {
      "UAV": [
       "A38:4.2.1"
@@ -21324,6 +23218,7 @@
    },
    "attributes": {
     "deployment": "cloud|ground|user_site|vehicle",
+    "input_validation": "not_validated|validated",
     "platform": "UAV|satellite"
    },
    "basis": {
@@ -21352,6 +23247,10 @@
     "deployment": {
      "group": "Operating context",
      "meaning": "Where this component operates"
+    },
+    "input_validation": {
+     "group": "Protection and validation",
+     "meaning": "Whether received data is checked before use"
     },
     "platform": {
      "group": "Operating context",
@@ -21450,6 +23349,16 @@
       "D3FEND:AuthenticationServiceApplication"
      ]
     },
+    "input_validation": {
+     "not_validated": [
+      "CWE:CWE-20",
+      "SPARTA:EX-0009.01"
+     ],
+     "validated": [
+      "CWE:CWE-20",
+      "SPARTA:EX-0009.01"
+     ]
+    },
     "platform": {
      "UAV": [
       "A38:4.2.1"
@@ -21466,6 +23375,7 @@
     "attempt_limiting": "disabled|enabled",
     "deployment": "cloud|ground|user_site|vehicle",
     "implementation": "application",
+    "input_validation": "not_validated|validated",
     "platform": "UAV|satellite"
    },
    "basis": {
@@ -21509,6 +23419,10 @@
     "implementation": {
      "group": "Runtime and resources",
      "meaning": "Technology used to implement the role"
+    },
+    "input_validation": {
+     "group": "Protection and validation",
+     "meaning": "Whether received data is checked before use"
     },
     "platform": {
      "group": "Operating context",
@@ -21564,6 +23478,16 @@
       "SPARTA:SD-0.0"
      ]
     },
+    "input_validation": {
+     "not_validated": [
+      "CWE:CWE-20",
+      "SPARTA:EX-0009.01"
+     ],
+     "validated": [
+      "CWE:CWE-20",
+      "SPARTA:EX-0009.01"
+     ]
+    },
     "platform": {
      "UAV": [
       "A38:4.2.1"
@@ -21576,6 +23500,7 @@
    },
    "attributes": {
     "deployment": "cloud|ground|user_site|vehicle",
+    "input_validation": "not_validated|validated",
     "platform": "UAV|satellite"
    },
    "basis": {
@@ -21603,6 +23528,10 @@
     "deployment": {
      "group": "Operating context",
      "meaning": "Where this component operates"
+    },
+    "input_validation": {
+     "group": "Protection and validation",
+     "meaning": "Whether received data is checked before use"
     },
     "platform": {
      "group": "Operating context",
@@ -21645,6 +23574,16 @@
       "SPARTA:SD-0.0"
      ]
     },
+    "input_validation": {
+     "not_validated": [
+      "CWE:CWE-20",
+      "SPARTA:EX-0009.01"
+     ],
+     "validated": [
+      "CWE:CWE-20",
+      "SPARTA:EX-0009.01"
+     ]
+    },
     "platform": {
      "UAV": [
       "A38:4.2.1"
@@ -21657,6 +23596,7 @@
    },
    "attributes": {
     "deployment": "cloud|ground|user_site|vehicle",
+    "input_validation": "not_validated|validated",
     "platform": "UAV|satellite"
    },
    "basis": {
@@ -21685,6 +23625,10 @@
     "deployment": {
      "group": "Operating context",
      "meaning": "Where this component operates"
+    },
+    "input_validation": {
+     "group": "Protection and validation",
+     "meaning": "Whether received data is checked before use"
     },
     "platform": {
      "group": "Operating context",
@@ -21719,6 +23663,16 @@
       "SPARTA:SD-0.0"
      ]
     },
+    "input_validation": {
+     "not_validated": [
+      "CWE:CWE-20",
+      "SPARTA:EX-0009.01"
+     ],
+     "validated": [
+      "CWE:CWE-20",
+      "SPARTA:EX-0009.01"
+     ]
+    },
     "platform": {
      "UAV": [
       "A38:4.2.1"
@@ -21731,6 +23685,7 @@
    },
    "attributes": {
     "deployment": "vehicle",
+    "input_validation": "not_validated|validated",
     "platform": "UAV|satellite"
    },
    "basis": {
@@ -21759,6 +23714,10 @@
     "deployment": {
      "group": "Operating context",
      "meaning": "Where this component operates"
+    },
+    "input_validation": {
+     "group": "Protection and validation",
+     "meaning": "Whether received data is checked before use"
     },
     "platform": {
      "group": "Operating context",
@@ -26009,6 +27968,16 @@
       "SPARTA:SD-0.0"
      ]
     },
+    "input_validation": {
+     "not_validated": [
+      "CWE:CWE-20",
+      "SPARTA:EX-0009.01"
+     ],
+     "validated": [
+      "CWE:CWE-20",
+      "SPARTA:EX-0009.01"
+     ]
+    },
     "platform": {
      "UAV": [
       "A38:4.2.1"
@@ -26021,6 +27990,7 @@
    },
    "attributes": {
     "deployment": "vehicle",
+    "input_validation": "not_validated|validated",
     "platform": "UAV|satellite"
    },
    "basis": {
@@ -26048,6 +28018,10 @@
     "deployment": {
      "group": "Operating context",
      "meaning": "Where this component operates"
+    },
+    "input_validation": {
+     "group": "Protection and validation",
+     "meaning": "Whether received data is checked before use"
     },
     "platform": {
      "group": "Operating context",

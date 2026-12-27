@@ -104,8 +104,15 @@ const vias=(hits,id)=>new Set(hits.filter(h=>h.instance.id===id).flatMap(h=>h.br
 const service=node('share','P.computing.file_share_service'), reader=node('reader','P.computing.operator_interface');
 const ask=flow('ask','reader','share','F.exchange'), open=(operation,attrs={})=>flow('open',operation==='read'?'files':'share',operation==='read'?'share':'files','F.exchange.store_access',{operation,...attrs});
 assert(vias(run([reader,service],[ask]),'share').has('software')&&!vias(run([reader,service],[ask]),'share').has('access'));
-// It takes an attack with a file path only when it opens the store, and an enforced authorization closes it.
+// It takes an attack with a file path only when it opens the store. A check of the input closes it. Permission to open the store does not.
 assert(has(run([reader,service,files],[ask,open('read')]),'share','CAPEC:CAPEC-126'));
 assert(!has(run([reader,service,files],[ask,open('write')]),'share','CAPEC:CAPEC-126'));
-assert(!has(run([reader,service,files],[ask,open('read',{authorization:'enforced'})]),'share','CAPEC:CAPEC-126'));
+assert(has(run([reader,service,files],[ask,open('read',{authorization:'enforced'})]),'share','CAPEC:CAPEC-126'));
+const shares=value=>node('share','P.computing.file_share_service',{input_validation:value});
+for(const id of ['CAPEC:CAPEC-126','CAPEC:CAPEC-242']){
+  assert(has(run([reader,shares('not_validated'),files],[ask,open('read')]),'share',id));
+  assert(!has(run([reader,shares('validated'),files],[ask,open('read')]),'share',id));
+}
+// A check of the input leaves the attacks that it cannot stop, such as a flood.
+assert(has(run([reader,shares('validated'),files],[ask,open('read')]),'share','ATTACK:T1499.003'));
 console.log('Paths, protections, vehicle scope and stencil hierarchy passed for '+threats.length+' threats.');

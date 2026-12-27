@@ -5,6 +5,8 @@ import re
 def read(name):
     return Path(__file__).with_name(name+'.en.txt').read_text(encoding='utf8').splitlines()
 roles={line.split(' ',1)[0]:line.split(' ',1)[1].split('|') for line in read('roles') if line}
+software={line.split('\t')[0]:line.split('\t')[2].split('|') for line in
+          Path(__file__).with_name('software_functions.tsv').read_text(encoding='utf8').splitlines()[1:]}
 facets={}
 for line in read('attributes'):
     if line.startswith('# '):group=line[2:]

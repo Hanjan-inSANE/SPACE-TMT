@@ -10,7 +10,7 @@ SPACE-TMT is a threat modeling tool for satellites, unmanned aircraft and their 
 
 | Feature | Description |
 |---|---|
-| Space-specific stencils | 210 stencils for spacecraft, unmanned aircraft, ground and communication functions, with 863 properties |
+| Space-specific stencils | 210 stencils for spacecraft, unmanned aircraft, ground and communication functions, with 983 properties |
 | Threat identification | 327 threats checked against the stencils, property values, data flows and trust boundaries of the diagram. The list updates with every change. |
 | Sources of each threat | Attack techniques, mitigations, vulnerabilities and threat actors from 24 public knowledge bases (KBs), including SPARTA, MITRE ATT&CK and D3FEND |
 | System and function diagrams | One diagram for the overall structure and one for the details, with a check that their interfaces agree |

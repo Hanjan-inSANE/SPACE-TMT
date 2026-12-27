@@ -198,7 +198,7 @@ export function diagramIssues(model, rows) {
 //   software  a function that runs as software keeps the paths that arrive with its input
 //   access  a function that opens a store keeps the paths that a file name or a command in its input opens
 //   system  a function keeps the paths of its system for flows that enter from outside
-function relatedPaths(source, target, {via, domain, guards: known = {}}, borne, opened) {
+function relatedPaths(source, target, {via, domain, guards: known = {}}, borne, opened, checked) {
   const paths = [];
   const offers = (k, v) => target.attributes[k]?.split('|').includes(v);
   for (const c of source.conditions) {
@@ -209,7 +209,10 @@ function relatedPaths(source, target, {via, domain, guards: known = {}}, borne, 
     if (target.fixed.some(k => c.expects?.anchor?.[k] && !c.expects.anchor[k].includes(target.attributes[k]))) continue;
     if (via === 'access') {
       const evidence = c.evidence.filter(e => opened(e[0]));
-      if (evidence.length && !c.before && !c.after) paths.push(accessPath(c, evidence, source, target));
+      if (c.before || c.after) continue;
+      const stopped = e => checked(e[0]) && offers('input_validation', 'not_validated');
+      for (const [some, by] of [[evidence.filter(stopped), true], [evidence.filter(e => !stopped(e)), false]])
+        if (some.length) paths.push(accessPath(c, some, source, target, by));
       continue;
     }
     if ((via === 'component' || via === 'software') && target.fixed.some(k => c.attributes[k] && c.attributes[k] !== target.attributes[k])) continue;
@@ -233,11 +236,13 @@ function relatedPaths(source, target, {via, domain, guards: known = {}}, borne, 
   return paths;
 }
 
-// A path on a store, seen from the function at the other end of the same flow.
-function accessPath(c, evidence, source, target) {
+// A path on a store, seen from the function at the other end of the same flow. A check of the input
+// stops a file name or a command that the input carries. Permission to open the store does not.
+function accessPath(c, evidence, source, target, checked) {
   const side = c.anchor_role;
+  const guards = checked ? [{key: 'input_validation', on: 'anchor', weak: 'not_validated'}] : c.guards.filter(g => g.on === 'flow');
   return {...c, stencil_id: target.stencil_id, owner: source.threat_id, via: 'access', evidence, attributes: {},
-    anchor_role: side === 'target' ? 'source' : 'target', guards: c.guards.filter(g => g.on === 'flow'),
+    anchor_role: side === 'target' ? 'source' : 'target', guards,
     graph: {...c.graph, [side + '_role']: c.stencil_id, [side + '_attrs']: {...c.graph[side + '_attrs'], ...c.attributes}}};
 }
 
@@ -246,12 +251,13 @@ function accessPath(c, evidence, source, target) {
 export function expandThreats({threats: records, methods}, rows) {
   const uses = kinds => id => !!methods.techniques[id]?.some(k => methods[kinds].includes(k));
   const borne = uses('input_borne'), opened = uses('access_borne');
+  const stopped = new Set(methods.input_checked), checked = id => stopped.has(id);
   const byId = new Map(records.map(t => [t.threat_id, t]));
   return records.map(t => {
     const target = rows[t.target_stencil_ids[0]];
     const conditions = t.conditions.map(c => ({...c, owner: t.threat_id}));
-    for (const link of t.from || []) conditions.push(...relatedPaths(byId.get(link.threat), target, link, borne, opened));
-    for (const link of t.covers || []) conditions.push(...relatedPaths(t, rows[link.stencil], link, borne, opened));
+    for (const link of t.from || []) conditions.push(...relatedPaths(byId.get(link.threat), target, link, borne, opened, checked));
+    for (const link of t.covers || []) conditions.push(...relatedPaths(t, rows[link.stencil], link, borne, opened, checked));
     const list = n => [...new Set(conditions.flatMap(c => c.evidence.map(e => e[n])))].sort();
     return {...t, conditions, source_ttp_ids: list(0), target_asset_ids: list(1)};
   });

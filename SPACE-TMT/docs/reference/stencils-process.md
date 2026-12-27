@@ -31,6 +31,15 @@ This step allows or blocks the operation after a permission decision has been ma
 | <code>user_site</code> | <code>D3FEND:User</code> |
 | <code>vehicle</code> | <code>A38:4.2.1</code>, <code>D3FEND:Spacecraft</code>, <code>SPARTA:SD-0.0</code> |
 
+### Input validation · Modeling choice
+
+<code>input_validation</code> · Whether received data is checked before use
+
+| Allowed value | Source records |
+|---|---|
+| <code>not_validated</code> | <code>CWE:CWE-20</code>, <code>SPARTA:EX-0009.01</code> |
+| <code>validated</code> | <code>CWE:CWE-20</code>, <code>SPARTA:EX-0009.01</code> |
+
 ### Platform · Modeling choice
 
 <code>platform</code> · Vehicle family to which this element applies
@@ -101,6 +110,15 @@ Active Defense Execution → Defensive actions and containment status. Adversary
 | Allowed value | Source records |
 |---|---|
 | <code>ground</code> | <code>AEROGND:GF:Defensive Cyber Ops (DCO)/Active Defense Execution</code> |
+
+### Input validation · Modeling choice
+
+<code>input_validation</code> · Whether received data is checked before use
+
+| Allowed value | Source records |
+|---|---|
+| <code>not_validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
+| <code>validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
 
 ### Platform · Modeling choice
 
@@ -201,6 +219,15 @@ Adversary Deception Techniques → Simulated responses and deception alerts. Act
 | Allowed value | Source records |
 |---|---|
 | <code>ground</code> | <code>AEROGND:GF:Deception and Decoy Services/Adversary Deception Techniques</code> |
+
+### Input validation · Modeling choice
+
+<code>input_validation</code> · Whether received data is checked before use
+
+| Allowed value | Source records |
+|---|---|
+| <code>not_validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
+| <code>validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
 
 ### Platform · Modeling choice
 
@@ -306,6 +333,15 @@ Anomaly Detection and Trend Analysis → Trends and anomalous observations. Rate
 | Allowed value | Source records |
 |---|---|
 | <code>ground</code> | <code>AEROGND:GF:Engineering Operations/Anomaly Detection and Trend Analysis</code> |
+
+### Input validation · Modeling choice
+
+<code>input_validation</code> · Whether received data is checked before use
+
+| Allowed value | Source records |
+|---|---|
+| <code>not_validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
+| <code>validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
 
 ### Platform · Modeling choice
 
@@ -449,6 +485,15 @@ API Credential and Token Management → Issued, rotated or revoked credentials. 
 | Allowed value | Source records |
 |---|---|
 | <code>ground</code> | <code>AEROGND:GF:Access &amp; Credential Management/API Credential and Token Management</code> |
+
+### Input validation · Modeling choice
+
+<code>input_validation</code> · Whether received data is checked before use
+
+| Allowed value | Source records |
+|---|---|
+| <code>not_validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
+| <code>validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
 
 ### Platform · Modeling choice
 
@@ -698,6 +743,15 @@ Guidance determines motion before contact. Capture and latching confirms mechani
 |---|---|
 | <code>vehicle</code> | <code>A38:4.2.1</code>, <code>D3FEND:Spacecraft</code>, <code>SPARTA:SD-0.0</code> |
 
+### Input validation · Modeling choice
+
+<code>input_validation</code> · Whether received data is checked before use
+
+| Allowed value | Source records |
+|---|---|
+| <code>not_validated</code> | <code>CWE:CWE-20</code>, <code>SPARTA:EX-0009.01</code> |
+| <code>validated</code> | <code>CWE:CWE-20</code>, <code>SPARTA:EX-0009.01</code> |
+
 ### Platform · Modeling choice
 
 <code>platform</code> · Vehicle family to which this element applies
@@ -732,6 +786,15 @@ Asset and Threat Telemetry Aggregation → Combined monitoring feed. Threat Inte
 | Allowed value | Source records |
 |---|---|
 | <code>ground</code> | <code>AEROGND:GF:Mission Monitoring and Situational Awareness/Asset and Threat Telemetry Aggregation</code> |
+
+### Input validation · Modeling choice
+
+<code>input_validation</code> · Whether received data is checked before use
+
+| Allowed value | Source records |
+|---|---|
+| <code>not_validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
+| <code>validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
 
 ### Platform · Modeling choice
 
@@ -771,6 +834,15 @@ Asset inventory → Inventory of known assets. Security event collection → Col
 | <code>user_site</code> | <code>D3FEND:User</code> |
 | <code>vehicle</code> | <code>A38:4.2.1</code>, <code>D3FEND:Spacecraft</code>, <code>SPARTA:SD-0.0</code> |
 
+### Input validation · Modeling choice
+
+<code>input_validation</code> · Whether received data is checked before use
+
+| Allowed value | Source records |
+|---|---|
+| <code>not_validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
+| <code>validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
+
 ### Platform · Modeling choice
 
 <code>platform</code> · Vehicle family to which this element applies
@@ -805,6 +877,15 @@ Asset Resource Modeling → Model of available resources. Resource Estimation/Mo
 | Allowed value | Source records |
 |---|---|
 | <code>ground</code> | <code>AEROGND:GF:Engineering Operations/Asset Resource Modeling</code> |
+
+### Input validation · Modeling choice
+
+<code>input_validation</code> · Whether received data is checked before use
+
+| Allowed value | Source records |
+|---|---|
+| <code>not_validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
+| <code>validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
 
 ### Platform · Modeling choice
 
@@ -841,6 +922,15 @@ Attitude determination estimates the current orientation. Control uses the error
 |---|---|
 | <code>vehicle</code> | <code>A38:4.2.1</code>, <code>D3FEND:Spacecraft</code>, <code>SPARTA:SD-0.0</code> |
 
+### Input validation · Modeling choice
+
+<code>input_validation</code> · Whether received data is checked before use
+
+| Allowed value | Source records |
+|---|---|
+| <code>not_validated</code> | <code>CWE:CWE-20</code>, <code>SPARTA:EX-0009.01</code> |
+| <code>validated</code> | <code>CWE:CWE-20</code>, <code>SPARTA:EX-0009.01</code> |
+
 ### Platform · Modeling choice
 
 <code>platform</code> · Vehicle family to which this element applies
@@ -875,6 +965,15 @@ Choose this for orientation in a reference frame. Position determination estimat
 | Allowed value | Source records |
 |---|---|
 | <code>vehicle</code> | <code>A38:4.2.1</code>, <code>D3FEND:Spacecraft</code>, <code>SPARTA:SD-0.0</code> |
+
+### Input validation · Modeling choice
+
+<code>input_validation</code> · Whether received data is checked before use
+
+| Allowed value | Source records |
+|---|---|
+| <code>not_validated</code> | <code>CWE:CWE-20</code>, <code>SPARTA:EX-0009.01</code> |
+| <code>validated</code> | <code>CWE:CWE-20</code>, <code>SPARTA:EX-0009.01</code> |
 
 ### Platform · Modeling choice
 
@@ -980,6 +1079,15 @@ Audit Logging &amp; Centralized Log Management → Central audit records. Event 
 |---|---|
 | <code>ground</code> | <code>AEROGND:GF:MOC Security Services/Audit Logging &amp; Centralized Log Management</code> |
 
+### Input validation · Modeling choice
+
+<code>input_validation</code> · Whether received data is checked before use
+
+| Allowed value | Source records |
+|---|---|
+| <code>not_validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
+| <code>validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
+
 ### Platform · Modeling choice
 
 <code>platform</code> · Vehicle family to which this element applies
@@ -1053,6 +1161,15 @@ Authentication establishes identity. Authorization decides what that identity ma
 |---|---|
 | <code>application</code> | <code>D3FEND:AuthenticationServiceApplication</code> |
 
+### Input validation · Modeling choice
+
+<code>input_validation</code> · Whether received data is checked before use
+
+| Allowed value | Source records |
+|---|---|
+| <code>not_validated</code> | <code>CWE:CWE-20</code>, <code>SPARTA:EX-0009.01</code> |
+| <code>validated</code> | <code>CWE:CWE-20</code>, <code>SPARTA:EX-0009.01</code> |
+
 ### Platform · Modeling choice
 
 <code>platform</code> · Vehicle family to which this element applies
@@ -1100,6 +1217,15 @@ Authorization decides permission. Access enforcement applies that decision to an
 | <code>user_site</code> | <code>D3FEND:User</code> |
 | <code>vehicle</code> | <code>A38:4.2.1</code>, <code>D3FEND:Spacecraft</code>, <code>SPARTA:SD-0.0</code> |
 
+### Input validation · Modeling choice
+
+<code>input_validation</code> · Whether received data is checked before use
+
+| Allowed value | Source records |
+|---|---|
+| <code>not_validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
+| <code>validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
+
 ### Platform · Modeling choice
 
 <code>platform</code> · Vehicle family to which this element applies
@@ -1134,6 +1260,15 @@ Auto-tracking → Antenna tracking corrections. Antenna position feedback → Po
 | Allowed value | Source records |
 |---|---|
 | <code>ground</code> | <code>AEROGND:GF:Antenna Control &amp; Management/Auto-tracking</code> |
+
+### Input validation · Modeling choice
+
+<code>input_validation</code> · Whether received data is checked before use
+
+| Allowed value | Source records |
+|---|---|
+| <code>not_validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
+| <code>validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
 
 ### Platform · Modeling choice
 
@@ -1170,6 +1305,15 @@ Autonomous command processing → Locally generated commands. Command Execution 
 |---|---|
 | <code>vehicle</code> | <code>A38:4.2.1</code>, <code>D3FEND:Spacecraft</code>, <code>SPARTA:SD-0.0</code> |
 
+### Input validation · Modeling choice
+
+<code>input_validation</code> · Whether received data is checked before use
+
+| Allowed value | Source records |
+|---|---|
+| <code>not_validated</code> | <code>CWE:CWE-20</code>, <code>SPARTA:EX-0009.01</code> |
+| <code>validated</code> | <code>CWE:CWE-20</code>, <code>SPARTA:EX-0009.01</code> |
+
 ### Platform · Modeling choice
 
 <code>platform</code> · Vehicle family to which this element applies
@@ -1204,6 +1348,15 @@ Autonomous Recovery → Recovery action and resulting state. Redundancy Analysis
 | Allowed value | Source records |
 |---|---|
 | <code>vehicle</code> | <code>A38:4.2.1</code>, <code>D3FEND:Spacecraft</code>, <code>SPARTA:SD-0.0</code> |
+
+### Input validation · Modeling choice
+
+<code>input_validation</code> · Whether received data is checked before use
+
+| Allowed value | Source records |
+|---|---|
+| <code>not_validated</code> | <code>CWE:CWE-20</code>, <code>SPARTA:EX-0009.01</code> |
+| <code>validated</code> | <code>CWE:CWE-20</code>, <code>SPARTA:EX-0009.01</code> |
 
 ### Platform · Modeling choice
 
@@ -1296,6 +1449,15 @@ Boot loading → Loaded executable and startup state. Secure Boot and Firmware V
 | <code>enforced</code> | <code>A38:SW-SCA</code>, <code>ATTACK:M1045</code>, <code>ATTACK:T1195.002</code>, <code>CWE:CWE-494</code>, <code>SPARTA:EX-0010.04</code>, <code>SPARTA:IA-0007.01</code> |
 | <code>not_enforced</code> | <code>A38:SW-SCA</code>, <code>ATTACK:M1045</code>, <code>ATTACK:T1195.002</code>, <code>CWE:CWE-494</code>, <code>SPARTA:EX-0010.04</code>, <code>SPARTA:IA-0007.01</code> |
 
+### Input validation · Modeling choice
+
+<code>input_validation</code> · Whether received data is checked before use
+
+| Allowed value | Source records |
+|---|---|
+| <code>not_validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
+| <code>validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
+
 ### Platform · Modeling choice
 
 <code>platform</code> · Vehicle family to which this element applies
@@ -1330,6 +1492,15 @@ Bootstrapping protocols → Negotiated startup session. DHCP Service → IP leas
 | Allowed value | Source records |
 |---|---|
 | <code>ground</code> | <code>AEROGND:GF:Management Network/Bootstrapping Protocols</code> |
+
+### Input validation · Modeling choice
+
+<code>input_validation</code> · Whether received data is checked before use
+
+| Allowed value | Source records |
+|---|---|
+| <code>not_validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
+| <code>validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
 
 ### Platform · Modeling choice
 
@@ -1419,6 +1590,15 @@ Command &amp; Telemetry Dictionary Management → Versioned encoding and decodin
 |---|---|
 | <code>ground</code> | <code>AEROGND:GF:Command and Control/Command &amp; Telemetry Dictionary Management</code> |
 
+### Input validation · Modeling choice
+
+<code>input_validation</code> · Whether received data is checked before use
+
+| Allowed value | Source records |
+|---|---|
+| <code>not_validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
+| <code>validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
+
 ### Platform · Modeling choice
 
 <code>platform</code> · Vehicle family to which this element applies
@@ -1462,6 +1642,15 @@ Command acceptance → Accepted command or rejection. Command Execution → Requ
 | Allowed value | Source records |
 |---|---|
 | <code>vehicle</code> | <code>A38:4.2.1</code>, <code>D3FEND:Spacecraft</code>, <code>SPARTA:SD-0.0</code> |
+
+### Input validation · Modeling choice
+
+<code>input_validation</code> · Whether received data is checked before use
+
+| Allowed value | Source records |
+|---|---|
+| <code>not_validated</code> | <code>CWE:CWE-20</code>, <code>SPARTA:EX-0009.01</code> |
+| <code>validated</code> | <code>CWE:CWE-20</code>, <code>SPARTA:EX-0009.01</code> |
 
 ### Platform · Modeling choice
 
@@ -1567,6 +1756,15 @@ Command Execution → Requested state change and result. Autonomous command proc
 |---|---|
 | <code>vehicle</code> | <code>A38:4.2.1</code>, <code>D3FEND:Spacecraft</code>, <code>SPARTA:SD-0.0</code> |
 
+### Input validation · Modeling choice
+
+<code>input_validation</code> · Whether received data is checked before use
+
+| Allowed value | Source records |
+|---|---|
+| <code>not_validated</code> | <code>CWE:CWE-20</code>, <code>SPARTA:EX-0009.01</code> |
+| <code>validated</code> | <code>CWE:CWE-20</code>, <code>SPARTA:EX-0009.01</code> |
+
 ### Platform · Modeling choice
 
 <code>platform</code> · Vehicle family to which this element applies
@@ -1601,6 +1799,15 @@ Command History Logging and Playback → Searchable history and playback. Comman
 | Allowed value | Source records |
 |---|---|
 | <code>ground</code> | <code>AEROGND:GF:Command and Control/Command History Logging and Playback</code> |
+
+### Input validation · Modeling choice
+
+<code>input_validation</code> · Whether received data is checked before use
+
+| Allowed value | Source records |
+|---|---|
+| <code>not_validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
+| <code>validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
 
 ### Platform · Modeling choice
 
@@ -1637,6 +1844,15 @@ Command Sequencing → Ordered command sequence. Interactive commanding → Comm
 |---|---|
 | <code>ground</code> | <code>AEROGND:GF:Command and Control/Command Sequencing</code> |
 
+### Input validation · Modeling choice
+
+<code>input_validation</code> · Whether received data is checked before use
+
+| Allowed value | Source records |
+|---|---|
+| <code>not_validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
+| <code>validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
+
 ### Platform · Modeling choice
 
 <code>platform</code> · Vehicle family to which this element applies
@@ -1671,6 +1887,15 @@ Command Uplink Gateway → Commands prepared for uplink. Telemetry Downlink Gate
 | Allowed value | Source records |
 |---|---|
 | <code>ground</code> | <code>AEROGND:GF:Command and Telemetry Gateways/Command Uplink Gateway</code> |
+
+### Input validation · Modeling choice
+
+<code>input_validation</code> · Whether received data is checked before use
+
+| Allowed value | Source records |
+|---|---|
+| <code>not_validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
+| <code>validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
 
 ### Platform · Modeling choice
 
@@ -2516,6 +2741,15 @@ This is the calculation of a control output. Industrial controller operation als
 | <code>user_site</code> | <code>D3FEND:User</code> |
 | <code>vehicle</code> | <code>A38:4.2.1</code>, <code>D3FEND:Spacecraft</code>, <code>SPARTA:SD-0.0</code> |
 
+### Input validation · Modeling choice
+
+<code>input_validation</code> · Whether received data is checked before use
+
+| Allowed value | Source records |
+|---|---|
+| <code>not_validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
+| <code>validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
+
 ### Platform · Modeling choice
 
 <code>platform</code> · Vehicle family to which this element applies
@@ -2649,6 +2883,15 @@ Cybersecurity Operations → Security assessments and response actions. Cyber In
 |---|---|
 | <code>ground</code> | <code>AEROGND:GF:Launch Security Services/Cybersecurity Operations</code> |
 
+### Input validation · Modeling choice
+
+<code>input_validation</code> · Whether received data is checked before use
+
+| Allowed value | Source records |
+|---|---|
+| <code>not_validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
+| <code>validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
+
 ### Platform · Modeling choice
 
 <code>platform</code> · Vehicle family to which this element applies
@@ -2696,6 +2939,15 @@ Data acquisition → Timestamped samples. Field input and output → Controller 
 | <code>hardware</code> | <code>D3FEND:DataAcquisitionUnit</code> |
 | <code>software</code> | <code>D3FEND:DataAcquisitionAgent</code> |
 
+### Input validation · Modeling choice
+
+<code>input_validation</code> · Whether received data is checked before use
+
+| Allowed value | Source records |
+|---|---|
+| <code>not_validated</code> | <code>CWE:CWE-20</code>, <code>SPARTA:EX-0009.01</code> |
+| <code>validated</code> | <code>CWE:CWE-20</code>, <code>SPARTA:EX-0009.01</code> |
+
 ### Platform · Modeling choice
 
 <code>platform</code> · Vehicle family to which this element applies
@@ -2730,6 +2982,15 @@ Data Analysis → Derived results and interpretations. Test Management → Test 
 | Allowed value | Source records |
 |---|---|
 | <code>ground</code> | <code>AEROGND:GF:Launch Integration Testing/Data Analysis</code> |
+
+### Input validation · Modeling choice
+
+<code>input_validation</code> · Whether received data is checked before use
+
+| Allowed value | Source records |
+|---|---|
+| <code>not_validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
+| <code>validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
 
 ### Platform · Modeling choice
 
@@ -2766,6 +3027,15 @@ Data Distribution Services → Copies routed to subscribers. Mission Data Proces
 |---|---|
 | <code>ground</code> | <code>AEROGND:GF:Data Processing/Data Distribution Services</code> |
 
+### Input validation · Modeling choice
+
+<code>input_validation</code> · Whether received data is checked before use
+
+| Allowed value | Source records |
+|---|---|
+| <code>not_validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
+| <code>validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
+
 ### Platform · Modeling choice
 
 <code>platform</code> · Vehicle family to which this element applies
@@ -2800,6 +3070,15 @@ Data Mux / Demux → Combined stream or individual channels. Signal Processing &
 | Allowed value | Source records |
 |---|---|
 | <code>ground</code> | <code>AEROGND:GF:Signal Conditioning/Data Mux / Demux</code> |
+
+### Input validation · Modeling choice
+
+<code>input_validation</code> · Whether received data is checked before use
+
+| Allowed value | Source records |
+|---|---|
+| <code>not_validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
+| <code>validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
 
 ### Platform · Modeling choice
 
@@ -2838,6 +3117,15 @@ Database Service → Query result or updated records. Directory Service → Matc
 | <code>ground</code> | <code>AEROGND:GA:Ground Station</code> |
 | <code>user_site</code> | <code>D3FEND:User</code> |
 | <code>vehicle</code> | <code>A38:4.2.1</code>, <code>D3FEND:Spacecraft</code>, <code>SPARTA:SD-0.0</code> |
+
+### Input validation · Modeling choice
+
+<code>input_validation</code> · Whether received data is checked before use
+
+| Allowed value | Source records |
+|---|---|
+| <code>not_validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
+| <code>validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
 
 ### Platform · Modeling choice
 
@@ -2915,6 +3203,15 @@ DHCP Service → IP lease and network options. Bootstrapping protocols → Negot
 | <code>user_site</code> | <code>D3FEND:User</code> |
 | <code>vehicle</code> | <code>A38:4.2.1</code>, <code>D3FEND:Spacecraft</code>, <code>SPARTA:SD-0.0</code> |
 
+### Input validation · Modeling choice
+
+<code>input_validation</code> · Whether received data is checked before use
+
+| Allowed value | Source records |
+|---|---|
+| <code>not_validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
+| <code>validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
+
 ### Platform · Modeling choice
 
 <code>platform</code> · Vehicle family to which this element applies
@@ -2949,6 +3246,15 @@ Diagnostic Algorithms → Diagnosis and probable cause. Error Handling → Handl
 | Allowed value | Source records |
 |---|---|
 | <code>vehicle</code> | <code>A38:4.2.1</code>, <code>D3FEND:Spacecraft</code>, <code>SPARTA:SD-0.0</code> |
+
+### Input validation · Modeling choice
+
+<code>input_validation</code> · Whether received data is checked before use
+
+| Allowed value | Source records |
+|---|---|
+| <code>not_validated</code> | <code>CWE:CWE-20</code>, <code>SPARTA:EX-0009.01</code> |
+| <code>validated</code> | <code>CWE:CWE-20</code>, <code>SPARTA:EX-0009.01</code> |
 
 ### Platform · Modeling choice
 
@@ -2987,6 +3293,15 @@ Directory Service → Matching entries or directory update. Database Service →
 | <code>ground</code> | <code>AEROGND:GA:Ground Station</code> |
 | <code>user_site</code> | <code>D3FEND:User</code> |
 | <code>vehicle</code> | <code>A38:4.2.1</code>, <code>D3FEND:Spacecraft</code>, <code>SPARTA:SD-0.0</code> |
+
+### Input validation · Modeling choice
+
+<code>input_validation</code> · Whether received data is checked before use
+
+| Allowed value | Source records |
+|---|---|
+| <code>not_validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
+| <code>validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
 
 ### Platform · Modeling choice
 
@@ -3145,6 +3460,15 @@ Encryption and decryption → Encrypted or decrypted data. VPN termination → D
 | <code>user_site</code> | <code>D3FEND:User</code> |
 | <code>vehicle</code> | <code>A38:4.2.1</code>, <code>D3FEND:Spacecraft</code>, <code>SPARTA:SD-0.0</code> |
 
+### Input validation · Modeling choice
+
+<code>input_validation</code> · Whether received data is checked before use
+
+| Allowed value | Source records |
+|---|---|
+| <code>not_validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
+| <code>validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
+
 ### Platform · Modeling choice
 
 <code>platform</code> · Vehicle family to which this element applies
@@ -3190,6 +3514,15 @@ Enterprise it integration → Exchange with enterprise IT services. Mission part
 |---|---|
 | <code>ground</code> | <code>AEROGND:GF:External Connectivity Services/Enterprise IT Integration</code> |
 
+### Input validation · Modeling choice
+
+<code>input_validation</code> · Whether received data is checked before use
+
+| Allowed value | Source records |
+|---|---|
+| <code>not_validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
+| <code>validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
+
 ### Platform · Modeling choice
 
 <code>platform</code> · Vehicle family to which this element applies
@@ -3224,6 +3557,15 @@ Ephemeris Management → Maintained ephemeris records. Orbit Determination → E
 | Allowed value | Source records |
 |---|---|
 | <code>ground</code> | <code>AEROGND:GF:Data Processing/Ephemeris Management</code> |
+
+### Input validation · Modeling choice
+
+<code>input_validation</code> · Whether received data is checked before use
+
+| Allowed value | Source records |
+|---|---|
+| <code>not_validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
+| <code>validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
 
 ### Platform · Modeling choice
 
@@ -3260,6 +3602,15 @@ Error Handling → Handled error or escalation. Diagnostic Algorithms → Diagno
 |---|---|
 | <code>vehicle</code> | <code>A38:4.2.1</code>, <code>D3FEND:Spacecraft</code>, <code>SPARTA:SD-0.0</code> |
 
+### Input validation · Modeling choice
+
+<code>input_validation</code> · Whether received data is checked before use
+
+| Allowed value | Source records |
+|---|---|
+| <code>not_validated</code> | <code>CWE:CWE-20</code>, <code>SPARTA:EX-0009.01</code> |
+| <code>validated</code> | <code>CWE:CWE-20</code>, <code>SPARTA:EX-0009.01</code> |
+
 ### Platform · Modeling choice
 
 <code>platform</code> · Vehicle family to which this element applies
@@ -3294,6 +3645,15 @@ Event Logging → Structured event record. Audit Logging &amp; Centralized Log M
 | Allowed value | Source records |
 |---|---|
 | <code>vehicle</code> | <code>A38:4.2.1</code>, <code>D3FEND:Spacecraft</code>, <code>SPARTA:SD-0.0</code> |
+
+### Input validation · Modeling choice
+
+<code>input_validation</code> · Whether received data is checked before use
+
+| Allowed value | Source records |
+|---|---|
+| <code>not_validated</code> | <code>CWE:CWE-20</code>, <code>SPARTA:EX-0009.01</code> |
+| <code>validated</code> | <code>CWE:CWE-20</code>, <code>SPARTA:EX-0009.01</code> |
 
 ### Platform · Modeling choice
 
@@ -3332,6 +3692,15 @@ Fault detection and recovery → Detected fault and recovery decision. Autonomou
 | <code>ground</code> | <code>AEROGND:GA:Ground Station</code> |
 | <code>user_site</code> | <code>D3FEND:User</code> |
 | <code>vehicle</code> | <code>A38:4.2.1</code>, <code>D3FEND:Spacecraft</code>, <code>SPARTA:SD-0.0</code> |
+
+### Input validation · Modeling choice
+
+<code>input_validation</code> · Whether received data is checked before use
+
+| Allowed value | Source records |
+|---|---|
+| <code>not_validated</code> | <code>CWE:CWE-20</code>, <code>SPARTA:EX-0009.01</code> |
+| <code>validated</code> | <code>CWE:CWE-20</code>, <code>SPARTA:EX-0009.01</code> |
 
 ### Platform · Modeling choice
 
@@ -3409,6 +3778,15 @@ File Share Service → Shared file data or operation status. Database Service �
 | <code>user_site</code> | <code>D3FEND:User</code> |
 | <code>vehicle</code> | <code>A38:4.2.1</code>, <code>D3FEND:Spacecraft</code>, <code>SPARTA:SD-0.0</code> |
 
+### Input validation · Modeling choice
+
+<code>input_validation</code> · Whether received data is checked before use
+
+| Allowed value | Source records |
+|---|---|
+| <code>not_validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
+| <code>validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
+
 ### Platform · Modeling choice
 
 <code>platform</code> · Vehicle family to which this element applies
@@ -3459,8 +3837,8 @@ Flight software execution → Flight decisions and execution status. Application
 
 | Allowed value | Source records |
 |---|---|
-| <code>not_validated</code> | <code>A38:NL-F</code>, <code>A38:SW-BO</code>, <code>CWE:CWE-20</code>, <code>SPARTA:EX-0009.01</code> |
-| <code>validated</code> | <code>A38:NL-F</code>, <code>A38:SW-BO</code>, <code>CWE:CWE-20</code>, <code>SPARTA:EX-0009.01</code> |
+| <code>not_validated</code> | <code>A38:NL-F</code>, <code>A38:SW-BO</code>, <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code>, <code>SPARTA:EX-0009.01</code> |
+| <code>validated</code> | <code>A38:NL-F</code>, <code>A38:SW-BO</code>, <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code>, <code>SPARTA:EX-0009.01</code> |
 
 ### Platform · Modeling choice
 
@@ -3496,6 +3874,15 @@ Flight System Safety → Safety assessment and protective action. Flight termina
 | Allowed value | Source records |
 |---|---|
 | <code>ground</code> | <code>AEROGND:GF:Launch Monitoring Systems/Flight System Safety</code> |
+
+### Input validation · Modeling choice
+
+<code>input_validation</code> · Whether received data is checked before use
+
+| Allowed value | Source records |
+|---|---|
+| <code>not_validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
+| <code>validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
 
 ### Platform · Modeling choice
 
@@ -3604,6 +3991,15 @@ Gateway → Translated or relayed traffic. Proxy forwarding → Request forwarde
 | <code>ground</code> | <code>AEROGND:GA:Ground Station</code> |
 | <code>user_site</code> | <code>D3FEND:User</code> |
 | <code>vehicle</code> | <code>A38:4.2.1</code>, <code>D3FEND:Spacecraft</code>, <code>SPARTA:SD-0.0</code> |
+
+### Input validation · Modeling choice
+
+<code>input_validation</code> · Whether received data is checked before use
+
+| Allowed value | Source records |
+|---|---|
+| <code>not_validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
+| <code>validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
 
 ### Platform · Modeling choice
 
@@ -3724,6 +4120,15 @@ Ground payload commanding → Payload commands prepared on the ground. Onboard p
 | Allowed value | Source records |
 |---|---|
 | <code>ground</code> | <code>AEROGND:GF:Command and Control/Payload Command and Control</code> |
+
+### Input validation · Modeling choice
+
+<code>input_validation</code> · Whether received data is checked before use
+
+| Allowed value | Source records |
+|---|---|
+| <code>not_validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
+| <code>validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
 
 ### Platform · Modeling choice
 
@@ -3862,6 +4267,15 @@ Human machine interface → Displayed readings and operator commands. Operator i
 | <code>user_site</code> | <code>D3FEND:User</code> |
 | <code>vehicle</code> | <code>A38:4.2.1</code>, <code>D3FEND:Spacecraft</code>, <code>SPARTA:SD-0.0</code> |
 
+### Input validation · Modeling choice
+
+<code>input_validation</code> · Whether received data is checked before use
+
+| Allowed value | Source records |
+|---|---|
+| <code>not_validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
+| <code>validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
+
 ### Platform · Modeling choice
 
 <code>platform</code> · Vehicle family to which this element applies
@@ -3998,6 +4412,15 @@ This function handles controller modes and field operations. Control law executi
 | <code>user_site</code> | <code>D3FEND:User</code> |
 | <code>vehicle</code> | <code>A38:4.2.1</code>, <code>D3FEND:Spacecraft</code>, <code>SPARTA:SD-0.0</code> |
 
+### Input validation · Modeling choice
+
+<code>input_validation</code> · Whether received data is checked before use
+
+| Allowed value | Source records |
+|---|---|
+| <code>not_validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
+| <code>validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
+
 ### Platform · Modeling choice
 
 <code>platform</code> · Vehicle family to which this element applies
@@ -4032,6 +4455,15 @@ Infrastructure as Code / Platform as Code → Provisioned platform state. Secure
 | Allowed value | Source records |
 |---|---|
 | <code>ground</code> | <code>AEROGND:GF:Engineering Operations/Infrastructure as Code / Platform as Code</code> |
+
+### Input validation · Modeling choice
+
+<code>input_validation</code> · Whether received data is checked before use
+
+| Allowed value | Source records |
+|---|---|
+| <code>not_validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
+| <code>validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
 
 ### Platform · Modeling choice
 
@@ -4071,6 +4503,15 @@ Integrity Check → Integrity verdict. Encryption and decryption → Encrypted o
 | <code>user_site</code> | <code>D3FEND:User</code> |
 | <code>vehicle</code> | <code>A38:4.2.1</code>, <code>D3FEND:Spacecraft</code>, <code>SPARTA:SD-0.0</code> |
 
+### Input validation · Modeling choice
+
+<code>input_validation</code> · Whether received data is checked before use
+
+| Allowed value | Source records |
+|---|---|
+| <code>not_validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
+| <code>validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
+
 ### Platform · Modeling choice
 
 <code>platform</code> · Vehicle family to which this element applies
@@ -4108,6 +4549,15 @@ Interactive commanding → Command ready for immediate transmission. Command Seq
 | <code>ground</code> | <code>AEROGND:GA:Ground Station</code>, <code>AEROGND:GF:Command and Control/Real-time Commanding Interface</code> |
 | <code>user_site</code> | <code>D3FEND:User</code> |
 | <code>vehicle</code> | <code>A38:4.2.1</code>, <code>D3FEND:Spacecraft</code>, <code>SPARTA:SD-0.0</code> |
+
+### Input validation · Modeling choice
+
+<code>input_validation</code> · Whether received data is checked before use
+
+| Allowed value | Source records |
+|---|---|
+| <code>not_validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
+| <code>validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
 
 ### Platform · Modeling choice
 
@@ -4147,6 +4597,15 @@ Intrusion detection → Intrusion alerts. Security event collection → Collecte
 | <code>user_site</code> | <code>D3FEND:User</code> |
 | <code>vehicle</code> | <code>A38:4.2.1</code>, <code>D3FEND:Spacecraft</code>, <code>SPARTA:SD-0.0</code> |
 
+### Input validation · Modeling choice
+
+<code>input_validation</code> · Whether received data is checked before use
+
+| Allowed value | Source records |
+|---|---|
+| <code>not_validated</code> | <code>CWE:CWE-20</code>, <code>SPARTA:EX-0009.01</code> |
+| <code>validated</code> | <code>CWE:CWE-20</code>, <code>SPARTA:EX-0009.01</code> |
+
 ### Platform · Modeling choice
 
 <code>platform</code> · Vehicle family to which this element applies
@@ -4182,6 +4641,15 @@ IP address and DNS management → Managed address and DNS mappings. DHCP Service
 |---|---|
 | <code>ground</code> | <code>AEROGND:GF:IP Address &amp; Name Services/IPs and DNS</code> |
 
+### Input validation · Modeling choice
+
+<code>input_validation</code> · Whether received data is checked before use
+
+| Allowed value | Source records |
+|---|---|
+| <code>not_validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
+| <code>validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
+
 ### Platform · Modeling choice
 
 <code>platform</code> · Vehicle family to which this element applies
@@ -4216,6 +4684,15 @@ Launch control → Launch decisions and sequence commands. Launch equipment cont
 | Allowed value | Source records |
 |---|---|
 | <code>ground</code> | <code>AEROGND:GF:Launch Control Center/Launch Control Software</code> |
+
+### Input validation · Modeling choice
+
+<code>input_validation</code> · Whether received data is checked before use
+
+| Allowed value | Source records |
+|---|---|
+| <code>not_validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
+| <code>validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
 
 ### Platform · Modeling choice
 
@@ -4320,6 +4797,15 @@ Launch Visualization → Operator view of launch progress. Telemetry Trending an
 |---|---|
 | <code>ground</code> | <code>AEROGND:GF:Launch Monitoring Systems/Launch Visualization</code> |
 
+### Input validation · Modeling choice
+
+<code>input_validation</code> · Whether received data is checked before use
+
+| Allowed value | Source records |
+|---|---|
+| <code>not_validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
+| <code>validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
+
 ### Platform · Modeling choice
 
 <code>platform</code> · Vehicle family to which this element applies
@@ -4357,6 +4843,15 @@ Mail relay → Message forwarded to the next mail server. Mail Service → Mail 
 | <code>ground</code> | <code>AEROGND:GA:Ground Station</code> |
 | <code>user_site</code> | <code>D3FEND:User</code> |
 | <code>vehicle</code> | <code>A38:4.2.1</code>, <code>D3FEND:Spacecraft</code>, <code>SPARTA:SD-0.0</code> |
+
+### Input validation · Modeling choice
+
+<code>input_validation</code> · Whether received data is checked before use
+
+| Allowed value | Source records |
+|---|---|
+| <code>not_validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
+| <code>validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
 
 ### Platform · Modeling choice
 
@@ -4396,6 +4891,15 @@ Mail Service → Mail delivery and retrieval results. Mail relay → Message for
 | <code>user_site</code> | <code>D3FEND:User</code> |
 | <code>vehicle</code> | <code>A38:4.2.1</code>, <code>D3FEND:Spacecraft</code>, <code>SPARTA:SD-0.0</code> |
 
+### Input validation · Modeling choice
+
+<code>input_validation</code> · Whether received data is checked before use
+
+| Allowed value | Source records |
+|---|---|
+| <code>not_validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
+| <code>validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
+
 ### Platform · Modeling choice
 
 <code>platform</code> · Vehicle family to which this element applies
@@ -4431,6 +4935,15 @@ Malware and Artifact Analysis → Behavioral findings and indicators. Threat Int
 |---|---|
 | <code>ground</code> | <code>AEROGND:GF:Incident Response &amp; Management/Malware and Artifact Analysis</code> |
 
+### Input validation · Modeling choice
+
+<code>input_validation</code> · Whether received data is checked before use
+
+| Allowed value | Source records |
+|---|---|
+| <code>not_validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
+| <code>validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
+
 ### Platform · Modeling choice
 
 <code>platform</code> · Vehicle family to which this element applies
@@ -4465,6 +4978,15 @@ Maneuver execution → Timed maneuver commands and completion status. Thrust act
 | Allowed value | Source records |
 |---|---|
 | <code>vehicle</code> | <code>A38:4.2.1</code>, <code>D3FEND:Spacecraft</code>, <code>SPARTA:SD-0.0</code> |
+
+### Input validation · Modeling choice
+
+<code>input_validation</code> · Whether received data is checked before use
+
+| Allowed value | Source records |
+|---|---|
+| <code>not_validated</code> | <code>CWE:CWE-20</code>, <code>SPARTA:EX-0009.01</code> |
+| <code>validated</code> | <code>CWE:CWE-20</code>, <code>SPARTA:EX-0009.01</code> |
 
 ### Maneuver kind · Source classification
 
@@ -4559,6 +5081,15 @@ Mission Data Processing → Processed mission products. Data Distribution Servic
 |---|---|
 | <code>ground</code> | <code>AEROGND:GF:Data Processing/Mission Data Processing</code> |
 
+### Input validation · Modeling choice
+
+<code>input_validation</code> · Whether received data is checked before use
+
+| Allowed value | Source records |
+|---|---|
+| <code>not_validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
+| <code>validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
+
 ### Platform · Modeling choice
 
 <code>platform</code> · Vehicle family to which this element applies
@@ -4626,6 +5157,15 @@ Mission partner integration → Mission information shared across organizations.
 | Allowed value | Source records |
 |---|---|
 | <code>ground</code> | <code>AEROGND:GF:External Connectivity Services/Mission Partner Integration</code> |
+
+### Input validation · Modeling choice
+
+<code>input_validation</code> · Whether received data is checked before use
+
+| Allowed value | Source records |
+|---|---|
+| <code>not_validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
+| <code>validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
 
 ### Platform · Modeling choice
 
@@ -4702,6 +5242,15 @@ Network reporting → Network status report. Security event collection → Colle
 | <code>ground</code> | <code>AEROGND:GA:Ground Station</code> |
 | <code>user_site</code> | <code>D3FEND:User</code> |
 | <code>vehicle</code> | <code>A38:4.2.1</code>, <code>D3FEND:Spacecraft</code>, <code>SPARTA:SD-0.0</code> |
+
+### Input validation · Modeling choice
+
+<code>input_validation</code> · Whether received data is checked before use
+
+| Allowed value | Source records |
+|---|---|
+| <code>not_validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
+| <code>validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
 
 ### Platform · Modeling choice
 
@@ -4782,6 +5331,15 @@ Onboard data processing → Processed onboard data. Mission Data Processing → 
 |---|---|
 | <code>vehicle</code> | <code>A38:4.2.1</code>, <code>D3FEND:Spacecraft</code>, <code>SPARTA:SD-0.0</code> |
 
+### Input validation · Modeling choice
+
+<code>input_validation</code> · Whether received data is checked before use
+
+| Allowed value | Source records |
+|---|---|
+| <code>not_validated</code> | <code>CWE:CWE-20</code>, <code>SPARTA:EX-0009.01</code> |
+| <code>validated</code> | <code>CWE:CWE-20</code>, <code>SPARTA:EX-0009.01</code> |
+
 ### Platform · Modeling choice
 
 <code>platform</code> · Vehicle family to which this element applies
@@ -4816,6 +5374,15 @@ Onboard payload command processing → Local payload instructions and response. 
 | Allowed value | Source records |
 |---|---|
 | <code>vehicle</code> | <code>A38:4.2.1</code>, <code>D3FEND:Spacecraft</code>, <code>SPARTA:SD-0.0</code> |
+
+### Input validation · Modeling choice
+
+<code>input_validation</code> · Whether received data is checked before use
+
+| Allowed value | Source records |
+|---|---|
+| <code>not_validated</code> | <code>CWE:CWE-20</code>, <code>SPARTA:EX-0009.01</code> |
+| <code>validated</code> | <code>CWE:CWE-20</code>, <code>SPARTA:EX-0009.01</code> |
 
 ### Platform · Modeling choice
 
@@ -4854,6 +5421,15 @@ One-way forwarding → Traffic delivered in one direction only. Traffic filterin
 | <code>ground</code> | <code>AEROGND:GA:Ground Station</code> |
 | <code>user_site</code> | <code>D3FEND:User</code> |
 | <code>vehicle</code> | <code>A38:4.2.1</code>, <code>D3FEND:Spacecraft</code>, <code>SPARTA:SD-0.0</code> |
+
+### Input validation · Modeling choice
+
+<code>input_validation</code> · Whether received data is checked before use
+
+| Allowed value | Source records |
+|---|---|
+| <code>not_validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
+| <code>validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
 
 ### Platform · Modeling choice
 
@@ -4947,6 +5523,15 @@ Operating system services → Operating system responses and allocations. Applic
 |---|---|
 | <code>absent</code> | <code>SPARTA:SD-0.0_1.0_1.0_14.0_6.0</code> |
 | <code>present</code> | <code>SPARTA:SD-0.0_1.0_1.0_14.0_6.0</code> |
+
+### Input validation · Modeling choice
+
+<code>input_validation</code> · Whether received data is checked before use
+
+| Allowed value | Source records |
+|---|---|
+| <code>not_validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
+| <code>validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
 
 ### Memory allocation · Modeling choice
 
@@ -5065,6 +5650,15 @@ Operator Console Management → Configured workstations and sessions. Operator i
 |---|---|
 | <code>ground</code> | <code>AEROGND:GF:Engineering Operations/Operator Console Management</code> |
 
+### Input validation · Modeling choice
+
+<code>input_validation</code> · Whether received data is checked before use
+
+| Allowed value | Source records |
+|---|---|
+| <code>not_validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
+| <code>validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
+
 ### Platform · Modeling choice
 
 <code>platform</code> · Vehicle family to which this element applies
@@ -5102,6 +5696,15 @@ Operator interface → User requests and displayed responses. Operator Console M
 | <code>ground</code> | <code>AEROGND:GA:Ground Station</code> |
 | <code>user_site</code> | <code>D3FEND:User</code> |
 | <code>vehicle</code> | <code>A38:4.2.1</code>, <code>D3FEND:Spacecraft</code>, <code>SPARTA:SD-0.0</code> |
+
+### Input validation · Modeling choice
+
+<code>input_validation</code> · Whether received data is checked before use
+
+| Allowed value | Source records |
+|---|---|
+| <code>not_validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
+| <code>validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
 
 ### Interface type · Source classification
 
@@ -5149,6 +5752,15 @@ Orbit Determination → Estimated orbital state. Ephemeris Management → Mainta
 |---|---|
 | <code>ground</code> | <code>AEROGND:GF:Mission Management/Orbit Determination</code> |
 
+### Input validation · Modeling choice
+
+<code>input_validation</code> · Whether received data is checked before use
+
+| Allowed value | Source records |
+|---|---|
+| <code>not_validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
+| <code>validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
+
 ### Platform · Modeling choice
 
 <code>platform</code> · Vehicle family to which this element applies
@@ -5183,6 +5795,15 @@ Orbit Propagation/Pass Predictions → Predicted trajectory and contact windows.
 | Allowed value | Source records |
 |---|---|
 | <code>ground</code> | <code>AEROGND:GF:Mission Management/Orbit Propagation/Pass Predictions</code> |
+
+### Input validation · Modeling choice
+
+<code>input_validation</code> · Whether received data is checked before use
+
+| Allowed value | Source records |
+|---|---|
+| <code>not_validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
+| <code>validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
 
 ### Platform · Modeling choice
 
@@ -5219,6 +5840,15 @@ Out of band access control → Accepted or blocked out-of-band session. Remote A
 |---|---|
 | <code>ground</code> | <code>AEROGND:GF:Management Network/Out-of-Band Access Control</code> |
 
+### Input validation · Modeling choice
+
+<code>input_validation</code> · Whether received data is checked before use
+
+| Allowed value | Source records |
+|---|---|
+| <code>not_validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
+| <code>validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
+
 ### Platform · Modeling choice
 
 <code>platform</code> · Vehicle family to which this element applies
@@ -5253,6 +5883,15 @@ Patch management → Patch deployment and status. Secure Over-the-Air Update →
 | Allowed value | Source records |
 |---|---|
 | <code>ground</code> | <code>AEROGND:GF:Engineering Operations/Patch and Update Management</code>, <code>AEROGND:GF:MOC Security Services/Patch and Vulnerability Management</code> |
+
+### Input validation · Modeling choice
+
+<code>input_validation</code> · Whether received data is checked before use
+
+| Allowed value | Source records |
+|---|---|
+| <code>not_validated</code> | <code>CWE:CWE-20</code>, <code>SPARTA:EX-0009.01</code> |
+| <code>validated</code> | <code>CWE:CWE-20</code>, <code>SPARTA:EX-0009.01</code> |
 
 ### Platform · Modeling choice
 
@@ -5322,6 +5961,15 @@ Payload data handling → Formatted payload products. Mission Data Processing �
 |---|---|
 | <code>vehicle</code> | <code>A38:4.2.1</code>, <code>D3FEND:Spacecraft</code>, <code>SPARTA:SD-0.0</code> |
 
+### Input validation · Modeling choice
+
+<code>input_validation</code> · Whether received data is checked before use
+
+| Allowed value | Source records |
+|---|---|
+| <code>not_validated</code> | <code>CWE:CWE-20</code>, <code>SPARTA:EX-0009.01</code> |
+| <code>validated</code> | <code>CWE:CWE-20</code>, <code>SPARTA:EX-0009.01</code> |
+
 ### Platform · Modeling choice
 
 <code>platform</code> · Vehicle family to which this element applies
@@ -5356,6 +6004,15 @@ Payload telemetry and command link → Payload link traffic and delivery status.
 | Allowed value | Source records |
 |---|---|
 | <code>vehicle</code> | <code>A38:4.2.1</code>, <code>D3FEND:Spacecraft</code>, <code>SPARTA:SD-0.0</code> |
+
+### Input validation · Modeling choice
+
+<code>input_validation</code> · Whether received data is checked before use
+
+| Allowed value | Source records |
+|---|---|
+| <code>not_validated</code> | <code>CWE:CWE-20</code>, <code>SPARTA:EX-0009.01</code> |
+| <code>validated</code> | <code>CWE:CWE-20</code>, <code>SPARTA:EX-0009.01</code> |
 
 ### Platform · Modeling choice
 
@@ -5392,6 +6049,15 @@ Perimeter enforcement → Allowed or blocked boundary traffic. Traffic filtering
 |---|---|
 | <code>ground</code> | <code>AEROGND:GF:Network Access Control Services/Perimeter Enforcement</code> |
 
+### Input validation · Modeling choice
+
+<code>input_validation</code> · Whether received data is checked before use
+
+| Allowed value | Source records |
+|---|---|
+| <code>not_validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
+| <code>validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
+
 ### Platform · Modeling choice
 
 <code>platform</code> · Vehicle family to which this element applies
@@ -5426,6 +6092,15 @@ Planning → Proposed activities and dependencies. Scheduling → Conflict-resol
 | Allowed value | Source records |
 |---|---|
 | <code>ground</code> | <code>AEROGND:GF:Mission Management/Planning</code> |
+
+### Input validation · Modeling choice
+
+<code>input_validation</code> · Whether received data is checked before use
+
+| Allowed value | Source records |
+|---|---|
+| <code>not_validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
+| <code>validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
 
 ### Platform · Modeling choice
 
@@ -5497,6 +6172,15 @@ GNSS reception produces measurements. Position determination converts observatio
 |---|---|
 | <code>vehicle</code> | <code>A38:4.2.1</code>, <code>D3FEND:Spacecraft</code>, <code>SPARTA:SD-0.0</code> |
 
+### Input validation · Modeling choice
+
+<code>input_validation</code> · Whether received data is checked before use
+
+| Allowed value | Source records |
+|---|---|
+| <code>not_validated</code> | <code>CWE:CWE-20</code>, <code>SPARTA:EX-0009.01</code> |
+| <code>validated</code> | <code>CWE:CWE-20</code>, <code>SPARTA:EX-0009.01</code> |
+
 ### Platform · Modeling choice
 
 <code>platform</code> · Vehicle family to which this element applies
@@ -5567,6 +6251,15 @@ Power management → Power priorities and allocation decisions. Power distributi
 |---|---|
 | <code>vehicle</code> | <code>A38:4.2.1</code>, <code>D3FEND:Spacecraft</code>, <code>SPARTA:SD-0.0</code> |
 
+### Input validation · Modeling choice
+
+<code>input_validation</code> · Whether received data is checked before use
+
+| Allowed value | Source records |
+|---|---|
+| <code>not_validated</code> | <code>CWE:CWE-20</code>, <code>SPARTA:EX-0009.01</code> |
+| <code>validated</code> | <code>CWE:CWE-20</code>, <code>SPARTA:EX-0009.01</code> |
+
 ### Platform · Modeling choice
 
 <code>platform</code> · Vehicle family to which this element applies
@@ -5601,6 +6294,15 @@ Power monitoring → Power status and limit warnings. Power regulation → Regul
 | Allowed value | Source records |
 |---|---|
 | <code>vehicle</code> | <code>A38:4.2.1</code>, <code>D3FEND:Spacecraft</code>, <code>SPARTA:SD-0.0</code> |
+
+### Input validation · Modeling choice
+
+<code>input_validation</code> · Whether received data is checked before use
+
+| Allowed value | Source records |
+|---|---|
+| <code>not_validated</code> | <code>CWE:CWE-20</code>, <code>SPARTA:EX-0009.01</code> |
+| <code>validated</code> | <code>CWE:CWE-20</code>, <code>SPARTA:EX-0009.01</code> |
 
 ### Platform · Modeling choice
 
@@ -5674,6 +6376,15 @@ Privilege Management → Assigned or revoked privileges. Authorization → Permi
 | <code>ground</code> | <code>AEROGND:GA:Ground Station</code> |
 | <code>user_site</code> | <code>D3FEND:User</code> |
 | <code>vehicle</code> | <code>A38:4.2.1</code>, <code>D3FEND:Spacecraft</code>, <code>SPARTA:SD-0.0</code> |
+
+### Input validation · Modeling choice
+
+<code>input_validation</code> · Whether received data is checked before use
+
+| Allowed value | Source records |
+|---|---|
+| <code>not_validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
+| <code>validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
 
 ### Platform · Modeling choice
 
@@ -5780,6 +6491,15 @@ Protocol handling → Parsed messages and protocol responses. Protocol stack man
 |---|---|
 | <code>vehicle</code> | <code>A38:4.2.1</code>, <code>D3FEND:Spacecraft</code>, <code>SPARTA:SD-0.0</code> |
 
+### Input validation · Modeling choice
+
+<code>input_validation</code> · Whether received data is checked before use
+
+| Allowed value | Source records |
+|---|---|
+| <code>not_validated</code> | <code>CWE:CWE-20</code>, <code>SPARTA:EX-0009.01</code> |
+| <code>validated</code> | <code>CWE:CWE-20</code>, <code>SPARTA:EX-0009.01</code> |
+
 ### Platform · Modeling choice
 
 <code>platform</code> · Vehicle family to which this element applies
@@ -5814,6 +6534,15 @@ Protocol stack management → Configured protocol stack. Protocol handling → P
 | Allowed value | Source records |
 |---|---|
 | <code>ground</code> | <code>AEROGND:GF:Network Access Control Services/Protocol Stack Management</code> |
+
+### Input validation · Modeling choice
+
+<code>input_validation</code> · Whether received data is checked before use
+
+| Allowed value | Source records |
+|---|---|
+| <code>not_validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
+| <code>validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
 
 ### Platform · Modeling choice
 
@@ -5888,6 +6617,15 @@ Proxy forwarding → Request forwarded on behalf of a client. Gateway → Transl
 | <code>user_site</code> | <code>D3FEND:User</code> |
 | <code>vehicle</code> | <code>A38:4.2.1</code>, <code>D3FEND:Spacecraft</code>, <code>SPARTA:SD-0.0</code> |
 
+### Input validation · Modeling choice
+
+<code>input_validation</code> · Whether received data is checked before use
+
+| Allowed value | Source records |
+|---|---|
+| <code>not_validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
+| <code>validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
+
 ### Platform · Modeling choice
 
 <code>platform</code> · Vehicle family to which this element applies
@@ -5933,6 +6671,15 @@ Ranging / Doppler Measure → Range and range-rate measurements. Position Determ
 |---|---|
 | <code>ground</code> | <code>AEROGND:GF:Signal Conditioning/Ranging / Doppler Measure</code> |
 
+### Input validation · Modeling choice
+
+<code>input_validation</code> · Whether received data is checked before use
+
+| Allowed value | Source records |
+|---|---|
+| <code>not_validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
+| <code>validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
+
 ### Platform · Modeling choice
 
 <code>platform</code> · Vehicle family to which this element applies
@@ -5967,6 +6714,15 @@ Rate Checkers → Rate check result. Anomaly Detection and Trend Analysis → Tr
 | Allowed value | Source records |
 |---|---|
 | <code>ground</code> | <code>AEROGND:GF:Engineering Operations/Rate Checkers</code> |
+
+### Input validation · Modeling choice
+
+<code>input_validation</code> · Whether received data is checked before use
+
+| Allowed value | Source records |
+|---|---|
+| <code>not_validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
+| <code>validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
 
 ### Platform · Modeling choice
 
@@ -6038,6 +6794,15 @@ Redundancy Analysis → Availability and failover assessment. Autonomous Recover
 |---|---|
 | <code>vehicle</code> | <code>A38:4.2.1</code>, <code>D3FEND:Spacecraft</code>, <code>SPARTA:SD-0.0</code> |
 
+### Input validation · Modeling choice
+
+<code>input_validation</code> · Whether received data is checked before use
+
+| Allowed value | Source records |
+|---|---|
+| <code>not_validated</code> | <code>CWE:CWE-20</code>, <code>SPARTA:EX-0009.01</code> |
+| <code>validated</code> | <code>CWE:CWE-20</code>, <code>SPARTA:EX-0009.01</code> |
+
 ### Platform · Modeling choice
 
 <code>platform</code> · Vehicle family to which this element applies
@@ -6073,6 +6838,15 @@ Remote Access Security &amp; Session Management → Controlled remote session an
 |---|---|
 | <code>ground</code> | <code>AEROGND:GF:MOC Security Services/Remote Access Security &amp; Session Management</code> |
 
+### Input validation · Modeling choice
+
+<code>input_validation</code> · Whether received data is checked before use
+
+| Allowed value | Source records |
+|---|---|
+| <code>not_validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
+| <code>validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
+
 ### Platform · Modeling choice
 
 <code>platform</code> · Vehicle family to which this element applies
@@ -6107,6 +6881,15 @@ Resource Estimation/Modeling and Allocation → Estimated needs and resource ass
 | Allowed value | Source records |
 |---|---|
 | <code>ground</code> | <code>AEROGND:GF:Data Processing/Resource Estimation/Modeling and Allocation</code> |
+
+### Input validation · Modeling choice
+
+<code>input_validation</code> · Whether received data is checked before use
+
+| Allowed value | Source records |
+|---|---|
+| <code>not_validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
+| <code>validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
 
 ### Platform · Modeling choice
 
@@ -6164,6 +6947,15 @@ Routing → Selected next hop and forwarded packet. Routing and traffic integrit
 | <code>multipath</code> | <code>A38:NL-BH/GH</code> |
 | <code>single_path</code> | <code>A38:NL-BH/GH</code> |
 
+### Input validation · Modeling choice
+
+<code>input_validation</code> · Whether received data is checked before use
+
+| Allowed value | Source records |
+|---|---|
+| <code>not_validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
+| <code>validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
+
 ### Platform · Modeling choice
 
 <code>platform</code> · Vehicle family to which this element applies
@@ -6198,6 +6990,15 @@ Routing and traffic integrity → Route and traffic integrity decisions. Routing
 | Allowed value | Source records |
 |---|---|
 | <code>ground</code> | <code>AEROGND:GF:Network Access Control Services/Routing and Traffic Integrity</code> |
+
+### Input validation · Modeling choice
+
+<code>input_validation</code> · Whether received data is checked before use
+
+| Allowed value | Source records |
+|---|---|
+| <code>not_validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
+| <code>validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
 
 ### Platform · Modeling choice
 
@@ -6243,6 +7044,15 @@ Safe Mode → Reduced operating state and recovery status. Autonomous Recovery �
 |---|---|
 | <code>vehicle</code> | <code>A38:4.2.1</code>, <code>D3FEND:Spacecraft</code>, <code>SPARTA:SD-0.0</code> |
 
+### Input validation · Modeling choice
+
+<code>input_validation</code> · Whether received data is checked before use
+
+| Allowed value | Source records |
+|---|---|
+| <code>not_validated</code> | <code>CWE:CWE-20</code>, <code>SPARTA:EX-0009.01</code> |
+| <code>validated</code> | <code>CWE:CWE-20</code>, <code>SPARTA:EX-0009.01</code> |
+
 ### Platform · Modeling choice
 
 <code>platform</code> · Vehicle family to which this element applies
@@ -6278,6 +7088,15 @@ Scheduling → Conflict-resolved timetable. Planning → Proposed activities and
 |---|---|
 | <code>ground</code> | <code>AEROGND:GF:Mission Management/Scheduling</code> |
 
+### Input validation · Modeling choice
+
+<code>input_validation</code> · Whether received data is checked before use
+
+| Allowed value | Source records |
+|---|---|
+| <code>not_validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
+| <code>validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
+
 ### Platform · Modeling choice
 
 <code>platform</code> · Vehicle family to which this element applies
@@ -6312,6 +7131,15 @@ Scheduling API Access → Authorized scheduling operation or denial. API Credent
 | Allowed value | Source records |
 |---|---|
 | <code>ground</code> | <code>AEROGND:GF:Access Scheduling Interface/Scheduling API Access</code> |
+
+### Input validation · Modeling choice
+
+<code>input_validation</code> · Whether received data is checked before use
+
+| Allowed value | Source records |
+|---|---|
+| <code>not_validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
+| <code>validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
 
 ### Platform · Modeling choice
 
@@ -6360,6 +7188,15 @@ Secure Boot and Firmware Verification → Boot authorization or rejection. Boot 
 | <code>user_site</code> | <code>D3FEND:User</code> |
 | <code>vehicle</code> | <code>A38:4.2.1</code>, <code>D3FEND:Spacecraft</code>, <code>SPARTA:SD-0.0</code> |
 
+### Input validation · Modeling choice
+
+<code>input_validation</code> · Whether received data is checked before use
+
+| Allowed value | Source records |
+|---|---|
+| <code>not_validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
+| <code>validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
+
 ### Platform · Modeling choice
 
 <code>platform</code> · Vehicle family to which this element applies
@@ -6394,6 +7231,15 @@ Secure Configuration Management → Applied settings and compliance status. Infr
 | Allowed value | Source records |
 |---|---|
 | <code>ground</code> | <code>AEROGND:GF:MOC Security Services/Secure Configuration Management</code> |
+
+### Input validation · Modeling choice
+
+<code>input_validation</code> · Whether received data is checked before use
+
+| Allowed value | Source records |
+|---|---|
+| <code>not_validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
+| <code>validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
 
 ### Platform · Modeling choice
 
@@ -6432,6 +7278,15 @@ Secure Key Exchange/Key Management → Established, renewed or retired keys. Enc
 | <code>ground</code> | <code>AEROGND:GA:Ground Station</code> |
 | <code>user_site</code> | <code>D3FEND:User</code> |
 | <code>vehicle</code> | <code>A38:4.2.1</code>, <code>D3FEND:Spacecraft</code>, <code>SPARTA:SD-0.0</code> |
+
+### Input validation · Modeling choice
+
+<code>input_validation</code> · Whether received data is checked before use
+
+| Allowed value | Source records |
+|---|---|
+| <code>not_validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
+| <code>validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
 
 ### Platform · Modeling choice
 
@@ -6477,6 +7332,15 @@ Secure Over-the-Air Update → Authorized installation and update status. Patch 
 | <code>enforced</code> | <code>A38:SW-SCA</code>, <code>ATTACK:M1045</code>, <code>ATTACK:T1195.002</code>, <code>CWE:CWE-494</code>, <code>SPARTA:EX-0010.04</code>, <code>SPARTA:IA-0007.01</code> |
 | <code>not_enforced</code> | <code>A38:SW-SCA</code>, <code>ATTACK:M1045</code>, <code>ATTACK:T1195.002</code>, <code>CWE:CWE-494</code>, <code>SPARTA:EX-0010.04</code>, <code>SPARTA:IA-0007.01</code> |
 
+### Input validation · Modeling choice
+
+<code>input_validation</code> · Whether received data is checked before use
+
+| Allowed value | Source records |
+|---|---|
+| <code>not_validated</code> | <code>CWE:CWE-20</code>, <code>SPARTA:EX-0009.01</code> |
+| <code>validated</code> | <code>CWE:CWE-20</code>, <code>SPARTA:EX-0009.01</code> |
+
 ### Platform · Modeling choice
 
 <code>platform</code> · Vehicle family to which this element applies
@@ -6514,6 +7378,15 @@ Security event collection → Collected security events. Asset inventory → Inv
 | <code>ground</code> | <code>AEROGND:GA:Ground Station</code>, <code>AEROGND:GF:MOC Security Services/Host Monitoring</code>, <code>AEROGND:GF:Network Monitoring and Visibility/Network Traffic Monitoring</code> |
 | <code>user_site</code> | <code>D3FEND:User</code> |
 | <code>vehicle</code> | <code>A38:4.2.1</code>, <code>D3FEND:Spacecraft</code>, <code>SPARTA:SD-0.0</code> |
+
+### Input validation · Modeling choice
+
+<code>input_validation</code> · Whether received data is checked before use
+
+| Allowed value | Source records |
+|---|---|
+| <code>not_validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
+| <code>validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
 
 ### Monitoring method · Source classification
 
@@ -6657,6 +7530,15 @@ Sensor Data Analytics → Derived sensor features or findings. Software Monitori
 |---|---|
 | <code>vehicle</code> | <code>A38:4.2.1</code>, <code>D3FEND:Spacecraft</code>, <code>SPARTA:SD-0.0</code> |
 
+### Input validation · Modeling choice
+
+<code>input_validation</code> · Whether received data is checked before use
+
+| Allowed value | Source records |
+|---|---|
+| <code>not_validated</code> | <code>CWE:CWE-20</code>, <code>SPARTA:EX-0009.01</code> |
+| <code>validated</code> | <code>CWE:CWE-20</code>, <code>SPARTA:EX-0009.01</code> |
+
 ### Platform · Modeling choice
 
 <code>platform</code> · Vehicle family to which this element applies
@@ -6699,6 +7581,15 @@ Fusion combines multiple observations. Use attitude or position determination if
 | Allowed value | Source records |
 |---|---|
 | <code>vehicle</code> | <code>A38:4.2.1</code>, <code>D3FEND:Spacecraft</code>, <code>SPARTA:SD-0.0</code> |
+
+### Input validation · Modeling choice
+
+<code>input_validation</code> · Whether received data is checked before use
+
+| Allowed value | Source records |
+|---|---|
+| <code>not_validated</code> | <code>CWE:CWE-20</code>, <code>SPARTA:EX-0009.01</code> |
+| <code>validated</code> | <code>CWE:CWE-20</code>, <code>SPARTA:EX-0009.01</code> |
 
 ### Platform · Modeling choice
 
@@ -6850,6 +7741,15 @@ SOC Automation &amp; Orchestration → Coordinated automated response tasks. Cyb
 |---|---|
 | <code>ground</code> | <code>AEROGND:GF:Defensive Cyber Ops (DCO)/SOC Automation &amp; Orchestration (SOAR)</code> |
 
+### Input validation · Modeling choice
+
+<code>input_validation</code> · Whether received data is checked before use
+
+| Allowed value | Source records |
+|---|---|
+| <code>not_validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
+| <code>validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
+
 ### Platform · Modeling choice
 
 <code>platform</code> · Vehicle family to which this element applies
@@ -6885,6 +7785,15 @@ Software Monitoring → Software status and anomaly reports. Sensor Data Analyti
 |---|---|
 | <code>vehicle</code> | <code>A38:4.2.1</code>, <code>D3FEND:Spacecraft</code>, <code>SPARTA:SD-0.0</code> |
 
+### Input validation · Modeling choice
+
+<code>input_validation</code> · Whether received data is checked before use
+
+| Allowed value | Source records |
+|---|---|
+| <code>not_validated</code> | <code>CWE:CWE-20</code>, <code>SPARTA:EX-0009.01</code> |
+| <code>validated</code> | <code>CWE:CWE-20</code>, <code>SPARTA:EX-0009.01</code> |
+
 ### Platform · Modeling choice
 
 <code>platform</code> · Vehicle family to which this element applies
@@ -6919,6 +7828,15 @@ Spacecraft Performance Monitoring → Operational performance indicators. Teleme
 | Allowed value | Source records |
 |---|---|
 | <code>ground</code> | <code>AEROGND:GF:Engineering Operations/Spacecraft Performance Monitoring</code> |
+
+### Input validation · Modeling choice
+
+<code>input_validation</code> · Whether received data is checked before use
+
+| Allowed value | Source records |
+|---|---|
+| <code>not_validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
+| <code>validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
 
 ### Platform · Modeling choice
 
@@ -6958,6 +7876,15 @@ Switching → Frame delivered to the selected port. Routing → Selected next ho
 | <code>user_site</code> | <code>D3FEND:User</code> |
 | <code>vehicle</code> | <code>A38:4.2.1</code>, <code>D3FEND:Spacecraft</code>, <code>SPARTA:SD-0.0</code> |
 
+### Input validation · Modeling choice
+
+<code>input_validation</code> · Whether received data is checked before use
+
+| Allowed value | Source records |
+|---|---|
+| <code>not_validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
+| <code>validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
+
 ### Platform · Modeling choice
 
 <code>platform</code> · Vehicle family to which this element applies
@@ -6996,6 +7923,15 @@ Task scheduling → Execution order and CPU assignments. Scheduling → Conflict
 | <code>user_site</code> | <code>D3FEND:User</code> |
 | <code>vehicle</code> | <code>A38:4.2.1</code>, <code>D3FEND:Spacecraft</code>, <code>SPARTA:SD-0.0</code> |
 
+### Input validation · Modeling choice
+
+<code>input_validation</code> · Whether received data is checked before use
+
+| Allowed value | Source records |
+|---|---|
+| <code>not_validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
+| <code>validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
+
 ### Platform · Modeling choice
 
 <code>platform</code> · Vehicle family to which this element applies
@@ -7030,6 +7966,15 @@ Telemetry and Commanding Relay → Messages relayed between ground and vehicle. 
 | Allowed value | Source records |
 |---|---|
 | <code>ground</code> | <code>AEROGND:GF:Spacecraft Communication/Telemetry and Commanding Relay</code> |
+
+### Input validation · Modeling choice
+
+<code>input_validation</code> · Whether received data is checked before use
+
+| Allowed value | Source records |
+|---|---|
+| <code>not_validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
+| <code>validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
 
 ### Platform · Modeling choice
 
@@ -7069,6 +8014,15 @@ Telemetry collection → Assembled telemetry stream. Telemetry Ingestion and Dec
 | <code>user_site</code> | <code>D3FEND:User</code> |
 | <code>vehicle</code> | <code>A38:4.2.1</code>, <code>D3FEND:Spacecraft</code>, <code>SPARTA:SD-0.0</code> |
 
+### Input validation · Modeling choice
+
+<code>input_validation</code> · Whether received data is checked before use
+
+| Allowed value | Source records |
+|---|---|
+| <code>not_validated</code> | <code>CWE:CWE-20</code>, <code>SPARTA:EX-0009.01</code> |
+| <code>validated</code> | <code>CWE:CWE-20</code>, <code>SPARTA:EX-0009.01</code> |
+
 ### Platform · Modeling choice
 
 <code>platform</code> · Vehicle family to which this element applies
@@ -7103,6 +8057,15 @@ Telemetry Downlink Gateway → Telemetry delivered to ground processing. Command
 | Allowed value | Source records |
 |---|---|
 | <code>ground</code> | <code>AEROGND:GF:Command and Telemetry Gateways/Telemetry Downlink Gateway</code> |
+
+### Input validation · Modeling choice
+
+<code>input_validation</code> · Whether received data is checked before use
+
+| Allowed value | Source records |
+|---|---|
+| <code>not_validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
+| <code>validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
 
 ### Platform · Modeling choice
 
@@ -7139,6 +8102,15 @@ Telemetry Ingestion and Decoding → Decoded telemetry fields. Telemetry collect
 |---|---|
 | <code>ground</code> | <code>AEROGND:GF:Data Processing/Telemetry Ingestion and Decoding</code> |
 
+### Input validation · Modeling choice
+
+<code>input_validation</code> · Whether received data is checked before use
+
+| Allowed value | Source records |
+|---|---|
+| <code>not_validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
+| <code>validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
+
 ### Platform · Modeling choice
 
 <code>platform</code> · Vehicle family to which this element applies
@@ -7173,6 +8145,15 @@ Telemetry Trending and Visualization → Trends and visual summaries. Spacecraft
 | Allowed value | Source records |
 |---|---|
 | <code>ground</code> | <code>AEROGND:GF:Engineering Operations/Telemetry Trending and Visualization</code> |
+
+### Input validation · Modeling choice
+
+<code>input_validation</code> · Whether received data is checked before use
+
+| Allowed value | Source records |
+|---|---|
+| <code>not_validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
+| <code>validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
 
 ### Platform · Modeling choice
 
@@ -7252,6 +8233,15 @@ Test Management → Test results and coverage status. Data Analysis → Derived 
 |---|---|
 | <code>ground</code> | <code>AEROGND:GF:Launch Integration Testing/Test Management</code> |
 
+### Input validation · Modeling choice
+
+<code>input_validation</code> · Whether received data is checked before use
+
+| Allowed value | Source records |
+|---|---|
+| <code>not_validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
+| <code>validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
+
 ### Platform · Modeling choice
 
 <code>platform</code> · Vehicle family to which this element applies
@@ -7319,6 +8309,15 @@ Threat Intelligence Correlation → Correlated security findings. Asset and Thre
 | Allowed value | Source records |
 |---|---|
 | <code>ground</code> | <code>AEROGND:GF:Defensive Cyber Ops (DCO)/Threat Intelligence Correlation</code> |
+
+### Input validation · Modeling choice
+
+<code>input_validation</code> · Whether received data is checked before use
+
+| Allowed value | Source records |
+|---|---|
+| <code>not_validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
+| <code>validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
 
 ### Platform · Modeling choice
 
@@ -7398,6 +8397,15 @@ Time distribution management → Managed clock distribution settings. Timekeepin
 |---|---|
 | <code>ground</code> | <code>AEROGND:GF:Network Time Services/Time Distribution Management</code> |
 
+### Input validation · Modeling choice
+
+<code>input_validation</code> · Whether received data is checked before use
+
+| Allowed value | Source records |
+|---|---|
+| <code>not_validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
+| <code>validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
+
 ### Platform · Modeling choice
 
 <code>platform</code> · Vehicle family to which this element applies
@@ -7432,6 +8440,15 @@ Time Synchronization Services → Clock offset and synchronization corrections. 
 | Allowed value | Source records |
 |---|---|
 | <code>ground</code> | <code>AEROGND:GF:Engineering Operations/Time Synchronization Services</code> |
+
+### Input validation · Modeling choice
+
+<code>input_validation</code> · Whether received data is checked before use
+
+| Allowed value | Source records |
+|---|---|
+| <code>not_validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
+| <code>validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
 
 ### Platform · Modeling choice
 
@@ -7498,6 +8515,15 @@ Timekeeping → Maintained time reference. Time Synchronization Services → Clo
 | <code>hardware</code> | <code>D3FEND:HardwareClock</code> |
 | <code>software</code> | <code>D3FEND:SoftwareClock</code> |
 
+### Input validation · Modeling choice
+
+<code>input_validation</code> · Whether received data is checked before use
+
+| Allowed value | Source records |
+|---|---|
+| <code>not_validated</code> | <code>CWE:CWE-20</code>, <code>SPARTA:EX-0009.01</code> |
+| <code>validated</code> | <code>CWE:CWE-20</code>, <code>SPARTA:EX-0009.01</code> |
+
 ### Platform · Modeling choice
 
 <code>platform</code> · Vehicle family to which this element applies
@@ -7546,6 +8572,15 @@ Traffic filtering → Permitted packets and drop decisions. Perimeter enforcemen
 | <code>host</code> | <code>D3FEND:Host-basedFirewall</code> |
 | <code>intrusion_prevention</code> | <code>D3FEND:IntrusionPreventionSystem</code> |
 | <code>web_application</code> | <code>D3FEND:WebApplicationFirewall</code> |
+
+### Input validation · Modeling choice
+
+<code>input_validation</code> · Whether received data is checked before use
+
+| Allowed value | Source records |
+|---|---|
+| <code>not_validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
+| <code>validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
 
 ### Platform · Modeling choice
 
@@ -7601,6 +8636,15 @@ Transmission and reception → Transmitted signals and received data. Modulation
 | Allowed value | Source records |
 |---|---|
 | <code>laser</code> | <code>SPARTA:SD-0.0_1.0_1.0_15.0_6.0_1.0</code> |
+
+### Input validation · Modeling choice
+
+<code>input_validation</code> · Whether received data is checked before use
+
+| Allowed value | Source records |
+|---|---|
+| <code>not_validated</code> | <code>CWE:CWE-20</code>, <code>SPARTA:EX-0009.01</code> |
+| <code>validated</code> | <code>CWE:CWE-20</code>, <code>SPARTA:EX-0009.01</code> |
 
 ### Platform · Modeling choice
 
@@ -7715,6 +8759,15 @@ Vehicle health monitoring → Vehicle health assessment. Software Monitoring →
 |---|---|
 | <code>vehicle</code> | <code>A38:4.2.1</code>, <code>D3FEND:Spacecraft</code>, <code>SPARTA:SD-0.0</code> |
 
+### Input validation · Modeling choice
+
+<code>input_validation</code> · Whether received data is checked before use
+
+| Allowed value | Source records |
+|---|---|
+| <code>not_validated</code> | <code>CWE:CWE-20</code>, <code>SPARTA:EX-0009.01</code> |
+| <code>validated</code> | <code>CWE:CWE-20</code>, <code>SPARTA:EX-0009.01</code> |
+
 ### Observation mode · Source classification
 
 <code>observation_mode</code> · How measurements are taken over time
@@ -7761,6 +8814,15 @@ VPN termination → Decapsulated traffic or protected tunnel packets. Encryption
 | <code>user_site</code> | <code>D3FEND:User</code> |
 | <code>vehicle</code> | <code>A38:4.2.1</code>, <code>D3FEND:Spacecraft</code>, <code>SPARTA:SD-0.0</code> |
 
+### Input validation · Modeling choice
+
+<code>input_validation</code> · Whether received data is checked before use
+
+| Allowed value | Source records |
+|---|---|
+| <code>not_validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
+| <code>validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
+
 ### Platform · Modeling choice
 
 <code>platform</code> · Vehicle family to which this element applies
@@ -7795,6 +8857,15 @@ Vulnerability Risk Management → Prioritized risk and remediation decisions. Pa
 | Allowed value | Source records |
 |---|---|
 | <code>ground</code> | <code>AEROGND:GF:Mission Monitoring and Situational Awareness/Vulnerability Risk Management</code> |
+
+### Input validation · Modeling choice
+
+<code>input_validation</code> · Whether received data is checked before use
+
+| Allowed value | Source records |
+|---|---|
+| <code>not_validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
+| <code>validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
 
 ### Platform · Modeling choice
 
@@ -7833,6 +8904,15 @@ Wireless access → Network association and connectivity. Transmission and recep
 | <code>ground</code> | <code>AEROGND:GA:Ground Station</code> |
 | <code>user_site</code> | <code>D3FEND:User</code> |
 | <code>vehicle</code> | <code>A38:4.2.1</code>, <code>D3FEND:Spacecraft</code>, <code>SPARTA:SD-0.0</code> |
+
+### Input validation · Modeling choice
+
+<code>input_validation</code> · Whether received data is checked before use
+
+| Allowed value | Source records |
+|---|---|
+| <code>not_validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
+| <code>validated</code> | <code>ATTACK:T1499.004</code>, <code>CAPEC:CAPEC-153</code>, <code>CWE:CWE-20</code> |
 
 ### Platform · Modeling choice
 

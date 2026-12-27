@@ -93,6 +93,8 @@ METHOD_ACTIONS = {'flood': ['disrupts'], 'jamming': ['disrupts', 'modifies'], 'd
 INPUT_BORNE = {'input', 'injection', 'path', 'flood'}
 # Attacks on stored data that work through the function that opens the store.
 ACCESS_BORNE = {'injection', 'path'}
+# KBs that name the weakness of each single attack. SPARTA lists weaknesses for whole groups of techniques.
+WEAKNESS_KBS = {'CAPEC', 'A38'}
 STORE = {'modifies': ['write', 'create', 'append'], 'disrupts': ['delete', 'write'], 'discloses': ['read', 'enumerate', 'export'],
          'impersonates': ['write', 'create', 'append'], 'misuses': ['read', 'write']}
 CREDENTIALS = ('S.data_storage.credential_storage', 'S.data_storage.identity_records')
@@ -129,6 +131,33 @@ def methods(e):
     """The attack methods that a technique names."""
     found = [k for k, (words, _) in METHODS.items() if re.search(words, e['name'], re.I)]
     return found or [k for k, (words, _) in METHODS.items() if re.search(words, e['definition'][:160], re.I)][:1]
+
+
+def input_checked(E, rows):
+    """Attacks in the input that a check of the input stops.
+
+    The attack exploits a weakness for which CWE lists the mitigation strategy Input Validation
+    (input_weaknesses.tsv), or a narrower form of such a weakness.
+    """
+    broader, exploited = collections.defaultdict(set), collections.defaultdict(set)
+    for a, k, b in rows:
+        if k == 'part of' and a.startswith('CWE:') and b.startswith('CWE:'):
+            broader[a].add(b)
+        elif k == 'exploits' and b.startswith('CWE:'):
+            exploited[a].add(b)
+    stopped = {r['weakness'] for r in table('input_weaknesses.tsv')}
+    def covered(w):
+        seen, todo = set(), [w]
+        while todo:
+            w = todo.pop()
+            if w in stopped:
+                return True
+            if w not in seen:
+                seen.add(w)
+                todo += broader[w]
+        return False
+    return {q for q, found in exploited.items() if E[q]['kb'] in WEAKNESS_KBS and any(map(covered, found))
+            and (INPUT_BORNE - {'flood'}) & set(methods(E[q]))}
 
 
 def slug(text):
@@ -276,6 +305,7 @@ def derive(base):
     data, D, S, rules, rows, _ = load(base)
     E = data['objects']
     Q, pairs, peers, outside = link(data, D, S, rules, rows)
+    checked = input_checked(E, rows)
     # Curated preconditions of earlier rules, by technique, action and stencil.
     known, stated = collections.defaultdict(set), collections.defaultdict(list)
     for t in rules:
@@ -381,7 +411,10 @@ def derive(base):
             open_place = 'deployment' not in own and 'deployment' not in S[stencil]['fixed'] and 'vehicle' in S[stencil]['attributes'].get('deployment', '').split('|')
             if q in onboard and kind != 'DATA FLOW' and open_place:
                 expected['anchor'] = {'deployment': ['vehicle'], **expected.get('anchor', {})}
+            validates = kind == 'PROCESS' and 'input_validation' in S[stencil]['attributes']
             for guards in guard(q, act, stencil):
+                if q in checked and validates:
+                    guards = set(guards) | {('anchor', 'input_validation')}
                 own_graph = json.loads(json.dumps(graph))
                 # A flood of new entries pushes the older ones out of a log.
                 if ('anchor', 'retention') in guards and act == 'disrupts':
@@ -486,12 +519,12 @@ def fits(path, stencil, via):
     return via == 'part' or all(v in stencil['attributes'].get(k, '').split('|') for k, v in path['attributes'].items())
 
 
-def encode(threats, objects):
+def encode(threats, objects, rows):
     """The threat catalog, with the attack methods that its techniques name."""
     used = sorted({e[0] for t in threats for p in t['conditions'] for e in p['evidence']})
     named = {q: m for q in used if (m := methods(objects[q]))}
     texts = {k: v[1] for k, v in METHODS.items()}
-    return (json.dumps(dict(threats=threats, methods=dict(texts=texts, actions=METHOD_ACTIONS, techniques=named, input_borne=sorted(INPUT_BORNE), access_borne=sorted(ACCESS_BORNE))), ensure_ascii=False, sort_keys=True, separators=(',', ':'))+'\n').encode()
+    return (json.dumps(dict(threats=threats, methods=dict(texts=texts, actions=METHOD_ACTIONS, techniques=named, input_borne=sorted(INPUT_BORNE), access_borne=sorted(ACCESS_BORNE), input_checked=sorted(input_checked(objects, rows) & set(used)))), ensure_ascii=False, sort_keys=True, separators=(',', ':'))+'\n').encode()
 
 
 if __name__ == '__main__':

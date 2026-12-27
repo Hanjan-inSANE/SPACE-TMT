@@ -2,7 +2,7 @@
   "role": "P.mission_operations_center.contact_conflict_resolution",
   "combined": {
     "previous": "base",
-    "revision": "61d2b4e2301f12d51218b186725e878f6189c21acd3ccfc35b230d7f35359c31",
+    "revision": "4a0da1f62c7a1709e0909725ad0f911618e22157d5077c17f2f485df028dfa50",
     "installed": true,
     "difference": {
       "stencils": {
@@ -67,7 +67,7 @@
     "counts": {
       "stencils": 212,
       "threats": 327,
-      "branches": 1011
+      "branches": 1023
     }
   },
   "interrupted_install_rolled_back": true,
@@ -76,8 +76,8 @@
     "AUDIT#1: action and definition disagree (d3f:modifies)"
   ],
   "withdraw_action": {
-    "previous": "61d2b4e2301f12d51218b186725e878f6189c21acd3ccfc35b230d7f35359c31",
-    "revision": "93845b8dbb8a0da24dc0a66cb19477f9ae1b079ea5f38cbbe12a15b29d23d594",
+    "previous": "4a0da1f62c7a1709e0909725ad0f911618e22157d5077c17f2f485df028dfa50",
+    "revision": "a77cee29ceee3cc2542d2c5946e160c39a5c6e4f532d750c6ddfb5ea148d1b1e",
     "installed": true,
     "difference": {
       "stencils": {
@@ -116,12 +116,12 @@
     "counts": {
       "stencils": 212,
       "threats": 327,
-      "branches": 1010
+      "branches": 1022
     }
   },
   "restore_revision": {
-    "previous": "93845b8dbb8a0da24dc0a66cb19477f9ae1b079ea5f38cbbe12a15b29d23d594",
-    "revision": "61d2b4e2301f12d51218b186725e878f6189c21acd3ccfc35b230d7f35359c31",
+    "previous": "a77cee29ceee3cc2542d2c5946e160c39a5c6e4f532d750c6ddfb5ea148d1b1e",
+    "revision": "4a0da1f62c7a1709e0909725ad0f911618e22157d5077c17f2f485df028dfa50",
     "installed": true,
     "difference": {
       "stencils": {
@@ -160,12 +160,12 @@
     "counts": {
       "stencils": 212,
       "threats": 327,
-      "branches": 1011
+      "branches": 1023
     }
   },
   "retire_and_unlink": {
-    "previous": "61d2b4e2301f12d51218b186725e878f6189c21acd3ccfc35b230d7f35359c31",
-    "revision": "4bd28360be62d9cb43773fbeeb3729626474788564b6891eeecacac7e145c49c",
+    "previous": "4a0da1f62c7a1709e0909725ad0f911618e22157d5077c17f2f485df028dfa50",
+    "revision": "9718e9ef3722b50a2c3e33042c550555c71d6dba08aa231519bc3e7aee613ea1",
     "installed": true,
     "difference": {
       "stencils": {
@@ -230,11 +230,11 @@
     "counts": {
       "stencils": 210,
       "threats": 327,
-      "branches": 1009
+      "branches": 1021
     }
   },
   "restore_base": {
-    "previous": "4bd28360be62d9cb43773fbeeb3729626474788564b6891eeecacac7e145c49c",
+    "previous": "9718e9ef3722b50a2c3e33042c550555c71d6dba08aa231519bc3e7aee613ea1",
     "revision": "base",
     "installed": true,
     "difference": {
@@ -272,18 +272,18 @@
     "counts": {
       "stencils": 210,
       "threats": 327,
-      "branches": 1010
+      "branches": 1022
     }
   },
   "byte_identical_restore": true,
   "installed_files_unchanged": {
     "web/tmt_map.json": "bd18a7ee73a3127d090226384df06c121ba766db7df76366c9a0814ee72f4ed1",
     "web/object_name_index.json": "123bc5bca78585e75d230eda58e7ce9f32ca96441bea9579f44ebbdcf9fbb75f",
-    "resources/model_skeleton.xml": "aebf309c3e85dd294c72c7e371a9629b3dcab9e611a4f8f39e675edf4b28f440",
-    "web/SPACE_CURRENT.tb7": "d2f07286a5de8ce6030c7d91e679a82298f2906e78f4a61f84a5b26b17a08070",
-    "web/kb/threat_catalog.json": "aa680491b673331fd263420d3dfea60163518ea7830b89e34321cc4767c85657",
-    "web/kb/catalog.json": "cb00a56afcafc5cb6ad4c2e9cba54d906c8d8304b2946a064420d236d2191644",
-    "web/kb/object_map.json": "622d0d5473ce13fb93fd39c87a47da14f0d486f322fe1aeaaf6829378721168f",
-    "build.json": "e928d3a4e2dd682ab390f1ac284302c6b6bfbc234f30f6518e9f9f671e916a0d"
+    "resources/model_skeleton.xml": "785cafde119a52dfd558e5945b5b6d272693c553782d2cb1310694212fa6b5e0",
+    "web/SPACE_CURRENT.tb7": "ea3c2917223c54971fae04fd84d5f8187b75901a8673abff3948d4f4cf268cf1",
+    "web/kb/threat_catalog.json": "bd55b34529241d8e700166bdfaa69f9bb045c0f7b10191cde4769ba06694e949",
+    "web/kb/catalog.json": "66a684d4e8e6fbfa591d1c5864b245d83de183acd1d02b91328ec8554d1638bc",
+    "web/kb/object_map.json": "329de4fa28e3a6a30be98765fdf8539ab752c817a381f0a1067968af8bb4f88f",
+    "build.json": "e59045696e7caba6e6f616533fd31fc2ed8f1677c042d4e0c96817a1e69c7094"
   }
 }

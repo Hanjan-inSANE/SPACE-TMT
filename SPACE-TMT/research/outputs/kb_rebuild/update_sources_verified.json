@@ -23,12 +23,12 @@
     "counts": {
       "stencils": 210,
       "threats": 327,
-      "branches": 1010
+      "branches": 1022
     }
   },
   "one_more_row": {
     "previous": "base",
-    "revision": "c10282b69489f255a89089f793b9af715ec23a9291359638b9756b8fda03354d",
+    "revision": "92dc3e086beefe28c1759669b0e4fc12ecd3edfcb1fc26d29ac3708c046bc9a0",
     "installed": true,
     "difference": {
       "stencils": {
@@ -68,11 +68,11 @@
     "counts": {
       "stencils": 210,
       "threats": 327,
-      "branches": 1010
+      "branches": 1022
     }
   },
   "restore": {
-    "previous": "c10282b69489f255a89089f793b9af715ec23a9291359638b9756b8fda03354d",
+    "previous": "92dc3e086beefe28c1759669b0e4fc12ecd3edfcb1fc26d29ac3708c046bc9a0",
     "revision": "base",
     "installed": true,
     "difference": {
@@ -111,7 +111,7 @@
     "counts": {
       "stencils": 210,
       "threats": 327,
-      "branches": 1010
+      "branches": 1022
     }
   },
   "byte_identical_restore": true

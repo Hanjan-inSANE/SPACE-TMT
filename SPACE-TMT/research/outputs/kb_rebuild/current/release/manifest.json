@@ -1,6 +1,6 @@
 {
   "repetitions": 2,
-  "base": "b8a3c3ce648d55ecbe67d87fbf8a680dbe079c3d1571d69da09d405c09db32f1",
+  "base": "10981d819977ef9dfbb593e030c2b568eee9b71e3c759e3e5e68431255ac97d8",
   "inputs": {
     "scripts/kb_rebuild/publish.py": "a0f7bc09d2302813af117e90c4661ae5af2bac70df60436131200a58b248f50d",
     "scripts/kb_rebuild/audit_fixtures.json": "2ce50f39493f86d67ad3cba7ff3d0a68932814fe4132d3ab2588915045c16ab4",
@@ -9,7 +9,7 @@
     "scripts/kb_rebuild/interactions.py": "ad0da3f955acca0a903da6ca125198b9e0a97924bd154778e1c0dc3dbefb0624"
   },
   "outputs": {
-    "catalog.json": "cb00a56afcafc5cb6ad4c2e9cba54d906c8d8304b2946a064420d236d2191644",
+    "catalog.json": "66a684d4e8e6fbfa591d1c5864b245d83de183acd1d02b91328ec8554d1638bc",
     "threat_catalog.json": "b77d38007825e997eadca0511f17f09a16a1365d786e7a1ac16e0396df6bfa81"
   }
 }
