@@ -1650,6 +1650,19 @@ async function openFile(file) {
   }
 }
 
+const themeKey = 'space-theme';
+let theme = localStorage.getItem(themeKey) === 'light' ? 'light' : 'dark';
+
+function applyTheme() {
+  document.documentElement.dataset.theme = theme;
+  $('theme-toggle').textContent = theme === 'light' ? 'Dark mode' : 'Light mode'
+}
+applyTheme();
+$('theme-toggle').addEventListener('click', () => {
+  theme = theme === 'light' ? 'dark' : 'light';
+  localStorage.setItem(themeKey, theme);
+  applyTheme()
+});
 $('model-name').value = model.name;
 $('model-name').addEventListener('input', save);
 $('search').addEventListener('input', e => {

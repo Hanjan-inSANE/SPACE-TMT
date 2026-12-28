@@ -76,6 +76,7 @@ function el(id) {
   return refs.get(id)
 }
 globalThis.document = {
+  documentElement: {dataset: {}},
   getElementById: el,
   querySelector: el,
   addEventListener() {},

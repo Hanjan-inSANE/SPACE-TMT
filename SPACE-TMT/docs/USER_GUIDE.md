@@ -23,6 +23,7 @@ For a first session, [start the editor](#start-the-editor), [draw a two-way file
    On Windows, a double-click on [start.cmd](../start.cmd) also starts the server. Keep the terminal open while editing.
 4. Open [http://127.0.0.1:8765/](http://127.0.0.1:8765/) in a desktop browser.
 5. Check that **Library**, the canvas and **Inspector** appear. The page restores the last diagram of the browser. Download a copy of it before opening another model.
+6. Choose **Light mode** or **Dark mode** at the top to change the colors. The browser keeps the choice.
 
 If another application uses port 8765, add `--port 8766` to the command and open the address that the server prints. Press **Ctrl+C** in the terminal to stop.
 
